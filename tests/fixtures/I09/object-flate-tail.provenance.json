@@ -1,0 +1,76 @@
+{
+  "bytes": 2675,
+  "sha256": "59722276EA9BCB453DA2161A4D849460CE904C1B7F90196F748F4E76EF694A5A",
+  "encodedBytes": 2248,
+  "encodedSha256": "E46B134EA40D6B49ECF589DF0712FF576783A7E441175B53C1E8A9B48B076705",
+  "decodedBytes": 2237,
+  "decodedSha256": "940D755386E8A7045D47D6BFE1F5B9BD3238D3BE6F412F73B584FE263081BE47",
+  "N": 3,
+  "First": 15,
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      2493,
+      0
+    ]
+  ],
+  "startxref": 2493,
+  "fullDecodeLifetime": 6803,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Independent stored single-member zlib, complete checksum/EOF; no product writer or private counters"
+}

@@ -1,0 +1,8 @@
+{
+  "originalXref": 306,
+  "pointer": 306,
+  "expected": "UnsupportedFeature/PDF-001/Open",
+  "qualification": "non-null standalone stream XRefStm remains outside selected scope",
+  "bytes": 486,
+  "sha256": "97376A40B90EB1D8B0FEDF0B809F1A6AFA84E55B887B39ABA3EB0AB40CDA0F2B"
+}

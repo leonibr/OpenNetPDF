@@ -1,0 +1,30 @@
+{
+  "file": "png-mixed-13-rectangle.pdf",
+  "bytes": 580,
+  "sha256": "8A9E1F1CD2090296EC129C00D6C9011ECCC2D128A36A50D01BE5B9FCF239924C",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 417,
+  "memberHex": "7801012a00d5ff00313020313020016d9d2ff7f01102c31633da19ff030819de0340bc0411f7f019c416006c0a680a660a1ad30d7d",
+  "predictedHex": "00313020313020016d9d2ff7f01102c31633da19ff030819de0340bc0411f7f019c416006c0a680a660a",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 13 /Colors 1 /BitsPerComponent 8 /Columns 6",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Independent row differences and six required operators. Sub first31/30/20 differences31/FF/F0; Up uses six6-byte reconstructed rows, requiring previous reconstructed data rather than encoded data.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

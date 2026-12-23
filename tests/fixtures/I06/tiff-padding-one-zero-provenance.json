@@ -1,0 +1,29 @@
+{
+  "file": "tiff-padding-one-zero.pdf",
+  "bytes": 540,
+  "sha256": "0638DEC1EDC94E05FA7ED999925CC27B9B6E9584E4897F9789599F7899A962C2",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 377,
+  "memberHex": "7801010200fdff0f7a009a008a",
+  "predictedHex": "0f7a",
+  "reconstructedHex": "0a52",
+  "parameters": "/Predictor 2 /Colors 1 /BitsPerComponent 1 /Columns 15",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Sensitivity control: only encoded padding bits zeroed; expected reconstructed required final token differs.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

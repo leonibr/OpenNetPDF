@@ -1,0 +1,102 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm 7 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 5 0 R /Annots [8 0 R 21 0 R 11 0 R 13 0 R 14 0 R] >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 5 0 R /Annots [15 0 R 16 0 R 17 0 R 18 0 R 19 0 R] >>
+endobj
+5 0 obj
+<< /Length 0 >>
+stream
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Fields [8 0 R 11 0 R 12 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R] /NeedAppearances true /DA (/F1 12 Tf 0 g) /DR << /Font << /F1 6 0 R >> >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 3 0 R /FT /Tx /T (profile) /V (Ashley) /DV (Initial) /MaxLen 64 /Q 1 >>
+endobj
+9 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 10 10] /Resources << >> /Length 4 >>
+stream
+q Q
+endstream
+endobj
+10 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 10 10] /Resources << >> /Length 19 >>
+stream
+0 g 0 0 10 10 re f
+endstream
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 3 0 R /FT /Btn /T (check) /V /Yes /DV /Off /AS /Yes /AP << /N << /Off 9 0 R /Yes 10 0 R >> >> >>
+endobj
+12 0 obj
+<< /FT /Btn /Ff 32768 /T (radio) /V /0 /DV /1 /Opt [(first-export) (second-export)] /Kids [13 0 R 14 0 R] >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 3 0 R /Parent 12 0 R /AS /0 /AP << /N << /Off 9 0 R /0 10 0 R >> >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 3 0 R /Parent 12 0 R /AS /Off /AP << /N << /Off 9 0 R /1 10 0 R >> >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 4 0 R /FT /Btn /Ff 65536 /T (inert-button) /MK << /CA (No action) >> >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 4 0 R /FT /Ch /Ff 131072 /T (combo) /Opt [(red) [(b) (Blue)]] /V (Blue) /DV (red) >>
+endobj
+17 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 4 0 R /FT /Ch /Ff 2097152 /T (list) /Opt [(a) (a) (b)] /V [(a) (b)] /DV (a) /I [0 2] /TI 1 >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 4 0 R /FT /Sig /T (unsigned) >>
+endobj
+19 0 obj
+<< /Type /Annot /Subtype /Widget /Rect [20 20 120 40] /F 4 /P 4 0 R /FT /Tx /Ff 8192 /T (password) /V (synthetic-example-only) /DV (synthetic-default-only) >>
+endobj
+20 0 obj
+<< /FT /Tx /T (widgetless) /DV (Default without current value) >>
+endobj
+21 0 obj
+<< /Type /Annot /Subtype /Link /Rect [20 60 120 80] /Dest [4 0 R /Fit] /Border [0 0 0] >>
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000015 00000 n 
+0000000080 00000 n 
+0000000143 00000 n 
+0000000291 00000 n 
+0000000440 00000 n 
+0000000488 00000 n 
+0000000585 00000 n 
+0000000752 00000 n 
+0000000901 00000 n 
+0000001018 00000 n 
+0000001152 00000 n 
+0000001327 00000 n 
+0000001452 00000 n 
+0000001601 00000 n 
+0000001752 00000 n 
+0000001902 00000 n 
+0000002065 00000 n 
+0000002237 00000 n 
+0000002347 00000 n 
+0000002522 00000 n 
+0000002604 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R >>
+startxref
+2710
+%%EOF

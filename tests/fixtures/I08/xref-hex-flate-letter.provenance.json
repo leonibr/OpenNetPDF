@@ -1,0 +1,14 @@
+{
+  "kind": "independent hex over fixed stored zlib index literal",
+  "bytes": 453,
+  "sha256": "ECDFFF42D63B3DAA6BE2EC950C58DCF143B48A115C04F5B085DA9B3254B09FF7",
+  "C": 73,
+  "stageOutputs": [
+    36,
+    25
+  ],
+  "lifetime": 61,
+  "memberHex": "7801011900E6FF000000FFFF010009000001003A000001007300000100CB000034AD0384",
+  "literalHex": "000000FFFF010009000001003A000001007300000100CB0000",
+  "startxref": 203
+}

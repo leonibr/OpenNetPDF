@@ -1,0 +1,16 @@
+{
+  "origin": "independent literal syntax bytes; no Core writer",
+  "permission": "internal only; distribution undecided",
+  "bytes": 441,
+  "sha256": "d3741f2c20b87e69956d0c96ab4e76352d1a15c1e5c38fccd5e262e0f0edd537",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "xrefOffset": 266,
+  "literalInfo": "<< /Title (\\376\\377\\000\\(\\000\\)\\000\\n\\000\\\\) >>",
+  "expectedTitle": "()\n\\",
+  "source": "ISO32000-1 7.3.4.2-3/7.3.9/7.9.2.2"
+}

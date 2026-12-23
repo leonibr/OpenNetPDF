@@ -1,0 +1,38 @@
+{
+  "bytes": 962,
+  "sha256": "7E71282C12903FF4040C9A2BB9C9AB0EA37903E31C04B1D21B125F41B1F1028E",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "sections": [
+    {
+      "page": 346,
+      "info": 434,
+      "xref": 529,
+      "previous": 203,
+      "box": [
+        0,
+        0,
+        110,
+        130
+      ],
+      "title": "Middle revision"
+    },
+    {
+      "page": 654,
+      "info": 742,
+      "xref": 837,
+      "previous": 529,
+      "box": [
+        0,
+        0,
+        120,
+        140
+      ],
+      "title": "Latest revision"
+    }
+  ],
+  "physicalRows": 8,
+  "effectiveKeys": 5,
+  "visitedPrimarySections": 3,
+  "qualification": "repeated page/info rows count physically even when shadowed"
+}

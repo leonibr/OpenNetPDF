@@ -1,0 +1,60 @@
+{
+  "profile": "nested",
+  "bytes": 575,
+  "sha256": "B66BCEB3FF256472456BB009D09D613FC439FBE715A875D8C1018539DAA6C792",
+  "N": 3,
+  "First": 15,
+  "decodedBytes": 171,
+  "rawTextBytes": 12,
+  "expectedTitle": "A(B)",
+  "header": "5 0 3 26 2 115 ",
+  "objectOffsets": {
+    "1": 9,
+    "4": 58,
+    "6": 143,
+    "7": 394
+  },
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      394,
+      0
+    ]
+  ],
+  "scope": "Independent literal lexical controls; positive oracle only"
+}

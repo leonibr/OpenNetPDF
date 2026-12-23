@@ -1,0 +1,59 @@
+{
+  "scope": "Literal public configured admission/failure-phase/rollback verification; not private work or physical heap",
+  "bindings": [
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\src\\PdfLibrary.Core\\bin\\Release\\net10.0\\PdfLibrary.Core.dll",
+      "bytes": 216064,
+      "sha256": "5D8B3683688DE4E5DC31075D73643A235457EC24CBEC08DC36B92DA718BDC594"
+    },
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\tests\\fixtures\\I12\\literal-rollback-two-pages.pdf",
+      "bytes": 48430,
+      "sha256": "FE9941FE2B513E70733A7DFF43FB4C30F764ED4780772C934562294A0D6D5BC1"
+    },
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\tests\\fixtures\\I12\\public-scope-boundaries.json",
+      "bytes": 10860,
+      "sha256": "8C9349186C2AF56335E6F6DD885BBAD232C54F4994722AA2A5FE0AED40818758"
+    },
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\tests\\fixtures\\I12\\verify-public-scope-boundaries.ps1",
+      "bytes": 3915,
+      "sha256": "99FF0F8AF148144253B8517B8E0F22DD0EAE5AC47EF1FF1B392EB91F7F53C7CC"
+    }
+  ],
+  "results": [
+    {
+      "kind": "storage",
+      "limit": 157908,
+      "admitted": true,
+      "finalPhase": "ShortRetryAfterStorageRefusal"
+    },
+    {
+      "kind": "storage",
+      "limit": 157907,
+      "admitted": false,
+      "finalPhase": "ShortGetPageText",
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "work",
+      "limit": 31834,
+      "admitted": true,
+      "finalPhase": "ShortGetPageText"
+    },
+    {
+      "kind": "work",
+      "limit": 31833,
+      "admitted": false,
+      "finalPhase": "ShortGetPageText",
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    }
+  ]
+}

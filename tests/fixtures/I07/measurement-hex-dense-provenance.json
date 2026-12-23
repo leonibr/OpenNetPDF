@@ -1,0 +1,25 @@
+{
+  "file": "measurement-hex-dense.pdf",
+  "bytes": 120458,
+  "sha256": "24B4B266C5CA4F4896304EA3BC5FB1CA4343332E1BEB696193E9E4DC01D52E94",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 120292,
+  "C": 119995,
+  "U": 59997,
+  "filters": [
+    "ASCIIHexDecode"
+  ],
+  "stageBytes": [
+    59997
+  ],
+  "encodedSha256": "EF73251594096F34F8A0E4EF1BE2DD2753FEE706F57CCDD9D1816DB1CB3BCF0B",
+  "decodedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "operators": 10000,
+  "recipe": "Two uppercase digits per dense literal byte then >",
+  "provenance": "Self-authored independent literal and standard-library inverse; no product expected bytes"
+}

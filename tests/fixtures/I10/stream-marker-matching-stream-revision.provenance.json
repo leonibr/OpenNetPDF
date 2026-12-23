@@ -1,0 +1,25 @@
+{
+  "bytes": 784,
+  "sha256": "37394ABB93906055649E6D590CD31FA1692BE6B84209EFBB963BBBEFCC2352BB",
+  "originalBytes": 473,
+  "originalXref": 306,
+  "originalStartxref": 453,
+  "originalEof": 467,
+  "replacementInfo": 473,
+  "unrelatedStringObject": 568,
+  "latestXref": 655,
+  "decoyPointer": 306,
+  "latestSize": 8,
+  "physicalRows": 8,
+  "effectiveKeys": 7,
+  "title": "Latest revision",
+  "box": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "qualification": "matching pointer is opaque body syntax, not an envelope",
+  "bodyKind": "matching-stream",
+  "encodedLength": 38
+}

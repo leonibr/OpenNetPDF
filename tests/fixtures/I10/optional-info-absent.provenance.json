@@ -1,0 +1,14 @@
+{
+  "bytes": 574,
+  "sha256": "5195CD7B5B9C3F3A807A90F0AA6BC468760F4878301BA5C6B506BCA3128A3A09",
+  "originalBytes": 481,
+  "originalXref": 306,
+  "latestXref": 481,
+  "latestSize": 5,
+  "latestRows": "8:Free/out-of-Size",
+  "physicalRows": 6,
+  "effectiveKeys": 5,
+  "encodedBegin": null,
+  "expected": "Info omitted; box120x140",
+  "qualification": "Core selected optional-Info contract; no external validity claim for unavailable references"
+}

@@ -1,0 +1,24 @@
+@page "/content/text"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Content.TextModel
+@{ ViewData["Title"] = "Replace and remove whole text shows"; }
+<h1>Replace and remove whole text shows</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in ContentTextSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Async source/save report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe">Download PDF</a></li>
+}
+</ul>
+<p>Fixed recipes select a whole root show by painted text, replace it with a different length or remove its paint, then save and extract source-linked glyph positions. Original Tj, TJ, quote and double-quote operators expose subsequent text advancement. Reports do not compare positions or assert a measured preservation result.</p>
+<p>Input closes before editing; the builder and reopened reader close before metadata projection. Editing is synchronous over owned memory; async choices use actual awaited import/save/extraction. No reflow, secure erasure or arbitrary Unicode replacement is promised. Source ActualText, text clipping and nested Form editing retain selected-profile limits.</p>
+<p>Fixed resources and the inventory example's finite input, ownership, work/storage and output caps apply. No uploads, host paths or network access. Font-containing inputs retain the <a href="/fonts/abeezee-OFL.txt">ABeeZee SIL OFL notice</a>.</p>
+<p><a href="?handler=Control&amp;control=foreign">Foreign selection</a> · <a href="?handler=Control&amp;control=stale">Stale selection after success</a> · <a href="?handler=Control&amp;control=unmapped">Unmapped replacement</a>. Setup remains outside narrow diagnostic catches. Unexpected success, unrelated errors and cancellation propagate.</p>
+<p><a href="?handler=Control&amp;control=actual-text">ActualText-affected edit refusal</a> keeps painted RAW-GLYPHS distinct from its logical replacement. <a href="/content/forms">Nested occurrence journeys</a> cover selected text/image/path edits in repeated Forms; they retain the same applicable font/state limits.</p>
+<p><a href="?handler=TaggedStructure">Tagged-page text-edit journey</a> replaces and removes both root text inside one admitted page MCID and unassociated root text. It saves and reopens each document to show preserved structure and ParentTree relationships, and demonstrates ActualText and nested-text refusals.</p>
+<p><a href="/content/tagged-form">Tagged Form XObject text-edit journey</a> covers one directly invoked Form with one or multiple matching MCID/MCR relationships.</p>
+<p><a href="?handler=Control&amp;control=replacement-cap">One-byte replacement cap</a> reaches the actual replacement operation with otherwise ordinary setup. The empty-replacement recipe exercises removal semantics through ReplaceText.</p>
+<p>I66-103 focused Core (5/5) and Web (1/1), and I66-104 focused Core (10/10) and Web (1/1) tests passed. Full-suite/build, live browser, rendering, independent-reader and performance checks remain deferred.</p>
+<p><a href="/content/inspect">Occurrence inventory</a> · <a href="/">All features</a></p>

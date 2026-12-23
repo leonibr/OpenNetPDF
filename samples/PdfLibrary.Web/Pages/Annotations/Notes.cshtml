@@ -1,0 +1,21 @@
+@page "/annotations/notes"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Annotations.NotesModel
+@{ ViewData["Title"] = "Text notes and owned popups"; }
+<h1>Text notes and owned popups</h1>
+<p>Implemented — verification deferred. These fixed recipes use Text notes and their owned Popup children. The canonical appearance paints a vector icon. Plain comments, author metadata, dates and inert rich XML remain data; they are not painted as note text. Popup windows and their Open behavior belong to the viewer.</p>
+<p>All seven canonical icons are available. Native missing AP, unmatched states and unknown icon names retain their admitted viewer fallback; appearance presence alone proves neither fidelity nor metadata consistency. Notes intrinsically stay upright and fixed-size regardless of stored NoZoom/NoRotate flags. Scaling moves the upper-left anchor and retains icon/popup UI dimensions.</p>
+<ul>
+@foreach (var recipe in AnnotationNotesSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Download&amp;recipe=@recipe">PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Reports expose complete ordered annotation snapshots before/after edits and after reopening two saves with the builders/sources closed. Repeated page selection gets independent note/popup/reply ownership. Links and widgets keep their existing owners. Indices address a particular current sequence or detached snapshot; they are not durable handles. No URI is launched, and no note/reply state is treated as approval or a signature.</p>
+<ul>
+@foreach (var control in AnnotationNotesSample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>Locked members and independently owned popups cannot be edited through these controls. Replies/groups and external references impose additional edit holds. Removing a note is not redaction, sanitization or secure erasure: old source bytes, snapshots and other copies can retain comment data. Automated checks cover selected public workflows; independent visual fidelity remains unverified.</p>

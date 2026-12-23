@@ -1,0 +1,55 @@
+{
+  "profile": "flate-small",
+  "representation": "flate",
+  "indexedEntryCount": 7,
+  "Size": 7,
+  "W": [
+    1,
+    4,
+    2
+  ],
+  "Index": null,
+  "bytes": 538,
+  "sha256": "CBEFCBD67E663B51D5B0266FD4D0D6BCFB21AD9014F2C50AC7EAB16209221196",
+  "startxref": 357,
+  "objectOffsets": {
+    "1": 9,
+    "2": 58,
+    "3": 115,
+    "4": 219,
+    "5": 304,
+    "6": 357
+  },
+  "contentBytes": 36,
+  "contentSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "indexEncodedBytes": 35,
+  "finalDecodedBytes": 49,
+  "indexPayloadSha256": "F209FBB80D3173674A883EF3D43385259D95054E43CAE527EC733E382ECB7F95",
+  "indexEncodedSha256": "7395202A811894870040229CE814C6101A545436A38E431EF1FA824983B3315B",
+  "classicTableRowBytes": null,
+  "orderedFilters": [
+    "FlateDecode"
+  ],
+  "parameterSlots": [
+    null
+  ],
+  "stageOutputs": [
+    49
+  ],
+  "expectedTitle": "xref index",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "pathBounds": [
+    10,
+    10,
+    30,
+    30
+  ],
+  "pythonVersion": "3.10.1",
+  "zlibRuntime": "1.2.11",
+  "adler32": "7C3A042D"
+}

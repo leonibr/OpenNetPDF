@@ -1,0 +1,14 @@
+{
+  "bytes": 516,
+  "sha256": "CCAE9649F66212E522982C7DDD4F2CAC9FA5FC079239F3624414DCAE07435207",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "pages": 346,
+  "latestXref": 403,
+  "requiredReference": "3 1 R",
+  "latestPageKind": "Free",
+  "latestGeneration": 1,
+  "physicalRows": 6,
+  "effectiveKeys": 4,
+  "qualification": "intentional required-page failure: latestfree agreesgeneration; oldlivePage3 cannot resurrect"
+}

@@ -1,0 +1,29 @@
+{
+  "file": "tiff-empty-rectangle.pdf",
+  "bytes": 508,
+  "sha256": "A6F5318AAF8771B3E3A7BFAA5D7FA2A3D222173A567FC1775D219E8C7B71FC84",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 345,
+  "memberHex": "7801010000ffff00000001",
+  "predictedHex": "",
+  "reconstructedHex": "",
+  "parameters": "/Predictor 2 /Columns 36",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Six required operators. Wrong sample width/stride, row carry, or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

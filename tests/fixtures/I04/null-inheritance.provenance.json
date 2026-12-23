@@ -1,0 +1,19 @@
+{
+  "origin": "independent literal null inheritance / normative null omission; no Core writer",
+  "permission": "internal only; distribution undecided",
+  "bytes": 390,
+  "sha256": "06496e00e8d1af6e7c5802947e28302ebe7370f64e879361c6b7b5f56a004c59",
+  "objectOffsets": [
+    9,
+    58,
+    156
+  ],
+  "xrefOffset": 247,
+  "expectedBox": [
+    0,
+    0,
+    612,
+    792
+  ],
+  "source": "ISO32000-1 7.3.9 / 7.7.3.4 + approved I04 null clarification"
+}

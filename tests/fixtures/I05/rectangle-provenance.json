@@ -1,0 +1,16 @@
+{
+  "bytes": 467,
+  "sha256": "AB839A1E10A6B663579609D98249248D5404AFE6649A1D644ABCAF81A33F2097",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "xref": 304,
+  "streamLength": 36,
+  "creator": "AM",
+  "origin": "Independent literal PDF declarations, not product output",
+  "licenseStatus": "Internal test fixture; product redistribution license undecided",
+  "optionalPostDataDelimiter": false
+}

@@ -1,0 +1,11 @@
+{
+  "bytes": 508,
+  "sha256": "0153258FA77AA47952B9D308FEF2F5937B650031CA333F75018034AF1E6057AE",
+  "originalBytes": 346,
+  "invalidTarget": 346,
+  "latestXref": 415,
+  "latestPhysicalRows": 1,
+  "highCap": 6,
+  "lowCap": 1,
+  "qualification": "intentional invalid zero-subsection older target; low cap reaches secondvisited admission before parsing it"
+}

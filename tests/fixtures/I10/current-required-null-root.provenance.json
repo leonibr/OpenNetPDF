@@ -1,0 +1,16 @@
+{
+  "bytes": 500,
+  "sha256": "B7278CECBB9361F5770577CC6303A2BA579511350B176CC3C9C157A4D902FCB9",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "latestXref": 346,
+  "encodedBegin": 448,
+  "indexHex": "03000000000000010000015A0000",
+  "C": 14,
+  "D": 14,
+  "physicalRows": 6,
+  "effectiveKeys": 5,
+  "requiredReference": "1 0 R",
+  "expected": "MalformedInput/PDF-001/Open",
+  "qualification": "unknown-null Root descriptor matching generation0 cannot inherit old Root"
+}

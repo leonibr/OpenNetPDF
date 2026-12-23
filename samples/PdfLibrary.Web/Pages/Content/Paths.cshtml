@@ -1,0 +1,26 @@
+@page "/content/paths"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Content.PathsModel
+@{ ViewData["Title"] = "Replace path geometry or remove paint"; }
+<h1>Replace path geometry or remove paint</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in ContentPathSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Async source/save report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe">Download PDF</a></li>
+}
+</ul>
+<p>Each selection is one complete painting path, including all subpaths and curves. Replacement supplies move/line/curve/close segments in local coordinates while retaining the selected paint operator, fill rule, implicit closing and surrounding style/state by contract. Other occurrences and pattern definitions remain separate.</p>
+<p>Local coordinates mean the paint-time CTM. Interleaved state operators remain ordered; replacement construction appears immediately before paint. Caller Close segments own explicit closure, while the original s/b/b* operator retains implicit closure.</p>
+<p>The original combined clipping-and-paint path uses rectangle construction followed by W and S. Removing its paint retains construction and terminates with n, preserving later clipping. Its coordinates remain in the output. Replacing combined clip/paint geometry refuses until the independent replacement/clip sequencing contract is implemented.</p>
+<ul>
+@foreach (var control in ContentPathSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Before/after/reopened snapshots are observations, not pixel or geometry assertions. Source/owners close before projection. Fixed resources, finite path/command/work/storage/output limits and deadlines apply. Setup stays outside narrow catches; unexpected success, unrelated failures and cancellation propagate.</p>
+<p>No tests, builds, requests, output/browser/render checks or performance measurements ran. Paint removal is not coordinate erasure or redaction.</p>
+<p><a href="/content/forms">Nested occurrence edits</a> · <a href="/content/inspect">Occurrence inventory</a> · <a href="/">All features</a></p>

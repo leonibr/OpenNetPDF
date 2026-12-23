@@ -1,0 +1,15 @@
+{
+  "origin": "independent literal direct-null extension/RootParent/Info omission declarations",
+  "permission": "internal only; distribution undecided",
+  "bytes": 517,
+  "sha256": "5211843d8d7922a62b7e8df1eff8c6df27ae7cb5231625fd79369285c126e86f",
+  "objectOffsets": [
+    9,
+    95,
+    165,
+    253
+  ],
+  "xrefOffset": 320,
+  "expected": "oneLetter; InfoTitle absent Author empty; no XMP/unknown extension semantics",
+  "source": "ISO32000-1 7.3.9 / approved I04 null clarification"
+}

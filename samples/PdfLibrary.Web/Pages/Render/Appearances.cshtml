@@ -1,0 +1,32 @@
+@page "/render/appearances"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Render.AppearancesModel
+@{ ViewData["Title"] = "Normal appearance rendering"; }
+<h1>Normal appearance rendering</h1>
+<p>@AppearanceRenderSample.Status. Fifty-one fixed journeys connect original native appearances and delivered annotation/form authoring to the page renderer. Source generation, rendering, requests and all checks remain deferred.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach(var recipe in AppearanceRenderSample.Recipes){<option value="@recipe">@recipe</option>}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Normal appearance pixels"></canvas>
+<ul>
+@foreach(var recipe in AppearanceRenderSample.Recipes){
+    <li>@recipe — <a href="?handler=Report&amp;recipe=@recipe">async report</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a></li>
+}
+</ul>
+<p>IncludeVisible is the default. Normal appearances paint after page content in original Annots order. A stream N is selected directly; a state dictionary requires the exact AS name. Field V, icon names, border/style metadata and rich XML do not stand in for artwork. Annotation CA is not multiplied over an explicit AP. Rollover/down streams are validated but never selected for this screen/View operation. Popup viewer chrome, actions, signing and appearance regeneration are not part of rendering.</p>
+<p>The twenty-seven original native sources exercise state selection, overlap order, nonzero BBox origins, skew/reflection, page and additional rotation, flags, zero-area widgets, OC, nested Forms, groups and images. The initial-state case leaves a narrow page clip and changed color/line/opacity state; the appearance still begins independently. NoRotate fixes the upper-left anchor. NoZoom does not cancel DPI sample density. Required missing or unmatched N refuses; default-width links also require artwork. Explicit zero-width or transparent links without usable N can remain nonpainting.</p>
+<p>Twenty-four author/fill journeys cover every delivered ordinary annotation subtype and all seven selected field variants: text, checkbox, radio, push button, combo, list and unsigned signature. Rich text is already baked into actual AP glyphs, never rendered as XML. Licensed static glyf faces are explicit; the rich case uses ABeeZee regular/italic rather than a CFF positive claim. Two lifecycle sources import repeated page selections and close the source before later edits/saves; the second reorders, rotates, crops, scales and removes a page. Existing constructors save twice and reopen bounded observations. These teaching sources are not independent pixel oracles.</p>
+<p>The two native-content-only sources explicitly request ContentOnly and report RequestedAppearanceExclusion, including a source with missing N. This is caller intent, never an automatic fallback after rendering fails. Structural/resource validation still covers every admitted AP state, including excluded and hidden content.</p>
+<p>Rendering input is bounded to4MiB, nonseekable and limited to37 bytes per read. Async mode rejects synchronous reads/disposal and supplies matching bounded memory scratch. The document and source close before owned row access. Native pages use18 DPI, or37 for native-nozoom; authoring pages use18 DPI. Limits include512 per dimension,262,144 pixels,1MiB output,128MiB accounted storage,300 million work and60-second operation deadlines under a180-second journey deadline. These are configured bounds, not measurements. Shared admission rejects overlap with HTTP429 and no queue; response writes finish before pixel disposal.</p>
+<h2>Bounded refusal consumers</h2>
+@foreach(var control in AppearanceRenderSample.Controls){
+    <p>@control: <a href="?handler=Control&amp;control=@control">async observation</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync observation</a>.</p>
+}
+<p>Eight controls acquire valid source outside the narrow rendering catch. Five require the actual PDF040 I48-appearance-required refusal for missing N, absent or mismatched state, rollover/down-only artwork or a default-width link. The others observe pixel/work limits or the original cancelled token. Unrelated failures propagate. No consumer has run.</p>
+<p>Existing selected font, codec, color, security and numeric profiles remain binding. No host fonts, upload, external artwork or arbitrary input are accepted. No visual conformance, performance or release-readiness claim is made.</p>
+<p><a href="/annotations/notes">Annotation notes</a> · <a href="/forms/appearances">Form appearances</a> · <a href="/render/layers">Layer rendering</a> · <a href="/">Feature catalog</a></p>
+<script src="~/js/raster-paths.js" defer></script>

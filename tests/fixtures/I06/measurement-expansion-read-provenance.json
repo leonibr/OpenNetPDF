@@ -1,0 +1,25 @@
+{
+  "file": "measurement-expansion-read.pdf",
+  "bytes": 565,
+  "sha256": "0386D857EFEDB898DA21A687CAD156EB082FB5E8E6F668F7F5942C18E0BD7FAE",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 402,
+  "C": 111,
+  "U": 60038,
+  "decodedSha256": "25F2DC55770D3A7D293819AD715FB17AC3FF93E71C1120E541E0281B73B7A90F",
+  "drawingSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "encodedSha256": "2E54E1E7A4EFAC987274CEE766BDDD24587F111A8CE82C965362190B5CDA2043",
+  "adler32": "72D68CD0",
+  "recipe": "percent prefix; exactly60000 ASCII A bytes; LF; literal36 drawing",
+  "compression": {
+    "authoring": "Python standard-library zlib.compress default",
+    "sourceVersion": "1.2.11",
+    "runtimeVersion": "1.2.11"
+  },
+  "provenance": "AM self-authored fixed comment/drawing; internal testing permission, distribution license undecided; no product writer/decoder expectations"
+}

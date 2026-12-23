@@ -1,0 +1,14 @@
+{
+  "bytes": 604,
+  "sha256": "667D8A6BB27225E934F84B5436760B647875C7FFC043E166505BAE493C680FF9",
+  "originalBytes": 481,
+  "originalXref": 306,
+  "latestXref": 499,
+  "latestSize": 5,
+  "latestRows": "4:Ordinary@481/gen0",
+  "physicalRows": 6,
+  "effectiveKeys": 5,
+  "encodedBegin": null,
+  "expected": "MalformedInput/PDF-001/Open",
+  "qualification": "Core selected optional-Info contract; no external validity claim for unavailable references"
+}

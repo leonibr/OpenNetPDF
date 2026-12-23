@@ -1,0 +1,20 @@
+{
+  "pdfBytes": 531,
+  "pdfSha256": "BCFD21323E0E100AE96C806D0D3545CC9A9D4484A4CDC77995B2652ED41C0A9A",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 368,
+  "stageBytes": [
+    61,
+    47,
+    36
+  ],
+  "encodedHex": "475140676a2138494e2e30486029282b4468484130486029282b445f42403048602f2a2b445f423e3048602f2a2b445f4275243e27576c563f59367e3e",
+  "middleHex": "7801012400dbff3130203130206d0a3330203130206c0a3330203330206c0a3130203330206c0a680a660a7ba606cc",
+  "decodedHex": "3130203130206d0a3330203130206c0a3330203330206c0a3130203330206c0a680a660a",
+  "literal": "stdlib base85 plus stored zlib, independent six-operator square"
+}

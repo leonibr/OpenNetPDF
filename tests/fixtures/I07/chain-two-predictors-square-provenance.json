@@ -1,0 +1,25 @@
+{
+  "pdfBytes": 602,
+  "pdfSha256": "A037BE74A0EC2AF7B73B3129FA102609EFCDB1EE78698F12CD63A98630FF27DA",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 439,
+  "filters": [
+    "FlateDecode",
+    "FlateDecode"
+  ],
+  "stageBytes": [
+    58,
+    47,
+    47,
+    36,
+    36
+  ],
+  "decodedHex": "3130203130206d0a3330203130206c0a3330203330206c0a3130203330206c0a680a660a",
+  "decodedSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "literal": "independent six-operator square; stdlib level0 zlib/hex; exact aligned null parameters"
+}

@@ -1,0 +1,23 @@
+{
+  "bytes": 753,
+  "sha256": "2650632503633EDAB9F54D7DBAA41CCFBEDB82A5AF1AF246B30B9AF9F9EFFAE4",
+  "originalBytes": 473,
+  "originalXref": 306,
+  "originalStartxref": 453,
+  "originalEof": 467,
+  "replacementInfo": 473,
+  "unrelatedStringObject": 568,
+  "latestXref": 624,
+  "decoyPointer": 0,
+  "latestSize": 8,
+  "physicalRows": 8,
+  "effectiveKeys": 7,
+  "title": "Latest revision",
+  "box": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "qualification": "marker bytes belong to unrelated object7 literal syntax, not a trailer"
+}

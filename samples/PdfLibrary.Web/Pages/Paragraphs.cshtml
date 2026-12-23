@@ -1,0 +1,21 @@
+@page "/features/PDF-011"
+@model PdfLibrary.Web.Pages.ParagraphsModel
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paragraph layout</title></head>
+<body><main><h1>Paragraph layout</h1>
+<p><strong>Implemented — verification deferred.</strong> The optional managed Layout package plans whole-word wrapping, hard lines, line geometry, pagination and paragraph spacing, then emits with the public Core API.</p>
+<table><caption>Fixed ABeeZee font recipes</caption><thead><tr><th>Preset</th><th>Plan JSON</th><th>Full font PDF</th><th>Subset font PDF</th></tr></thead><tbody>
+@foreach (var preset in PdfLibrary.Web.ParagraphSample.Presets)
+{
+<tr><td>@preset</td><td><a href="?handler=Describe&amp;preset=@preset">Describe</a></td><td><a href="?handler=Download&amp;preset=@preset&amp;embedding=full">Full</a></td><td><a href="?handler=Download&amp;preset=@preset&amp;embedding=subset">Subset</a></td></tr>
+}
+</tbody></table>
+<p><a href="?handler=LineLimit">Safe line-quota refusal</a>. The overwide preset refuses its first word with typed paragraph/input/word context instead of splitting, shrinking or clipping.</p>
+<h2>Geometry and text contract</h2>
+<p>Pages are 360 × 240 points with 24-point margins. Explicit font size 12, line height 18, before-spacing 8 and after-spacing 6. Empty paragraphs and hard lines consume line boxes. CRLF is one break; lone CR/LF also break. ASCII spaces are collapsed within a hard line and trimmed at its edges. A final hard break produces an empty line.</p>
+<p>Printable Basic Latin only; no shaping, bidi, font fallback, hyphenation, justification, CSS or tables. Glyph ink can overhang advance boxes and margins. Emitted nonempty line strings are listed by the JSON route; extraction does not reconstruct discarded wrap spaces, original whitespace or reading order.</p>
+<h2>Ownership and bounds</h2>
+<p>Plan changes no pages or subset selections. Emit appends to its original builder; repeated emission appends another block. Later failures leave earlier emitted pages/commands, so these routes use a fresh builder and publish only after successful Emit and SaveAsync.</p>
+<p>Input 16,384 code units; 32 paragraphs; 1,024 lines; 16 pages; 2,048 placement attempts; 2,000,000 layout work; 8 MiB accounted layout storage; 64 KiB font input. Output has a fixed 1 MiB slab and 1 MiB Save cap; a detached response can overlap that slab. Request cancellation reaches loading, planning, emission and SaveAsync. No upload, native renderer or runtime preview.</p>
+<p>ABeeZee © 2011 The ABeeZee Project Authors, SIL Open Font License 1.1: <a href="/fonts/abeezee-OFL.txt">font license</a>. No output compatibility, rendering or performance claim has been verified.</p>
+<p><a href="/">All feature demos</a></p></main></body></html>

@@ -1,0 +1,36 @@
+@page "/features/PDF-013/opentype"
+@model PdfLibrary.Web.Pages.OpenTypeFontsModel
+@{
+    ViewData["Title"] = "Selected OpenType faces";
+}
+<h1>Selected OpenType faces</h1>
+<p><strong>Implemented; verification deferred.</strong></p>
+<p>Fixed licensed fonts only. Select a face explicitly: glyf collections contain Regular/Italic;
+CFF collections contain Regular/Bold. There is no upload, OS font lookup, shaping or fallback.</p>
+<p>Each workflow registers one font, draws it repeatedly, adds a stamp, measures and emits a paragraph,
+saves twice, opens and extracts text, imports three pages, closes the source, saves, reopens,
+extracts and reimports into a final owner, then appends a typed rotation revision and reopens it.
+JSON reports public text/version/revision results; downloads contain the appended revision and are bounded to 1 MiB.</p>
+<ul>
+@foreach (var preset in OpenTypeFontSample.Presets)
+{
+    <li>@preset:
+        <a href="?handler=Workflow&amp;preset=@preset&amp;asynchronous=true">awaited workflow JSON</a> ·
+        <a href="?handler=Workflow&amp;preset=@preset&amp;asynchronous=false">sync JSON</a> ·
+        <a href="?handler=Workflow&amp;preset=@preset&amp;asynchronous=true&amp;download=true">PDF</a>
+    </li>
+}
+</ul>
+<p><a href="?handler=Workflow&amp;preset=glyf-regular&amp;subset=true">Eligible glyf Subset</a> ·
+<a href="?handler=Workflow&amp;preset=glyf-italic&amp;subset=true">Italic glyf Subset admission</a> ·
+<a href="?handler=Workflow&amp;preset=cff-subset">CFF Subset refusal</a></p>
+<p>CFF uses one-byte printable Basic Latin codes with explicit Differences and ToUnicode,
+Type1/FontFile3 OpenType, Full only, and a minimum PDF edition of 1.6. Default writing is 1.7.
+Collection glyf uses the existing two-byte CIDFontType2/FontFile2 path and only eligible glyf permits Subset.</p>
+<p>The unchanged Source Sans 3.052R assets have 2478 glyphs and 2477 long hmetrics; the final
+glyph uses the standard repeated advance plus its own bearing. The Architect admits that layout.
+Input-only inspection found actual subroutine-call instructions in visible glyph H (GID9), among others,
+in both faces. Product interpreter admission, width agreement and rendering remain unverified.
+No rejected font is repaired or silently replaced.</p>
+<p>All examples have finite source, program, collection, page, output, logical storage, work and deadline caps.
+Logical caps are not measurements of physical memory, CPU, rendering correctness or release readiness.</p>

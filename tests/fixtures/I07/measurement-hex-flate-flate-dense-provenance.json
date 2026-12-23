@@ -1,0 +1,29 @@
+{
+  "file": "measurement-hex-flate-flate-dense.pdf",
+  "bytes": 684,
+  "sha256": "BCA444A82AD60E72F9EFACEE738BBE2267159317271664089DDCAC5F5D2B9954",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 521,
+  "C": 169,
+  "U": 59997,
+  "filters": [
+    "ASCIIHexDecode",
+    "FlateDecode",
+    "FlateDecode"
+  ],
+  "stageBytes": [
+    84,
+    240,
+    59997
+  ],
+  "encodedSha256": "96FD73A16D104276D6A3F026D7C987A221C73327B4D8F29BF7FDF8332CF433D5",
+  "decodedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "operators": 10000,
+  "recipe": "Uppercase hex\u2192independent zlib outer\u2192independent zlib inner\u2192dense literal; aligned null slots",
+  "provenance": "Self-authored independent literal and standard-library inverse; no product expected bytes"
+}

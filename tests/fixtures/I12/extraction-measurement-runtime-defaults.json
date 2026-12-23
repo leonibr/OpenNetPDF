@@ -1,0 +1,60 @@
+{
+  "qualification": "Preparation host/options snapshot outside measurement counters; not future child host",
+  "runtimeVersion": "10.0.12",
+  "framework": ".NET 10.0.12",
+  "os": "Microsoft Windows 10.0.26200",
+  "architecture": "X64",
+  "open": {
+    "MaxFilterChainLength": 4,
+    "MaxContentOperatorsPerPage": 100000,
+    "MaxGraphicsStateDepth": 64,
+    "MaxContentBytesPerStream": 67108864,
+    "MaxLifetimeContentBytes": 536870912,
+    "MaxPredictorRowBytes": 1048576,
+    "MaxDocumentInfoBytes": 65536,
+    "LeaveOpen": true,
+    "MaxInputBytes": 262144,
+    "MaxIndirectObjects": 250000,
+    "MaxPages": 10000,
+    "MaxDirectNesting": 64,
+    "MaxReferenceTraversalDepth": 128,
+    "MaxTokenBytes": 1048576,
+    "MaxCollectionEntries": 100000,
+    "MaxAccountedStorageBytes": 134217728,
+    "MaxWorkPerOperation": 10000000,
+    "MaxLifetimeWork": 100000000,
+    "Deadline": {
+      "ticks": 300000000,
+      "seconds": 30.0
+    }
+  },
+  "extraction": {
+    "MaxTextCodeUnits": 1048576,
+    "MaxGlyphs": 100000,
+    "MaxCMapEntries": 65536,
+    "MaxCMapCodeUnits": 1048576,
+    "MaxFormInvocations": 10000,
+    "MaxFormDepth": 64,
+    "Deadline": {
+      "ticks": 300000000,
+      "seconds": 30.0
+    }
+  },
+  "search": {
+    "MaxQueryCodeUnits": 65536,
+    "MaxMatches": 10000,
+    "MaxWork": 10000000,
+    "MaxAccountedStorageBytes": 16777216,
+    "Deadline": {
+      "ticks": 300000000,
+      "seconds": 30.0
+    }
+  },
+  "runtimeFiles": [
+    {
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.6.6.0_x64__8wekyb3d8bbwe\\System.Private.CoreLib.dll",
+      "sha256": "63D83DD8169F23820F5D3BF0F0399F60E5E26200361787DFCB1C24CABC76E423",
+      "bytes": 16033616
+    }
+  ]
+}

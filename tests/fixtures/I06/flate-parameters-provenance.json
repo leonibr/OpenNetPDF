@@ -1,0 +1,86 @@
+{
+  "origin": "independently authored literal PDF fields, reuse independently proved stored47byte member",
+  "permission": "internal tests only; distribution license undecided",
+  "fixtures": [
+    {
+      "file": "flate-params-empty.pdf",
+      "length": 519,
+      "sha256": "323d48371328d3f2b3151fc2eb92d52d935a4309da024155f51f6a01efc17200",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "startxref": 356,
+      "dictionaryFields": "/Filter /FlateDecode /DecodeParms << >>",
+      "encodedLength": 47,
+      "decodedLength": 36,
+      "qualification": "other-filter retains zlib bytes only to test unsupported declaration refusal; not valid ASCIIHex payload"
+    },
+    {
+      "file": "flate-params-one.pdf",
+      "length": 532,
+      "sha256": "fc80bcb45133b9370f117090d0794085423ba99872ceef1fe8bfc891bb1f26b5",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "startxref": 369,
+      "dictionaryFields": "/Filter /FlateDecode /DecodeParms << /Predictor 1 >>",
+      "encodedLength": 47,
+      "decodedLength": 36,
+      "qualification": "other-filter retains zlib bytes only to test unsupported declaration refusal; not valid ASCIIHex payload"
+    },
+    {
+      "file": "flate-params-two.pdf",
+      "length": 532,
+      "sha256": "d13c7238ee4aa10977afc9746e5a4cbf039ef6c4f3acdd7e7675708dabb60b5c",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "startxref": 369,
+      "dictionaryFields": "/Filter /FlateDecode /DecodeParms << /Predictor 2 >>",
+      "encodedLength": 47,
+      "decodedLength": 36,
+      "qualification": "other-filter retains zlib bytes only to test unsupported declaration refusal; not valid ASCIIHex payload"
+    },
+    {
+      "file": "flate-filter-array.pdf",
+      "length": 502,
+      "sha256": "011bfa700d66d6ef27a9edde7315e8d539d362adb7d45e6d58a89ece6195d5bc",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "startxref": 339,
+      "dictionaryFields": "/Filter [/FlateDecode]",
+      "encodedLength": 47,
+      "decodedLength": 36,
+      "qualification": "other-filter retains zlib bytes only to test unsupported declaration refusal; not valid ASCIIHex payload"
+    },
+    {
+      "file": "flate-other-filter.pdf",
+      "length": 503,
+      "sha256": "2729252aa2de872c373d7a69143f25547fa2c9ce0b7e933d0e7541a631d925e8",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "startxref": 340,
+      "dictionaryFields": "/Filter /ASCIIHexDecode",
+      "encodedLength": 47,
+      "decodedLength": 36,
+      "qualification": "other-filter retains zlib bytes only to test unsupported declaration refusal; not valid ASCIIHex payload"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+bin/
+obj/
+TestResults/
+__pycache__/
+.vs/
+.idea/
+.codegraph/
+graft/
+/Temp/
+/tmp/
+/output/
+/artifacts/
+*.user
+*.suo
+.env

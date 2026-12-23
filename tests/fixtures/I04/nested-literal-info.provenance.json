@@ -1,0 +1,17 @@
+{
+  "origin": "independent literal UTF16 (()) with unescaped balanced parentheses",
+  "permission": "internal only; distribution undecided",
+  "bytes": 437,
+  "sha256": "5004bcb7e7ac74f62da7a6c8b1a8a4f409b0a135dd8b48a5ad87978ec29b721f",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "xrefOffset": 262,
+  "expectedTitle": "(())",
+  "literalDepth": 3,
+  "ordinaryDirectDepth": 2,
+  "source": "I04 literal nesting clarification / ISO7.3.4.2"
+}

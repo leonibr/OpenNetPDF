@@ -1,0 +1,7 @@
+{
+  "bytes": 673,
+  "sha256": "A19D65841CB30F31DC3A911F61A9348D789FD8A31D75078B760C1633BAD37B4E",
+  "expectedCode": "MalformedInput",
+  "case": "missing-size",
+  "qualification": "intentional known framing/checksum failure; final latest EOF remains intact"
+}

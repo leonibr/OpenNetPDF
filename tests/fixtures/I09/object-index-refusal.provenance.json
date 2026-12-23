@@ -1,0 +1,14 @@
+{
+  "scope": "Intentionally malformed required Page3 member index equals container N3; not a valid PDF oracle",
+  "sourceSha256": "E874557C13612158676AA90953E4C52BD5A89EA964B1439DF9852084B78359DD",
+  "bytes": 593,
+  "sha256": "4247694D25BB089ED9BFF5C8F0BAC9D9F47AA9D2BEB94509657E43146024394D",
+  "indexStart": 499,
+  "changedOffset": 526,
+  "originalMemberIndex": 1,
+  "malformedMemberIndex": 3,
+  "containerId": 6,
+  "containerN": 3,
+  "requiredObjectId": 3,
+  "allOtherBytesUnchanged": true
+}

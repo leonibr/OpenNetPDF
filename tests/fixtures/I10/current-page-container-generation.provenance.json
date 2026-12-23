@@ -1,0 +1,23 @@
+{
+  "bytes": 1076,
+  "sha256": "0B72F72AD39C7201DE2A1184E699A081D4B4FE05D91758200F3B3A36E520E4B3",
+  "originalBytes": 593,
+  "originalXref": 412,
+  "latestXref": 959,
+  "ordinaryPages": 593,
+  "ordinaryPage": null,
+  "compressedInfo": null,
+  "compressedPage": [
+    6,
+    1
+  ],
+  "currentContainer": {
+    "kind": "Ordinary",
+    "generation": 1,
+    "offset": 650
+  },
+  "physicalRows": 10,
+  "effectiveKeys": 8,
+  "expected": "MalformedInput/PDF-001/Open",
+  "qualification": "intentional negative; page is sole resolved compressed consumer, no validity oracle claim"
+}

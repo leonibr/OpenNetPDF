@@ -1,0 +1,30 @@
+@using PdfLibrary.Web
+<section>
+    <h2>StrikeOut annotations</h2>
+    <p><strong>Implemented — verification deferred.</strong> These fixed recipes use actual StrikeOut native admission, authoring, replacement, removal and page/import/save lifecycle integration. Automated checks cover selected public workflows; independent visual fidelity remains unverified.</p>
+    <p>Canonical authored quads are counterclockwise and convex. Each solid butt-capped strikeout connects the P1/P4 and P2/P3 midpoints, including sloped center lines; its full stroke must fit Rect. Black is the default. Color, transparent color and opacity describe actual generated painting; popup comments remain independent data.</p>
+    <ul>
+    @foreach (var recipe in AnnotationStrikeOutSample.Recipes)
+    {
+        <li>@recipe:
+            <a href="/annotations/markup?handler=StrikeOutReport&amp;recipe=@recipe&amp;asynchronous=true">async report</a> ·
+            <a href="/annotations/markup?handler=StrikeOutDownload&amp;recipe=@recipe&amp;asynchronous=true">PDF</a> ·
+            <a href="/annotations/markup?handler=StrikeOutReport&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> ·
+            <a href="/annotations/markup?handler=StrikeOutDownload&amp;recipe=@recipe&amp;asynchronous=false">sync PDF</a>
+        </li>
+    }
+    </ul>
+    <p>Native-order uses original producer-order QuadPoints and real N state dictionaries plus R/D appearances; the report preserves their raw order without inferring a baseline or claiming visual equivalence. Source-close and page-lifecycle import repeated page occurrences, close their source/input, then save twice. Reopened snapshots are collected after builder closure. Page-lifecycle includes reorder, rotation, crop, uniform scaling and removal of an unrelated blank page.</p>
+    <p>Whole replacement selects new canonical geometry, metadata and normal appearance. Removing the parent removes its owned popup. Indices belong to each current sequence or detached snapshot; they are not durable editing handles. Snapshots expose optional native metadata without inventing a native StrokeWidth from AP contents.</p>
+    <p>Missing or unmatched usable normal appearances retain their native viewer fallback during unchanged read/copy/save. Nonidentity ScaleContent refuses that fallback profile, including uniform scaling, because the library cannot infer the viewer's stroke construction from stored border data.</p>
+    <ul>
+    @foreach (var control in AnnotationStrikeOutSample.Controls)
+    {
+        <li>@control:
+            <a href="/annotations/markup?handler=StrikeOutControl&amp;control=@control&amp;asynchronous=true">diagnostic</a> ·
+            <a href="/annotations/markup?handler=StrikeOutControl&amp;control=@control&amp;asynchronous=false">sync selection</a>
+        </li>
+    }
+    </ul>
+    <p>Controls cover clockwise/empty/outside quads, stroke overflow, zero width, invalid opacity, locked removal, the point quota and malformed native seven-coordinate QuadPoints rejected during Open. Only exact expected failures are caught; valid setup precedes each catch. Reports are observations, not automated assertions. This does not demonstrate text recognition, annotation flattening, accessibility remediation, viewer popup rendering or secure erasure.</p>
+</section>

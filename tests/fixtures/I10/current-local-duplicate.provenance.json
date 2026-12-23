@@ -1,0 +1,11 @@
+{
+  "bytes": 463,
+  "sha256": "AA1D9C68C30C653A1420B5A8E3CD308C6233D662317857EC34B609CE994958BF",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "latestXref": 346,
+  "repeatedCurrentKey": 3,
+  "physicalRowsDeclared": 6,
+  "expected": "MalformedInput/PDF-001/Open",
+  "qualification": "intentional same-physical-section duplicate, not cross-revision repetition"
+}

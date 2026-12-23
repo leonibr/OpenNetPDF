@@ -1,0 +1,40 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 250] /Resources << /ExtGState << /Alpha 4 0 R /StrokeOnly 5 0 R /FillOnly 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /ExtGState /CA .75 /ca .6 /BM /Multiply >>
+endobj
+5 0 obj
+<< /Type /ExtGState /OP true /OPM 1 >>
+endobj
+6 0 obj
+<< /Type /ExtGState /op false >>
+endobj
+7 0 obj
+<< /Length 201 >>
+stream
+q /Alpha gs /StrokeOnly gs /AMUnknownIntent ri 0 .7 0 .2 k 40 60 m 240 60 l 240 200 l 40 200 l h f q /FillOnly gs 0 .3 0 .1 k 70 90 m 210 90 l 210 170 l 70 170 l h f Q 0 .7 0 .2 K 40 40 m 240 40 l S Q
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000283 00000 n 
+0000000350 00000 n 
+0000000404 00000 n 
+0000000452 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+703
+%%EOF

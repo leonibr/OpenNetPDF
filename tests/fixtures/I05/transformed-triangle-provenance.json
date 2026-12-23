@@ -1,0 +1,29 @@
+{
+  "bytes": 480,
+  "sha256": "028286F0A4A73B8393801B8337C884BEC8A105BD4235F98A14AAE833F22A6034",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "xref": 317,
+  "streamLength": 49,
+  "literalContent": "q\n2 0 0 3 100 200 cm\n10 10 m\n50 10 l\n50 40 l\nf\nQ\n",
+  "workedCoordinates": [
+    [
+      120,
+      230
+    ],
+    [
+      200,
+      230
+    ],
+    [
+      200,
+      320
+    ]
+  ],
+  "creator": "AM",
+  "licenseStatus": "Internal test fixture; product redistribution license undecided"
+}

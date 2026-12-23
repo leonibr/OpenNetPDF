@@ -1,0 +1,32 @@
+{
+  "kind": "independent typewidth0 default1; object0 omitted by explicit Index",
+  "bytes": 345,
+  "sha256": "757028AA294A3561A277F0F2CBE9FA285E5D83A94AC3E4D83273250E2868D0E3",
+  "W": [
+    0,
+    2,
+    2
+  ],
+  "Size": 5,
+  "Index": [
+    1,
+    4
+  ],
+  "entryCount": 4,
+  "D": 16,
+  "startxref": 203,
+  "decodedHex": "00090000003A00000073000000CB0000",
+  "headerOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "object0": "not declared, no synthetic free-list entry",
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

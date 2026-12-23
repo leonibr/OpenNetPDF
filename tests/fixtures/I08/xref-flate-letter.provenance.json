@@ -1,0 +1,22 @@
+{
+  "kind": "independent stored-block member over fixed literal fields",
+  "bytes": 373,
+  "sha256": "3E25092749BC05ED7DF24E6F2F8EEBB37868C734D0E8810BE6A4214D514C9015",
+  "C": 36,
+  "D": 25,
+  "headerOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "startxref": 203,
+  "memberHex": "7801011900E6FF000000FFFF010009000001003A000001007300000100CB000034AD0384",
+  "decodedHex": "000000FFFF010009000001003A000001007300000100CB0000",
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "qualification": "Public canonical equality against primary literal expectations; no timing or private counter",
+  "proofSha256": "C646990298047C35DEE927D51142C53A0F12950EE9292403D46B4E7BE189A8B4",
+  "assemblySha256": "0509195ADDDD753553319CF6DA9C7CFFE52FB216761122FFDE75734DAC87929C",
+  "scriptSha256": "1EF31891FC2593146642415DF71F3EC0D431B361E8D219766A8A901978DAA3B5",
+  "profiles": [
+    {
+      "profile": "simple-short",
+      "glyphDigest": "809CFB4822DE55A108C1BAA41121F637D3A685693302CB705C534EB271E6707C",
+      "matchDigest": "DA37C6FBB3D698EC93301F7769B6EE359748B75D4205A5B297EE403A3B4061B4",
+      "glyphs": 4,
+      "matches": 1
+    },
+    {
+      "profile": "identity-short",
+      "glyphDigest": "0202F7F431994D4302B2D455A9AA2469607757D2755DF808D17E3B76430B6135",
+      "matchDigest": "5B7228EDACD60D7F8A991A72D20418DCCE6AADC7246BF332C178B05737D7DD62",
+      "glyphs": 7,
+      "matches": 1
+    },
+    {
+      "profile": "form-short",
+      "glyphDigest": "74214B030DAB662D2F899FA633F391F3E0BD4EF9781C7BA6C83DEC72C90C5C8B",
+      "matchDigest": "5A6AE9E0EF11BA8CB0FB34C60299CBAE650FF9A17D8ED83F46035E8248F0AD5F",
+      "glyphs": 4,
+      "matches": 2
+    },
+    {
+      "profile": "simple-long",
+      "glyphDigest": "DCC9E9C234C02242820EAA421213228984C170153CD3CA71CC9CDE769143E23A",
+      "matchDigest": "6B9E645FF6A4B822FBBA612306973555CEDF269EC0B61875A1EA8621E097F849",
+      "glyphs": 4096,
+      "matches": 4095
+    },
+    {
+      "profile": "identity-long",
+      "glyphDigest": "CF74C9DD8AC2A2B0C3183FA4ED615377519C6B658E85B896F51CF1FB80F59E13",
+      "matchDigest": "6B9E645FF6A4B822FBBA612306973555CEDF269EC0B61875A1EA8621E097F849",
+      "glyphs": 4096,
+      "matches": 4095
+    },
+    {
+      "profile": "form-repeated",
+      "glyphDigest": "FD774B16BE204E3BD2439187A0CB8C86C06B85879092CB8F22693DA651DBDC50",
+      "matchDigest": "1D2335179BA9479C1BF59C2DCF2E914AEE5106DBB2FE740CE29810DF2D933510",
+      "glyphs": 256,
+      "matches": 128
+    }
+  ]
+}

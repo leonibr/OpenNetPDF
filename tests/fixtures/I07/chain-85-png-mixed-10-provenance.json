@@ -1,0 +1,23 @@
+{
+  "pdfBytes": 620,
+  "pdfSha256": "0377A7227BFDE3345991F7BED2B4DC538BB7301812B6AE6061BC5588B5DE380D",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 457,
+  "stageBytes": [
+    69,
+    53,
+    42,
+    36
+  ],
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "originalFixture": "png-mixed-10-rectangle.pdf",
+  "originalSha256": "F9F44B686E7F2176377C7DC71CC55A832D6C56BD996DE103ABF3101ABBFB5CD7",
+  "originalProvenanceSha256": "F0C642C22A47CD6663AC1FE26150E4D8A994A54E6016FC0AD5AE9E05FB57474D",
+  "parameters": "/Predictor 10 /Colors 1 /BitsPerComponent 8 /Columns 6",
+  "literal": "independently accepted I06 packed/tagged row bytes wrapped with stdlib85; original decoded literal retained"
+}

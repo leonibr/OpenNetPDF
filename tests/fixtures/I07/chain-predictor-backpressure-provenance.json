@@ -1,0 +1,17 @@
+{
+  "pdfBytes": 5656,
+  "pdfSha256": "529E66347656EB87E8B3CD68D1F036473C57B12CA60E710F0D290C8C12E9D722",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 5492,
+  "memberBytes": 5131,
+  "inflatedP": 5120,
+  "reconstructedR": 5120,
+  "finalDecodedBytes": 20036,
+  "finalDecodedSha256": "19A6B7BEB8121A7491565D042049BABE811D64734F54FE30EEC62BB6BF88C385",
+  "literal": "5000 z groups ->20000 whitespace NULs plus independent six-operator36 square; producer rows feed slow ASCII85 pending output"
+}

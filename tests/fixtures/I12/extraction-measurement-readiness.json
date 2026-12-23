@@ -1,0 +1,64 @@
+{
+  "scope": "Finite literal/source preparation readiness for schema8 CLI TDD only; independent phase reconciliation pending; no official capture",
+  "verifiedManifestBindings": 113,
+  "verifiedOracleBindings": 7,
+  "checks": 126,
+  "bindings": [
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-profiles-v2.json",
+      "bytes": 41484,
+      "sha256": "B374558DFEF00035F5F63DF4BDE94C387F7E4D91BCA549875F47BCAFC3DB8951"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-domain-proof-v2.json",
+      "bytes": 14446595,
+      "sha256": "C646990298047C35DEE927D51142C53A0F12950EE9292403D46B4E7BE189A8B4"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-digest-verification-v2.json",
+      "bytes": 2034,
+      "sha256": "DEE0BCD399DBA28D6F62A97FA5EC8898051AEDB5C97D335B0DA89AF641A84A9F"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-admission.json",
+      "bytes": 2599,
+      "sha256": "97E817B75E229AF4FEB96984C08B72253709BA6BF3AB1F0600EBF924A5C9B804"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-runtime-defaults.json",
+      "bytes": 1760,
+      "sha256": "93374B15A70FAD613CC0D38073F6FE82A60DD8720774E8F3602F343201B1B08B"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-source-appearance-witness.json",
+      "bytes": 24061,
+      "sha256": "8FCA509D448E6BB557595CA3AC20AE21D11251B59011F2E65B9D8D81AC57F188"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-phase-source-witness.json",
+      "bytes": 66775,
+      "sha256": "1E2C018A67A3AFE9122F415836B21428C4B8C04FE0565FB7A904CCC60F82C957"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-oracle-observations.json",
+      "bytes": 6226845,
+      "sha256": "CA2CA59088F2AA8572F1E2E484D4F429EBBE93361CE0328E2199B2043C7058AE"
+    },
+    {
+      "path": "tests/fixtures/I12/extract-measurement-oracle.ps1",
+      "bytes": 4421,
+      "sha256": "0CA08223B9B9A70EBFA8BDB69A05B6F885EBDEC909154F4871A408203A00A7B9"
+    },
+    {
+      "path": "docs/implementation/evidence/I12-measurement-readiness-reconciliation.md",
+      "bytes": 3330,
+      "sha256": "8741223B07ACAF1C7F9122D7329C44E6A859BCD1BA524D3F541407D6FDE36F0F"
+    }
+  ],
+  "remaining": [
+    "Independent phase/accounting and readiness review",
+    "Schema8 collector, strict archive/summary correctness and source freeze",
+    "Eligible owned runner; preserved cleanup failure unresolved",
+    "Official captures, measured report and full I12 audit"
+  ]
+}

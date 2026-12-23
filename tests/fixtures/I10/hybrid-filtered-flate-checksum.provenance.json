@@ -1,0 +1,20 @@
+{
+  "bytes": 928,
+  "sha256": "F1B860DE5C49A257F138CE8503E9C5C8563174A84C68371A55EDDCE67DA007F2",
+  "encodedBegin": 716,
+  "encodedBytes": 32,
+  "predictedBytes": 21,
+  "reconstructedBytes": 21,
+  "payloadHex": "0200000006000001000001C6000001000002670000",
+  "predictedHex": "0200000006000001000001C6000001000002670000",
+  "encodedHex": "7801011500EAFF0200000006000001000001C600000100000267000009BE013A",
+  "originalEncodedHex": "7801011500EAFF0200000006000001000001C600000100000267000009BE013B",
+  "latestXref": 766,
+  "supplementalXref": 615,
+  "physicalRows": 11,
+  "effectiveKeys": 7,
+  "expectedTitle": "Latest revision",
+  "lifetimeContentBytes": 104,
+  "mutationOffset": 747,
+  "qualification": "intentional malformed Adler trailer; no validity oracle"
+}

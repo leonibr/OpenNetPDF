@@ -1,0 +1,25 @@
+{
+  "bytes": 681,
+  "sha256": "90D4B42B8E04A1600D8B5F3675A08332194ED1EEF88879AC511081A826B5A943",
+  "originalBytes": 481,
+  "originalOffsets": {
+    "1": 9,
+    "2": 58,
+    "3": 115,
+    "4": 203
+  },
+  "originalXref": 306,
+  "replacementInfo": 481,
+  "latestXref": 576,
+  "physicalRows": 6,
+  "effectiveKeys": 5,
+  "oldTitle": "Original revision",
+  "latestTitle": "Latest revision",
+  "box": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "generation": 0
+}

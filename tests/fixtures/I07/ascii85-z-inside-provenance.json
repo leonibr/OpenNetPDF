@@ -1,0 +1,17 @@
+{
+  "pdfBytes": 458,
+  "pdfSha256": "11B1123A34E79C9C7224098CC3E1C1179A38A2C307E8E4D1C5B649D389643C10",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 295,
+  "encodedText": "!z~>",
+  "encodedBytes": 4,
+  "expectedDecodedBytes": 0,
+  "expectedDecodedHex": "",
+  "qualification": "Independent tuple/zero/partial/comment/whitespace literal plus six required square operators, observable via exact output/lifetime and operator caps; empty ~> intentionally contains zero decoded bytes. Negative/type fixtures describe intended payload only, never successful corrupt decode; malformed/strict-shape expectations come from pinned PDF grammar, not tolerant oracle",
+  "expectedDecodedSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+}

@@ -1,0 +1,29 @@
+{
+  "file": "tiff-colors-six-rectangle.pdf",
+  "bytes": 573,
+  "sha256": "8735EDDA6BC796BA11961C20469552709EFC42384E3B14674718DE5F7592CDB2",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 410,
+  "memberHex": "7801012400dbff3130203130203cda19fff011c31633da19fff019c41633da11f7f019c4163bda48d136ea0dc31059",
+  "predictedHex": "3130203130203cda19fff011c31633da19fff019c41633da11f7f019c4163bda48d136ea",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 2 /Colors 6 /BitsPerComponent 8 /Columns 6",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "One 36-byte row. Six required operators. Wrong sample width/stride or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

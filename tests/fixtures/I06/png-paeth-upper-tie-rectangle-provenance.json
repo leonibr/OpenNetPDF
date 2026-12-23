@@ -1,0 +1,30 @@
+{
+  "file": "png-paeth-upper-tie-rectangle.pdf",
+  "bytes": 556,
+  "sha256": "19BD92398594EA342957EC6976A45DBF18E32578A38CB6ADEF1C802A3BD67A0E",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 393,
+  "memberHex": "7801011200edff0025787878783a6e0a04fba80000000000003221045f",
+  "predictedHex": "0025787878783a6e0a04fba8000000000000",
+  "reconstructedHex": "25787878783a6e0a2020202020206e0a",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 8 /Columns 8",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Required n at second-row byte6: left tie(32,62,52) chooses32, or upper tie(32,110,58) chooses110. Wrong corner chooses52/58 and corrupts n into130/58 respectively.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

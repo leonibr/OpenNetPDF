@@ -1,0 +1,29 @@
+{
+  "file": "tiff-row-reset-rectangle.pdf",
+  "bytes": 573,
+  "sha256": "E97483CDDC28C6C9A66E7B9EA5776CC2E32CF3A6D2402EF8314A888E036937F5",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 410,
+  "memberHex": "7801012400dbff31fff011fff06d9d2ff7f01130f04c9e2ff72019f7f04c9e31fff019f7f06c9e5ea25ca4820614b6",
+  "predictedHex": "31fff011fff06d9d2ff7f01130f04c9e2ff72019f7f04c9e31fff019f7f06c9e5ea25ca4",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 2 /Colors 1 /BitsPerComponent 8 /Columns 6",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Six required operators. Wrong sample width/stride, row carry, or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

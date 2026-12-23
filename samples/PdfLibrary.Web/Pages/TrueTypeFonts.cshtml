@@ -1,0 +1,82 @@
+@page "/features/PDF-012"
+@model PdfLibrary.Web.Pages.TrueTypeFontsModel
+@{
+    ViewData["Title"] = "TrueType fonts";
+}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TrueType fonts</title>
+<style>
+@@font-face { font-family: 'ABeeZee Sample'; src: url('/fonts/abeezee-regular.ttf') format('truetype'); font-display: block; }
+#browser-font-preview { font-family: 'ABeeZee Sample'; font-size: 20px; white-space: pre; overflow-x: auto; }
+.pdf-preview { max-width: 100%; height: auto; border: 1px solid #777; }
+</style></head><body><main>
+<h1>TrueType fonts</h1>
+<p>The original accepted Full-only baseline below embeds a static TrueType font with printable Basic Latin and ToUnicode mapping. The new explicit Subset section is implemented with verification deferred. No shaping, fallback or text reading API is added. WOFF and WOFF2 containers remain unsupported.</p>
+<p><a href="?handler=Download">Download PDF</a> · <a href="?handler=FlateDownload">Download Flate PDF</a> · <a href="?handler=Describe">Describe the fixed recipe</a> · <a href="?handler=RepertoireRefusal">Unsupported repertoire example</a> · <a href="?handler=ByteLimit">Font byte limit example</a></p>
+<p>The repertoire example uses U+0300: the approved font contains its glyph, but this DrawText contract accepts printable Latin only. The byte example registers the unchanged 46,016-byte font with a 46,015-byte input cap.</p>
+<h2>Browser font preview</h2>
+<p id="browser-font-status" role="status">Loading browser font preview…</p>
+<div id="browser-font-preview" hidden>@PdfLibrary.Web.TextSample.PrintableLatin</div>
+<p>This is HTML text using the same licensed font. Browser layout, wrapping, kerning and pixels may differ from the PDF. It is not a PDF renderer or a fidelity comparison.</p>
+<h2>Offline PDF preview</h2>
+<p>Fixed Letter page (612 × 792), printable Latin at (40, 700), size 8. The image was rendered offline from the exact fixed download, with no native renderer on requests.</p>
+<img class="pdf-preview" src="/images/printable-latin.png" width="612" height="792" alt="Offline preview of the fixed printable Latin PDF">
+<h2>Public API example</h2>
+<pre><code>using var source = File.OpenRead("ABeeZee-Regular.ttf");
+using var output = new MemoryStream(new byte[262144], writable: true);
+output.SetLength(0);
+using var builder = PdfDocumentBuilder.Create();
+var font = builder.EmbedTrueTypeFont(source,
+    new PdfFontOptions { LeaveOpen = true }, cancellationToken);
+var page = builder.AddPage(new PdfPageSize(612, 792));
+page.DrawText(font, "H A!", 40m, 700m, 8m, cancellationToken);
+builder.Save(output, new PdfSaveOptions
+    { MaxOutputBytes = 262144, LeaveOpen = true }, cancellationToken);
+// Dispose builder and owned wrappers before returning detached output bytes.</code></pre>
+<p>ABeeZee © 2011 The ABeeZee Project Authors. The unchanged font is distributed under the SIL Open Font License 1.1: <a href="/fonts/abeezee-OFL.txt">license and copyright notice</a>. Reserved font name: ABeeZee.</p>
+<p>Outputs are fixed and bounded. Request cancellation reaches registration, drawing and Save; expected specific refusals use safe 422 text. No font upload, URL lookup or system-font search is exposed.</p>
+<section aria-labelledby="subsetting-title">
+<h2 id="subsetting-title">Explicit Full and Subset font embedding</h2>
+<p><strong>Implemented — verification deferred.</strong> These fixed recipes draw <code>H i:j;</code>, or all 95 printable ASCII characters. Full remains the default. Subset keeps original glyph IDs, complete metrics and composite dependencies, with a fresh bounded font program for each Save. Output compatibility, rendering and size benefits have not been verified.</p>
+<ul>
+<li><a href="?handler=FontFullDownload">Full, sync</a> · <a href="?handler=FontSubsetDownload">Subset, sync</a></li>
+<li><a href="?handler=FontFullAsyncDownload">Full, async</a> · <a href="?handler=FontSubsetAsyncDownload">Subset, async</a></li>
+<li><a href="?handler=FontFullDownload&amp;ascii95=true">ASCII95 Full</a> · <a href="?handler=FontSubsetDownload&amp;ascii95=true">ASCII95 Subset</a></li>
+<li><a href="?handler=FontSubsetAsyncDownload&amp;ascii95=true">ASCII95 Subset, async</a> · <a href="?handler=FontFullAsyncDownload&amp;ascii95=true">ASCII95 Full, async</a></li>
+<li><a href="?handler=SubsettingDescribe">Recipe and limits</a> · <a href="?handler=SubsettingBudgetLimit">Expected subset-byte refusal</a></li>
+</ul>
+<pre><code>var font = builder.EmbedTrueTypeFont(source, new PdfFontOptions
+{
+    EmbeddingMode = PdfFontEmbeddingMode.Subset,
+    MaxInputBytes = 65536, MaxSubsetBytes = 65536,
+    MaxTables = 32, MaxGlyphs = 512,
+    MaxSubsetDepth = 64, MaxSubsetEdges = 4096
+}, cancellationToken);
+builder.AddPage(new PdfPageSize(612, 792))
+    .DrawText(font, "H i:j;", 40, 700, 24, cancellationToken);
+// Save or SaveAsync uses this font's immutable registration options.</code></pre>
+<p>Only the embedded OFL ABeeZee source is used. No uploads or native rendering. Modified embedded names use LibrarySubset, preserve license notices, and avoid the original reserved primary name. The source cap is 64 KiB and output uses a fixed 1 MiB slab; a detached response copy can overlap that slab. No general Unicode, shaping, CFF, variable/color fonts or font fallback is added.</p>
+</section>
+</main>
+<script>
+(async () => {
+    const status = document.getElementById('browser-font-status');
+    const preview = document.getElementById('browser-font-preview');
+    try {
+        if (!document.fonts) throw new Error('Font loading unavailable');
+        const faces = await Promise.race([
+            document.fonts.load('20px "ABeeZee Sample"', 'H A!'),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('Font loading timed out')), 5000))
+        ]);
+        if (faces.length === 0 || !faces.every(face => face.status === 'loaded' && face.family.replace(/["']/g, '') === 'ABeeZee Sample'))
+            throw new Error('The requested font was not loaded');
+        preview.hidden = false;
+        status.textContent = 'Browser font preview loaded: ABeeZee.';
+        status.dataset.fontLoaded = 'true';
+    } catch {
+        preview.hidden = true;
+        status.textContent = 'browser preview unavailable';
+        status.dataset.fontLoaded = 'false';
+    }
+})();
+</script></body></html>

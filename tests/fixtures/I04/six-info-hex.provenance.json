@@ -1,0 +1,23 @@
+{
+  "origin": "independent literal object declarations and Unicode code-point hex; no Core writer",
+  "permission": "internal fixture only; distribution undecided",
+  "bytes": 594,
+  "sha256": "951cf6d07850d713c9b9d25d2c5360f6a4309626278516868742eae5cb5b65ca",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "xrefOffset": 419,
+  "trailerSize": 5,
+  "expected": [
+    "AΩ😀",
+    "作者",
+    "Sujet",
+    "one,two",
+    "AM tool",
+    ""
+  ],
+  "source": "ISO32000-1 7.3.4.3/7.9.2.2/14.3.3 Table317"
+}

@@ -1,0 +1,16 @@
+{
+  "bytes": 770,
+  "sha256": "7D6178AFBE4382B5895D2BAF2314A0E14CF442D775023EFC07C767C04494E42E",
+  "prefixBytes": 576,
+  "originalXref": 306,
+  "xref": 576,
+  "encodedBegin": 707,
+  "encodedBytes": 25,
+  "decodedBytes": 14,
+  "decodedSha256": "8936A7E6F263E92B9CD1CF56CB8ECF9528937374AF56AD48783F43FB9D09C4E9",
+  "encodedSha256": "619167908E408477DF9AC53A12891485A1E71EED4997FB56D8D54E866ACB508F",
+  "physicalRows": 7,
+  "effectiveKeys": 6,
+  "storedAdler32": "09C00127",
+  "qualification": "one final stored member; independent full inverse has trueEOF and no tails"
+}

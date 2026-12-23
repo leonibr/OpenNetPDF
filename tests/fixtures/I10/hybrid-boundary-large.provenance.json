@@ -1,0 +1,15 @@
+{
+  "encodedBegin": 709,
+  "encodedEnd": 14709,
+  "latestXref": 14727,
+  "supplementalSize": 2007,
+  "primarySize": 8,
+  "physicalRows": 2008,
+  "effectiveKeys": 7,
+  "decodedBytes": 14000,
+  "lifetimeContentBytes": 14083,
+  "supplementalRows": 2000,
+  "qualification": "extra unknown-null rows are local valid IDs, discarded outside latest Size but physically charged",
+  "bytes": 14891,
+  "sha256": "B4BCE39BDB3B6B8CC05CDCEFC8F948EF6749FAF0AB008C16359ECA856DD4BBCC"
+}

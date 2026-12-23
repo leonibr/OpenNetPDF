@@ -1,0 +1,7 @@
+{
+  "bytes": 681,
+  "sha256": "0C9ED90DF00B6E2CACF769ED7AA6D17523C850560FD31D70C8624905EA337E56",
+  "expectedCode": "MalformedInput",
+  "case": "older-eof-mismatch",
+  "qualification": "intentional known framing/checksum failure; final latest EOF remains intact"
+}

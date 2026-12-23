@@ -1,0 +1,23 @@
+@using PdfLibrary.Web
+<h2>Combo and list values with appearances</h2>
+<p>These fixed examples have automated behavior coverage for stored display strings, list indices, widget metadata and repeated save/reopen. Rendering, visual fit and viewer compatibility remain unverified.</p>
+<ul>
+@foreach (var recipe in FormChoiceFillSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=ChoiceReport&amp;recipe=@recipe">Async report</a> ·
+        <a href="?handler=ChoiceReport&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=ChoiceDownload&amp;recipe=@recipe">Download</a> ·
+        <a href="?handler=ChoiceDownload&amp;recipe=@recipe&amp;asynchronous=false">Sync download</a></li>
+}
+</ul>
+<p>Combo values use display text rather than export IDs. Editable combos may store other admitted text; their AP shows text, not an interactive dropdown. Lists retain option order, exact ascending selected indices, independent defaults and TI. Explicit indices can select duplicated labels without guessing a row.</p>
+<p>List rows start at TI and use 1.2 times the actual maximum selected-font ascent-minus-descent. Selected rows have a dark blue RGB(0,0,0.5) background and white text; other rows use the explicit text color. The final partial row is clipped. Offscreen selections remain in field metadata; this static appearance adds no scrolling control. Every option label uses its explicit font/profile/fallback, including offscreen rows, and labels cannot wrap or contain newlines.</p>
+<p>The initial DA uses an explicit licensed Full Text fixture. Japanese and Arabic recipes use explicit licensed fonts and ordered fallback, with no host lookup or Full retry. Native N/R/D preservation and deliberate replacement follow the shared form appearance rules. No upload, secret, submission, signing or action execution is offered.</p>
+<ul>
+@foreach (var control in FormChoiceFillSample.Controls)
+{
+    <li><a href="?handler=ChoiceControl&amp;control=@control">@control refusal</a> ·
+        <a href="?handler=ChoiceControl&amp;control=@control&amp;asynchronous=false">Sync source</a></li>
+}
+</ul>
+<p>Each control establishes a valid form and font before its narrow FillForm or regeneration catch. Unrelated errors and cancellation propagate. Work, storage, text, glyph, font, field, widget, appearance, output and deadline ceilings remain finite. No tests, builds, requests, output or rendering checks ran.</p>

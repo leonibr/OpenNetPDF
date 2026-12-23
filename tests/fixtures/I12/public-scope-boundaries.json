@@ -1,0 +1,454 @@
+{
+  "scope": "Public fresh workflow observation, not private counter/exact heap/native CPU",
+  "workflows": {
+    "storage": "Fresh Open(two-page source), GetPageText(0)",
+    "work": "Fresh Open, GetPageText(1 MaxText299/MaxGlyph300) expected output refusal, GetPageText(0)"
+  },
+  "assemblySha256": "5D8B3683688DE4E5DC31075D73643A235457EC24CBEC08DC36B92DA718BDC594",
+  "inputSha256": "FE9941FE2B513E70733A7DFF43FB4C30F764ED4780772C934562294A0D6D5BC1",
+  "scriptSha256": "61A66A47AA6D69D185687AF9AF4CF8172A90B551CA92B6B2DD660E17F240BFC9",
+  "boundaries": [
+    {
+      "kind": "storage",
+      "observedMinimalConfiguredAdmission": 157908,
+      "adjacentRefusal": {
+        "kind": "storage",
+        "limit": 157907,
+        "admitted": false,
+        "code": "ResourceLimitExceeded",
+        "featureId": "PDF-080",
+        "operation": "GetPageText",
+        "limitName": "MaxAccountedStorageBytes"
+      }
+    },
+    {
+      "kind": "work",
+      "observedMinimalConfiguredAdmission": 31834,
+      "adjacentRefusal": {
+        "kind": "work",
+        "limit": 31833,
+        "admitted": false,
+        "code": "ResourceLimitExceeded",
+        "featureId": "PDF-080",
+        "operation": "GetPageText",
+        "limitName": "MaxLifetimeWork"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "kind": "storage",
+      "limit": 1048576,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 534527,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 277503,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 148991,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 213247,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 181119,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 165055,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 157023,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 161039,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 159031,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 158027,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 157525,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 157776,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 157901,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 157964,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 157932,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 157916,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 157908,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 157904,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 157906,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 157907,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "storage",
+      "limit": 157908,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "storage",
+      "limit": 157907,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "work",
+      "limit": 1048576,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 524288,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 262144,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 131072,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 65536,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 32768,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 16384,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 24576,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 28672,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 30720,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 31744,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 32256,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 32000,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 31872,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 31808,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 31840,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 31824,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 31832,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 31836,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 31834,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 31833,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    },
+    {
+      "kind": "work",
+      "limit": 31834,
+      "admitted": true,
+      "code": null,
+      "featureId": null,
+      "operation": null,
+      "limitName": null
+    },
+    {
+      "kind": "work",
+      "limit": 31833,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    }
+  ]
+}

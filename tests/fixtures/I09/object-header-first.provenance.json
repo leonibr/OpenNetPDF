@@ -1,0 +1,54 @@
+{
+  "bytes": 549,
+  "sha256": "B946A88FF77E45C058D0C0455175FE66058D9C6B2831B5F2F886B565DA734583",
+  "N": 2,
+  "First": 6,
+  "header": "5 0 3 5 ",
+  "decodedBytes": 101,
+  "decodedSha256": "9FD04921A483FD862B8EBB504F63CFA0EC8B3D44B037AAEF80770D2BCA996689",
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      115,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      200,
+      0
+    ],
+    [
+      1,
+      380,
+      0
+    ]
+  ],
+  "startxref": 380,
+  "expectedRefusal": "MalformedInput/PDF-001",
+  "scope": "Intentional first header/index violation, raw offsets/Length/Size/self framing independently coherent; not a valid-member oracle"
+}

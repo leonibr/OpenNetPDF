@@ -1,0 +1,260 @@
+{
+  "scope": "Combined additive literal fixture review handoff, I12 inactive; no independent PASS",
+  "priorProofSha256": "C571BF7BE96183BD357720F37FEFAB2B010078E9447EB9162700C834C45DCE71",
+  "priorBindingsVerified": 39,
+  "bindings": [
+    {
+      "path": "docs/architecture/decisions/I12-operative-candidate.md",
+      "bytes": 11932,
+      "sha256": "3C53C83014481EB68F0606933E26124AA8911664CD035A63321BBC3CF6C07EEE"
+    },
+    {
+      "path": "docs/implementation/evidence/I12-preimplementation-gate-verdict.md",
+      "bytes": 4542,
+      "sha256": "FF552F5D29B435605B1627C706E0F0B4D4B4736A57FDBD2E04834537B834F9D1"
+    },
+    {
+      "path": "tests/fixtures/I11/ABeeZee-Regular.ttf",
+      "bytes": 46016,
+      "sha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9"
+    },
+    {
+      "path": "tests/fixtures/I11/font-literals.json",
+      "bytes": 32817,
+      "sha256": "1895D2233CDF861CCDA7E4DD7A9854428AF334213DDFF4399DB441F833296DFA"
+    },
+    {
+      "path": "tests/fixtures/I12/additional-literal-pdfs.json",
+      "bytes": 14302,
+      "sha256": "6B12C9FC5DF90E30E978D8C2223DD23A66F8DC34FEEFD906C7782108700C09B0"
+    },
+    {
+      "path": "tests/fixtures/I12/additional-oracle-comparison.json",
+      "bytes": 5455,
+      "sha256": "86CCF013F1F6B4004536993888AA951394215A674473CAE39F9B256BD182F551"
+    },
+    {
+      "path": "tests/fixtures/I12/additional-oracle-observations.json",
+      "bytes": 12776,
+      "sha256": "F6BB14EDFB2C9B4C9DAB1C8C1D7FED8A1BFE14028BFD74E30571C7A8F1452A63"
+    },
+    {
+      "path": "tests/fixtures/I12/author-additional-pdfs.py",
+      "bytes": 5591,
+      "sha256": "2A9B05A2BE0CA073E0BBB726BFFDB415B798F7A0D036AB5BDDC3C2755C05CD88"
+    },
+    {
+      "path": "tests/fixtures/I12/author-literal-pdfs.py",
+      "bytes": 11514,
+      "sha256": "537D1CE15D402BB2A351B738004110FE2D9EC92824E47C5DE03129160E178490"
+    },
+    {
+      "path": "tests/fixtures/I12/author-scope-supplement.py",
+      "bytes": 3784,
+      "sha256": "D7F740A276EB37D78DDFE54A922C60FCC759DDB17FF2B93AD81B657E10E60789"
+    },
+    {
+      "path": "tests/fixtures/I12/combined-coverage.md",
+      "bytes": 2841,
+      "sha256": "C75C60AF341DCA792963E01A6944C642570F201CC7425C60B336EF57217BC030"
+    },
+    {
+      "path": "tests/fixtures/I12/extract-additional-oracle.ps1",
+      "bytes": 4309,
+      "sha256": "0ED66CCED2AE15984F0EA6D8604CFA7E6595545B0F222E1402980CAB411B8B9A"
+    },
+    {
+      "path": "tests/fixtures/I12/extract-oracle.ps1",
+      "bytes": 4251,
+      "sha256": "C159AECD6BBBAC4F245AC7368493063A7D14EE9AFBA7E52588F879534A0A3669"
+    },
+    {
+      "path": "tests/fixtures/I12/extract-supplement-oracle.ps1",
+      "bytes": 4349,
+      "sha256": "38814F2E00450750CDB6C5533E8C62B287EA6DBAF8574F7CDF9231CD6EB6EDBF"
+    },
+    {
+      "path": "tests/fixtures/I12/fixture-package-proof.json",
+      "bytes": 10503,
+      "sha256": "C571BF7BE96183BD357720F37FEFAB2B010078E9447EB9162700C834C45DCE71"
+    },
+    {
+      "path": "tests/fixtures/I12/kickoff-coverage.md",
+      "bytes": 3730,
+      "sha256": "FBC7D7D0C0E3B5E444970E83CC0C093DE66B2D33CD74748300B3BA381CA4A95E"
+    },
+    {
+      "path": "tests/fixtures/I12/literal-pdfs.json",
+      "bytes": 32093,
+      "sha256": "9C157B7B73E0B09B1616842730EF7E39FD1D9122948CD2CF8C71A9A4972A74B6"
+    },
+    {
+      "path": "tests/fixtures/I12/OFL.txt",
+      "bytes": 4516,
+      "sha256": "F0376D04EB58FB19E9F1690A99A1EB37380AD0246F7D503F2ABD8E8A74ED12BE"
+    },
+    {
+      "path": "tests/fixtures/I12/oracle-comparison.json",
+      "bytes": 7050,
+      "sha256": "15C062F71D58F7DF4432524A03F2D0095B7C0CB528AC06AE1EA291FC1829DFA1"
+    },
+    {
+      "path": "tests/fixtures/I12/oracle-observations.json",
+      "bytes": 27314,
+      "sha256": "A920949BED1723E304205231D3397F9E04F95607823157FA506EA833CE060748"
+    },
+    {
+      "path": "tests/fixtures/I12/publish-combined-identity.py",
+      "bytes": 2818,
+      "sha256": "D254F45FCB040BECDF59C82DADA8F0861D30326E973C87ED346E2BABB12EC3D9"
+    },
+    {
+      "path": "tests/fixtures/I12/publish-fixture-proof.py",
+      "bytes": 4401,
+      "sha256": "B41BF44613C83DCB7389D07B5AB8732657F74883C408008FBB0AD0AC746C771C"
+    },
+    {
+      "path": "tests/fixtures/I12/README.md",
+      "bytes": 3555,
+      "sha256": "31B1598B25494FB55D82A6421C863EA67F0DB50DA89F9E7648F961709AE0CA5F"
+    },
+    {
+      "path": "tests/fixtures/I12/scope-supplement.json",
+      "bytes": 8563,
+      "sha256": "0D84D5DA6276401B121C4B10DBF9C15694DAF5B1202CDD189B799CAFF5694139"
+    },
+    {
+      "path": "tests/fixtures/I12/search-associations.json",
+      "bytes": 36004,
+      "sha256": "DDB3314F181F80BB33EC8912ABDE15254E56B0256EF3D8AB8DAAD78B14767269"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-empty-destination.pdf",
+      "bytes": 47901,
+      "sha256": "956A43F97E4DD931148C96E0DB73040A8FADCAADA4772C43E7E76240A3E25326"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-form-active-cycle.pdf",
+      "bytes": 49045,
+      "sha256": "DFDB4302786A0C8042931280130B19ED79316E19AA58FE834984D10CF37315E0"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-nested-repeated-form-resource-scope.pdf",
+      "bytes": 49030,
+      "sha256": "2403838F765B2B5E25883FFE455ADC07B842D4DDF6C3AA1260286D1412A89B8A"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-ordered-content-array.pdf",
+      "bytes": 48011,
+      "sha256": "AE4E3733A0460C9E1C4023CC630997CCB3B0E2679AE0A6FCB030AFF1C208A9D1"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-overlapping-search.pdf",
+      "bytes": 47989,
+      "sha256": "E0FEB9FC8A6B276F0A914EE18614838BBF0A40BCFF8AB4FD110936328DA5F3CB"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-skew-rotation-spacing.pdf",
+      "bytes": 47962,
+      "sha256": "84E88BF75878B04117D722BA38C061E7586FFDB9E50E3497ACC35B1ADFAD10BA"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-tj-quotes.pdf",
+      "bytes": 47957,
+      "sha256": "9C38243F470F932FEED725B699BC21682559D832D1EB469C9A1CD6616A06F126"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-truetype-basic.pdf",
+      "bytes": 47926,
+      "sha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-truetype-unicode-spans.pdf",
+      "bytes": 47965,
+      "sha256": "4E939F9A678E4C1F7B0C3E8F142E99920617FFF3FFB827D495E9333A0073798B"
+    },
+    {
+      "path": "tests/fixtures/I12/supplement-oracle-observations.json",
+      "bytes": 6632,
+      "sha256": "F0EFF161D82C67E2D53672AFCDC517A0FDB5BADB94C6DD8063B49517847CE4F8"
+    },
+    {
+      "path": "tests/fixtures/I12/type0-cross-byte-last-wins.pdf",
+      "bytes": 49424,
+      "sha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E"
+    },
+    {
+      "path": "tests/fixtures/I12/type0-rectangular-codespace.pdf",
+      "bytes": 48809,
+      "sha256": "2F5075E9FF9AE38211D5DA965EC024AD79054DA35175B4C1DC1BE8E599638521"
+    },
+    {
+      "path": "tests/fixtures/I12/type0-width-range-default.pdf",
+      "bytes": 47736,
+      "sha256": "3A0FDA89B638D05CF505CE1C9C7E47325B61625840B524E2ECCC9B3B65CB9A1C"
+    },
+    {
+      "path": "tests/fixtures/I12/type0-word-spacing-distinction.pdf",
+      "bytes": 47907,
+      "sha256": "06D3379ECA924A44A8723C6431AE38B4F469725DAFB9D9015423E5A757307905"
+    },
+    {
+      "path": "tests/fixtures/I12/verify-additional-oracle.py",
+      "bytes": 3131,
+      "sha256": "DBF4ADE981A37CF324EA7F9E7C9827678524A62E31E186BED08B79AD6EEA2B21"
+    },
+    {
+      "path": "tests/fixtures/I12/verify-oracle.py",
+      "bytes": 3078,
+      "sha256": "A2D0DE88D13026BDAAFD5CF8E7884F0FABDD0283F2DBA3F51B90B61CECB7D0D9"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Core.dll",
+      "bytes": 49664,
+      "sha256": "70D93534A6573CB6674D94F6D3C2235C09A6A9E09D1D13B032A2A4A1C3B19818"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.dll",
+      "bytes": 4225536,
+      "sha256": "E062781488D3A8557BCF670C57D6776EA7E723FAA683B49EC4C6D449C087F5A1"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.DocumentLayoutAnalysis.dll",
+      "bytes": 248320,
+      "sha256": "3A763E3AFD8B290FD46BBC91750459D057D6F64B8DC11ECD6527C977044086BE"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Fonts.dll",
+      "bytes": 1089024,
+      "sha256": "AADE3F7C3211C961303B136D78888DA4194C183A1EA6503B72818B24CBD3A72A"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Package.dll",
+      "bytes": 4608,
+      "sha256": "6DA637D4A06099ADF02036D632C3F4A7EA93F01C37145534E6D061725B0361B5"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokenization.dll",
+      "bytes": 22528,
+      "sha256": "AD06282EB18BED04E3DA01C757BCC16BC6FBFD8471660C1CDDB5F75CBD643758"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokens.dll",
+      "bytes": 44032,
+      "sha256": "128195B9C82ECF521BA2DDBFB358FF033C6D0A67938C87493CA8BF0991FFF91D"
+    }
+  ],
+  "pdfCount": 13,
+  "framingAndSupplementBaselineChecks": 336,
+  "qualifiedOracleTextResults": {
+    "positiveInputs": 12,
+    "opened": 12,
+    "exactTexts": 11,
+    "FormFallbackDifference": "XXXX vsXAXA",
+    "IdentityHTwPlacementDifference": "48.34 vs46.84"
+  },
+  "negativeInputs": {
+    "count": 1,
+    "method": "Contract-derived active-cycle rejection, not external oracle execution"
+  }
+}

@@ -1,0 +1,60 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles 4 0 R >> /Collection 8 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /Resources << >> >>
+endobj
+4 0 obj
+<< /Names [(file) 5 0 R] /Limits [(file) (file)] >>
+endobj
+5 0 obj
+<< /Type /Filespec /F (payload.bin) /UF <FEFF007000610079006C006F00610064002E00620069006E> /Desc (Original portable collection file) /EF << /F 6 0 R /UF 6 0 R >> /CI 9 0 R >>
+endobj
+6 0 obj
+<< /Type /EmbeddedFile /Subtype /application#2Foctet-stream /Length 38 /Params << /Size 38 /CreationDate (D:20261018090000Z) /ModDate (D:20261018103000+01'30') >> >>
+stream
+Original portable collection payload.
+
+endstream
+endobj
+7 0 obj
+<< /Type /CollectionSchema
+ /Title << /Type /CollectionField /Subtype /S /N (Title) /O 9 /V false /E true >>
+ /EventDate << /Type /CollectionField /Subtype /D /N (Event date) >>
+ /Amount << /Type /CollectionField /Subtype /N /N (Amount) /O -2 >>
+ /FileName << /Type /CollectionField /Subtype /F /N (File name) >>
+ /Description << /Type /CollectionField /Subtype /Desc /N (Description) >>
+ /Modified << /Type /CollectionField /Subtype /ModDate /N (Modified) >>
+ /Created << /Type /CollectionField /Subtype /CreationDate /N (Created) >>
+ /ByteSize << /Type /CollectionField /Subtype /Size /N (Bytes) >>
+ /PrefixOnly << /Type /CollectionField /Subtype /S /N (Prefix only) >>
+ /Empty << /Type /CollectionField /Subtype /S /N (Empty subitem) >> >>
+endobj
+8 0 obj
+<< /Type /Collection /Schema 7 0 R /D (missing-member) /View /D /Sort << /Type /CollectionSort /S [/Title /Amount] /A [false] >> >>
+endobj
+9 0 obj
+<< /Type /CollectionItem /Title << /Type /CollectionSubitem /D <FEFF004F0072006900670069006E0061006C00200063006F006C006C0065006300740069006F006E0020007400690074006C0065002020140020006100E700E3006F> /P (Label: ) >> /EventDate (D:20261018090000Z) /Amount 12.5 /PrefixOnly << /Type /CollectionSubitem /P (Pending: ) >> /Empty << /Type /CollectionSubitem >> >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000116 00000 n 
+0000000173 00000 n 
+0000000261 00000 n 
+0000000328 00000 n 
+0000000518 00000 n 
+0000000755 00000 n 
+0000001513 00000 n 
+0000001660 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2032
+%%EOF

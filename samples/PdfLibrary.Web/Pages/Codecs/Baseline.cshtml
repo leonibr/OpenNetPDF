@@ -1,0 +1,15 @@
+@page "/images/codecs/jpeg-baseline"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Codecs.BaselineModel
+@{ ViewData["Title"] = "JPEG decoded samples"; }
+<h1>JPEG baseline decoded samples</h1>
+<p><strong>@CodecSample.BaselineStatus</strong></p>
+<p>Fixed licensed 64×64 Gray and RGB JPEGs use the actual asset decoder. Baseline registration retains its earlier structural contract; requesting samples performs stronger entropy and pixel decoding. Output is raw unsigned samples with no file header, row padding or color management. It is not a PNG or page rendering.</p>
+<table><thead><tr><th>Fixture</th><th>Report</th><th>Samples</th><th>Copied PDF</th></tr></thead><tbody>
+@foreach (var preset in new[] { "gray", "rgb" })
+{
+<tr><td>@preset</td><td><a href="?handler=Run&amp;preset=@preset&amp;asynchronous=true">Async JSON</a> · <a href="?handler=Run&amp;preset=@preset&amp;asynchronous=false">Sync JSON</a></td><td><a href="?handler=Run&amp;preset=@preset&amp;output=samples">Raw .bin</a></td><td><a href="?handler=Run&amp;preset=@preset&amp;output=pdf">PDF</a></td></tr>
+}
+</tbody></table>
+<p>One handle paints two pages and is saved twice. A second builder imports the pages in reversed order; the source reader and stream close before the copied graph is saved. The report includes actual decode metadata and at most 96 bytes of escaped hexadecimal preview. No independent lossy oracle, rendering or benchmark is implied.</p>
+<p>Fixed selectors only; no uploads, user paths or arbitrary codec bytes. Output buffers, codec state, image dimensions, work, storage and deadlines are capped. Responses use no-store and nosniff. Core and this consumer are integrated; all executable verification remains deferred.</p>

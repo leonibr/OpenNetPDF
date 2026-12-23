@@ -1,0 +1,14 @@
+{
+  "bytes": 461,
+  "sha256": "1A4A8055A951665CF22493C2DF37F14FCC388C28DD751C92B6803DA75417B260",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "xref": 298,
+  "streamLength": 30,
+  "creator": "AM",
+  "licenseStatus": "Internal test fixture; product redistribution license undecided"
+}

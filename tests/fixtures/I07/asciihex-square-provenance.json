@@ -1,0 +1,16 @@
+{
+  "pdfBytes": 529,
+  "pdfSha256": "68A8647E087E064033CFEAA87FA76397908D305EDAC9F30341B2B66A2DC5E5AA",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 366,
+  "encodedBytes": 73,
+  "decodedBytes": 36,
+  "decodedHex": "3130203130206D0A3330203130206C0A3330203330206C0A3130203330206C0A680A660A",
+  "decodedSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "literal": "six required square operators, box100x100; independently authored uppercase hex and EOD >"
+}

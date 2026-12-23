@@ -1,0 +1,29 @@
+{
+  "file": "tiff-four-rectangle.pdf",
+  "bytes": 574,
+  "sha256": "D2B9C89F3D3C2B882B77A83DA09132928D861286B7B94CE0D0EB68DEE4D380A9",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 411,
+  "memberHex": "7801012400dbff3e2d2e3e2d2e673a96ad2e3e2d2e664a96ad2e36ad2e664a9e2d2e36ad2e664ac28ac0aad4160d30",
+  "predictedHex": "3e2d2e3e2d2e673a96ad2e3e2d2e664a96ad2e36ad2e664a9e2d2e36ad2e664ac28ac0aa",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 2 /Colors 1 /BitsPerComponent 4 /Columns 72",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "One 36-byte row. Six required operators. Wrong sample width/stride or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

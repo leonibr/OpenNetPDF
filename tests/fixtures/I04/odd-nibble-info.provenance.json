@@ -1,0 +1,16 @@
+{
+  "origin": "independent literal syntax bytes; no Core writer",
+  "permission": "internal only; distribution undecided",
+  "bytes": 418,
+  "sha256": "b0e696e7ebf4afe7b79fbe6e10c4f7292b2202125829e56aa7a05562064c146a",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "xrefOffset": 243,
+  "literalInfo": "<< /Title <FE FF 004> >>",
+  "expectedTitle": "@",
+  "source": "ISO32000-1 7.3.4.2-3/7.3.9/7.9.2.2"
+}

@@ -1,0 +1,74 @@
+@page "/color/{recipe}"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Colors.RecipeModel
+@{ ViewData["Title"] = "Color: " + Model.Selected; }
+<h1>Native color: @Model.Selected</h1>
+<p>@ColorSample.StatusFor(Model.Selected)</p>
+<table><thead><tr><th>Preset</th><th>Report</th><th>Copied PDF</th></tr></thead><tbody>
+@foreach (var preset in ColorSample.Presets(Model.Selected))
+{
+<tr><td>@preset</td><td><a href="?handler=Run&amp;preset=@preset&amp;asynchronous=true">Async JSON</a> · <a href="?handler=Run&amp;preset=@preset&amp;asynchronous=false">Sync JSON</a></td><td><a href="?handler=Run&amp;preset=@preset&amp;output=pdf">PDF</a></td></tr>
+}
+</tbody></table>
+<p>Two pages reuse a color definition for paths, strokes and text. CMYK uses both convenience setters and the general handle API. The recipe saves twice, imports pages in reversed order and closes the source before saving and reopening the copy. Reports expose actual extracted text, declared components and sizes.</p>
+@if (Model.Selected is "icc-v2" or "icc-v4")
+{
+<p>Original fixed Gray/RGB teaching profiles use v2.4 or v4.2 matrix/TRC schemas and explicit device alternates. V4 includes native localized text and parametric curves. Registration snapshots the bounded input; no OS profile, registry, network lookup or color conversion is used. These profiles do not measure any real device.</p>
+<p>The rgb-forward preset deliberately combines a nonmonotonic sampled curve, a gamma0 constant curve and a singular matrix. These remain forward descriptors for ICCBased painting; this preset does not request an inverse, an ICC blending space or a printer target. The role distinction is an admission contract, not evidence that a color transform ran.</p>
+}
+@if (Model.Selected == "icc-lut")
+{
+<p>Six original teaching descriptors cover Gray/RGB/CMYK, LUT8/LUT16 and v4 mAB/mBA directions with native curves, matrix and CLUT stages. CMYK output descriptors include all three rendering-intent tag pairs and a gamut tag; identical intent payloads share exact data ranges. These are synthetic native profile structures, not measured printing conditions. No CLUT interpolation, conversion or print fidelity is claimed.</p>
+}
+@if (Model.Selected == "calibrated")
+{
+<p>Explicit D50 WhitePoint, default zero BlackPoint, gamma and RGB diagonal matrix define native CalGray/CalRGB resources. This synthetic descriptor is not a claim of sRGB or device calibration.</p>
+}
+@if (Model.Selected == "lab")
+{
+<p>Native Lab keeps L in0..100 and explicit a/b bounds [-80,80] and [-90,90]. Neutral and chromatic presets use authored in-range values. The source-clamp preset imports an original PDF with operands [150,-120,140], whose normative interpretation is [100,-80,90], then closes its source and saves twice. Original source values must remain preserved; the report states the interpretation as an expectation. No Lab-to-RGB conversion, rewritten-operand check or rendered clamp comparison is performed.</p>
+}
+<p>Fixed selectors only; no uploads or user paths. Per-owner storage/work/deadline caps, at most four pages, bounded ICC tags/curves/data and one MiB nonexpanding PDF buffers apply. Request cancellation propagates through synchronous or genuine asynchronous acquisition, save and import. No compilation, HTTP, rendering, output or performance checks are claimed.</p>
+@if (Model.Selected == "indexed")
+{
+<p>A four-entry native Indexed palette uses RGB, CMYK, Lab, CalGray or ICCBased as its base. Lookup bytes map through that base's component ranges; they are not universal RGB bytes. Solid paths and text select index2. One shared4×2, two-bit sampled image contains indices0,1,2,3 then3,2,1,0, packed MSB first as1B E4. It is saved, copied after source disposal and reopened with the pages. No pixel conversion, DecodeImage extraction or rendered palette comparison is performed.</p>
+}
+<p><a href="/color">All color recipes</a></p>
+@if (Model.Selected == "journey")
+{
+<p>mixed-graph combines native color models, shared profile bindings with different alternates, lexical defaults, images, groups and uncolored patterns. Repeated imports meet independently authored destination resources. The source closes before opaque public stamps, scaling/box-only resizing, removal, repeated rewrite and typed revision. Native resource identity, lexical meaning and opaque stamp resets are required expectations; page text/count/byte reports do not prove them.</p>
+<p>intent-conflict adopts an empty destination's intent list, repeats compatible import, then narrowly catches the exact PDF-016 incompatible-import refusal. Before/after reports expose page observations. An explicit Ignore transaction drops incoming catalog declarations while preserving existing destination intents and required painting profiles. No graph-equality, atomicity, visual or conformance oracle ran. Core integration is implemented; executable verification remains deferred. These consumers use finite independent owner limits and fixed one-MiB output buffers.</p>
+}
+@if (Model.Selected == "groups-patterns")
+{
+<p>Group presets use CMYK, CalGray/CalRGB or bidirectional ICC RGB/CMYK handles for both page and isolated Form blending. The explicit handle overrides the legacy enum fallback. One group is reused visibly and as a luminosity soft-mask source with exact-arity BackdropComponents; old named backdrop channels remain zero. Painting extends beyond the mask BBox to retain native backdrop semantics. No compositing or luminosity calculation runs locally.</p>
+<p>Pattern presets select CMYK, Lab, Separation or DeviceN components. One transitively color-free triangular cell is reused through explicit underlying-space fill/stroke bindings. An axial gradient preserves a nonunit domain and native component interpolation, while a Type4 mesh uses three complete eight-bit records with actual component arity and space-specific Decode ranges. Neither constructs replacement RGB pixels. Original resources pass through repeated save, reversed import and source disposal. Core integration is implemented; all executable/render checks remain deferred.</p>
+}
+@if (Model.Selected == "output-intents")
+{
+<p>Fixed declarations select GTS_PDFX, GTS_PDFA1 or ISO_PDFE1 and embed the original synthetic CMYK printer descriptor. ordered-list appends all three in explicit order. One ICCBased painting binding uses that same registered profile with the canonical device alternate; the reachable inventory must share the compatible profile stream. This is native metadata, with no registry lookup, measured condition or whole-document PDF/X, PDF/A or PDF/E conformance claim.</p>
+<p>Default import preserves compatible catalog intents. ignore-import explicitly drops only the imported catalog declarations; source color spaces and their profile bytes remain required by painting. The source closes before the copied pages are saved and reopened. Metadata/profile preservation and dropping remain declared expectations until verification. Core integration is implemented; executable verification remains deferred.</p>
+<p>source-external imports two original unresolved source declarations without embedded profiles. One Info string uses PDFDocEncoding Euro, em dash and fi ligature; the other identifier uses UTF16BE Unicode and its Info is explicitly empty. The registry URI is inert text. These source declarations do not establish standard-condition recognition, a known printer target or conformance. The report labels fixture metadata as declared expectations rather than observed catalog values.</p>
+}
+@if (Model.Selected is "spot" or "devicen")
+{
+<p>Native Separation/DeviceN tints paint paths and text, and bind one shared4×2 sampled image. Separations include a custom ink, Cyan, All and None, with a validated one-input/four-output CMYK alternate function. DeviceN includes two spots, reordered CMYK process names, legal repeated None and sixteen distinct inks. Multi-input sampled tint tables vary their first input fastest; the16-input case uses one constant knot and zero-valued image samples to stay small. All/None retain their distinct native semantics even though their alternate/function is structurally admitted.</p>
+<p>Ink names, original tints, functions and image arity remain native resources through save/import/source-close/reopen. The alternate is a synthetic teaching fallback, not measured color, ink mixing, overprint simulation or local function evaluation. Type4 calculator tints remain outside the selected profile.</p>
+}
+<p>Fixed refusal consumers: <a href="?handler=Control&amp;control=calibrated-gamma">zero calibrated gamma</a>, <a href="?handler=Control&amp;control=lab-authored-range">authored Lab components outside their range</a>, <a href="?handler=Control&amp;control=icc-byte-limit">one-byte ICC registration cap</a>. Only the exact expected argument or quota errors return422; unexpected outcomes propagate. These consumers have not been executed.</p>
+<p>Additional native-color refusal consumers: <a href="?handler=Control&amp;control=indexed-fraction">fractional authored palette index</a>, <a href="?handler=Control&amp;control=indexed-lookup-length">short RGB lookup entry</a>, <a href="?handler=Control&amp;control=color-owner">another builder's color handle</a>. Each catches only its expected argument name; unexpected success or other failures propagate. Authored palette indices are integral; this does not rewrite source interpretation rules.</p>
+@if (Model.Selected == "overprint")
+{
+<p>Fixed presets record both overprint flags, modes0/1 and all four PDF rendering-intent names. An earlier transparency state supplies alpha and Multiply; the later overprint-only state must preserve it. CMYK paths and text include zero channels; mode1's special zero-component behavior applies only under the normative device-CMYK conditions. The spot preset retains its native Separation semantics. The image declares Saturation independently of the page intent.</p>
+<p>q/Q scopes the state before the image and footer. The source-sparse preset imports an original PDF twice, closes its source, saves twice and reopens the copy. Its OP-only state sets both flags, a nested op-only state changes fill, and an unknown ri name has normative RelativeColorimetric interpretation while retaining its original spelling. Reports distinguish fixture/state expectations from actual extracted text and output sizes. No state oracle, gamut transform, ink simulation, visual comparison or print conformance is claimed. Core integration is implemented; verification remains deferred.</p>
+}
+@if (Model.Selected == "nchannel")
+{
+<p>NChannel attributes preserve spot Colorants, one Process model and native MixingHints. The CMYK preset uses a reordered process subset; the RGB preset lists all process components consecutively and includes an optional AM R Colorants entry to demonstrate Process precedence. An additional unused AM Gray definition remains structurally validated. No definition is removed or rewritten for that precedence.</p>
+<p>Solidities include an explicit Default and an Orange override, except in without-default: unspecified solidities then have the normative value0. PrintingOrder includes every actual component plus the unused colorant. A one-input/one-output dot-gain function records a native descriptor. Paths, text and three/four-component images use the same two-page source-close lifecycle. The alternate samples are synthetic; no ink mixing, dot-gain evaluation, overprint simulation or calibrated output is claimed. Core integration is implemented; all executable checks remain deferred.</p>
+}
+@if (Model.Selected == "defaults")
+{
+<p>Each page installs a same-arity DefaultGray, DefaultRGB or DefaultCMYK before recording content. Fixed replacements cover device identity, calibrated Gray/RGB, ICC RGB/CMYK, a one-component Separation and a three-component DeviceN. Paths, text and a shared device-space sampled image retain their original component values. Identity defaults terminate substitution; this recipe does not convert samples.</p>
+<p>The lexical-rgb preset reuses one DeviceRGB image on two pages: the first page maps DefaultRGB to CalRGB and the second to ICCBased. Reversed-page import and source disposal must preserve each page's lexical resource dictionary, without rewriting the shared image into a global color choice. These are native resource expectations; no evaluated default-color oracle or rendered comparison ran. Core integration is implemented; verification remains deferred.</p>
+}

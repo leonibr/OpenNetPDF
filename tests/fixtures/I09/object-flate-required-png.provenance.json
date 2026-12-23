@@ -1,0 +1,84 @@
+{
+  "bytes": 762,
+  "sha256": "8AAB959E280056245F1BDD68A65D2D664D1F1C599E32EB6E59EAB278B5FCC32A",
+  "encodedBytes": 263,
+  "encodedSha256": "A06C123B93BEAC9216FF9EEF167DAF2C49B7DF0C179AE320A5A5580E83B8B84B",
+  "decodedBytes": 189,
+  "decodedSha256": "6B3D5960FC394DCEEA2B925B15074507B3C1AC95D7B0DB90F21F2E82A666919B",
+  "N": 3,
+  "First": 15,
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      581,
+      0
+    ]
+  ],
+  "startxref": 581,
+  "fullDecodeLifetime": 1415,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Independent stored single-member zlib, complete checksum/EOF; no product writer or private counters",
+  "inflatedBytes": 252,
+  "inflatedSha256": "818FCEE7A13F4B2708DC9BBE56EA1B011104FF585F7D93589F35FDA5B531FFE4",
+  "prediction": {
+    "Predictor": 15,
+    "Colors": 1,
+    "BitsPerComponent": 8,
+    "Columns": 3
+  }
+}

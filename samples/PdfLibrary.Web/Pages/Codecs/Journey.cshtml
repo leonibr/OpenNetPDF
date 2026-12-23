@@ -1,0 +1,19 @@
+@page "/images/codecs/journey"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Codecs.JourneyModel
+@{ ViewData["Title"] = "Mixed codec journey"; }
+<h1>Mixed codec journey</h1>
+<p><strong>@CodecSample.BaselineStatus</strong></p>
+<p>One fixed workflow combines progressive JPEG, mixed Group3 fax, 16-bit LZW TIFF, tiled TIFF with a separate alpha mask, JBIG2 MMR, arithmetic generic/refinement, symbol/text with real separate globals, halftone with skipped grid cells, and lossless, lossy and alpha JPEG2000. Each image is actually decoded to bounded canonical samples before native PDF registration is consumed.</p>
+<p><a href="?handler=Run&amp;asynchronous=true">Async report</a> · <a href="?handler=Run&amp;asynchronous=false">Sync report</a> · <a href="?handler=Run&amp;asynchronous=true&amp;output=pdf">Async PDF</a> · <a href="?handler=Run&amp;asynchronous=false&amp;output=pdf">Sync PDF</a></p>
+<p>Shared image handles paint a transparency group, a tiling pattern containing that group, and direct page content. The JPEG2000 alpha plane remains native; the symbol/text image retains its actual shared globals. Two source pages are saved, opened, and imported as three pages into an owner with existing resources. The source reader and stream close before copied output is saved.</p>
+<p>Opaque underlay and overlay stamps follow alpha-zero source content. ScaleContent resizes the first copied page; BoxOnly changes the second page's box. The destination-only page is removed. A full rewrite is reopened, followed by a typed incremental rotation and metadata revision, then another reopen. Reports contain observed sample metadata, bounded hexadecimal previews, page geometry, extracted text and revision metadata.</p>
+<table><thead><tr><th>Fixed rejection</th><th>Expected boundary</th></tr></thead><tbody>
+<tr><td>Malformed TIFF directory offset</td><td>MalformedInput / PDF-015 / AddTiff</td></tr>
+<tr><td>Associated TIFF alpha</td><td>UnsupportedFeature / PDF-015 / AddTiff</td></tr>
+<tr><td>Decoded output quota of one byte</td><td>ResourceLimitExceeded / PDF-080 / MaxOutputBytes</td></tr>
+<tr><td>Truncated JBIG2 MMR segment</td><td>MalformedInput / PDF-015 / AddJbig2</td></tr>
+</tbody></table>
+<p>The report executes these fixed controls with narrow expected-error filters; unexpected errors or success propagate. This table describes the intended contract, not previously observed test evidence. Arithmetic/Huffman metadata, unsupported containers/profiles and color management remain bounded by the individual codec contracts; this journey does not expand them.</p>
+<p>No uploads, paths, external URIs or request-time generation. Fixed 1 MiB nonexpanding output slabs, 64 KiB decoded sample scratch, owner storage/work/image limits, operation deadlines and a 180-second recipe cancellation cap apply. Responses use no-store and nosniff. Raw decoded bytes are unsigned image samples, not a PNG or rendered PDF page. No independent correctness, rendering, signature, prefix-equality or performance claim is made; verification is deferred.</p>
+<p><a href="/images/codecs">Codec recipes</a></p>

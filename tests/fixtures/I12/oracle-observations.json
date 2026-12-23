@@ -1,0 +1,1128 @@
+{
+  "scope": "Existing licensed managed PdfPig independent observations; no Core reader implementation or I12 acceptance",
+  "method": "Fresh public PdfDocument.Open(byte[], ParsingOptions) per pinned input, GetPage(1), Text and Letters; Dispose in finally",
+  "limitations": [
+    "GlyphRectangle is ink geometry, not the PDF descriptor ascent/descent metric quad.",
+    "EndBaseLine excludes following character/word spacing; compare subsequent start positions separately.",
+    "Oracle differences remain recorded and do not rewrite literal expectations."
+  ],
+  "manifestSha256": "9C157B7B73E0B09B1616842730EF7E39FD1D9122948CD2CF8C71A9A4972A74B6",
+  "scriptSha256": "C159AECD6BBBAC4F245AC7368493063A7D14EE9AFBA7E52588F879534A0A3669",
+  "host": {
+    "powershell": "7.6.6",
+    "runtime": ".NET 10.0.12",
+    "os": "Microsoft Windows 10.0.26200",
+    "architecture": "X64"
+  },
+  "oracleBindings": [
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Core.dll",
+      "bytes": 49664,
+      "sha256": "70D93534A6573CB6674D94F6D3C2235C09A6A9E09D1D13B032A2A4A1C3B19818",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.dll",
+      "bytes": 4225536,
+      "sha256": "E062781488D3A8557BCF670C57D6776EA7E723FAA683B49EC4C6D449C087F5A1",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.DocumentLayoutAnalysis.dll",
+      "bytes": 248320,
+      "sha256": "3A763E3AFD8B290FD46BBC91750459D057D6F64B8DC11ECD6527C977044086BE",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Fonts.dll",
+      "bytes": 1089024,
+      "sha256": "AADE3F7C3211C961303B136D78888DA4194C183A1EA6503B72818B24CBD3A72A",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Package.dll",
+      "bytes": 4608,
+      "sha256": "6DA637D4A06099ADF02036D632C3F4A7EA93F01C37145534E6D061725B0361B5",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokenization.dll",
+      "bytes": 22528,
+      "sha256": "AD06282EB18BED04E3DA01C757BCC16BC6FBFD8471660C1CDDB5F75CBD643758",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokens.dll",
+      "bytes": 44032,
+      "sha256": "128195B9C82ECF521BA2DDBFB358FF033C6D0A67938C87493CA8BF0991FFF91D",
+      "assemblyVersion": "0.1.14.0"
+    }
+  ],
+  "observations": [
+    {
+      "file": "simple-truetype-basic.pdf",
+      "inputSha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "H A!",
+      "actualText": "H A!",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 4,
+      "actualUtf8Sha256": "EBF6A1648026F8404B453F68F2DC58B0D9B0EA66ADD28487C08A79840F4C1740",
+      "letters": [
+        {
+          "value": "H",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            47.15,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.9,
+              700.0
+            ],
+            "bottomRight": [
+              46.25,
+              700.0
+            ],
+            "topRight": [
+              46.25,
+              707.0
+            ],
+            "topLeft": [
+              40.9,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": " ",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            47.15,
+            700.0
+          ],
+          "endBaseline": [
+            50.15,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              47.15,
+              700.0
+            ],
+            "bottomRight": [
+              50.15,
+              700.0
+            ],
+            "topRight": [
+              50.15,
+              700.0
+            ],
+            "topLeft": [
+              47.15,
+              700.0
+            ]
+          }
+        },
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            50.15,
+            700.0
+          ],
+          "endBaseline": [
+            56.83,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              50.25,
+              699.9
+            ],
+            "bottomRight": [
+              56.73,
+              699.9
+            ],
+            "topRight": [
+              56.73,
+              707.0
+            ],
+            "topLeft": [
+              50.25,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "!",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            56.83,
+            700.0
+          ],
+          "endBaseline": [
+            59.97,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              57.73,
+              699.88
+            ],
+            "bottomRight": [
+              59.07,
+              699.88
+            ],
+            "topRight": [
+              59.07,
+              707.29
+            ],
+            "topLeft": [
+              57.73,
+              707.29
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "simple-truetype-unicode-spans.pdf",
+      "inputSha256": "4E939F9A678E4C1F7B0C3E8F142E99920617FFF3FFB827D495E9333A0073798B",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "Afi😀éABA",
+      "actualText": "Afi😀éABA",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 9,
+      "actualUtf8Sha256": "D3691D8588905D6BE71C97BA272A320D1A45FB8B115F3AD04F19E30D65FC5C18",
+      "letters": [
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            46.68,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.1,
+              699.9
+            ],
+            "bottomRight": [
+              46.58,
+              699.9
+            ],
+            "topRight": [
+              46.58,
+              707.0
+            ],
+            "topLeft": [
+              40.1,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "fi",
+          "utf16CodeUnits": 2,
+          "startBaseline": [
+            46.68,
+            700.0
+          ],
+          "endBaseline": [
+            52.98,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              46.78,
+              700.0
+            ],
+            "bottomRight": [
+              50.66,
+              700.0
+            ],
+            "topRight": [
+              50.66,
+              707.52
+            ],
+            "topLeft": [
+              46.78,
+              707.52
+            ]
+          }
+        },
+        {
+          "value": "😀",
+          "utf16CodeUnits": 2,
+          "startBaseline": [
+            52.98,
+            700.0
+          ],
+          "endBaseline": [
+            58.919999999999995,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              53.48,
+              699.88
+            ],
+            "bottomRight": [
+              58.519999999999996,
+              699.88
+            ],
+            "topRight": [
+              58.519999999999996,
+              707.12
+            ],
+            "topLeft": [
+              53.48,
+              707.12
+            ]
+          }
+        },
+        {
+          "value": "é",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            58.919999999999995,
+            700.0
+          ],
+          "endBaseline": [
+            64.47,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              59.37,
+              699.88
+            ],
+            "bottomRight": [
+              63.959999999999994,
+              699.88
+            ],
+            "topRight": [
+              63.959999999999994,
+              707.61
+            ],
+            "topLeft": [
+              59.37,
+              707.61
+            ]
+          }
+        },
+        {
+          "value": "ABA",
+          "utf16CodeUnits": 3,
+          "startBaseline": [
+            64.47,
+            700.0
+          ],
+          "endBaseline": [
+            69.82,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              64.57,
+              699.9
+            ],
+            "bottomRight": [
+              71.05,
+              699.9
+            ],
+            "topRight": [
+              71.05,
+              707.0
+            ],
+            "topLeft": [
+              64.57,
+              707.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "simple-empty-destination.pdf",
+      "inputSha256": "956A43F97E4DD931148C96E0DB73040A8FADCAADA4772C43E7E76240A3E25326",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "A",
+      "actualText": "A",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 1,
+      "actualUtf8Sha256": "559AEAD08264D5795D3909718CDD05ABD49572E84FE55590EEF31A88A08FDFFD",
+      "letters": [
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            46.68,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.1,
+              699.9
+            ],
+            "bottomRight": [
+              46.58,
+              699.9
+            ],
+            "topRight": [
+              46.58,
+              707.0
+            ],
+            "topLeft": [
+              40.1,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "",
+          "utf16CodeUnits": 0,
+          "startBaseline": [
+            46.68,
+            700.0
+          ],
+          "endBaseline": [
+            52.98,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              47.58,
+              699.92
+            ],
+            "bottomRight": [
+              52.53,
+              699.92
+            ],
+            "topRight": [
+              52.53,
+              707.08
+            ],
+            "topLeft": [
+              47.58,
+              707.08
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "simple-skew-rotation-spacing.pdf",
+      "inputSha256": "84E88BF75878B04117D722BA38C061E7586FFDB9E50E3497ACC35B1ADFAD10BA",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "A B",
+      "actualText": "A B",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 3,
+      "actualUtf8Sha256": "FEA4C5CE720C1D6A1CBC47C1607CC4EA172A69DE8948E76D67910120597950FC",
+      "letters": [
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            176.0,
+            112.0
+          ],
+          "endBaseline": [
+            175.165,
+            115.34
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              176.0875,
+              112.0
+            ],
+            "bottomRight": [
+              175.2775,
+              115.24
+            ],
+            "topRight": [
+              168.1775,
+              118.78999999999999
+            ],
+            "topLeft": [
+              168.9875,
+              115.55
+            ]
+          }
+        },
+        {
+          "value": " ",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            174.915,
+            116.34
+          ],
+          "endBaseline": [
+            174.54,
+            117.84
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              174.915,
+              116.34
+            ],
+            "bottomRight": [
+              174.54,
+              117.84
+            ],
+            "topRight": [
+              174.54,
+              117.84
+            ],
+            "topLeft": [
+              174.915,
+              116.34
+            ]
+          }
+        },
+        {
+          "value": "B",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            173.915,
+            120.34
+          ],
+          "endBaseline": [
+            173.1275,
+            123.49000000000001
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              173.8825,
+              120.75
+            ],
+            "bottomRight": [
+              173.26375,
+              123.225
+            ],
+            "topRight": [
+              166.10375,
+              126.805
+            ],
+            "topLeft": [
+              166.7225,
+              124.33
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "type0-cross-byte-last-wins.pdf",
+      "inputSha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "ABXDabc",
+      "actualText": "ABXDabc",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 7,
+      "actualUtf8Sha256": "E0BD6ECC84683F3A2323BBD5161F83AC179CEFD62D3EFCC6A9B3237B2BB16BB2",
+      "letters": [
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            46.68,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.1,
+              699.9
+            ],
+            "bottomRight": [
+              46.58,
+              699.9
+            ],
+            "topRight": [
+              46.58,
+              707.0
+            ],
+            "topLeft": [
+              40.1,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "B",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            46.68,
+            700.0
+          ],
+          "endBaseline": [
+            52.98,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              47.58,
+              699.92
+            ],
+            "bottomRight": [
+              52.53,
+              699.92
+            ],
+            "topRight": [
+              52.53,
+              707.08
+            ],
+            "topLeft": [
+              47.58,
+              707.08
+            ]
+          }
+        },
+        {
+          "value": "X",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            52.98,
+            700.0
+          ],
+          "endBaseline": [
+            59.05,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              53.08,
+              699.9
+            ],
+            "bottomRight": [
+              58.949999999999996,
+              699.9
+            ],
+            "topRight": [
+              58.949999999999996,
+              707.09
+            ],
+            "topLeft": [
+              53.08,
+              707.09
+            ]
+          }
+        },
+        {
+          "value": "D",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            59.05,
+            700.0
+          ],
+          "endBaseline": [
+            65.87,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              59.949999999999996,
+              699.92
+            ],
+            "bottomRight": [
+              65.37,
+              699.92
+            ],
+            "topRight": [
+              65.37,
+              707.08
+            ],
+            "topLeft": [
+              59.949999999999996,
+              707.08
+            ]
+          }
+        },
+        {
+          "value": "a",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            65.87,
+            700.0
+          ],
+          "endBaseline": [
+            72.04,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              66.32000000000001,
+              699.88
+            ],
+            "bottomRight": [
+              71.64,
+              699.88
+            ],
+            "topRight": [
+              71.64,
+              705.32
+            ],
+            "topLeft": [
+              66.32000000000001,
+              705.32
+            ]
+          }
+        },
+        {
+          "value": "b",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            72.04,
+            700.0
+          ],
+          "endBaseline": [
+            77.98,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              72.84,
+              699.88
+            ],
+            "bottomRight": [
+              77.53,
+              699.88
+            ],
+            "topRight": [
+              77.53,
+              707.4
+            ],
+            "topLeft": [
+              72.84,
+              707.4
+            ]
+          }
+        },
+        {
+          "value": "c",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            77.98,
+            700.0
+          ],
+          "endBaseline": [
+            82.7,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              78.43,
+              699.88
+            ],
+            "bottomRight": [
+              82.45,
+              699.88
+            ],
+            "topRight": [
+              82.45,
+              705.32
+            ],
+            "topLeft": [
+              78.43,
+              705.32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "type0-rectangular-codespace.pdf",
+      "inputSha256": "2F5075E9FF9AE38211D5DA965EC024AD79054DA35175B4C1DC1BE8E599638521",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "ABCD",
+      "actualText": "ABCD",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 4,
+      "actualUtf8Sha256": "E12E115ACF4552B2568B55E93CBD39394C4EF81C82447FAFC997882A02D23677",
+      "letters": [
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            46.68,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.1,
+              699.9
+            ],
+            "bottomRight": [
+              46.58,
+              699.9
+            ],
+            "topRight": [
+              46.58,
+              707.0
+            ],
+            "topLeft": [
+              40.1,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "B",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            46.68,
+            700.0
+          ],
+          "endBaseline": [
+            52.98,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              47.58,
+              699.92
+            ],
+            "bottomRight": [
+              52.53,
+              699.92
+            ],
+            "topRight": [
+              52.53,
+              707.08
+            ],
+            "topLeft": [
+              47.58,
+              707.08
+            ]
+          }
+        },
+        {
+          "value": "C",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            52.98,
+            700.0
+          ],
+          "endBaseline": [
+            58.919999999999995,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              53.48,
+              699.88
+            ],
+            "bottomRight": [
+              58.519999999999996,
+              699.88
+            ],
+            "topRight": [
+              58.519999999999996,
+              707.12
+            ],
+            "topLeft": [
+              53.48,
+              707.12
+            ]
+          }
+        },
+        {
+          "value": "D",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            58.919999999999995,
+            700.0
+          ],
+          "endBaseline": [
+            65.74,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              59.81999999999999,
+              699.92
+            ],
+            "bottomRight": [
+              65.24,
+              699.92
+            ],
+            "topRight": [
+              65.24,
+              707.08
+            ],
+            "topLeft": [
+              59.81999999999999,
+              707.08
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "type0-width-range-default.pdf",
+      "inputSha256": "3A0FDA89B638D05CF505CE1C9C7E47325B61625840B524E2ECCC9B3B65CB9A1C",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "HHH",
+      "actualText": "HHH",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 3,
+      "actualUtf8Sha256": "DC2859B7D4AEB866A947BDB17662439EE0695236E1A64061A5DB74E329623B25",
+      "letters": [
+        {
+          "value": "H",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            47.15,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.9,
+              700.0
+            ],
+            "bottomRight": [
+              46.25,
+              700.0
+            ],
+            "topRight": [
+              46.25,
+              707.0
+            ],
+            "topLeft": [
+              40.9,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "H",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            47.15,
+            700.0
+          ],
+          "endBaseline": [
+            54.3,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              48.05,
+              700.0
+            ],
+            "bottomRight": [
+              53.4,
+              700.0
+            ],
+            "topRight": [
+              53.4,
+              707.0
+            ],
+            "topLeft": [
+              48.05,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "H",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            54.3,
+            700.0
+          ],
+          "endBaseline": [
+            61.449999999999996,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              55.199999999999996,
+              700.0
+            ],
+            "bottomRight": [
+              60.55,
+              700.0
+            ],
+            "topRight": [
+              60.55,
+              707.0
+            ],
+            "topLeft": [
+              55.199999999999996,
+              707.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "type0-word-spacing-distinction.pdf",
+      "inputSha256": "06D3379ECA924A44A8723C6431AE38B4F469725DAFB9D9015423E5A757307905",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "A B",
+      "actualText": "A B",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 3,
+      "actualUtf8Sha256": "FEA4C5CE720C1D6A1CBC47C1607CC4EA172A69DE8948E76D67910120597950FC",
+      "letters": [
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            43.34,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.05,
+              699.9
+            ],
+            "bottomRight": [
+              43.29,
+              699.9
+            ],
+            "topRight": [
+              43.29,
+              707.0
+            ],
+            "topLeft": [
+              40.05,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": " ",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            44.34,
+            700.0
+          ],
+          "endBaseline": [
+            45.84,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              44.34,
+              700.0
+            ],
+            "bottomRight": [
+              45.84,
+              700.0
+            ],
+            "topRight": [
+              45.84,
+              700.0
+            ],
+            "topLeft": [
+              44.34,
+              700.0
+            ]
+          }
+        },
+        {
+          "value": "B",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            48.34,
+            700.0
+          ],
+          "endBaseline": [
+            51.49,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              48.790000000000006,
+              699.92
+            ],
+            "bottomRight": [
+              51.265,
+              699.92
+            ],
+            "topRight": [
+              51.265,
+              707.08
+            ],
+            "topLeft": [
+              48.790000000000006,
+              707.08
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

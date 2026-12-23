@@ -1,0 +1,2064 @@
+{
+  "scope": "Full phase-category source pin/charge locator plus independent recipe components; not exact executed-site/private-counter/physical-peak proof",
+  "producerSha256": "1AB869BB137A63ED59F240156A18F712B409E7C25146AF9885CDEEEB484C9F54",
+  "bindings": [
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "bytes": 4039,
+      "sha256": "D6209D49FFF434A2DADF1C56C0F3387A8A9F7D1060DAE9B828B0E6526480C914"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "bytes": 3229,
+      "sha256": "E832E7A78A4303582C6A16105EF6C21162285B015CA42060D6B645A21613D956"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "bytes": 32468,
+      "sha256": "842CA68B48833D64BEA31BD7A657691F98019C0BCFAF55577F0A57ED5452DD8F"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "bytes": 9868,
+      "sha256": "48B7495E0C03FF970616B2A24ECAB44E86E1FBC82BB301CFD89803931EAF388D"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "bytes": 3402,
+      "sha256": "B3C34EAAC7EBAABE5D002739F8A82357E8847870621481D95351D7B6BD4FA522"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "bytes": 19396,
+      "sha256": "458CC17D092601F43818E92A7D491CFC340BFE59C340128DF80599BB56DA7BF7"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "bytes": 10562,
+      "sha256": "23B58724A07759A277654FF77677858C0DB3A5902E76F99BA092CD5CAE0609EF"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "bytes": 4751,
+      "sha256": "8A38F007FFE27B03CA36DFF28D8512C8299E0F771370F37D391C9A131B0057B4"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "bytes": 19040,
+      "sha256": "196F80589763B7950B46C34518F9990EA6B729190A0E0B3556C2928905A250FA"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "bytes": 6867,
+      "sha256": "B55F28A204634E8D9FC91432C52AC5DAE5A0396DFD280D0B0D757659413CA0EB"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocumentBuilder.cs",
+      "bytes": 35228,
+      "sha256": "D4F28D36EB6C1CD4259333B8A14E42419E1B5A68D375A154B2E38D83BD45FF13"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocumentInfo.cs",
+      "bytes": 316,
+      "sha256": "8CB80F6A91BAD79FFB906E2C08E262489C211AFA13F496D2E6D0BD2DD9F6D72D"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfException.cs",
+      "bytes": 616,
+      "sha256": "EAFE8E371E154CC9A8C6A753FA6115A6A90F31A73D2FF562476748D9672ECF72"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfFont.cs",
+      "bytes": 769,
+      "sha256": "C36D89D3B35DC91C5B213F63EB14CEF6DDE095511641AF203ED169E537FF06A8"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "bytes": 7281,
+      "sha256": "C0BF1DFDED49BA1390BC0BDD70F59ABFCF5C7311AA8E8766214D9B6F8EC5D6DE"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfOpenOptions.cs",
+      "bytes": 1266,
+      "sha256": "EFAC145D1DAF9BCD30339BCCF0DB182B2BC1B39BA5FE7181EAD89686E8FCE150"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfOptions.cs",
+      "bytes": 1351,
+      "sha256": "1D61BA52D485BE2751A0778D238A85AAF5106D417C358DF5210061F79AEB09BF"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfPageInfo.cs",
+      "bytes": 181,
+      "sha256": "5120D5C56D9AC8CDB0273657311F7A92F81F114BF43B09C16053EE3B92B323A9"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfPageText.cs",
+      "bytes": 2213,
+      "sha256": "7C8EE542543E97643950FE08D44E81BBE4A9B154AE8C5CB39C08A0C798854531"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfPageValues.cs",
+      "bytes": 2689,
+      "sha256": "672986F769B84B8DEB61A5CA420E59D87797A64F90E176CFD7BD84DF2A202CC0"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "bytes": 5343,
+      "sha256": "4E65347CA35C116805DD5038D219041779B94A11715955ECE2660A28E7768436"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ReaderBudget.cs",
+      "bytes": 5851,
+      "sha256": "1E576018CC0DB625DB5180C3A4B186748FA4DB46685B5133D358CAA3FE63B2D2"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "bytes": 20401,
+      "sha256": "C823D36A2EAC7F6CF87176BD89CD06B052490F138FFEB6541CD65252E89205E5"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContent.cs",
+      "bytes": 5925,
+      "sha256": "8CAABE02A410CC77F1F7CF379000F9F9FD839592B16B110270A75234BFB50303"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "bytes": 22705,
+      "sha256": "D55B76120D39331B6BC5E238829D8A53FEBEA3136AAE5774A38ADAF39241F133"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "bytes": 5564,
+      "sha256": "8C43E609850F8A7C340E953BB8B1756BD7BCC3F7669D7AFA9771CA1C1DFCAF66"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "bytes": 16374,
+      "sha256": "F3A8B33C0115F7919D2FBA26AFFBE29460289D357801EAAC56936E50CF425863"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFormTraversal.cs",
+      "bytes": 4653,
+      "sha256": "076549D22C653520EDFD800A3D6D370CD899F3B1C5184A44B2C5AE3394B98219"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "bytes": 6754,
+      "sha256": "357F8E1427B66F563CFECB6332C56C513C6A2BEAB1223D0A1776B21A530ACD98"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSerialization.cs",
+      "bytes": 6361,
+      "sha256": "5E1998440E00B6762CBB9B18784D784CCD9B0697947990365F2CB6B1335C117C"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TrueTypeMetrics.cs",
+      "bytes": 14261,
+      "sha256": "96B85EEBAB2049D08F1076FA201875E5A07154BE6AF1B8CFC82A480D2A97D7FE"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TrueTypeRegistration.cs",
+      "bytes": 6645,
+      "sha256": "6BB40178E3213F6D5AC144686D5ADB774663D6D101BB227DC9C9DD08409B129C"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TrueTypeValidation.cs",
+      "bytes": 36108,
+      "sha256": "F47FC3DE517781BD51F6B639B14648AE8ED3AC0359432A999D48558C5D03C651"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorCompression.cs",
+      "bytes": 7143,
+      "sha256": "294D9C6094D3A963FB770627ED0A2A0B4523ECEBEC9FCDF6EC1F209230BDB005"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContent.cs",
+      "bytes": 10352,
+      "sha256": "06A8AEE02AC0BE508003DF0FB24BF2BE317215BD4D0B6B1EE3EF9F9E824A8E0A"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "bytes": 20045,
+      "sha256": "6866B4317D567A98882BFC9462148B451D6DC757E14D7421E557F9D1BBCB87AD"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "bytes": 14877,
+      "sha256": "C7D7A88D5978521DA890A96254B3A97D9F99A535A606E159415DBBD1DB0EF611"
+    },
+    {
+      "path": "docs/implementation/evidence/I12-extraction-phase-accounting.md",
+      "bytes": 6707,
+      "sha256": "C2CF0A255A6136ED36D366595FAF472B4BE0D026F5C75287F496245A800C93AC"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-source-appearance-witness.json",
+      "bytes": 24061,
+      "sha256": "8FCA509D448E6BB557595CA3AC20AE21D11251B59011F2E65B9D8D81AC57F188"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-profiles-v2.json",
+      "bytes": 41484,
+      "sha256": "B374558DFEF00035F5F63DF4BDE94C387F7E4D91BCA549875F47BCAFC3DB8951"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-digest-verification-v2.json",
+      "bytes": 2034,
+      "sha256": "DEE0BCD399DBA28D6F62A97FA5EC8898051AEDB5C97D335B0DA89AF641A84A9F"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-admission.json",
+      "bytes": 2599,
+      "sha256": "97E817B75E229AF4FEB96984C08B72253709BA6BF3AB1F0600EBF924A5C9B804"
+    }
+  ],
+  "chargeSites": [
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 22,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 28,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 37,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 42,
+      "expression": "do { c = Input(); budget.Work(1, origin); } while (White(c));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 47,
+      "expression": "while (digits < 5) { budget.Work(1, origin); tuple = tuple * 85 + 84; digits++; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 48,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 54,
+      "expression": "var trailing = Input(); budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 63,
+      "expression": "budget.Work(1, origin); pending = 0; pendingCount = 4;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 67,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 71,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 80,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 90,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "line": 97,
+      "expression": "var value = Peek(); if (value >= 0) { budget.Work(1, origin); cached = -1; } return value;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 21,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 29,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 36,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 44,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 52,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 63,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 72,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "line": 80,
+      "expression": "if (value >= 0) { budget.Work(1, origin); cached = -1; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 36,
+      "expression": "budget.Storage(512); // Index/cache/set headers; their capacities are reserved below."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 103,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 117,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 124,
+      "expression": "budget.Storage(256);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 134,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 140,
+      "expression": "budget.Work(Math.Min(2, bytes.Length));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 146,
+      "expression": "budget.Storage(retainedField);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 149,
+      "expression": "budget.Storage(temporary);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 153,
+      "expression": "budget.Work(3);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 159,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 163,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 168,
+      "expression": "budget.Storage(temporary);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 172,
+      "expression": "{ state.Budget.Work(1); destination[i] = state.Characters[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 174,
+      "expression": "budget.ReleaseStorage(2 * temporary);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 202,
+      "expression": "budget.Work(1); // Child/completion visit."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 210,
+      "expression": "budget.Work(1); // Completed descendant-count check."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 214,
+      "expression": "budget.ReleaseStorage(512);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 220,
+      "expression": "for (var i = 0; i < count; i++) { budget.Work(1); exact[i] = boxes[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 225,
+      "expression": "budget.Work(1); // Page-tree identity/node visit."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 227,
+      "expression": "budget.Storage(256);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 237,
+      "expression": "budget.Work(1); // Immediate parent backlink, without traversing it."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 247,
+      "expression": "budget.Work(3); // Declared inheritable-field visits, independently nearest."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 256,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 285,
+      "expression": "budget.Storage(256); // Detached box and amortized array old/new capacity."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 290,
+      "expression": "for (var i = 0; i < count; i++) { budget.Work(1); grown[i] = boxes[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 301,
+      "expression": "budget.Storage(512); // Reserve active explicit frame before allocation."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 310,
+      "expression": "budget.Work(3); // Effective required fields/rotation visits."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 321,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 327,
+      "expression": "budget.Check();"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 333,
+      "expression": "budget.Work(2); // Reference edge and object resolution, including cache hits."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 340,
+      "expression": "budget.Storage(256, entry.Offset); // Admit resolved cache/set capacity before insertion."
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 351,
+      "expression": "budget.Storage(64, entry.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 368,
+      "expression": "budget.Storage(128, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 375,
+      "expression": "budget.Storage(96, ObjectPosition);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 384,
+      "expression": "budget.Storage(128, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 392,
+      "expression": "budget.Storage((capacity - values.Capacity) * 32L, ObjectPosition);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 396,
+      "expression": "budget.Work(1, ObjectPosition);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 407,
+      "expression": "if (token.Text == \"null\") { budget.Storage(32); return new Null(); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 410,
+      "expression": "budget.Storage(32, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 416,
+      "expression": "budget.Storage(64, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 425,
+      "expression": "budget.Storage(32, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 437,
+      "expression": "budget.Storage(32, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 448,
+      "expression": "budget.Storage(64 + token.Text.Length, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 453,
+      "expression": "budget.Work(1, ObjectOffset(token.Offset, i));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 458,
+      "expression": "budget.Work(1, ObjectOffset(token.Offset, ++i));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 460,
+      "expression": "budget.Work(1, ObjectOffset(token.Offset, ++i));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 469,
+      "expression": "budget.Storage(count, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 473,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 488,
+      "expression": "budget.Work(1, ObjectOffset(token.Offset, i));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 494,
+      "expression": "budget.Storage(32, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 509,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 512,
+      "expression": "budget.Storage(64 + 768 * 2, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 521,
+      "expression": "budget.Work(1, ObjectOffset(token.Offset, i));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 539,
+      "expression": "budget.Storage(64 + 776 * 2, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 541,
+      "expression": "if (negative) { budget.Work(1, token.Offset); normalized.Append('-'); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 544,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 551,
+      "expression": "budget.Work(5, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 553,
+      "expression": "budget.Check(token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 554,
+      "expression": "budget.Work(exponentText.Length, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 556,
+      "expression": "budget.Storage(24 + normalized.Length * 2L, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 557,
+      "expression": "budget.Work(normalized.Length, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 559,
+      "expression": "budget.Check(token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 560,
+      "expression": "budget.Work(submitted.Length, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 563,
+      "expression": "budget.Check(token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 577,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 582,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 592,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 600,
+      "expression": "budget.Work(1, ObjectOffset(token.Offset, i));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 637,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 652,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 655,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 670,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "line": 674,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 24,
+      "expression": "budget.Work(2);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 27,
+      "expression": "budget.Storage(16_640, entry.Offset); storage = 16_640;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 83,
+      "expression": "private void Admit(long amount) { owner.budget.Check(Start); owner.budget.Storage(amount, Start); storage += amount; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 88,
+      "expression": "owner.budget.Work(1, Start);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 124,
+      "expression": "owner.budget.ReleaseStorage(storage); storage = 0;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 152,
+      "expression": "owner.budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 176,
+      "expression": "budget.Work(2);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 179,
+      "expression": "budget.Storage(512);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "line": 191,
+      "expression": "finally { cursor = null; budget.ReleaseStorage(512); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "line": 34,
+      "expression": "budget.Check(origin); budget.Storage(80L + capacity * 2L, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "line": 47,
+      "expression": "budget.Work(1, origin); budget.Storage(64, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "line": 52,
+      "expression": "budget.Work(1, origin); chunk.Characters[chunk.Count++] = (char)first;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "line": 62,
+      "expression": "var value = Take(); budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "line": 65,
+      "expression": "budget.Check(origin); budget.Storage(24L + length * 2L, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "line": 71,
+      "expression": "state.budget.Work(part.Count, state.origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "line": 73,
+      "expression": "state.budget.Check(state.origin); written += part.Count;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 24,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 45,
+      "expression": "budget.Work(1, origin); stages[i].High = -1;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 48,
+      "expression": "if (i < edges.Length) { budget.Work(1, origin); edges[i] = new byte[Capacity]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 54,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 61,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 64,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 67,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 75,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 82,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 97,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 109,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 118,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 134,
+      "expression": "while (stage.Digits < 5) { budget.Work(1, origin); stage.Tuple = stage.Tuple * 85 + 84; stage.Digits++; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 147,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 160,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 190,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 203,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 215,
+      "expression": "budget.Check(origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 221,
+      "expression": "budget.Work(returned, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 235,
+      "expression": "budget.Work(1, origin); native.CurrentRow![native.RowFill++] = value;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 245,
+      "expression": "else for (var i = 0; i < returned; i++) { budget.Work(1, origin); Output(index, native.Decoded[i]); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 255,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 257,
+      "expression": "if (native.Tag is 1 or 3 or 4 && i >= setup.Stride) { budget.Work(1, origin); left = native.CurrentRow[i - setup.Stride]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 258,
+      "expression": "if (native.Tag is 2 or 3 or 4) { budget.Work(1, origin); upper = native.PreviousRow![i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 263,
+      "expression": "if (i >= setup.Stride) { budget.Work(1, origin); corner = native.PreviousRow![i - setup.Stride]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 268,
+      "expression": "budget.Work(1, origin); native.CurrentRow[i] = (byte)((value + prior) & 255);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 273,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 278,
+      "expression": "budget.Work(1, origin); var offset = sample * setup.Bits + bit;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 288,
+      "expression": "budget.Work(1, origin); var offset = sample * setup.Bits + bit;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 297,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 305,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 313,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 324,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 330,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 339,
+      "expression": "if (result >= 0) { budget.Work(1, origin); cached = -1; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 399,
+      "expression": "owner.budget.Check(owner.origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "line": 401,
+      "expression": "owner.budget.Work(1, owner.origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 42,
+      "expression": "budget.Check(origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 70,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 77,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 86,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 97,
+      "expression": "budget.Check(origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 98,
+      "expression": "if (returned > 0) budget.Work(returned, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 120,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 129,
+      "expression": "budget.Work(1, origin); currentRow![i] = (byte)value; position++;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 140,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 143,
+      "expression": "if (tag is 1 or 3 or 4 && i >= setup.Stride) { budget.Work(1, origin); left = currentRow[i - setup.Stride]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 144,
+      "expression": "if (tag is 2 or 3 or 4) { budget.Work(1, origin); upper = previousRow![i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 149,
+      "expression": "if (i >= setup.Stride) { budget.Work(1, origin); corner = previousRow![i - setup.Stride]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 154,
+      "expression": "budget.Work(1, origin); currentRow[i] = (byte)((value + prior) & 255);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 159,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 173,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 184,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 191,
+      "expression": "protected override int Take() { var value = Peek(); if (value >= 0) { budget.Work(1, origin); if (prediction is null) position++; else rowPosition++; } return value; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 211,
+      "expression": "budget.Check(start);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "line": 214,
+      "expression": "budget.Work(1, start + Consumed);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "line": 10,
+      "expression": "budget.Storage(128, origin); // One live scalar frame, set header and charged comparer."
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "line": 15,
+      "expression": "budget.Storage(256, origin); temporary += 256;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "line": 21,
+      "expression": "budget.Work(1, currentOrigin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "line": 27,
+      "expression": "budget.Work(1, currentOrigin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "line": 33,
+      "expression": "budget.Storage(256, entry.Offset); temporary += 256;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "line": 35,
+      "expression": "budget.Storage(64, entry.Offset); temporary += 64;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "line": 76,
+      "expression": "finally { budget.ReleaseStorage(temporary); lexer.End = end; lexer.Position = saved; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 15,
+      "expression": "budget.Storage(512, container.Offset); // Selected cache/active member and container set nodes."
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 54,
+      "expression": "budget.Work(1, container.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 75,
+      "expression": "budget.Work(1, container.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 106,
+      "expression": "budget.Storage(reservation, begin); temporary = reservation;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 113,
+      "expression": "budget.Storage(kindsStorage, begin); chainStorage = kindsStorage;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 118,
+      "expression": "budget.Storage(storage, begin); chainStorage += storage;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 132,
+      "expression": "budget.Storage(storage, begin); codecStorage = storage;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 138,
+      "expression": "budget.Storage(96, begin); codecStorage = 96;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 144,
+      "expression": "budget.Storage(96, begin); codecStorage = 96;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 154,
+      "expression": "budget.Work(1, begin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 170,
+      "expression": "budget.Storage(64, begin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 228,
+      "expression": "if (codecStorage != 0) budget.ReleaseStorage(codecStorage);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 229,
+      "expression": "if (chainStorage != 0) budget.ReleaseStorage(chainStorage);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 230,
+      "expression": "if (temporary != 0) budget.ReleaseStorage(temporary);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 243,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 260,
+      "expression": "public int Compare(long left, long right) { budget.Work(1, origin); return left.CompareTo(right); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 293,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 304,
+      "expression": "private Chunk Allocate(int capacity) { budget.Storage(80L + 2L * capacity, origin); return new(capacity); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 307,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 317,
+      "expression": "budget.Storage(64, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 334,
+      "expression": "budget.Work(1, origin); chunk.Bytes[chunk.Count++] = (char)ReadByte(); count++;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 336,
+      "expression": "budget.Storage(24L + 2L * count, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "line": 342,
+      "expression": "state.budget.Work(part.Count, state.origin); part.Bytes.AsSpan(0, part.Count).CopyTo(target[written..]); written += part.Count;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "line": 39,
+      "expression": "budget.ReleaseParsingStorage(256L * parsed.Pages.Length + parsed.InfoStorage);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "line": 72,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "line": 86,
+      "expression": "budget.Work(1); // Visit the already-validated leaf metadata."
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "line": 106,
+      "expression": "budget.Storage(16_384);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "line": 116,
+      "expression": "budget.RestoreStorage(retained);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 36,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 39,
+      "expression": "budget.Check(offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 46,
+      "expression": "budget.Check(bufferStart + bufferCount);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 51,
+      "expression": "budget.Check(offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 99,
+      "expression": "budget.Work(1, offset); // Recognized token."
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 100,
+      "expression": "budget.Storage(64, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 110,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 122,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 126,
+      "expression": "budget.Check(offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 127,
+      "expression": "budget.Storage(24 + length * 2L, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 134,
+      "expression": "state.Budget.Work(chunk.Count, state.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 136,
+      "expression": "state.Budget.Check(state.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 149,
+      "expression": "budget.Storage(32L + count, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 158,
+      "expression": "budget.Check(offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "line": 159,
+      "expression": "budget.Storage(64 + capacity * 2L, offset); // Node/array headers and actual capacity."
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "line": 32,
+      "expression": "budget.Work(1, Location());"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "line": 86,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "line": 111,
+      "expression": "budget.Work(1, origin); budget.Storage(64L + capacity, origin); admitted += 64L + capacity;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "line": 116,
+      "expression": "budget.Work(1, origin); tail.Bytes[tail.Count++] = value; count++;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "line": 120,
+      "expression": "budget.Storage(32L + count, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "line": 124,
+      "expression": "budget.Work(part.Count, origin); part.Bytes.AsSpan(0, part.Count).CopyTo(bytes.AsSpan(written)); written += part.Count;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "line": 128,
+      "expression": "internal void Release() { head = null; tail = null; budget.ReleaseStorage(admitted); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 29,
+      "expression": "budget.Work(1, section.Origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 66,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 67,
+      "expression": "budget.Storage(96, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 79,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 97,
+      "expression": "budget.Work(1, latestOffset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 98,
+      "expression": "budget.Storage(128, latestOffset); // Effective-map and visited-set headers plus scalar coordinator."
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 113,
+      "expression": "budget.Storage(512, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 117,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 140,
+      "expression": "budget.Storage(512, supplementalOffset.Value);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 173,
+      "expression": "budget.Storage(512, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 221,
+      "expression": "budget.Work(1, section.Origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 249,
+      "expression": "budget.ReleaseStorage(128 + visitedStorage + sectionStorage + remainingPhysicalStorage);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 256,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 260,
+      "expression": "budget.Storage(256, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 269,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 273,
+      "expression": "budget.Storage(160, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 297,
+      "expression": "budget.Work(1, section.Origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 308,
+      "expression": "budget.Storage(64, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 321,
+      "expression": "budget.Storage(96, ending.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 331,
+      "expression": "budget.Work(1, begin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 332,
+      "expression": "budget.Check(begin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 356,
+      "expression": "budget.Storage(512, section.Origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 364,
+      "expression": "budget.Work(1, section.Origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 368,
+      "expression": "budget.Storage(160, section.Origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "line": 391,
+      "expression": "budget.ReleaseStorage(512 + descriptors);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 46,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 53,
+      "expression": "if (textProgram is null) { budget.Storage(8192); textProgram = new TextProgram(); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 86,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 112,
+      "expression": "budget.Storage(64L + 512L * capacity, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 114,
+      "expression": "for (var i = 0; i < state.GraphicsDepth; i++) { budget.Work(1, token.Offset); next[i] = state.Graphics[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 157,
+      "expression": "budget.Work(1,token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 166,
+      "expression": "budget.Storage(128L+576L*capacity,token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 168,
+      "expression": "for (var i = 0; i < formDepth; i++) { budget.Work(1,token.Offset); next[i] = forms[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 171,
+      "expression": "budget.Storage(4096+512,token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 243,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 312,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 338,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 352,
+      "expression": "budget.Storage(64L + 256L * capacity, anchor);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 354,
+      "expression": "for (var i = 0; i < glyphCount; i++) { budget.Work(1, anchor); next[i] = textGlyphs[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 360,
+      "expression": "budget.Storage((64L + 2L * capacity + 7) & ~7L, anchor);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 362,
+      "expression": "for (var i = 0; i < characterCount; i++) { budget.Work(1, anchor); next[i] = textCharacters[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "line": 366,
+      "expression": "for (var i = 0; i < unicode.Length; i += 2) { budget.Work(1, anchor); textCharacters[characterCount++] = (char)((unicode[i] << 8) | unicode[i + 1]); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 21,
+      "expression": "budget.Work(1, frame.Origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 38,
+      "expression": "budget.Check();"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 39,
+      "expression": "budget.Storage(256L + 256L * glyphCount + 128L + 2L * characterCount);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 41,
+      "expression": "for (var i = 0; i < glyphCount; i++) { budget.Work(1); glyphs[i] = textGlyphs[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 44,
+      "expression": "for (var i = 0; i < output.Length; i++) { state.budget.Work(1); output[i] = state.textCharacters[i]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 68,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 75,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 85,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 119,
+      "expression": "budget.Storage(4096, origin); admitted = true;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "line": 132,
+      "expression": "if (admitted) budget.ReleaseStorage(4096);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 11,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 31,
+      "expression": "foreach (var width in widths.Items) { budget.Work(1); if (width is not Number) throw budget.Malformed(); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 37,
+      "expression": "budget.Storage(256);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 55,
+      "expression": "budget.Storage(256);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 62,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 71,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 73,
+      "expression": "budget.Storage(128); widths[code++] = number.Real;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 80,
+      "expression": "for (; code <= last.Integer; code++) { budget.Work(1); budget.Storage(128); widths[code] = number.Real; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 86,
+      "expression": "budget.Storage(256);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 92,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 100,
+      "expression": "budget.Storage(512);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 118,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 175,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 180,
+      "expression": "budget.Work(codeBytes, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 185,
+      "expression": "budget.Work(codeBytes, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 192,
+      "expression": "budget.Storage(128, token.Offset); spaces.Add(source, high);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 205,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 209,
+      "expression": "budget.Storage(32L + bytes.Length, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 211,
+      "expression": "for (var at = 0; at < bytes.Length; at++) { budget.Work(1, token.Offset); next[at] = bytes[at]; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 232,
+      "expression": "budget.Work(codeBytes, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 241,
+      "expression": "budget.Work(codeBytes, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 255,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 260,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 265,
+      "expression": "budget.Storage(128, offset); map[code] = bytes;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "line": 270,
+      "expression": "=> Comparer<int>.Create((left, right) => { budget.Work(1); return left.CompareTo(right); });"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFormTraversal.cs",
+      "line": 11,
+      "expression": "budget.Work(3,origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFormTraversal.cs",
+      "line": 39,
+      "expression": "budget.Work(1,origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFormTraversal.cs",
+      "line": 49,
+      "expression": "budget.Work(1,origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFormTraversal.cs",
+      "line": 91,
+      "expression": "budget.ReleaseStorage(4096+512);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 19,
+      "expression": "budget.Check();"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 23,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 27,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 31,
+      "expression": "budget.Storage(256);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 32,
+      "expression": "budget.Storage(Buffer(query.Length, 4));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 36,
+      "expression": "budget.Work(1); var matched = prefix[i - 1];"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 39,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 41,
+      "expression": "budget.Work(1); matched = prefix[matched - 1];"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 43,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 51,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 60,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 63,
+      "expression": "budget.Storage(Buffer(contributingCount, 4));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 68,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 72,
+      "expression": "budget.Storage(Buffer(count, 128));"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 80,
+      "expression": "budget.Work(1); var glyph = page.Glyphs[indices[first]];"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 87,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 91,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 95,
+      "expression": "budget.Check();"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 103,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 106,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 108,
+      "expression": "budget.Work(1); matched = prefix[matched - 1];"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 110,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "line": 114,
+      "expression": "budget.Work(1); matched = prefix[matched - 1];"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 16,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 25,
+      "expression": "budget.Work(2);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 32,
+      "expression": "budget.Storage(16_384, entry.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 62,
+      "expression": "budget.Check(start); budget.Storage(kindsStorage, start);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 68,
+      "expression": "budget.Check(start); budget.Storage(storage, start);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 89,
+      "expression": "finally { budget.ReleaseStorage(storage); budget.ReleaseStorage(kindsStorage); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 99,
+      "expression": "budget.Storage(61_440, start);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 106,
+      "expression": "if (rowStorage != 0) { budget.Check(start); budget.Storage(rowStorage, start); rowsAdmitted = true; }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 125,
+      "expression": "finally { if (rowsAdmitted) budget.ReleaseStorage(rowStorage); budget.ReleaseStorage(61_440); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 130,
+      "expression": "budget.Check(start); budget.Storage(96, start);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 141,
+      "expression": "budget.ReleaseStorage(96);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 146,
+      "expression": "budget.Check(start); budget.Storage(96, start);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 157,
+      "expression": "budget.ReleaseStorage(96);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 174,
+      "expression": "finally { lexer.End = end; lexer.Position = position; budget.ReleaseStorage(16_384); }"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 188,
+      "expression": "budget.Work(1);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 203,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 208,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 233,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 267,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 286,
+      "expression": "budget.Work(1, locateWork ? origin : null);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 321,
+      "expression": "budget.Work(1, token.Offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "line": 388,
+      "expression": "budget.Work(1, offset);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 22,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 43,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 67,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 80,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 111,
+      "expression": "if (hex || ascii85) budget.Storage(96, begin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 121,
+      "expression": "budget.Storage(codecStorage, begin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 130,
+      "expression": "budget.Storage(kindsStorage, begin); chainStorage = kindsStorage;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 136,
+      "expression": "budget.Storage(storage, begin); chainStorage += storage;"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 151,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 157,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 170,
+      "expression": "budget.Storage(160, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 180,
+      "expression": "budget.Storage(160, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 190,
+      "expression": "budget.Storage(160, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 240,
+      "expression": "if (flate) budget.ReleaseStorage(codecStorage);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 241,
+      "expression": "if (hex || ascii85) budget.ReleaseStorage(96);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 242,
+      "expression": "if (chainStorage != 0) budget.ReleaseStorage(chainStorage);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 246,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 277,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 294,
+      "expression": "budget.Work(1, origin);"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "line": 305,
+      "expression": "budget.Work(1);"
+    }
+  ],
+  "qualification": "Syntax/cache/index resource counts are input-dependent and conservatively admitted by current source. No fabricated single aggregate peak is substituted for actual public admission. Preserve caller/Core/tool/native/heap distinctions in phase ledger."
+}

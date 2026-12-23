@@ -1,0 +1,17 @@
+{
+  "bytes": 904,
+  "sha256": "66A1726D558690A6350643CC841651E32724C5020131111658FBDA404980EAD8",
+  "originalBytes": 724,
+  "originalXref": 536,
+  "latestXref": 799,
+  "replacementObject": 8,
+  "replacementOffset": 724,
+  "generation": 0,
+  "physicalRows": 10,
+  "effectiveKeys": 9,
+  "selectedContainer": 6,
+  "link": "8 0 R",
+  "latestValue": "<< /Type /Page /N 0 /First 0 /Length 0 >>\nstream\n\nendstream",
+  "expected": "MalformedInput/PDF-001/Open",
+  "qualification": "current effective descriptor replacement; negatives no validity oracle claim, original historical Length fixtures are separate"
+}

@@ -1,0 +1,1455 @@
+{
+  "scope": "Independent literal fixture preparation only; no Core/I12 implementation/test/PASS",
+  "fontSource": {
+    "path": "tests/fixtures/I11/ABeeZee-Regular.ttf",
+    "bytes": 46016,
+    "sha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+    "publisher": "googlefonts/abeezee",
+    "commit": "b9bd3f3522d91aca81eb668f56d40c2c62a90125",
+    "license": "SIL OFL1.1; copyright2011 ABeeZee Project Authors; reserved name ABeeZee; unmodified bytes/fsType0"
+  },
+  "glyphLiteralInput": {
+    "path": "tests/fixtures/I11/font-literals.json",
+    "sha256": "1895D2233CDF861CCDA7E4DD7A9854428AF334213DDFF4399DB441F833296DFA"
+  },
+  "generatorSha256": "537D1CE15D402BB2A351B738004110FE2D9EC92824E47C5DE03129160E178490",
+  "fixtures": [
+    {
+      "file": "simple-truetype-basic.pdf",
+      "bytes": 47926,
+      "sha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75",
+      "fontKind": "SimpleTrueType",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "72": 715,
+        "32": 300,
+        "65": 668,
+        "33": 314
+      },
+      "sourceToUnicode": {
+        "72": "H",
+        "32": " ",
+        "65": "A",
+        "33": "!"
+      },
+      "expectedText": "H A!",
+      "expectedUtf16CodeUnits": 4,
+      "expectedGlyphs": [
+        {
+          "characterCode": 72,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "H",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            7.15,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              47.15,
+              697.38
+            ],
+            [
+              47.15,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 32,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": " ",
+          "baseline": [
+            47.15,
+            700.0
+          ],
+          "advance": [
+            3.0,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              47.15,
+              697.38
+            ],
+            [
+              50.15,
+              697.38
+            ],
+            [
+              50.15,
+              709.2
+            ],
+            [
+              47.15,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            50.15,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              50.15,
+              697.38
+            ],
+            [
+              56.83,
+              697.38
+            ],
+            [
+              56.83,
+              709.2
+            ],
+            [
+              50.15,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 33,
+          "utf16Start": 3,
+          "utf16Length": 1,
+          "unicode": "!",
+          "baseline": [
+            56.83,
+            700.0
+          ],
+          "advance": [
+            3.14,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              56.83,
+              697.38
+            ],
+            [
+              59.97,
+              697.38
+            ],
+            [
+              59.97,
+              709.2
+            ],
+            [
+              56.83,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        341,
+        529,
+        927,
+        1118,
+        47202,
+        47222
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": false
+    },
+    {
+      "file": "simple-truetype-unicode-spans.pdf",
+      "bytes": 47965,
+      "sha256": "4E939F9A678E4C1F7B0C3E8F142E99920617FFF3FFB827D495E9333A0073798B",
+      "fontKind": "SimpleTrueType",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "65": 668,
+        "66": 630,
+        "67": 594,
+        "69": 555,
+        "70": 535
+      },
+      "sourceToUnicode": {
+        "65": "A",
+        "66": "fi",
+        "67": "\ud83d\ude00",
+        "69": "\u00e9",
+        "70": "ABA"
+      },
+      "expectedText": "Afi\ud83d\ude00\u00e9ABA",
+      "expectedUtf16CodeUnits": 9,
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              46.68,
+              697.38
+            ],
+            [
+              46.68,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 3,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 1,
+          "utf16Length": 2,
+          "unicode": "fi",
+          "baseline": [
+            46.68,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              46.68,
+              697.38
+            ],
+            [
+              52.98,
+              697.38
+            ],
+            [
+              52.98,
+              709.2
+            ],
+            [
+              46.68,
+              709.2
+            ]
+          ],
+          "renderingMode": 3,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 67,
+          "utf16Start": 3,
+          "utf16Length": 2,
+          "unicode": "\ud83d\ude00",
+          "baseline": [
+            52.98,
+            700.0
+          ],
+          "advance": [
+            5.94,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              52.98,
+              697.38
+            ],
+            [
+              58.92,
+              697.38
+            ],
+            [
+              58.92,
+              709.2
+            ],
+            [
+              52.98,
+              709.2
+            ]
+          ],
+          "renderingMode": 3,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 69,
+          "utf16Start": 5,
+          "utf16Length": 1,
+          "unicode": "\u00e9",
+          "baseline": [
+            58.92,
+            700.0
+          ],
+          "advance": [
+            5.55,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              58.92,
+              697.38
+            ],
+            [
+              64.47,
+              697.38
+            ],
+            [
+              64.47,
+              709.2
+            ],
+            [
+              58.92,
+              709.2
+            ]
+          ],
+          "renderingMode": 3,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 70,
+          "utf16Start": 6,
+          "utf16Length": 3,
+          "unicode": "ABA",
+          "baseline": [
+            64.47,
+            700.0
+          ],
+          "advance": [
+            5.35,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              64.47,
+              697.38
+            ],
+            [
+              69.82,
+              697.38
+            ],
+            [
+              69.82,
+              709.2
+            ],
+            [
+              64.47,
+              709.2
+            ]
+          ],
+          "renderingMode": 3,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        352,
+        540,
+        938,
+        1129,
+        47213,
+        47233
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": false
+    },
+    {
+      "file": "simple-empty-destination.pdf",
+      "bytes": 47901,
+      "sha256": "956A43F97E4DD931148C96E0DB73040A8FADCAADA4772C43E7E76240A3E25326",
+      "fontKind": "SimpleTrueType",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "65": 668,
+        "66": 630
+      },
+      "sourceToUnicode": {
+        "65": "A",
+        "66": ""
+      },
+      "expectedText": "A",
+      "expectedUtf16CodeUnits": 1,
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              46.68,
+              697.38
+            ],
+            [
+              46.68,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 3,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 1,
+          "utf16Length": 0,
+          "unicode": "",
+          "baseline": [
+            46.68,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              46.68,
+              697.38
+            ],
+            [
+              52.98,
+              697.38
+            ],
+            [
+              52.98,
+              709.2
+            ],
+            [
+              46.68,
+              709.2
+            ]
+          ],
+          "renderingMode": 3,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        344,
+        532,
+        930,
+        1121,
+        47205,
+        47225
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": true
+    },
+    {
+      "file": "simple-skew-rotation-spacing.pdf",
+      "bytes": 47962,
+      "sha256": "84E88BF75878B04117D722BA38C061E7586FFDB9E50E3497ACC35B1ADFAD10BA",
+      "fontKind": "SimpleTrueType",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "65": 668,
+        "32": 300,
+        "66": 630
+      },
+      "sourceToUnicode": {
+        "65": "A",
+        "32": " ",
+        "66": "B"
+      },
+      "expectedText": "A B",
+      "expectedUtf16CodeUnits": 3,
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            176.0,
+            112.0
+          ],
+          "advance": [
+            -1.085,
+            4.34
+          ],
+          "metricQuad": [
+            [
+              178.62,
+              110.69
+            ],
+            [
+              177.785,
+              114.03
+            ],
+            [
+              165.965,
+              119.94
+            ],
+            [
+              166.8,
+              116.6
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 32,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": " ",
+          "baseline": [
+            174.915,
+            116.34
+          ],
+          "advance": [
+            -1.0,
+            4.0
+          ],
+          "metricQuad": [
+            [
+              177.535,
+              115.03
+            ],
+            [
+              177.16,
+              116.53
+            ],
+            [
+              165.34,
+              122.44
+            ],
+            [
+              165.715,
+              120.94
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            173.915,
+            120.34
+          ],
+          "advance": [
+            -1.0375,
+            4.15
+          ],
+          "metricQuad": [
+            [
+              176.535,
+              119.03
+            ],
+            [
+              175.7475,
+              122.18
+            ],
+            [
+              163.9275,
+              128.09
+            ],
+            [
+              164.715,
+              124.94
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        389,
+        577,
+        975,
+        1166,
+        47250,
+        47270
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": false
+    },
+    {
+      "file": "type0-cross-byte-last-wins.pdf",
+      "bytes": 49424,
+      "sha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E",
+      "fontKind": "Type0IdentityH/CIDFontType2",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "510": 668,
+        "511": 630,
+        "512": 607,
+        "513": 682,
+        "768": 617,
+        "769": 594,
+        "770": 472
+      },
+      "sourceToUnicode": {
+        "510": "A",
+        "511": "B",
+        "512": "X",
+        "513": "D",
+        "768": "a",
+        "769": "b",
+        "770": "c"
+      },
+      "expectedText": "ABXDabc",
+      "expectedUtf16CodeUnits": 7,
+      "expectedGlyphs": [
+        {
+          "characterCode": 510,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              46.68,
+              697.38
+            ],
+            [
+              46.68,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 511,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            46.68,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              46.68,
+              697.38
+            ],
+            [
+              52.98,
+              697.38
+            ],
+            [
+              52.98,
+              709.2
+            ],
+            [
+              46.68,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 512,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "X",
+          "baseline": [
+            52.98,
+            700.0
+          ],
+          "advance": [
+            6.07,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              52.98,
+              697.38
+            ],
+            [
+              59.05,
+              697.38
+            ],
+            [
+              59.05,
+              709.2
+            ],
+            [
+              52.98,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 513,
+          "utf16Start": 3,
+          "utf16Length": 1,
+          "unicode": "D",
+          "baseline": [
+            59.05,
+            700.0
+          ],
+          "advance": [
+            6.82,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              59.05,
+              697.38
+            ],
+            [
+              65.87,
+              697.38
+            ],
+            [
+              65.87,
+              709.2
+            ],
+            [
+              59.05,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 768,
+          "utf16Start": 4,
+          "utf16Length": 1,
+          "unicode": "a",
+          "baseline": [
+            65.87,
+            700.0
+          ],
+          "advance": [
+            6.17,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              65.87,
+              697.38
+            ],
+            [
+              72.04,
+              697.38
+            ],
+            [
+              72.04,
+              709.2
+            ],
+            [
+              65.87,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 769,
+          "utf16Start": 5,
+          "utf16Length": 1,
+          "unicode": "b",
+          "baseline": [
+            72.04,
+            700.0
+          ],
+          "advance": [
+            5.94,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              72.04,
+              697.38
+            ],
+            [
+              77.98,
+              697.38
+            ],
+            [
+              77.98,
+              709.2
+            ],
+            [
+              72.04,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 770,
+          "utf16Start": 6,
+          "utf16Length": 1,
+          "unicode": "c",
+          "baseline": [
+            77.98,
+            700.0
+          ],
+          "advance": [
+            4.72,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              77.98,
+              697.38
+            ],
+            [
+              82.7,
+              697.38
+            ],
+            [
+              82.7,
+              709.2
+            ],
+            [
+              77.98,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        365,
+        506,
+        788,
+        979,
+        47063,
+        48657
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": false
+    },
+    {
+      "file": "type0-rectangular-codespace.pdf",
+      "bytes": 48809,
+      "sha256": "2F5075E9FF9AE38211D5DA965EC024AD79054DA35175B4C1DC1BE8E599638521",
+      "fontKind": "Type0IdentityH/CIDFontType2",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "257": 668,
+        "258": 630,
+        "513": 594,
+        "514": 682
+      },
+      "sourceToUnicode": {
+        "257": "A",
+        "258": "B",
+        "513": "C",
+        "514": "D"
+      },
+      "expectedText": "ABCD",
+      "expectedUtf16CodeUnits": 4,
+      "expectedGlyphs": [
+        {
+          "characterCode": 257,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              46.68,
+              697.38
+            ],
+            [
+              46.68,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 258,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            46.68,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              46.68,
+              697.38
+            ],
+            [
+              52.98,
+              697.38
+            ],
+            [
+              52.98,
+              709.2
+            ],
+            [
+              46.68,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 513,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "C",
+          "baseline": [
+            52.98,
+            700.0
+          ],
+          "advance": [
+            5.94,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              52.98,
+              697.38
+            ],
+            [
+              58.92,
+              697.38
+            ],
+            [
+              58.92,
+              709.2
+            ],
+            [
+              52.98,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 514,
+          "utf16Start": 3,
+          "utf16Length": 1,
+          "unicode": "D",
+          "baseline": [
+            58.92,
+            700.0
+          ],
+          "advance": [
+            6.82,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              58.92,
+              697.38
+            ],
+            [
+              65.74,
+              697.38
+            ],
+            [
+              65.74,
+              709.2
+            ],
+            [
+              58.92,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        353,
+        494,
+        746,
+        937,
+        47021,
+        48103
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": false
+    },
+    {
+      "file": "type0-width-range-default.pdf",
+      "bytes": 47736,
+      "sha256": "3A0FDA89B638D05CF505CE1C9C7E47325B61625840B524E2ECCC9B3B65CB9A1C",
+      "fontKind": "Type0IdentityH/CIDFontType2",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "1": 715,
+        "2": 715,
+        "3": 1000
+      },
+      "sourceToUnicode": {
+        "1": "H",
+        "2": "H",
+        "3": "H"
+      },
+      "expectedText": "HHH",
+      "expectedUtf16CodeUnits": 3,
+      "expectedGlyphs": [
+        {
+          "characterCode": 1,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "H",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            7.15,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              47.15,
+              697.38
+            ],
+            [
+              47.15,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 2,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": "H",
+          "baseline": [
+            47.15,
+            700.0
+          ],
+          "advance": [
+            7.15,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              47.15,
+              697.38
+            ],
+            [
+              54.3,
+              697.38
+            ],
+            [
+              54.3,
+              709.2
+            ],
+            [
+              47.15,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 3,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "H",
+          "baseline": [
+            54.3,
+            700.0
+          ],
+          "advance": [
+            10.0,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              54.3,
+              697.38
+            ],
+            [
+              64.3,
+              697.38
+            ],
+            [
+              64.3,
+              709.2
+            ],
+            [
+              54.3,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        349,
+        490,
+        702,
+        893,
+        46977,
+        47034
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": false
+    },
+    {
+      "file": "type0-word-spacing-distinction.pdf",
+      "bytes": 47907,
+      "sha256": "06D3379ECA924A44A8723C6431AE38B4F469725DAFB9D9015423E5A757307905",
+      "fontKind": "Type0IdentityH/CIDFontType2",
+      "resourceLocation": "inherited Pages dictionary",
+      "fontDescriptor": {
+        "ascent": 920,
+        "descent": -262,
+        "flags": 4
+      },
+      "widths": {
+        "65": 668,
+        "32": 300,
+        "66": 630
+      },
+      "sourceToUnicode": {
+        "32": " ",
+        "65": "A",
+        "66": "B"
+      },
+      "expectedText": "A B",
+      "expectedUtf16CodeUnits": 3,
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            4.34,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              43.34,
+              697.38
+            ],
+            [
+              43.34,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 32,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": " ",
+          "baseline": [
+            44.34,
+            700.0
+          ],
+          "advance": [
+            2.5,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              44.34,
+              697.38
+            ],
+            [
+              45.84,
+              697.38
+            ],
+            [
+              45.84,
+              709.2
+            ],
+            [
+              44.34,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            46.84,
+            700.0
+          ],
+          "advance": [
+            4.15,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              46.84,
+              697.38
+            ],
+            [
+              49.99,
+              697.38
+            ],
+            [
+              49.99,
+              709.2
+            ],
+            [
+              46.84,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "objectOffsets": [
+        0,
+        15,
+        64,
+        184,
+        247,
+        365,
+        506,
+        745,
+        936,
+        47020,
+        47205
+      ],
+      "metricQuadQualification": "PDF-declared width/ascent/descent transformed; not tight ink/glyph outlines",
+      "oracleStatus": "NotRun",
+      "policyGapAllowed": false
+    }
+  ],
+  "geometryMethod": "Primary PDF declared widths/ascent/descent and Decimal affine worked arithmetic; advance includes spacing, metric quad excludes spacing; not ink bounds or oracle-certified full geometry",
+  "productStatus": "I12 inactive"
+}

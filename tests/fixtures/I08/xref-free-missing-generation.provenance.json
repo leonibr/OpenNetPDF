@@ -1,0 +1,17 @@
+{
+  "kind": "independent worked default-width literal",
+  "bytes": 331,
+  "sha256": "3889BD9CDDBB93D2199E8764694D6A5DA1D61F8FB6D32CB7CE2EDCF32411C097",
+  "W": "1 2 0",
+  "Index": "",
+  "D": 15,
+  "literalHex": "00000001000901003A0100730100CB",
+  "startxref": 203,
+  "disposition": "unsupported absent free-entry generation default",
+  "ordinaryOffsets": [
+    9,
+    58,
+    115,
+    203
+  ]
+}

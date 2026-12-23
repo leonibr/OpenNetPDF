@@ -1,0 +1,30 @@
+{
+  "file": "png-paeth-left-tie-rectangle.pdf",
+  "bytes": 556,
+  "sha256": "1A26C59E27EF08E7AFB15867A3EED8F7A5B4A4D924D54D5918A05B65FD8727C9",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 393,
+  "memberHex": "7801011200edff002578787878343e0a04fba8000000004ecc31310543",
+  "predictedHex": "002578787878343e0a04fba8000000004ecc",
+  "reconstructedHex": "2578787878343e0a2020202020206e0a",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 8 /Columns 8",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Required n at second-row byte6: left tie(32,62,52) chooses32, or upper tie(32,110,58) chooses110. Wrong corner chooses52/58 and corrupts n into130/58 respectively.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

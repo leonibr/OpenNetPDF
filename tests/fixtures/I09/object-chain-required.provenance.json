@@ -1,0 +1,86 @@
+{
+  "bytes": 869,
+  "sha256": "26F46D421FF9E298CBAF9385389EAB55DB2A6164FB46AE94E99E45CC64F25F66",
+  "encodedBytes": 401,
+  "encodedSha256": "6AD8F2EB94A1952088AE108164AE43527C0C25F307CF8632786C7797B3CCBBB9",
+  "decodedBytes": 189,
+  "decodedSha256": "6B3D5960FC394DCEEA2B925B15074507B3C1AC95D7B0DB90F21F2E82A666919B",
+  "N": 3,
+  "First": 15,
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      688,
+      0
+    ]
+  ],
+  "startxref": 688,
+  "fullDecodeLifetime": 1259,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Independent stored single-member zlib, complete checksum/EOF; no product writer or private counters",
+  "intermediateBytes": 200,
+  "intermediateSha256": "AFB8E6DF0A99873CB5B3E2A80EA9FFFA902A7EBD293A4D183A0DC122010487E0",
+  "filters": [
+    "ASCIIHexDecode",
+    "FlateDecode"
+  ],
+  "parameterSlots": [
+    null,
+    null
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "independent worked literal; internal test fixture",
+  "bytes": 341,
+  "sha256": "11764E177C8436EF1D17D69885A01DE905B47BEF5CFC70ED866B810C37670EA8",
+  "headerOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "startxref": 203,
+  "W": [
+    1,
+    2,
+    2
+  ],
+  "Size": 5,
+  "Index": "absent; [0 5]",
+  "Length": 25,
+  "fieldHex": "000000FFFF010009000001003A000001007300000100CB0000",
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ],
+  "expectedPages": 1,
+  "oracle": "licensed public PdfPig validates geometry before Core Open"
+}

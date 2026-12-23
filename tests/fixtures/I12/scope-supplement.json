@@ -1,0 +1,355 @@
+{
+  "scope": "Specific A674 original gate supplements; no Core execution or activation",
+  "predecessorProofSha256": "C571BF7BE96183BD357720F37FEFAB2B010078E9447EB9162700C834C45DCE71",
+  "generatorSha256": "D7F740A276EB37D78DDFE54A922C60FCC759DDB17FF2B93AD81B657E10E60789",
+  "fixtures": [
+    {
+      "file": "simple-overlapping-search.pdf",
+      "bytes": 47989,
+      "sha256": "E0FEB9FC8A6B276F0A914EE18614838BBF0A40BCFF8AB4FD110936328DA5F3CB",
+      "expectedText": "ABABA",
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              46.68,
+              697.38
+            ],
+            [
+              46.68,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            46.68,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              46.68,
+              697.38
+            ],
+            [
+              52.98,
+              697.38
+            ],
+            [
+              52.98,
+              709.2
+            ],
+            [
+              46.68,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            52.98,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              52.98,
+              697.38
+            ],
+            [
+              59.66,
+              697.38
+            ],
+            [
+              59.66,
+              709.2
+            ],
+            [
+              52.98,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 3,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            59.66,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              59.66,
+              697.38
+            ],
+            [
+              65.96,
+              697.38
+            ],
+            [
+              65.96,
+              709.2
+            ],
+            [
+              59.66,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 11,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 4,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            65.96,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              65.96,
+              697.38
+            ],
+            [
+              72.64,
+              697.38
+            ],
+            [
+              72.64,
+              709.2
+            ],
+            [
+              65.96,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 11,
+          "sourceGeneration": 0
+        }
+      ],
+      "searchAssociations": [
+        {
+          "query": "ABA",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 3,
+              "glyphIndices": [
+                0,
+                1,
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    709.2
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 2,
+              "utf16Length": 3,
+              "glyphIndices": [
+                2,
+                3,
+                4
+              ],
+              "metricQuads": [
+                [
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    709.2
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    59.66,
+                    697.38
+                  ],
+                  [
+                    65.96,
+                    697.38
+                  ],
+                  [
+                    65.96,
+                    709.2
+                  ],
+                  [
+                    59.66,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    65.96,
+                    697.38
+                  ],
+                  [
+                    72.64,
+                    697.38
+                  ],
+                  [
+                    72.64,
+                    709.2
+                  ],
+                  [
+                    65.96,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "XYZ",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "simple-form-active-cycle.pdf",
+      "bytes": 49045,
+      "sha256": "DFDB4302786A0C8042931280130B19ED79316E19AA58FE834984D10CF37315E0",
+      "classificationMethod": "Primary governing active-path cycle rule, not external parser recovery",
+      "expectedClassification": "Reject cyclic Form traversal; do not expose partial extraction as success",
+      "activePath": [
+        {
+          "object": 11,
+          "generation": 0
+        },
+        {
+          "object": 12,
+          "generation": 0
+        },
+        {
+          "object": 12,
+          "generation": 0
+        }
+      ],
+      "oracleStatus": "Not opened: negative classification is specification-derived; no malformed native oracle",
+      "fontProgram": "Unchanged accepted46016 bytes; only content/resource graph differs"
+    }
+  ],
+  "formStateLiteral": "Positive prior Outer/Inner BT local matrices do not leak to invoking text matrices; inherited page CTM and bothFormMatrices are explicit. Existing repeated sameobject11 is not cycle; this supplement only12 reentered whileactive is cycle."
+}

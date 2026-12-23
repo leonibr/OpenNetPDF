@@ -1,0 +1,27 @@
+{
+  "kind": "independent arbitrary-width positive index, literal known payloads",
+  "bytes": 406,
+  "sha256": "90E6FAE1B42E4A3C3C45C459954558627FA471DA549D39BC2745A6B1EE306779",
+  "W": [
+    9,
+    2,
+    2
+  ],
+  "Size": 6,
+  "D": 78,
+  "startxref": 203,
+  "headerOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "decodedHex": "0000000000000000000000FFFF00000000000000000100090000000000000000000001003A00000000000000000000010073000000000000000000000100CB0000FFFFFFFFFFFFFFFFFFFFFFFFFF",
+  "optionalInfo": "unknown9-byte type and uninterpreted FFFF fields",
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

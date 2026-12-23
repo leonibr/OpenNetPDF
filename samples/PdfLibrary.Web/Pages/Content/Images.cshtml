@@ -1,0 +1,28 @@
+@page "/content/images"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Content.ImagesModel
+@{ ViewData["Title"] = "Replace or remove one image occurrence"; }
+<h1>Replace or remove one image occurrence</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in ContentImageSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Async source/save report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe">Download PDF</a></li>
+}
+</ul>
+<p>The original copied input invokes one image from two root Do operators and repeated nested Forms. Authored recipes draw one registered image twice at different placements. Only the selected root invocation changes. Replacement carries its own admitted pixels/color/alpha metadata; current placement and surrounding state remain by contract.</p>
+<p>The bound recipe uses an authored object-level membership and an unbound replacement, retaining the selected condition. It reports the saved graph and a new owner's inventory after layer-aware reimport; verification remains deferred. Hiding or ordinary paint removal is not secure erasure.</p>
+<p>Copied-bound-group and copied-bound-member author a fixed source, import it, close the source, then explicitly bind the replacement to the actual imported group or membership ID from that builder's inventory. Only the selected root image changes. The copied-membership control imports the same source twice and uses the second import's different identity for a first-page replacement; equal source spelling does not make those identities interchangeable.</p>
+<p>Copied-bound-overlay first replaces one native occurrence with an unbound image, obtains a fresh selection, then replaces that occurrence again with an explicitly compatible membership. Its preliminary and final edit reports are observations; this exercises retained binding identity through an earlier edit overlay without using a stale selection.</p>
+<p>Reports show detached before/after/reopened inventories and two save observations, without byte, pixel or geometry assertions. Input closes before edits; all owners close before projection. Fixed resources, finite work/storage/command/image limits and two nonexpanding 1 MiB output slabs apply. Copied-bound setup uses one additional fixed 1 MiB source slab, disposed before editing.</p>
+<ul>
+@foreach (var control in ContentImageSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Controls isolate foreign image/selection, stale selection, incompatible explicit membership and replacement bytes. Setup stays outside narrow catches; unexpected success, unrelated failures and cancellation propagate. <a href="/content/forms">Nested occurrence journeys</a> cover repeated Form image edits with private ancestor copies.</p>
+<p>No tests, builds, requests, output/browser/render checks or memory/CPU/fidelity measurements ran.</p>
+<p><a href="/content/inspect">Occurrence inventory</a> · <a href="/">All features</a></p>

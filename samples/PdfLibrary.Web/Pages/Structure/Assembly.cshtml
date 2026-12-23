@@ -1,0 +1,27 @@
+@page "/structure/assembly"
+@using PdfLibrary.Web
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model PdfLibrary.Web.Pages.Structure.AssemblyModel
+@{ViewData["Title"] = "Explicit structure assembly";}
+<h1>Explicit structure assembly</h1>
+<p>Implemented — verification deferred. These fixed consumers integrate explicit partial/repeated import and associated page removal with the same structure/resource owners. No handler, build, test, rendering or output check has run.</p>
+<p>Default page import still requires complete structural components with equal page occurrence counts. Explicit ProjectSelectedPages projects whole selected pages. For selection [1,0,1], layer zero contains source pages zero and one, and layer one contains source page one. Destination visual order follows the selection; each layer retains the original logical K order.</p>
+<p>Projection retains the complete element skeleton, including empty branches and their titles, Alt, ActualText, language and IDs. Excluded-page content associations disappear and their stored Pg references are cleared. This is not confidential-page extraction or secure erasure: retained metadata can describe excluded pages. Exact repeated IDs refuse; IDs are never silently renamed. Language, role-map and stored-claim conflicts retain their explicit merge boundaries.</p>
+<p>The navigation-drop-link journey explicitly drops a surviving-page Link when its target page is removed. Its appearance MCIDs and owner inverse retire in the same projection candidate, while empty element metadata remains. The report uses the existing navigation removal result.</p>
+<ul>
+@foreach (var recipe in StructureAssemblySample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Download&amp;recipe=@recipe">PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>The original fixed mixed source contains sparse page MCIDs, a shared whole-object Form, a singly invoked internally tagged Form, note normal/rollover/down streams, an unsigned widget appearance, an empty stored-Pg branch and an independent no-page root. The state-map recipe reuses the original appearance foundation fixture, including inactive states. Every admitted slot retains its own stream-local inverse domain; selecting AS does not discard inactive structure.</p>
+<p>Explicit ProjectRemainingPages removes a page's associations and clears its stored Pg references while retaining all element metadata and live handles. The stable-handle recipe records new content using the original element handle after removal. The remove-all recipe observes the zero-page semantic state, then adds a blank page for the existing Save requirement. No empty ancestor is silently pruned. Internally tagged immutable groups whose only placement is removed cannot be redrawn as unstructured content.</p>
+<p>Consumers close native sources before mutation/save, preserve old immutable snapshots, save twice, close builders, then acquire detached reopened snapshots. Shared resources may retain immutable payloads; semantic stream, annotation-slot and inverse identities remain occurrence-specific. Sparse inverse highwaters include null holes. Observations are not assertions or interoperability evidence.</p>
+<ul>
+@foreach (var control in StructureAssemblySample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>Finite owner/import/resource limits and atomic source cleanup apply to every occurrence and candidate. Narrow controls use valid setup outside mutation catches and display detached before/after observations. Incremental semantic removal, page-to-Form relocation, direct tagged annotation/form/content edits, general accessibility authoring and PDF/UA validation remain separate required work. Stored MarkInfo flags are claims, not validation results.</p>
+@await Html.PartialAsync("_Attributes")

@@ -1,0 +1,16 @@
+{
+  "bytes": 896,
+  "sha256": "A5506A20AFA0084DE6D97F242E245C249B7830C839BB8B7A85EC15559E2CBC00",
+  "unchangedPrefixBytes": 615,
+  "supplementalXref": 615,
+  "latestXref": 734,
+  "encodedBegin": 695,
+  "payloadHex": "0200000006000001000001C6000001000002670000",
+  "declaredLength": 21,
+  "supplementalSize": 8,
+  "primarySize": 8,
+  "fields": "",
+  "mode": "duplicate-ranges",
+  "expected": "MalformedInput/PDF-001/Open",
+  "qualification": "negative profiles no validity claim; duplicate overlapping Index range rejected before decoding; ignoredfields is positive primary-authority control"
+}

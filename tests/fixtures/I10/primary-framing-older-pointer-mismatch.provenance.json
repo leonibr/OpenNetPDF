@@ -1,0 +1,7 @@
+{
+  "bytes": 681,
+  "sha256": "64FDC01B268DD24615C1DBA0E157293ACD2DB92B81C901EB9BE2EA96FBA1C07B",
+  "expectedCode": "MalformedInput",
+  "case": "older-pointer-mismatch",
+  "qualification": "intentional known framing/checksum failure; final latest EOF remains intact"
+}

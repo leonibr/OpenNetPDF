@@ -1,0 +1,132 @@
+{
+  "status": "Source-authored/unexecuted/unaccepted; no generated writer output or pixels",
+  "source": "JpegAsyncSample.cs",
+  "inputs": [
+    {
+      "path": "samples/PdfLibrary.Web/wwwroot/fixtures/i14/gray-candidate-64x64-jfif102.jpg",
+      "bytes": 1573,
+      "sha256": "A303E058C401CC332EF9F726F170F9EE913A1F78B6A5B10D1E72AE47F4202BF5"
+    },
+    {
+      "path": "samples/PdfLibrary.Web/wwwroot/fixtures/i14/rgb-candidate-64x64-jfif102.jpg",
+      "bytes": 3584,
+      "sha256": "02D6413FE1377E4E9EE609F08742AB3E91BB67D750D43E0D1B6A58407641F41C"
+    },
+    {
+      "path": "samples/PdfLibrary.Web/wwwroot/fonts/abeezee-regular.ttf",
+      "bytes": 46016,
+      "sha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9"
+    },
+    {
+      "path": "samples/PdfLibrary.Web/wwwroot/fonts/abeezee-OFL.txt",
+      "bytes": 4516,
+      "sha256": "F0376D04EB58FB19E9F1690A99A1EB37380AD0246F7D503F2ABD8E8A74ED12BE"
+    },
+    {
+      "path": "samples/PdfLibrary.Web/wwwroot/fixtures/i14/CC0-1.0.txt",
+      "bytes": 7048,
+      "sha256": "A2010F343487D3F7618AFFE54F789F5487602331C0A8D03F49E9A7C547CF0499"
+    },
+    {
+      "path": "samples/PdfLibrary.Web/wwwroot/fixtures/i14/PROVENANCE.md",
+      "bytes": 1975,
+      "sha256": "4CD829B1C3E1F621FEB0A455BF51FB53068434D01A1A6EC305C6827D493DB1A9"
+    }
+  ],
+  "presets": {
+    "gray": {
+      "pages": 1,
+      "usedImages": 1,
+      "placements": 1
+    },
+    "rgb": {
+      "pages": 1,
+      "usedImages": 1,
+      "placements": 1
+    },
+    "reuse": {
+      "pages": 2,
+      "usedImages": 1,
+      "placements": 4
+    },
+    "mixed": {
+      "pages": 4,
+      "contentPages": 3,
+      "usedImages": 2,
+      "registeredImages": 3,
+      "usedFonts": 2,
+      "infoFields": 6,
+      "objects": 24,
+      "xrefSlots": 25,
+      "contentObjects": [
+        8,
+        9,
+        10
+      ],
+      "fontFamilies": [
+        [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      ],
+      "imageObjects": [
+        23,
+        24
+      ],
+      "declaredText": [
+        "",
+        "",
+        "H A!RGB",
+        "H A!RGB"
+      ]
+    }
+  },
+  "compression": [
+    "None",
+    "Flate page bodies; DCT payload unchanged by contract"
+  ],
+  "limits": {
+    "outputBytes": 262144,
+    "builderPages": 4,
+    "registeredImages": 3,
+    "fonts": 2,
+    "commandsPerPage": 16,
+    "accountedStorage": 16777216,
+    "workPerOperation": 2000000,
+    "lifetimeWork": 20000000,
+    "lifetimeContentBytes": 1048576
+  },
+  "refusals": [
+    {
+      "operation": "AddJpegAsync",
+      "limit": "MaxInputBytes",
+      "configured": 1572,
+      "featureId": "PDF-080"
+    },
+    {
+      "operation": "AddJpegAsync",
+      "limit": "MaxPixels",
+      "configured": 4095,
+      "featureId": "PDF-080"
+    },
+    {
+      "operation": "SaveAsync",
+      "limit": "MaxOutputBytes",
+      "configured": 1,
+      "featureId": "PDF-003"
+    }
+  ],
+  "ownership": "Awaited registration sources/save destinations/builder/document disposed before detached response; repeat-save inspector calls Save twice; expected-only typed422"
+}

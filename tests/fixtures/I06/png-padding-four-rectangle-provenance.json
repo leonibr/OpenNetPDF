@@ -1,0 +1,30 @@
+{
+  "file": "png-padding-four-rectangle.pdf",
+  "bytes": 541,
+  "sha256": "79C5045D1E132DE61403B53631B87AE402A8BBE92EA7F5712406154C03D1297D",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 378,
+  "memberHex": "7801010300fcff000a6e00850079",
+  "predictedHex": "000a6e",
+  "reconstructedHex": "0a6e",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 4 /Columns 3",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Tag0 preserves nonzero unused packed padding. Final required S/n changes to R/l/backtick if low padding bits wrongly cleared; parsed operator behavior proves preservation.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

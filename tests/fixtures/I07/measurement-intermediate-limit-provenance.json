@@ -1,0 +1,27 @@
+{
+  "file": "measurement-intermediate-limit.pdf",
+  "bytes": 240497,
+  "sha256": "4CFF088EE2F7330128C1B0414182013B193A6E0F8AE7A7D62364BACD7AFA1C71",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 240331,
+  "C": 239991,
+  "U": 59997,
+  "filters": [
+    "ASCIIHexDecode",
+    "ASCIIHexDecode"
+  ],
+  "stageBytes": [
+    119995,
+    59997
+  ],
+  "encodedSha256": "26B00494CFAC1F62299C13B423F02D5540C64C66FC0077D2C3ABD13A8C0D9EF8",
+  "decodedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "operators": 10000,
+  "recipe": "Two independently inverted hex layers; stage cap65536 refuses first119995 while final59997 would fit",
+  "provenance": "Self-authored independent literal and standard-library inverse; no product expected bytes"
+}

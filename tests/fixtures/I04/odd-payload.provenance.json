@@ -1,0 +1,16 @@
+{
+  "origin": "independently literal Info dictionary bytes; no Core writer",
+  "permission": "internal only; distribution undecided",
+  "bytes": 415,
+  "sha256": "0f395e549e313d3e2f6423b158f30889a6387298ad60c9946fc206448821bc59",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "xrefOffset": 240,
+  "literalEntry": "/Title <FEFF00>",
+  "expected": "MalformedInput",
+  "source": "I04 strictInfo contract; ISO32000-1 7.9.2.2/14.3.3"
+}

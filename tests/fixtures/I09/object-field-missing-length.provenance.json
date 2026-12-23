@@ -1,0 +1,51 @@
+{
+  "bytes": 537,
+  "sha256": "2C7A60824E815ECA9E7D814D9A405A330BEB25CB87F36435687A32677763771E",
+  "dictionaryFields": "/N 2 /First 8",
+  "decodedBytes": 101,
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      115,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      200,
+      0
+    ],
+    [
+      1,
+      368,
+      0
+    ]
+  ],
+  "startxref": 368,
+  "expected": "MalformedInput/PDF-001",
+  "scope": "Required typed dictionary validation; raw offsets/actual encoded extent/self coherent, absent or wrong Length deliberately violates required dictionary rather than declaring valid framing."
+}

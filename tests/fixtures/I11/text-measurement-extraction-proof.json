@@ -1,0 +1,102 @@
+{
+  "scope": "Licensed managed PdfPig correctness outside timing; no product Open/text-reader claim",
+  "oracleBindings": [
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Core.dll",
+      "bytes": 49664,
+      "sha256": "70D93534A6573CB6674D94F6D3C2235C09A6A9E09D1D13B032A2A4A1C3B19818"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.dll",
+      "bytes": 4225536,
+      "sha256": "E062781488D3A8557BCF670C57D6776EA7E723FAA683B49EC4C6D449C087F5A1"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.DocumentLayoutAnalysis.dll",
+      "bytes": 248320,
+      "sha256": "3A763E3AFD8B290FD46BBC91750459D057D6F64B8DC11ECD6527C977044086BE"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Fonts.dll",
+      "bytes": 1089024,
+      "sha256": "AADE3F7C3211C961303B136D78888DA4194C183A1EA6503B72818B24CBD3A72A"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Package.dll",
+      "bytes": 4608,
+      "sha256": "6DA637D4A06099ADF02036D632C3F4A7EA93F01C37145534E6D061725B0361B5"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokenization.dll",
+      "bytes": 22528,
+      "sha256": "AD06282EB18BED04E3DA01C757BCC16BC6FBFD8471660C1CDDB5F75CBD643758"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokens.dll",
+      "bytes": 44032,
+      "sha256": "128195B9C82ECF521BA2DDBFB358FF033C6D0A67938C87493CA8BF0991FFF91D"
+    }
+  ],
+  "observations": [
+    {
+      "profile": "short-none",
+      "pageCount": 1,
+      "codeUnits": 4,
+      "extractedUtf8Sha256": "EBF6A1648026F8404B453F68F2DC58B0D9B0EA66ADD28487C08A79840F4C1740",
+      "letterCount": 4,
+      "firstBaselineX": 40.0,
+      "firstBaselineY": 700.0,
+      "finalBaselineX": 55.976
+    },
+    {
+      "profile": "short-flate",
+      "pageCount": 1,
+      "codeUnits": 4,
+      "extractedUtf8Sha256": "EBF6A1648026F8404B453F68F2DC58B0D9B0EA66ADD28487C08A79840F4C1740",
+      "letterCount": 4,
+      "firstBaselineX": 40.0,
+      "firstBaselineY": 700.0,
+      "finalBaselineX": 55.976
+    },
+    {
+      "profile": "latin95-none",
+      "pageCount": 1,
+      "codeUnits": 95,
+      "extractedUtf8Sha256": "CB2A9233ADC1225C5C495C46E62CF6308223C5E241EF33AD109F03141B57966A",
+      "letterCount": 95,
+      "firstBaselineX": 40.0,
+      "firstBaselineY": 700.0,
+      "finalBaselineX": 451.1039999999999
+    },
+    {
+      "profile": "latin95-flate",
+      "pageCount": 1,
+      "codeUnits": 95,
+      "extractedUtf8Sha256": "CB2A9233ADC1225C5C495C46E62CF6308223C5E241EF33AD109F03141B57966A",
+      "letterCount": 95,
+      "firstBaselineX": 40.0,
+      "firstBaselineY": 700.0,
+      "finalBaselineX": 451.1039999999999
+    },
+    {
+      "profile": "long4096-none",
+      "pageCount": 1,
+      "codeUnits": 4096,
+      "extractedUtf8Sha256": "0880F4F80C54D945FA5E8C63C0396BBF98973761809E93790788531C83B1314C",
+      "letterCount": 4096,
+      "firstBaselineX": 40.0,
+      "firstBaselineY": 700.0,
+      "finalBaselineX": 23469.120000000625
+    },
+    {
+      "profile": "long4096-flate",
+      "pageCount": 1,
+      "codeUnits": 4096,
+      "extractedUtf8Sha256": "0880F4F80C54D945FA5E8C63C0396BBF98973761809E93790788531C83B1314C",
+      "letterCount": 4096,
+      "firstBaselineX": 40.0,
+      "firstBaselineY": 700.0,
+      "finalBaselineX": 23469.120000000625
+    }
+  ]
+}

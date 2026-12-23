@@ -1,0 +1,30 @@
+@page "/render/regions"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Render.RegionsModel
+@{ ViewData["Title"] = "Regions and thumbnails"; }
+<h1>Regions and thumbnails</h1>
+<p>@RegionRenderSample.Status. Forty fixed journeys reuse the public renderer for selected page boxes, source-coordinate regions, rotations and bounded thumbnails. Source generation, rendering, requests and all checks remain deferred.</p>
+<label for="raster-recipe">Source and region</label>
+<select id="raster-recipe">
+@foreach(var recipe in RegionRenderSample.Recipes){<option value="@recipe">@recipe</option>}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Region or thumbnail pixels"></canvas>
+<ul>
+@foreach(var recipe in RegionRenderSample.Recipes){
+    <li>@recipe — <a href="?handler=Report&amp;recipe=@recipe">async report</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a></li>
+}
+</ul>
+<p>The original geometry source has nonzero Media/Crop/Bleed/Trim/Art boxes. Region coordinates remain in source page space; selected boxes intersect Media and then the requested region. Source Rotate and AdditionalRotation combine before dimensions and PageToDevice are chosen. The report returns the original metadata, requested options and actual EffectiveRegion, EffectiveRotation, DPI, dimensions and renderer report. Narrow and partly outside regions are deliberate; a disjoint region refuses instead of inventing a blank page.</p>
+<p>Thumbnail presets choose one scalar DPI from actual selected bounds and rotation, capped at2400 DPI, with half a pixel of headroom for ceiling-rounded dimensions. Both axes retain the same scale. Landscape, portrait, one-pixel, rotated and narrow cases enforce their requested positive bounds through normal render limits. This may underfill; it promises neither maximal fill nor stretching, and performs no second rasterization or image resampling.</p>
+<p>Feature sources reuse delivered paths, composite text, native image/Matte, CCITT, JBIG2 retained globals, JPX alpha, progressive JPEG, inline data, calculator functions, radial shading, Coons mesh, tiling, transparency, optional content and normal appearances. The layer override comes from the same live document's evaluator. Appearance exclusion is explicit ContentOnly and remains reported. Thumbnails also use actual text, tiling and form AP sources. These original/existing teaching sources are not independent pixel oracles; all existing support profiles and resource refusals still apply.</p>
+<p>Fixed input is capped at4MiB with explicit bounded memory scratch. It is nonseekable, returns at most37 bytes per read, and rejects synchronous reads/disposal in async mode. Document/input close before owned rows return. Normal renders use36 DPI with512 per dimension,262,144 pixels and1MiB output caps; thumbnails use their smaller target dimensions. Reader/render storage is128MiB, render decoded allowance32MiB, work300 million and operation deadlines60 seconds under a180-second journey deadline. Source constructors keep separate finite limits. These are configured bounds, not measurements. Shared admission rejects overlap with HTTP429 and no queue; pixel response writes finish before disposal.</p>
+<h2>Bounded refusal consumers</h2>
+@foreach(var control in RegionRenderSample.Controls){
+    <p>@control: <a href="?handler=Control&amp;control=@control">async observation</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync observation</a>.</p>
+}
+<p>Ten controls acquire a valid source before the narrow render catch: outside/empty/nonfinite regions, invalid DPI/rotation, width/pixel/output/work caps and the original cancelled token. Argument diagnostics retain options as their parameter; quota diagnostics retain the actual PDF080 limit. Unrelated failures propagate. No consumer has run.</p>
+<p><a href="/render/appearances">Normal appearances</a> · <a href="/render/layers">Layers</a> · <a href="/render/patterns">Tiling</a> · <a href="/">Feature catalog</a></p>
+<script src="~/js/raster-paths.js" defer></script>

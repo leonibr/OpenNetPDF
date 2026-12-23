@@ -1,0 +1,71 @@
+{
+  "bytes": 916,
+  "sha256": "57779E849BC8DBB357F37AFCA4EAFD88258CC5CB193A3B249E514FAC9B5E784D",
+  "originalBytes": 366,
+  "originalXref": 203,
+  "latestXref": 734,
+  "updatedPage": 366,
+  "objectContainer": 454,
+  "N": 1,
+  "First": 4,
+  "objectBegin": 514,
+  "objectD": 83,
+  "objectPayloadSha256": "CABDA3A03CC56B55DAF2B88B6294FA9676DA6BDC38C0D72CA80CDF6893ADB3C5",
+  "supplement": 615,
+  "supplementBegin": 695,
+  "C": 21,
+  "D": 21,
+  "supplementalRows": [
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      454,
+      0
+    ],
+    [
+      1,
+      615,
+      0
+    ]
+  ],
+  "indexHex": "0200000006000001000001C6000001000002670000",
+  "primaryKeys": [
+    3,
+    4,
+    6,
+    7
+  ],
+  "previousFreeInfo": {
+    "number": 4,
+    "generation": 65535
+  },
+  "currentCompressedInfo": [
+    6,
+    0
+  ],
+  "physicalRows": 12,
+  "effectiveKeys": 7,
+  "effectiveNumbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "expectedTitle": null,
+  "expectedFailure": null,
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "mode": "table-free",
+  "qualification": "current table first-found priority; freegen0 matchesInfo4gen0; null-body is ordinary4, not an impossible classic null descriptor; negatives have no valid-oracle claim"
+}

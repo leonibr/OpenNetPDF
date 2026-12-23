@@ -1,0 +1,52 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 5 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Resources << >> /Contents 4 0 R /StructParents 0 >>
+endobj
+4 0 obj
+<< /Length 46 >>
+stream
+/Figure <</MCID 0>> BDC 10 10 m 20 20 l S EMC
+endstream
+endobj
+5 0 obj
+<< /Type /StructTreeRoot /K [6 0 R] /ParentTree 8 0 R /ParentTreeNextKey 1 /IDTree << /Names [(alpha) 6 0 R (alpha) 6 0 R (gamma) 10 0 R] >> >>
+endobj
+6 0 obj
+<< /Type /StructElem /S /Document /ID (alpha) /P 5 0 R /K [7 0 R 9 0 R] >>
+endobj
+7 0 obj
+<< /Type /StructElem /S /Figure /ID (alpha) /P 6 0 R /Pg 3 0 R /K 0 >>
+endobj
+8 0 obj
+<< /Nums [0 [7 0 R]] >>
+endobj
+9 0 obj
+<< /Type /StructElem /S /Formula /ID (gamma) /P 6 0 R /Pg 3 0 R >>
+endobj
+10 0 obj
+<< /Type /Example >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000080 00000 n 
+0000000137 00000 n 
+0000000258 00000 n 
+0000000353 00000 n 
+0000000512 00000 n 
+0000000602 00000 n 
+0000000688 00000 n 
+0000000727 00000 n 
+0000000809 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+846
+%%EOF

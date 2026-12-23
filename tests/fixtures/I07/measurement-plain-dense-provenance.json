@@ -1,0 +1,21 @@
+{
+  "file": "measurement-plain-dense.pdf",
+  "bytes": 60434,
+  "sha256": "E5581FACB4142826EDC9DCED6E75DB122177675BBFA7AB6F36824DD4426937E3",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 60269,
+  "C": 59997,
+  "U": 59997,
+  "filters": [],
+  "stageBytes": [],
+  "encodedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "decodedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "operators": 10000,
+  "recipe": "1666 six-command squares then q/identity cm/Q/n; absent Info and empty Resources",
+  "provenance": "Self-authored independent literal and standard-library inverse; no product expected bytes"
+}

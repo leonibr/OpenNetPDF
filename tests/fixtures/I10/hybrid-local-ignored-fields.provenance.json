@@ -1,0 +1,16 @@
+{
+  "bytes": 921,
+  "sha256": "7F78BC9EEF366212EC9082087174DD1035FD54A536CF81ACEB41DE3BF23FDC01",
+  "unchangedPrefixBytes": 615,
+  "supplementalXref": 615,
+  "latestXref": 759,
+  "encodedBegin": 720,
+  "payloadHex": "0200000006000001000001C6000001000002670000",
+  "declaredLength": 21,
+  "supplementalSize": 10,
+  "primarySize": 8,
+  "fields": " /Root 2 0 R /Info 1 0 R",
+  "mode": "ignored-fields",
+  "expected": "Latest revision; box120x140",
+  "qualification": "negative profiles no validity claim; duplicate overlapping Index range rejected before decoding; ignoredfields is positive primary-authority control"
+}

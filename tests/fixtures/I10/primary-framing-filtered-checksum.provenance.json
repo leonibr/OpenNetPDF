@@ -1,0 +1,7 @@
+{
+  "bytes": 770,
+  "sha256": "902FDCA4FDE088B8DD0A581979CA6FB574A1DFAB00F8027F8106CF7A32A4A2CF",
+  "expectedCode": "MalformedInput",
+  "case": "filtered-checksum",
+  "qualification": "intentional known framing/checksum failure; final latest EOF remains intact"
+}

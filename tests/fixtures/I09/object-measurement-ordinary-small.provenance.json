@@ -1,0 +1,96 @@
+{
+  "profile": "ordinary-small",
+  "representation": "ordinary",
+  "bytes": 544,
+  "sha256": "A4BF221C465AB2933635164CC6B50FA2D731AE42E66A113A9158950205803A6C",
+  "correspondingMemberCount": 3,
+  "indexedEntryCount": 8,
+  "Size": 8,
+  "W": [
+    1,
+    4,
+    2
+  ],
+  "Index": null,
+  "indexEncodedBytes": 56,
+  "indexDecodedBytes": 56,
+  "indexPayloadSha256": "F9648714C2CFB6B33F556389736102559156DECB1E2956582A605FBA258DC191",
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      306,
+      0
+    ],
+    [
+      1,
+      202,
+      0
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      363,
+      0
+    ]
+  ],
+  "startxref": 363,
+  "objectOffsets": {
+    "1": 9,
+    "4": 58,
+    "5": 143,
+    "3": 202,
+    "2": 306,
+    "7": 363
+  },
+  "objectStreamN": null,
+  "objectStreamFirst": null,
+  "objectEncodedBytes": null,
+  "objectDecodedBytes": null,
+  "objectPayloadSha256": null,
+  "objectEncodedSha256": null,
+  "headerPairs": null,
+  "requiredObjects": [
+    2,
+    3,
+    5
+  ],
+  "declaredDistinctMemberDecodes": 0,
+  "declaredRepeatedDecodedBytes": 0,
+  "declaredDecodedLifetimeBytes": 92,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "contentBytes": 36,
+  "contentSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "authorRuntime": "3.10.1",
+  "zlibRuntime": "1.2.11",
+  "scope": "Independent literal values, header offsets/index/framing and stdlib complete member inverse. Declared redecodes/lifetime are source/fixture arithmetic, not observed private counters."
+}

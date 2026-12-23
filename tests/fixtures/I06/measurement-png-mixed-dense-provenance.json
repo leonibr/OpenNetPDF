@@ -1,0 +1,33 @@
+{
+  "file": "measurement-png-mixed-dense.pdf",
+  "bytes": 1115,
+  "sha256": "72545AD632CC88DDE10797CAAE9CE713DA1A05B79AEBA22003560AD71AD23178",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 952,
+  "C": 587,
+  "P": 79996,
+  "R": 59997,
+  "rows": 19999,
+  "predictedSha256": "1EBE7BF5B378C53941FBFD425AD48493423ECD5E10B92DFF66002931C56E47D9",
+  "reconstructedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "encodedSha256": "8CF2A56818678D37F0753C80B859764D24C415F5E72F8F7924C91D3DA006F68E",
+  "adler32": "516F7895",
+  "parameters": {
+    "Predictor": 15,
+    "Colors": 1,
+    "BitsPerComponent": 8,
+    "Columns": 3
+  },
+  "tags": "row index modulo 5; all five algorithms",
+  "compression": {
+    "authoring": "Python standard-library zlib.compress default",
+    "sourceVersion": "1.2.11",
+    "runtimeVersion": "1.2.11"
+  },
+  "provenance": "AM self-authored fixed literal and independent PNG byte arithmetic; internal testing permission, distribution license undecided; no Core decoder/writer-derived expectations"
+}

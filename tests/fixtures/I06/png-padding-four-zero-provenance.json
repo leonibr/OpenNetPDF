@@ -1,0 +1,29 @@
+{
+  "file": "png-padding-four-zero.pdf",
+  "bytes": 541,
+  "sha256": "870FA2D029196D9D3AF8525B1781383FD310DAD9B5006895D9B6646C2E1AF6C4",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 378,
+  "memberHex": "7801010300fcff000a600077006b",
+  "predictedHex": "000a60",
+  "reconstructedHex": "0a60",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 4 /Columns 3",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Negative sensitivity control: only unused final packed padding zeroed; required S/n changes to R/l/backtick. Not a valid vector control.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

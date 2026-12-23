@@ -1,0 +1,54 @@
+{
+  "bytes": 549,
+  "sha256": "B24E352AA9C75377FB9B4CEADBDA898C9EE1BC4061F18E9DD76805B61C416FFC",
+  "decodedBytes": 101,
+  "decodedSha256": "9FD04921A483FD862B8EBB504F63CFA0EC8B3D44B037AAEF80770D2BCA996689",
+  "N": 2,
+  "First": 7,
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      115,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      200,
+      0
+    ],
+    [
+      1,
+      380,
+      0
+    ]
+  ],
+  "startxref": 380,
+  "extraDictionary": "",
+  "expected": "Supported page/header trivia",
+  "scope": "Independent raw offsets/Length/self/index framing. Negative selector profiles intentionally do not encode the declared codec and target preconstruction validation; no valid-PDF oracle claim for refusals."
+}

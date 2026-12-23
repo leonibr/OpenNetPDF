@@ -1,0 +1,12 @@
+@page "/navigation"
+@using PdfLibrary.Web
+@{ ViewData["Title"] = "Navigation and XMP"; }
+<h1>Navigation and XMP</h1>
+<p>All six selected XMP/navigation workflows are implemented; verification remains deferred.</p>
+<ul>
+@foreach (var recipe in NavigationSample.Recipes)
+{
+    <li><a href="/navigation/@recipe">@recipe</a>: @NavigationSample.StatusFor(recipe)</li>
+}
+</ul>
+<p>Six fixed consumers use the same web sample. Document metadata, destinations, labels, bookmarks, links and navigation-aware assembly have independent examples. Native navigation is data: the application does not execute actions or open source URIs. Automated checks remain deferred.</p>

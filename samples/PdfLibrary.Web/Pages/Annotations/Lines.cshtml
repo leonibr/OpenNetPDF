@@ -1,0 +1,23 @@
+@page "/annotations/lines"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Annotations.LinesModel
+@{ViewData["Title"]="Lines and vector endings";}
+<h1>Lines and vector endings</h1>
+<p>Implemented — verification deferred. Fixed recipes use basic straight lines with solid or dashed borders and all ten selected ending styles. Square, circle, diamond and closed arrows fill only with a nontransparent InteriorColor. Default outline color is black; an explicitly empty outline color paints no line. Width zero omits the main stroke and ending outlines, while selected closed-ending fills can remain. Opacity is applied through Normal blending resources.</p>
+<p>Ending length is max(3, 3 × border width), with half that length as half breadth. Arrow tips sit at their endpoints and reverse arrows invert the inward tangent. Butt is perpendicular; Slash turns that breadth line 30 degrees clockwise. The complete stroke and ending geometry must fit Rect. Comments and rich comments remain independent data, never invented painted captions.</p>
+<ul>
+@foreach(var recipe in AnnotationLineSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Download&amp;recipe=@recipe">PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Native raw ending names and optional leader, caption, caption-offset, intent and rectangle-difference facts remain stored facts. Missing values stay absent. Unknown endings require an actual usable native normal appearance; known endings may retain explicit viewer fallback. Native appearances and their resources are preserved rather than rebuilt from guessed caption or measurement semantics. Whole replacement deliberately selects the basic canonical design.</p>
+<p>Missing/unmatched usable normal AP refuses nonidentity scaling. Nonuniform scaling of nonzero leader/caption metadata also refuses; uniform scaling preserves finite lengths and relative offsets without translation. Line RD is a bounded private preservation extension rather than a standard Line entry: usable AP is required, and nonidentity scaling refuses its unknown semantics. A scalar StructParent without a structure root refuses under the owning structure diagnostic.</p>
+<p>Source-close recipes import repeated page occurrences independently. The page-edit recipe reorders, rotates, crops, uniformly scales and removes a blank page. Reports expose detached observations before and after edits and after reopening two saves with the sources and builder closed. They make no rendering, output-validation or equivalence claims. Annotation indices are local to the current ordered sequence or snapshot.</p>
+<ul>
+@foreach(var control in AnnotationLineSample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>Measurement dictionaries, external data, cloudy borders, actions and tagged-edit profiles retain their semantic boundaries. Locked/group/reply members and owned popup children cannot be edited independently. Automated checks cover selected public workflows; independent visual fidelity remains unverified. Removing an annotation is not redaction or secure erasure; comments and geometry can survive in old bytes and detached snapshots.</p>

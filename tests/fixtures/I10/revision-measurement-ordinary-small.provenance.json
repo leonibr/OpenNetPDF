@@ -1,0 +1,80 @@
+{
+  "profile": "ordinary-small",
+  "representation": "ordinary",
+  "bytes": 473,
+  "sha256": "68C60FB2BF2EF56E1FB7955124FC095B277E20C8F56E68FDD55CB785BAC60DDF",
+  "primarySections": 1,
+  "supplementalSections": 0,
+  "examinedEntries": 5,
+  "effectiveEntries": 5,
+  "latestSize": 5,
+  "latestSection": 298,
+  "latestRoot": [
+    1,
+    0
+  ],
+  "latestInfo": [
+    4,
+    0
+  ],
+  "selectedObjectNumbers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selectionOrder": "newest primary then older primary",
+  "sectionsOldestFirst": [
+    {
+      "kind": "primary-classic",
+      "origin": 298,
+      "rows": 5,
+      "size": 5,
+      "previous": null,
+      "rowBytes": 100,
+      "rowSha256": "8DE66D925121EF84DF6886FE5E891FD864DFFD61441F841E62A87D1C0EDA244B",
+      "encodedBytes": 0,
+      "decodedBytes": 0,
+      "startxrefPosition": 453,
+      "eofPosition": 467
+    }
+  ],
+  "effectiveMap": {
+    "1": {
+      "kind": "ordinary",
+      "offset": 9,
+      "generation": 0
+    },
+    "2": {
+      "kind": "ordinary",
+      "offset": 58,
+      "generation": 0
+    },
+    "3": {
+      "kind": "ordinary",
+      "offset": 115,
+      "generation": 0
+    },
+    "4": {
+      "kind": "ordinary",
+      "offset": 203,
+      "generation": 0
+    },
+    "0": {
+      "kind": "free",
+      "offset": 0,
+      "generation": 65535
+    }
+  },
+  "objectStreams": [],
+  "declaredDecodedLifetime": 0,
+  "expectedTitle": "Latest revision",
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "expectedOperators": 0,
+  "qualification": "declared worked maps/counts; private visited/merge/decode/peak counters unavailable"
+}

@@ -1,0 +1,21 @@
+{
+  "recipe": "Independent literal square; high-bit byte TIFF2 or PNG mixed tags rowIndex%5, Colors1/Bits8/Columns3.",
+  "predictor": 2,
+  "C": 44,
+  "P": 36,
+  "R": 36,
+  "rowCount": 12,
+  "literalHex": "3130203130206d0a3330203130206c0a3330203330206c0a3130203330206c0a680a660a",
+  "decodedSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "intermediateSha256": "DD3F8CE947CB1DA9E0604E57423C308770D9D841041B8B84C4F320F43A52D41D",
+  "pdfBytes": 570,
+  "pdfSha256": "6567FE76EB4C6CFDE515C46DAF217BE6C8C14F4146352A0AA4E8CB2BED908FAA",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 407,
+  "zlibVersion": "1.2.11"
+}

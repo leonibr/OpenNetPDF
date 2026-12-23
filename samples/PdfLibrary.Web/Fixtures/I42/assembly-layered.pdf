@@ -1,0 +1,91 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm 8 0 R /OCProperties << /OCGs [9 0 R] /D << /Name (Fixed layers) /BaseState /ON /ON [9 0 R] /Order [9 0 R] >> >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 6 0 R /Annots [12 0 R 18 0 R 14 0 R] >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 6 0 R /Annots [13 0 R 15 0 R 16 0 R] >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 0 >>
+stream
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Fields [11 0 R 14 0 R 15 0 R 16 0 R 17 0 R] /DA (/F1 12 Tf 0 g) /DR << /Font << /F1 7 0 R >> >> >>
+endobj
+9 0 obj
+<< /Type /OCG /Name (Widget visibility) /Intent /View >>
+endobj
+10 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 100 20] /Resources << >> /Length 35 >>
+stream
+q 0.2 0.4 0.6 rg 0 0 100 20 re f Q
+endstream
+endobj
+11 0 obj
+<< /FT /Tx /T (shared) /V (One logical value) /DV (Shared reset) /Kids [12 0 R 13 0 R] >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Widget /Parent 11 0 R /P 3 0 R /Rect [20 20 120 40] /F 4 /OC 9 0 R /AP << /N 10 0 R >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Widget /Parent 11 0 R /P 4 0 R /Rect [20 20 120 40] /F 4 /AP << /N 10 0 R >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Widget /P 3 0 R /Rect [20 100 120 120] /F 4 /FT /Tx /T (local) /V (Local retained data) /AP << /N 10 0 R >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Widget /P 4 0 R /Rect [20 60 120 80] /F 4 /FT /Tx /Ff 8192 /T (private) /V (synthetic-private-only) /DV (synthetic-reset-only) /RV (<body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0" xfa:contentType="text/html" xfa:APIVersion="AM:1.0" xfa:spec="XFA 2.4"><p><b>Fixed rich metadata</b></p></body>) /DS (font-size:12pt) >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Widget /P 4 0 R /Rect [20 100 120 120] /F 4 /FT /Tx /Ff 33554432 /T (rich) /V (Fixed rich metadata) /RV (<body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0" xfa:contentType="text/html" xfa:APIVersion="AM:1.0" xfa:spec="XFA 2.4"><p><b>Fixed rich metadata</b></p></body>) /DS (font-size:12pt) >>
+endobj
+17 0 obj
+<< /FT /Tx /T (widgetless) /V (Retained nonvisual data) /DV (Nonvisual reset) >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Link /Rect [20 150 120 170] /Dest [4 0 R /Fit] /Border [0 0 0] /Contents (Inert internal link) >>
+endobj
+19 0 obj
+<< /Title <FEFF004F0072006900670069006E0061006C00200066006F0072006D0020006C006900660065006300790063006C006500200069006E007000750074> /Author <FEFF0041004D> >>
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000015 00000 n 
+0000000186 00000 n 
+0000000255 00000 n 
+0000000390 00000 n 
+0000000525 00000 n 
+0000000629 00000 n 
+0000000677 00000 n 
+0000000774 00000 n 
+0000000892 00000 n 
+0000000964 00000 n 
+0000001115 00000 n 
+0000001221 00000 n 
+0000001353 00000 n 
+0000001475 00000 n 
+0000001628 00000 n 
+0000002033 00000 n 
+0000002411 00000 n 
+0000002508 00000 n 
+0000002648 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R /Info 19 0 R >>
+startxref
+2823
+%%EOF

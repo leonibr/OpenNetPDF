@@ -1,0 +1,76 @@
+{
+  "bytes": 666,
+  "sha256": "061CF11FCD4566B85E4BDE762877816270EF3CFD7940DDD67D5B5A9AD7E82973",
+  "encodedBytes": 239,
+  "encodedSha256": "6682B8BE8DBBA224324E04E4E5827505D7363F4E64C6C9CDF8EB07C7972E9F61",
+  "decodedBytes": 189,
+  "decodedSha256": "6B3D5960FC394DCEEA2B925B15074507B3C1AC95D7B0DB90F21F2E82A666919B",
+  "N": 3,
+  "First": 15,
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      485,
+      0
+    ]
+  ],
+  "startxref": 485,
+  "fullDecodeLifetime": 659,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Independent standard-library ASCII85 inverse and explicit EOD; no product writer or private counters"
+}

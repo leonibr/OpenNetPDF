@@ -1,0 +1,37 @@
+{
+  "origin": "independent literal hierarchical page declarations; no Core writer",
+  "permission": "internal fixture only; distribution undecided",
+  "bytes": 712,
+  "sha256": "203001e7614b67f84abd1cc1aad0bd8208221b289db2ab884fc1d94ecf1483fa",
+  "objectOffsets": [
+    9,
+    58,
+    189,
+    317,
+    364,
+    435
+  ],
+  "xrefOffset": 509,
+  "expectedBoxes": [
+    [
+      0,
+      0,
+      300,
+      400
+    ],
+    [
+      0,
+      0,
+      200,
+      250
+    ],
+    [
+      0,
+      0,
+      612,
+      792
+    ]
+  ],
+  "note": "Root richer Resources/Rotate90 overridden with effective empty/zero; nearest MediaBox independently selected",
+  "source": "ISO32000-1 7.7.3.2-4/Table30"
+}

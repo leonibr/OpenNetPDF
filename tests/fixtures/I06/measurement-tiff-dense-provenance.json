@@ -1,0 +1,32 @@
+{
+  "file": "measurement-tiff-dense.pdf",
+  "bytes": 790,
+  "sha256": "231EEBA502B7C21D61AC97104C9ED1B76837AA850DBEC2010210C96742F25084",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 627,
+  "C": 263,
+  "P": 59997,
+  "R": 59997,
+  "rows": 19999,
+  "predictedSha256": "37008DC0DA975057AE3D076CCECFEAB3326B202CC2D4BFF156C1624B5E910E10",
+  "reconstructedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "encodedSha256": "F132EFA53B9236D42A679F59B99E329D383E73487D2BF18D0D25B351B5322EA0",
+  "adler32": "DFE551A3",
+  "parameters": {
+    "Predictor": 2,
+    "Colors": 1,
+    "BitsPerComponent": 8,
+    "Columns": 3
+  },
+  "compression": {
+    "authoring": "Python standard-library zlib.compress default",
+    "sourceVersion": "1.2.11",
+    "runtimeVersion": "1.2.11"
+  },
+  "provenance": "AM self-authored fixed literal; internal testing permission, distribution license undecided; no Core decoder/writer-derived expectations"
+}

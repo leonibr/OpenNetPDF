@@ -1,0 +1,13 @@
+{
+  "bytes": 527,
+  "sha256": "A52B57BBBC1B16073AE5109572A2C7A149E85022C3BFBFEFF5AD60288D2ED426",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "latestXref": 434,
+  "latestPageOffset": 346,
+  "requiredReference": "3 0 R",
+  "latestGeneration": 1,
+  "physicalRows": 5,
+  "effectiveKeys": 4,
+  "qualification": "intentional stale required reference; no valid-PDF oracle claim"
+}

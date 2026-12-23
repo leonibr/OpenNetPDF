@@ -1,0 +1,759 @@
+{
+  "scope": "Source-qualified decode appearances and output/search admission components; not full parser storage peak or private counters",
+  "manifestSha256": "B374558DFEF00035F5F63DF4BDE94C387F7E4D91BCA549875F47BCAFC3DB8951",
+  "authorSha256": "E0A133600C542699C9660E20E2370FDA6B5F3DD4C0E093685061CB073302AB92",
+  "method": "Literal xref and owned stream framing derive C/U. Open traverses page/Form content but Show skips font maps when extractCurrentPage=false. Each extraction reparses page and Forms; each Tf invalidates lazy font and each first Show reparses its CMap. No unused FontFile2 or CIDToGIDMap body decode is attributed.",
+  "qualifications": [
+    "All fixture streams plain, predictor P/R not invented. Lifetime declarations include Open and both extractions.",
+    "Growth admissions conservatively remain charged until operation restoration, not physical retained heap.",
+    "Final detached model is source budget, not runtime object size. Two caller-owned results are outside restored document transient accounting.",
+    "Search preserves detached glyph sharing; no per-match quad copy. All these glyphs have nonempty one-unit Unicode.",
+    "Full index/parser/syntax/resource/frame/lease/native phase storage and work-loop witness remains outstanding; sums here are components, not whole-operation peaks."
+  ],
+  "bindings": [
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "bytes": 6867,
+      "sha256": "B55F28A204634E8D9FC91432C52AC5DAE5A0396DFD280D0B0D757659413CA0EB"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ReaderBudget.cs",
+      "bytes": 5851,
+      "sha256": "1E576018CC0DB625DB5180C3A4B186748FA4DB46685B5133D358CAA3FE63B2D2"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "bytes": 32468,
+      "sha256": "842CA68B48833D64BEA31BD7A657691F98019C0BCFAF55577F0A57ED5452DD8F"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "bytes": 5564,
+      "sha256": "8C43E609850F8A7C340E953BB8B1756BD7BCC3F7669D7AFA9771CA1C1DFCAF66"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "bytes": 22705,
+      "sha256": "D55B76120D39331B6BC5E238829D8A53FEBEA3136AAE5774A38ADAF39241F133"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFormTraversal.cs",
+      "bytes": 4653,
+      "sha256": "076549D22C653520EDFD800A3D6D370CD899F3B1C5184A44B2C5AE3394B98219"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "bytes": 16374,
+      "sha256": "F3A8B33C0115F7919D2FBA26AFFBE29460289D357801EAAC56936E50CF425863"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "bytes": 20045,
+      "sha256": "6866B4317D567A98882BFC9462148B451D6DC757E14D7421E557F9D1BBCB87AD"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "bytes": 9868,
+      "sha256": "48B7495E0C03FF970616B2A24ECAB44E86E1FBC82BB301CFD89803931EAF388D"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "bytes": 6754,
+      "sha256": "357F8E1427B66F563CFECB6332C56C513C6A2BEAB1223D0A1776B21A530ACD98"
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "simple-short",
+      "inputSha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75",
+      "streams": [
+        {
+          "object": 4,
+          "role": "page",
+          "encodedBytes": 44,
+          "decodedBytes": 44,
+          "bodySha256": "F400B12EF3076166AA17B27F5B3C26269ACC6A89CE1A83520E33C6608853A2BA",
+          "plainNoPredictor": true,
+          "openAppearances": 1,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 3,
+          "workflowDecodedDeclaration": 132
+        },
+        {
+          "object": 8,
+          "role": "embeddedFont",
+          "encodedBytes": 46016,
+          "decodedBytes": 46016,
+          "bodySha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 10,
+          "role": "CMap",
+          "encodedBytes": 365,
+          "decodedBytes": 365,
+          "bodySha256": "E9B29142DE03EA7DBC03D4F28799EE1389B23DA5AA4FA3D76ECEC3B0B370C64A",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 2,
+          "workflowDecodedDeclaration": 730
+        }
+      ],
+      "workflowDecodedLifetimeDeclaration": 862,
+      "sourceQualifiedCharges": {
+        "glyphGrowth": [
+          {
+            "capacity": 4,
+            "admittedBytes": 1088
+          }
+        ],
+        "textGrowth": [
+          {
+            "capacity": 16,
+            "admittedBytes": 96
+          }
+        ],
+        "allGrowthAdmissions": 1184,
+        "finalDetachedCopyAdmissionPerResult": 1416,
+        "twoCallerRetainedResultModel": 2832,
+        "searchAdmission": 600,
+        "searchParts": {
+          "fixed": 256,
+          "prefix": 72,
+          "contributingGlyphIndices": 80,
+          "matchesAndViews": 192
+        }
+      },
+      "callerInputCapacity": 47926
+    },
+    {
+      "profile": "identity-short",
+      "inputSha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E",
+      "streams": [
+        {
+          "object": 4,
+          "role": "page",
+          "encodedBytes": 68,
+          "decodedBytes": 68,
+          "bodySha256": "73A39AF4ED2B0C80BBA13BAE5FDD59CF6B4FBF6246F36E74B0DF6C717BC4EF3F",
+          "plainNoPredictor": true,
+          "openAppearances": 1,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 3,
+          "workflowDecodedDeclaration": 204
+        },
+        {
+          "object": 8,
+          "role": "embeddedFont",
+          "encodedBytes": 46016,
+          "decodedBytes": 46016,
+          "bodySha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 9,
+          "role": "CIDToGIDMap",
+          "encodedBytes": 1542,
+          "decodedBytes": 1542,
+          "bodySha256": "EDA70574775A837ACF3C8A53305FD5EF38BB4F0CCD9297A82C2995D04A53F64D",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 10,
+          "role": "CMap",
+          "encodedBytes": 428,
+          "decodedBytes": 428,
+          "bodySha256": "AD42EC039045548DC9F9C852EF7756FAD8C5494224A4103600C50ADA589CDA67",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 2,
+          "workflowDecodedDeclaration": 856
+        }
+      ],
+      "workflowDecodedLifetimeDeclaration": 1060,
+      "sourceQualifiedCharges": {
+        "glyphGrowth": [
+          {
+            "capacity": 4,
+            "admittedBytes": 1088
+          },
+          {
+            "capacity": 8,
+            "admittedBytes": 2112
+          }
+        ],
+        "textGrowth": [
+          {
+            "capacity": 16,
+            "admittedBytes": 96
+          }
+        ],
+        "allGrowthAdmissions": 3296,
+        "finalDetachedCopyAdmissionPerResult": 2190,
+        "twoCallerRetainedResultModel": 4380,
+        "searchAdmission": 616,
+        "searchParts": {
+          "fixed": 256,
+          "prefix": 72,
+          "contributingGlyphIndices": 96,
+          "matchesAndViews": 192
+        }
+      },
+      "callerInputCapacity": 49424
+    },
+    {
+      "profile": "simple-long",
+      "inputSha256": "F9AF8BDFA1752ECC09EB3540CCD7FF1A59AB19440E5A3DF0F4D5AFBFBBC69EAE",
+      "streams": [
+        {
+          "object": 4,
+          "role": "page",
+          "encodedBytes": 4135,
+          "decodedBytes": 4135,
+          "bodySha256": "60CDDD5459A091E99FCCDF74D6AB55F4FC72FA4C9A8A035FF0D4D726F7AD14E8",
+          "plainNoPredictor": true,
+          "openAppearances": 1,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 3,
+          "workflowDecodedDeclaration": 12405
+        },
+        {
+          "object": 8,
+          "role": "embeddedFont",
+          "encodedBytes": 46016,
+          "decodedBytes": 46016,
+          "bodySha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 10,
+          "role": "CMap",
+          "encodedBytes": 329,
+          "decodedBytes": 329,
+          "bodySha256": "43191636AA1D5B93440DF7E69243A30D0C160676F8434554E103C01957B60DD6",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 2,
+          "workflowDecodedDeclaration": 658
+        }
+      ],
+      "workflowDecodedLifetimeDeclaration": 13063,
+      "sourceQualifiedCharges": {
+        "glyphGrowth": [
+          {
+            "capacity": 4,
+            "admittedBytes": 1088
+          },
+          {
+            "capacity": 8,
+            "admittedBytes": 2112
+          },
+          {
+            "capacity": 16,
+            "admittedBytes": 4160
+          },
+          {
+            "capacity": 32,
+            "admittedBytes": 8256
+          },
+          {
+            "capacity": 64,
+            "admittedBytes": 16448
+          },
+          {
+            "capacity": 128,
+            "admittedBytes": 32832
+          },
+          {
+            "capacity": 256,
+            "admittedBytes": 65600
+          },
+          {
+            "capacity": 512,
+            "admittedBytes": 131136
+          },
+          {
+            "capacity": 1024,
+            "admittedBytes": 262208
+          },
+          {
+            "capacity": 2048,
+            "admittedBytes": 524352
+          },
+          {
+            "capacity": 4096,
+            "admittedBytes": 1048640
+          }
+        ],
+        "textGrowth": [
+          {
+            "capacity": 16,
+            "admittedBytes": 96
+          },
+          {
+            "capacity": 32,
+            "admittedBytes": 128
+          },
+          {
+            "capacity": 64,
+            "admittedBytes": 192
+          },
+          {
+            "capacity": 128,
+            "admittedBytes": 320
+          },
+          {
+            "capacity": 256,
+            "admittedBytes": 576
+          },
+          {
+            "capacity": 512,
+            "admittedBytes": 1088
+          },
+          {
+            "capacity": 1024,
+            "admittedBytes": 2112
+          },
+          {
+            "capacity": 2048,
+            "admittedBytes": 4160
+          },
+          {
+            "capacity": 4096,
+            "admittedBytes": 8256
+          }
+        ],
+        "allGrowthAdmissions": 2113760,
+        "finalDetachedCopyAdmissionPerResult": 1057152,
+        "twoCallerRetainedResultModel": 2114304,
+        "searchAdmission": 541000,
+        "searchParts": {
+          "fixed": 256,
+          "prefix": 72,
+          "contributingGlyphIndices": 16448,
+          "matchesAndViews": 524224
+        }
+      },
+      "callerInputCapacity": 51983
+    },
+    {
+      "profile": "identity-long",
+      "inputSha256": "9A50E2DE671350A47D579A64B975B349BD5FE3D9E64B74C9F5AB4D4AAF6C1CD7",
+      "streams": [
+        {
+          "object": 4,
+          "role": "page",
+          "encodedBytes": 16423,
+          "decodedBytes": 16423,
+          "bodySha256": "2D6B2EE69122DF874D4945CF5E442B468021B7D3BD6FF6B51A11F5C884A0B122",
+          "plainNoPredictor": true,
+          "openAppearances": 1,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 3,
+          "workflowDecodedDeclaration": 49269
+        },
+        {
+          "object": 8,
+          "role": "embeddedFont",
+          "encodedBytes": 46016,
+          "decodedBytes": 46016,
+          "bodySha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 9,
+          "role": "CIDToGIDMap",
+          "encodedBytes": 146,
+          "decodedBytes": 146,
+          "bodySha256": "B451C837FB3356E65CC445E343186A45D4E6FD910C965D60044C644B9E319950",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 10,
+          "role": "CMap",
+          "encodedBytes": 335,
+          "decodedBytes": 335,
+          "bodySha256": "D5B467255C34F9C50DC8B69CF2E47823F824676512011567B32E5C35BB058EB8",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 2,
+          "workflowDecodedDeclaration": 670
+        }
+      ],
+      "workflowDecodedLifetimeDeclaration": 49939,
+      "sourceQualifiedCharges": {
+        "glyphGrowth": [
+          {
+            "capacity": 4,
+            "admittedBytes": 1088
+          },
+          {
+            "capacity": 8,
+            "admittedBytes": 2112
+          },
+          {
+            "capacity": 16,
+            "admittedBytes": 4160
+          },
+          {
+            "capacity": 32,
+            "admittedBytes": 8256
+          },
+          {
+            "capacity": 64,
+            "admittedBytes": 16448
+          },
+          {
+            "capacity": 128,
+            "admittedBytes": 32832
+          },
+          {
+            "capacity": 256,
+            "admittedBytes": 65600
+          },
+          {
+            "capacity": 512,
+            "admittedBytes": 131136
+          },
+          {
+            "capacity": 1024,
+            "admittedBytes": 262208
+          },
+          {
+            "capacity": 2048,
+            "admittedBytes": 524352
+          },
+          {
+            "capacity": 4096,
+            "admittedBytes": 1048640
+          }
+        ],
+        "textGrowth": [
+          {
+            "capacity": 16,
+            "admittedBytes": 96
+          },
+          {
+            "capacity": 32,
+            "admittedBytes": 128
+          },
+          {
+            "capacity": 64,
+            "admittedBytes": 192
+          },
+          {
+            "capacity": 128,
+            "admittedBytes": 320
+          },
+          {
+            "capacity": 256,
+            "admittedBytes": 576
+          },
+          {
+            "capacity": 512,
+            "admittedBytes": 1088
+          },
+          {
+            "capacity": 1024,
+            "admittedBytes": 2112
+          },
+          {
+            "capacity": 2048,
+            "admittedBytes": 4160
+          },
+          {
+            "capacity": 4096,
+            "admittedBytes": 8256
+          }
+        ],
+        "allGrowthAdmissions": 2113760,
+        "finalDetachedCopyAdmissionPerResult": 1057152,
+        "twoCallerRetainedResultModel": 2114304,
+        "searchAdmission": 541000,
+        "searchParts": {
+          "fixed": 256,
+          "prefix": 72,
+          "contributingGlyphIndices": 16448,
+          "matchesAndViews": 524224
+        }
+      },
+      "callerInputCapacity": 64231
+    },
+    {
+      "profile": "form-short",
+      "inputSha256": "2403838F765B2B5E25883FFE455ADC07B842D4DDF6C3AA1260286D1412A89B8A",
+      "streams": [
+        {
+          "object": 4,
+          "role": "page",
+          "encodedBytes": 42,
+          "decodedBytes": 42,
+          "bodySha256": "C46A1331B5B60D9AA07AB7978419C54106C4E2053D8BED1B0E9C4C7517FC0E44",
+          "plainNoPredictor": true,
+          "openAppearances": 1,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 3,
+          "workflowDecodedDeclaration": 126
+        },
+        {
+          "object": 8,
+          "role": "embeddedFont",
+          "encodedBytes": 46016,
+          "decodedBytes": 46016,
+          "bodySha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 10,
+          "role": "CMap",
+          "encodedBytes": 365,
+          "decodedBytes": 365,
+          "bodySha256": "4A7023344995799D389BF14C75D556B38EF1A36B333B4DC9B19BDB5A6686B117",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 2,
+          "workflowAppearances": 4,
+          "workflowDecodedDeclaration": 1460
+        },
+        {
+          "object": 11,
+          "role": "Form",
+          "encodedBytes": 48,
+          "decodedBytes": 48,
+          "bodySha256": "260ECBBEE84B435106973B1D68ACD3F60789E11B7C1B52124FDF1672F3FBEA3B",
+          "plainNoPredictor": true,
+          "openAppearances": 2,
+          "perExtractionAppearances": 2,
+          "workflowAppearances": 6,
+          "workflowDecodedDeclaration": 288
+        },
+        {
+          "object": 12,
+          "role": "Form",
+          "encodedBytes": 38,
+          "decodedBytes": 38,
+          "bodySha256": "E39960CFA67995160DF981C72F2CF7B8A648065E85C97264EF74770A27505DFC",
+          "plainNoPredictor": true,
+          "openAppearances": 2,
+          "perExtractionAppearances": 2,
+          "workflowAppearances": 6,
+          "workflowDecodedDeclaration": 228
+        },
+        {
+          "object": 14,
+          "role": "CMap",
+          "encodedBytes": 329,
+          "decodedBytes": 329,
+          "bodySha256": "50591CDF68A79A0BC40F4FF6A53C5C36E6E6B1E5B3D01062E98AFE968ADF0840",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 2,
+          "workflowAppearances": 4,
+          "workflowDecodedDeclaration": 1316
+        }
+      ],
+      "workflowDecodedLifetimeDeclaration": 3418,
+      "sourceQualifiedCharges": {
+        "glyphGrowth": [
+          {
+            "capacity": 4,
+            "admittedBytes": 1088
+          }
+        ],
+        "textGrowth": [
+          {
+            "capacity": 16,
+            "admittedBytes": 96
+          }
+        ],
+        "allGrowthAdmissions": 1184,
+        "finalDetachedCopyAdmissionPerResult": 1416,
+        "twoCallerRetainedResultModel": 2832,
+        "searchAdmission": 728,
+        "searchParts": {
+          "fixed": 256,
+          "prefix": 72,
+          "contributingGlyphIndices": 80,
+          "matchesAndViews": 320
+        }
+      },
+      "callerInputCapacity": 49030
+    },
+    {
+      "profile": "form-repeated",
+      "inputSha256": "6FEC8145D8BFDC54EB8BBF645B3D6545866900E2827C8EBB0EF5E7E55A629EFF",
+      "streams": [
+        {
+          "object": 4,
+          "role": "page",
+          "encodedBytes": 1302,
+          "decodedBytes": 1302,
+          "bodySha256": "FB1013CFE04814D22A1CAB97E716F76E2197290B998DE96DA9F7FF01792264E5",
+          "plainNoPredictor": true,
+          "openAppearances": 1,
+          "perExtractionAppearances": 1,
+          "workflowAppearances": 3,
+          "workflowDecodedDeclaration": 3906
+        },
+        {
+          "object": 8,
+          "role": "embeddedFont",
+          "encodedBytes": 46016,
+          "decodedBytes": 46016,
+          "bodySha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 0,
+          "workflowAppearances": 0,
+          "workflowDecodedDeclaration": 0
+        },
+        {
+          "object": 10,
+          "role": "CMap",
+          "encodedBytes": 365,
+          "decodedBytes": 365,
+          "bodySha256": "4A7023344995799D389BF14C75D556B38EF1A36B333B4DC9B19BDB5A6686B117",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 128,
+          "workflowAppearances": 256,
+          "workflowDecodedDeclaration": 93440
+        },
+        {
+          "object": 11,
+          "role": "Form",
+          "encodedBytes": 48,
+          "decodedBytes": 48,
+          "bodySha256": "260ECBBEE84B435106973B1D68ACD3F60789E11B7C1B52124FDF1672F3FBEA3B",
+          "plainNoPredictor": true,
+          "openAppearances": 128,
+          "perExtractionAppearances": 128,
+          "workflowAppearances": 384,
+          "workflowDecodedDeclaration": 18432
+        },
+        {
+          "object": 12,
+          "role": "Form",
+          "encodedBytes": 38,
+          "decodedBytes": 38,
+          "bodySha256": "E39960CFA67995160DF981C72F2CF7B8A648065E85C97264EF74770A27505DFC",
+          "plainNoPredictor": true,
+          "openAppearances": 128,
+          "perExtractionAppearances": 128,
+          "workflowAppearances": 384,
+          "workflowDecodedDeclaration": 14592
+        },
+        {
+          "object": 14,
+          "role": "CMap",
+          "encodedBytes": 329,
+          "decodedBytes": 329,
+          "bodySha256": "50591CDF68A79A0BC40F4FF6A53C5C36E6E6B1E5B3D01062E98AFE968ADF0840",
+          "plainNoPredictor": true,
+          "openAppearances": 0,
+          "perExtractionAppearances": 128,
+          "workflowAppearances": 256,
+          "workflowDecodedDeclaration": 84224
+        }
+      ],
+      "workflowDecodedLifetimeDeclaration": 214594,
+      "sourceQualifiedCharges": {
+        "glyphGrowth": [
+          {
+            "capacity": 4,
+            "admittedBytes": 1088
+          },
+          {
+            "capacity": 8,
+            "admittedBytes": 2112
+          },
+          {
+            "capacity": 16,
+            "admittedBytes": 4160
+          },
+          {
+            "capacity": 32,
+            "admittedBytes": 8256
+          },
+          {
+            "capacity": 64,
+            "admittedBytes": 16448
+          },
+          {
+            "capacity": 128,
+            "admittedBytes": 32832
+          },
+          {
+            "capacity": 256,
+            "admittedBytes": 65600
+          }
+        ],
+        "textGrowth": [
+          {
+            "capacity": 16,
+            "admittedBytes": 96
+          },
+          {
+            "capacity": 32,
+            "admittedBytes": 128
+          },
+          {
+            "capacity": 64,
+            "admittedBytes": 192
+          },
+          {
+            "capacity": 128,
+            "admittedBytes": 320
+          },
+          {
+            "capacity": 256,
+            "admittedBytes": 576
+          }
+        ],
+        "allGrowthAdmissions": 131808,
+        "finalDetachedCopyAdmissionPerResult": 66432,
+        "twoCallerRetainedResultModel": 132864,
+        "searchAdmission": 17864,
+        "searchParts": {
+          "fixed": 256,
+          "prefix": 72,
+          "contributingGlyphIndices": 1088,
+          "matchesAndViews": 16448
+        }
+      },
+      "callerInputCapacity": 50292
+    }
+  ]
+}

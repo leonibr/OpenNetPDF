@@ -1,0 +1,71 @@
+{
+  "bytes": 936,
+  "sha256": "C95EAAF8A683A2FABD596EBE9DCB8DE38B8B5039C89D3882C1AD2C7F4D8AD928",
+  "originalBytes": 366,
+  "originalXref": 203,
+  "latestXref": 754,
+  "updatedPage": 366,
+  "objectContainer": 474,
+  "N": 1,
+  "First": 4,
+  "objectBegin": 534,
+  "objectD": 83,
+  "objectPayloadSha256": "CABDA3A03CC56B55DAF2B88B6294FA9676DA6BDC38C0D72CA80CDF6893ADB3C5",
+  "supplement": 635,
+  "supplementBegin": 715,
+  "C": 21,
+  "D": 21,
+  "supplementalRows": [
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      474,
+      0
+    ],
+    [
+      1,
+      635,
+      0
+    ]
+  ],
+  "indexHex": "0200000006000001000001DA0000010000027B0000",
+  "primaryKeys": [
+    3,
+    4,
+    6,
+    7
+  ],
+  "previousFreeInfo": {
+    "number": 4,
+    "generation": 65535
+  },
+  "currentCompressedInfo": [
+    6,
+    0
+  ],
+  "physicalRows": 12,
+  "effectiveKeys": 7,
+  "effectiveNumbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "expectedTitle": null,
+  "expectedFailure": "MalformedInput/PDF-001/Open",
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "mode": "table-null-body",
+  "qualification": "current table first-found priority; freegen0 matchesInfo4gen0; null-body is ordinary4, not an impossible classic null descriptor; negatives have no valid-oracle claim"
+}

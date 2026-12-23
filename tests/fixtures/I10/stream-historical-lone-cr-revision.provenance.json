@@ -1,0 +1,18 @@
+{
+  "bytes": 857,
+  "sha256": "D5A056B9B81331CABC700B02329703A37CBC0465F19443312212BAF7223B5F1F",
+  "xref": 332,
+  "payloadLength": 56,
+  "opaqueObject": 510,
+  "encodedLength": 37,
+  "historicalLengthObject": 306,
+  "latestLengthObject": 711,
+  "latestLength": 1,
+  "originalTail": 596,
+  "originalBytes": 616,
+  "latestXref": 728,
+  "physicalRows": 10,
+  "effectiveKeys": 8,
+  "qualification": "opaque stream keyword is followed by forbidden lone CR",
+  "mutatedByte": 541
+}

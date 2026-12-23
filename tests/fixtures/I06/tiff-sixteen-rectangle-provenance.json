@@ -1,0 +1,29 @@
+{
+  "file": "tiff-sixteen-rectangle.pdf",
+  "bytes": 575,
+  "sha256": "3B074D35F91035AB26757C7D4863A0934FE91E70CE12C830FE0EF9E28F99584C",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 412,
+  "memberHex": "7801012400dbff3130ef010fef3ceacc26e7010fef3beacd26e7090fe73beac526ef090fe73beafc00fe0037571169",
+  "predictedHex": "3130ef010fef3ceacc26e7010fef3beacd26e7090fe73beac526ef090fe73beafc00fe00",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 2 /Colors 1 /BitsPerComponent 16 /Columns 18",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "One 36-byte row. Six required operators. Wrong sample width/stride or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "bytes": 1577,
+  "sha256": "0ECF24CC233D138CF8241E4D7A05EB4836A2520DC725FDDBA9AC6C93F55644CF",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "middleXref": 1388,
+  "latestXref": 1482,
+  "oldUnrelatedOffset": 346,
+  "oldLiteralRawBytes": 1026,
+  "latestUnrelatedKind": "Free",
+  "latestGeneration": 1,
+  "physicalRows": 6,
+  "effectiveKeys": 5,
+  "expected": "box100x100 under MaxTokenBytes64",
+  "qualification": "valid positive; unrelated shadowed1026-byte token is not eagerly parsed"
+}

@@ -1,0 +1,18 @@
+{
+  "origin": "self-authored independent literal objects and stored block; no Core encoding",
+  "permission": "internal test fixture only; product license undecided",
+  "decodedAscii": "10 10 m\n90 10 l\n90 90 l\n10 90 l\nh\nf\n",
+  "decodedLength": 36,
+  "encodedHex": "7801012400dbff3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a7d6206e4",
+  "encodedLength": 47,
+  "adler32": "7D6206E4",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 337,
+  "length": 500,
+  "sha256": "818d64b182c9b4d8447ce1e4f35ef4407175f12f0d9c9697d5c5effb3901cfaf"
+}

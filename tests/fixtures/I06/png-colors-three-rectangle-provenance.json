@@ -1,0 +1,30 @@
+{
+  "file": "png-colors-three-rectangle.pdf",
+  "bytes": 576,
+  "sha256": "7A8B20898F9A2D1E50508FD1DE79C9379DEB18E227F707AA703B8DAAA03426FB",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 413,
+  "memberHex": "7801012500daff013130200000003cda19c316f800003bda19c41600000033da11c41608000033da489e5ca2ae790a7c",
+  "predictedHex": "013130200000003cda19c316f800003bda19c41600000033da11c41608000033da489e5ca2",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 11 /Colors 3 /BitsPerComponent 8 /Columns 12",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Independent row differences and six required operators. Sub first31/30/20 differences31/FF/F0; Up uses six6-byte reconstructed rows, requiring previous reconstructed data rather than encoded data.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

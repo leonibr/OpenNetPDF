@@ -1,0 +1,36 @@
+{
+  "path": "tests/fixtures/I04/two-distinct-pages.pdf",
+  "origin": "independently self-authored literal ASCII syntax; no Core writer used",
+  "permission": "approved internal test fixture only; distribution license undecided",
+  "bytes": 460,
+  "sha256": "836e09b001c9d50e1fb69e3d7ce718fcfebe7deb42d80b3ceb5f00d972a30169",
+  "objectOffsets": {
+    "1": 9,
+    "2": 58,
+    "3": 121,
+    "4": 209
+  },
+  "objectLengths": [
+    49,
+    63,
+    88,
+    88
+  ],
+  "xrefOffset": 297,
+  "trailerSize": 5,
+  "expectedPageBoxes": [
+    [
+      0,
+      0,
+      612,
+      792
+    ],
+    [
+      0,
+      0,
+      300,
+      400
+    ]
+  ],
+  "specification": "PDF32000_2008 clauses7.5.4/7.5.5/7.7.3.2-4, pinned via I01-00-specification; independent PdfPig validation belongs public test"
+}

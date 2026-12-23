@@ -1,0 +1,90 @@
+{
+  "bytes": 739,
+  "sha256": "E4A624D6FA44AA0C5CEB8DD565BDE4A4B9FBF2846E3B844CC74720A967D443CA",
+  "encodedBytes": 200,
+  "encodedSha256": "AFB8E6DF0A99873CB5B3E2A80EA9FFFA902A7EBD293A4D183A0DC122010487E0",
+  "decodedBytes": 189,
+  "decodedSha256": "6B3D5960FC394DCEEA2B925B15074507B3C1AC95D7B0DB90F21F2E82A666919B",
+  "N": 3,
+  "First": 15,
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      551,
+      0
+    ],
+    [
+      1,
+      459,
+      0
+    ]
+  ],
+  "startxref": 551,
+  "fullDecodeLifetime": 666,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Independent stored single-member zlib, complete checksum/EOF; no product writer or private counters",
+  "Extends": {
+    "object": 8,
+    "generation": 0,
+    "offset": 459,
+    "N": 0,
+    "First": 0,
+    "Length": 0
+  },
+  "expectedRefusal": "MalformedInput/PDF-001 for intentional cycle collection link"
+}

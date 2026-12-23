@@ -1,0 +1,73 @@
+{
+  "bytes": 991,
+  "sha256": "C80C302C8CA3322DE65F8C17B6130964760DC2A2BD7145EFA0C911550F5DB04F",
+  "originalBytes": 461,
+  "originalXref": 298,
+  "latestXref": 829,
+  "updatedPage": 461,
+  "objectContainer": 549,
+  "N": 1,
+  "First": 4,
+  "objectBegin": 609,
+  "objectD": 83,
+  "objectPayloadSha256": "CABDA3A03CC56B55DAF2B88B6294FA9676DA6BDC38C0D72CA80CDF6893ADB3C5",
+  "supplement": 710,
+  "supplementBegin": 790,
+  "C": 21,
+  "D": 21,
+  "supplementalRows": [
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      549,
+      0
+    ],
+    [
+      1,
+      710,
+      0
+    ]
+  ],
+  "indexHex": "020000000600000100000225000001000002C60000",
+  "primaryKeys": [
+    3,
+    6,
+    7
+  ],
+  "previousFreeInfo": null,
+  "olderLiveInfo": {
+    "number": 4,
+    "offset": 203,
+    "generation": 0,
+    "title": "Older live Info"
+  },
+  "currentCompressedInfo": [
+    6,
+    0
+  ],
+  "physicalRows": 11,
+  "effectiveKeys": 7,
+  "effectiveNumbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "expectedTitle": "Latest revision",
+  "expectedFailure": null,
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "mode": "older-live",
+  "qualification": "current table first-found priority; freegen0 matchesInfo4gen0; null-body is ordinary4, not an impossible classic null descriptor; negatives have no valid-oracle claim"
+}

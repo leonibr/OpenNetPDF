@@ -1,0 +1,23 @@
+{
+  "bytes": 673,
+  "sha256": "2958AF4C06A621C6E98CC8331837F617E86ABAE73CA14CDB0620F990DC2B78E0",
+  "originalXref": 218,
+  "encodedBegin": 305,
+  "C": 42,
+  "D": 42,
+  "pageAfterStream": 365,
+  "originalStartxref": 453,
+  "originalBytes": 473,
+  "replacementInfo": 473,
+  "latestXref": 568,
+  "indexHex": "0000000000FFFF01000000090000010000003A0000010000016D00000100000073000001000000DA0000",
+  "physicalRows": 7,
+  "effectiveKeys": 6,
+  "title": "Latest revision",
+  "box": [
+    0,
+    0,
+    120,
+    140
+  ]
+}

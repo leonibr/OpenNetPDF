@@ -1,0 +1,36 @@
+{
+  "kind": "independent unused compressed-null object5 in objectstream6",
+  "bytes": 436,
+  "sha256": "1692794FD783DD40D71F0485D9DE9F303ECDDB1099CD68B0D725D5FB71A47731",
+  "W": [
+    1,
+    2,
+    2
+  ],
+  "Size": 7,
+  "D": 35,
+  "startxref": 288,
+  "objectHeaders": {
+    "1": 9,
+    "2": 58,
+    "3": 115,
+    "4": 288,
+    "6": 203
+  },
+  "decodedHex": "000000FFFF010009000001003A00000100730000010120000002000600000100CB0000",
+  "type2": {
+    "object": 5,
+    "stream": 6,
+    "member": 0
+  },
+  "objectStreamBytes": "5 0 null",
+  "First": 4,
+  "N": 1,
+  "objectStreamLength": 8,
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

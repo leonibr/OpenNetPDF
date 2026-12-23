@@ -1,0 +1,29 @@
+{
+  "file": "tiff-wrong-predictor-type-rectangle.pdf",
+  "bytes": 535,
+  "sha256": "0FB3EF9C8C17686B6391AF553D1191D8535FCC346CA548A6479185836570E3A5",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 372,
+  "memberHex": "7801012400dbff31fff011fff04d9d2ff7f011fff04c9e2ff7f019f7f04c9e27fff019f7f04c9e5ea25ca49f16160b",
+  "predictedHex": "31fff011fff04d9d2ff7f011fff04c9e2ff7f019f7f04c9e27fff019f7f04c9e5ea25ca4",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor /Two",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Six required operators. Wrong sample width/stride, row carry, or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

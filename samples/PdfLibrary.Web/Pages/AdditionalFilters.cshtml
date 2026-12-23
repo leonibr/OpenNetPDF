@@ -1,0 +1,40 @@
+@page "/features/PDF-006/stream-features"
+@model PdfLibrary.Web.Pages.AdditionalFiltersModel
+@{
+    ViewData["Title"] = "Additional stream filters and declarations";
+}
+<h1>Additional stream filters and declarations</h1>
+<p><strong>Implemented; verification deferred.</strong> These fixed consumer recipes are not codec conformance or performance evidence.</p>
+<p>Each decoded row draws a filled 32 × 48 polygon at the origin using the supported m/l/h/f operators, with q/Q framing. No standalone re operator is used. The recipe opens and extracts, imports a retained page, appends a rotation revision to the original source, closes the source, saves the imported page, then inventories and reopens both outputs. Reports expose the actual imported and revised page geometry, including the 90-degree revision rotation. Imported streams preserve their admitted encoded bytes and filter parameters. Revision append preserves the source prefix. No new writer codec option is selected.</p>
+<table>
+    <thead><tr><th>Fixed drawing recipe</th><th>Download imported PDF</th><th>Read/import/revision details</th></tr></thead>
+    <tbody>
+    @foreach (var preset in AdditionalFilterSample.Presets.Where(item => !AdditionalFilterSample.IsRefusal(item)))
+    {
+        <tr><td>@preset</td><td><a href="?handler=Download&amp;preset=@preset&amp;workflow=async">awaited workflow</a></td>
+            <td><a href="?handler=Describe&amp;preset=@preset&amp;workflow=sync">sync</a> · <a href="?handler=Describe&amp;preset=@preset&amp;workflow=async">async</a> · <a href="?handler=Describe&amp;preset=@preset&amp;workflow=scratch">explicit memory scratch</a></td></tr>
+    }
+    </tbody>
+</table>
+<p>RunLength includes literal and repeated-byte runs. LZW selects EarlyChange 0 or 1; lzw-special exercises the next-free-code case before drawing. Each widths recipe uses 64 polygons (2304 ordinary literals), crossing the 9/10/11/12-bit timelines without saturating the table. TIFF2 reconstructs packed 1/2/4/8/16-bit samples into actual drawing operators. PNG10–15 recipes each reconstruct five drawing rows carrying mixed tags 0–4. The mixed chain is ASCIIHex → RunLength → LZW(EarlyChange0). The sample packers are source construction helpers, not independent decoder oracles.</p>
+<h2>Declared capabilities and incomplete inventory</h2>
+<ul>
+    <li><a href="?handler=Inventory&amp;preset=mixed&amp;workflow=async&amp;complete=true">Ordered integrated decoder stages</a></li>
+    <li><a href="?handler=Inventory&amp;preset=unknown&amp;workflow=async">Unknown ordinary payload codec, inventoried without decoding</a></li>
+    <li><a href="?handler=Inventory&amp;preset=extension&amp;workflow=async">Direct AM extension declaration; semantics unsupported</a></li>
+    <li><a href="?handler=Inventory&amp;preset=incomplete&amp;workflow=async">Requested Catalog in unknown compressed container: extension scope incomplete, ordinary filter headers complete</a></li>
+    <li><a href="?handler=Inventory&amp;preset=incomplete&amp;workflow=async&amp;complete=true">RequireComplete extension-scope refusal (PDF-006, 422)</a></li>
+</ul>
+<p>Inventory covers effective indexed ordinary stream headers and the effective Catalog's direct extension declarations. Name bytes are numeric byte collections, not guessed Unicode names. Parameter presence does not prove supported parameter semantics. Completeness does not mean document-wide content, historical revision, signature integrity or vendor semantics coverage.</p>
+<h2>Selected refusals</h2>
+<ul>
+    <li><a href="?handler=Refusal&amp;preset=unknown&amp;workflow=async">Ordinary interpretation of an unknown codec</a></li>
+    <li><a href="?handler=Refusal&amp;preset=extension&amp;workflow=async">Unknown extension blocks ordinary Open and downstream editing/import</a></li>
+    <li><a href="?handler=RevisionRefusal&amp;workflow=async">Unknown extension also blocks prefix-preserving revision append before output</a></li>
+    <li><a href="?handler=Refusal&amp;preset=run-trailing&amp;workflow=async">RunLength bytes after EOD: unsupported selected profile</a></li>
+    <li><a href="?handler=Refusal&amp;preset=run-truncated&amp;workflow=async">Truncated RunLength payload: malformed</a></li>
+    <li><a href="?handler=Refusal&amp;preset=lzw-no-clear&amp;workflow=async">LZW missing initial clear: malformed</a></li>
+    <li><a href="?handler=Refusal&amp;preset=lzw-padding&amp;workflow=async">LZW nonzero final unused bits: malformed</a></li>
+    <li><a href="?handler=Refusal&amp;preset=lzw-trailing&amp;workflow=async">LZW complete byte after EOD: unsupported selected profile</a></li>
+</ul>
+<p>No uploads, arbitrary expressions, network access, renderer or unknown codec execution. Sources fit a fixed 64KiB slab; outputs use nonexpanding 1MiB slabs, bounded result options and finite owner deadlines. Async source/output wrappers refuse synchronous byte fallbacks; scratch is the existing explicitly selected 64KiB sample memory provider. Ordinary positioning metadata remains synchronous. CPU, allocation, physical memory, cancellation/fault parity and interoperability remain unmeasured.</p>

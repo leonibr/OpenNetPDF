@@ -1,0 +1,21 @@
+@page "/text-layout/workflow"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.TextLayout.WorkflowModel
+@{ ViewData["Title"] = "Reader-to-layout workflow"; }
+<h1>Reader-to-layout workflow</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in TextLayoutWorkflowSample.Recipes)
+{
+    <li>@recipe:
+        <a href="?handler=Report&amp;recipe=@recipe">Async reader workflow</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync workflow</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;display=true">Display coordinates</a></li>
+}
+</ul>
+<p>Two document facade operations reuse one reader: AllContent in source order, then VisibleOnly with a column candidate. The default ReadingOrder stage is requested implicitly. Reports retain the original text, glyphs, source spans, lines, blocks, order indices and diagnostics after reader/input closure.</p>
+<p>The layer recipe uses actual source layers and the default initial visible state; no renderer or hiding-based redaction is implied. Display coordinates use actual page metadata supplied by the facade. The original-source export remains content-order text, not a reconstructed semantic document.</p>
+<p>Extraction and analysis have separate finite limits within the active reader's generic/lifetime work, storage and deadlines. The request deadline is 120 seconds. Fixed embedded inputs only; no uploads, file paths or network resources. Font inputs retain the <a href="/fonts/abeezee-OFL.txt">ABeeZee SIL OFL notice</a>.</p>
+<p>These are prepared, unexecuted observations. No tests, builds, requests, output/render/browser checks or CPU/memory measurements ran.</p>
+<p><a href="?handler=Control&amp;control=layout-work">One-unit layout work cap</a> · <a href="?handler=Control&amp;control=foreign-state">Foreign state with AllContent</a> · <a href="?handler=Control&amp;control=mixed-actualtext">Mixed-visibility ActualText</a>. Each narrow refusal is followed by a normal AllContent operation on the same reader. Unexpected success, unrelated failures and cancellation propagate; these are unexecuted consumer journeys.</p>
+<p><a href="/text-layout/reading-order">Reading-order candidates</a> · <a href="/">All features</a></p>

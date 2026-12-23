@@ -1,0 +1,30 @@
+{
+  "file": "png-none-rectangle.pdf",
+  "bytes": 576,
+  "sha256": "433333FD6CB1942D94CA5B5215CF0AA2E9668FBE23406CBE13DCF7F6E04811A7",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 413,
+  "memberHex": "7801012500daff003130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a7d6306e4",
+  "predictedHex": "003130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 8 /Columns 36",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Independent row tag and bytes, six required operators distinguish decoded content. Sub first token31/30/20 has differences31/FF/F0.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

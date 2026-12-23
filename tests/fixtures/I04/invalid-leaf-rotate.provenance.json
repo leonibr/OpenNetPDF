@@ -1,0 +1,20 @@
+{
+  "origin": "independently authored literal ASCII; no Core writer",
+  "permission": "internal fixtures only; distribution license undecided",
+  "bytes": 357,
+  "sha256": "5f0a494f4d68457602fdc2326fd1b11d1dfab7d9bd0e7d8814578d6e081d7039",
+  "objectOffsets": [
+    9,
+    58,
+    115
+  ],
+  "objectLengths": [
+    49,
+    57,
+    99
+  ],
+  "xrefOffset": 214,
+  "trailerSize": 4,
+  "expected": "MalformedInput/PDF-001/Open: declared Rotate 45 is not a multiple of 90, even if overridden",
+  "source": "I04-kickoff declaration policy; ISO 32000-1 Table30 Rotate"
+}

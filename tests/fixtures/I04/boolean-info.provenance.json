@@ -1,0 +1,15 @@
+{
+  "origin": "independently literal /Title true boolean Info field; no Core writer",
+  "permission": "internal only; distribution undecided",
+  "bytes": 411,
+  "sha256": "a18b9594b800a820e804a7499d79ef93a27b006eca66246ed4a35b54aee9128d",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "xrefOffset": 236,
+  "expected": "MalformedInput/PDF-001/Open: wrong standardInfo value type",
+  "source": "I04 Info types / ISO Table317"
+}

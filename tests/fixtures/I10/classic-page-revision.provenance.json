@@ -1,0 +1,29 @@
+{
+  "author": "independent Python standard-library literal construction",
+  "bytes": 527,
+  "sha256": "74FD2042D4610C98B68298E6FBEA86A7F32820CED035719BC9C206D8641EC865",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "originalOffsets": {
+    "1": 9,
+    "2": 58,
+    "3": 115
+  },
+  "replacementPage": 346,
+  "latestXref": 434,
+  "physicalRows": 5,
+  "effectiveKeys": 4,
+  "oldBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "latestBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "generation": 0
+}

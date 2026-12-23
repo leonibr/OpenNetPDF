@@ -1,0 +1,17 @@
+{
+  "origin": "independent literal stored block and valid comment; public source block4096 revisitation seam",
+  "permission": "internal test only; license undecided",
+  "length": 5505,
+  "sha256": "4ae84641a73dccbc841888db2d01d0466600d67d89aa840917231500f59eb228",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 5341,
+  "encodedLength": 5049,
+  "decodedLength": 5038,
+  "adler32": "06D0FCD7",
+  "decodedDescription": "literal36-byte rectangle then percent then5000ASCII A then LF"
+}

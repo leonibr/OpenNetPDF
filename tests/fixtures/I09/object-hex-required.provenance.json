@@ -1,0 +1,76 @@
+{
+  "bytes": 807,
+  "sha256": "EF63DEC089C3A5664C1C7BDA8445554571F285E25BB620F6864E04C19981A031",
+  "encodedBytes": 379,
+  "encodedSha256": "55A1DFE9CA80F97D6B01CBACAD08DE8F9D43922BF5CF10446A2ABAC1AEF1EF0B",
+  "decodedBytes": 189,
+  "decodedSha256": "6B3D5960FC394DCEEA2B925B15074507B3C1AC95D7B0DB90F21F2E82A666919B",
+  "N": 3,
+  "First": 15,
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      626,
+      0
+    ]
+  ],
+  "startxref": 626,
+  "fullDecodeLifetime": 659,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Independent uppercase ASCIIHex inverse and explicit EOD; no product writer or private counters"
+}

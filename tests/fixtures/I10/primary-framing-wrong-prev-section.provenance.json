@@ -1,0 +1,7 @@
+{
+  "bytes": 679,
+  "sha256": "34A2024AB650BDFE8C1BB23F79C7465D95105C55F6E39A5A2883C608C491CC8D",
+  "expectedCode": "MalformedInput",
+  "case": "wrong-prev-section",
+  "qualification": "intentional known framing/checksum failure; final latest EOF remains intact"
+}

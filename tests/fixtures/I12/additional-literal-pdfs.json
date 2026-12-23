@@ -1,0 +1,647 @@
+{
+  "scope": "Additive literal gate inputs; no product implementation/acceptance",
+  "firstManifestSha256": "9C157B7B73E0B09B1616842730EF7E39FD1D9122948CD2CF8C71A9A4972A74B6",
+  "generatorSha256": "2A9B05A2BE0CA073E0BBB726BFFDB415B798F7A0D036AB5BDDC3C2755C05CD88",
+  "sharedDefinitionSha256": "537D1CE15D402BB2A351B738004110FE2D9EC92824E47C5DE03129160E178490",
+  "fixtures": [
+    {
+      "file": "simple-tj-quotes.pdf",
+      "bytes": 47957,
+      "sha256": "9C38243F470F932FEED725B699BC21682559D832D1EB469C9A1CD6616A06F126",
+      "expectedText": "ABHA B",
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              46.68,
+              697.38
+            ],
+            [
+              46.68,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            45.48,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              45.48,
+              697.38
+            ],
+            [
+              51.78,
+              697.38
+            ],
+            [
+              51.78,
+              709.2
+            ],
+            [
+              45.48,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 72,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "H",
+          "baseline": [
+            40.0,
+            688.0
+          ],
+          "advance": [
+            7.15,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              685.38
+            ],
+            [
+              47.15,
+              685.38
+            ],
+            [
+              47.15,
+              697.2
+            ],
+            [
+              40.0,
+              697.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 3,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            676.0
+          ],
+          "advance": [
+            8.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              673.38
+            ],
+            [
+              46.68,
+              673.38
+            ],
+            [
+              46.68,
+              685.2
+            ],
+            [
+              40.0,
+              685.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 32,
+          "utf16Start": 4,
+          "utf16Length": 1,
+          "unicode": " ",
+          "baseline": [
+            48.68,
+            676.0
+          ],
+          "advance": [
+            8.0,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              48.68,
+              673.38
+            ],
+            [
+              51.68,
+              673.38
+            ],
+            [
+              51.68,
+              685.2
+            ],
+            [
+              48.68,
+              685.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 5,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            56.68,
+            676.0
+          ],
+          "advance": [
+            8.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              56.68,
+              673.38
+            ],
+            [
+              62.98,
+              673.38
+            ],
+            [
+              62.98,
+              685.2
+            ],
+            [
+              56.68,
+              685.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        }
+      ],
+      "searchAssociations": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ]
+            },
+            {
+              "utf16Start": 3,
+              "utf16Length": 1,
+              "glyphIndices": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 2,
+              "glyphIndices": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": [
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": "TJ subtracts1.2; quote moves line byTL12; doublequote setsTw3/Tc2 then moves line. Text has no inferred newline."
+    },
+    {
+      "file": "simple-ordered-content-array.pdf",
+      "bytes": 48011,
+      "sha256": "AE4E3733A0460C9E1C4023CC630997CCB3B0E2679AE0A6FCB030AFF1C208A9D1",
+      "expectedText": "ABA",
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            40.0,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              40.0,
+              697.38
+            ],
+            [
+              46.68,
+              697.38
+            ],
+            [
+              46.68,
+              709.2
+            ],
+            [
+              40.0,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 4,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 66,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": "B",
+          "baseline": [
+            46.68,
+            700.0
+          ],
+          "advance": [
+            6.3,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              46.68,
+              697.38
+            ],
+            [
+              52.98,
+              697.38
+            ],
+            [
+              52.98,
+              709.2
+            ],
+            [
+              46.68,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 11,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            52.98,
+            700.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              52.98,
+              697.38
+            ],
+            [
+              59.66,
+              697.38
+            ],
+            [
+              59.66,
+              709.2
+            ],
+            [
+              52.98,
+              709.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 11,
+          "sourceGeneration": 0
+        }
+      ],
+      "searchAssociations": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ]
+            },
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 2,
+              "glyphIndices": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABA",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 3,
+              "glyphIndices": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "query": "BA",
+          "matches": [
+            {
+              "utf16Start": 1,
+              "utf16Length": 2,
+              "glyphIndices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ],
+      "notes": "Contents[4,11] is one ordered text session; AB/ABA/BA search crosses stream/show boundaries."
+    },
+    {
+      "file": "simple-nested-repeated-form-resource-scope.pdf",
+      "bytes": 49030,
+      "sha256": "2403838F765B2B5E25883FFE455ADC07B842D4DDF6C3AA1260286D1412A89B8A",
+      "expectedText": "XAXA",
+      "expectedGlyphs": [
+        {
+          "characterCode": 65,
+          "utf16Start": 0,
+          "utf16Length": 1,
+          "unicode": "X",
+          "baseline": [
+            50.0,
+            620.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              50.0,
+              617.38
+            ],
+            [
+              56.68,
+              617.38
+            ],
+            [
+              56.68,
+              629.2
+            ],
+            [
+              50.0,
+              629.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 11,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 1,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            53.0,
+            624.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              53.0,
+              621.38
+            ],
+            [
+              59.68,
+              621.38
+            ],
+            [
+              59.68,
+              633.2
+            ],
+            [
+              53.0,
+              633.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 12,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 2,
+          "utf16Length": 1,
+          "unicode": "X",
+          "baseline": [
+            50.0,
+            620.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              50.0,
+              617.38
+            ],
+            [
+              56.68,
+              617.38
+            ],
+            [
+              56.68,
+              629.2
+            ],
+            [
+              50.0,
+              629.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 11,
+          "sourceGeneration": 0
+        },
+        {
+          "characterCode": 65,
+          "utf16Start": 3,
+          "utf16Length": 1,
+          "unicode": "A",
+          "baseline": [
+            53.0,
+            624.0
+          ],
+          "advance": [
+            6.68,
+            0.0
+          ],
+          "metricQuad": [
+            [
+              53.0,
+              621.38
+            ],
+            [
+              59.68,
+              621.38
+            ],
+            [
+              59.68,
+              633.2
+            ],
+            [
+              53.0,
+              633.2
+            ]
+          ],
+          "renderingMode": 0,
+          "sourceObject": 12,
+          "sourceGeneration": 0
+        }
+      ],
+      "searchAssociations": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 1,
+              "utf16Length": 1,
+              "glyphIndices": [
+                1
+              ]
+            },
+            {
+              "utf16Start": 3,
+              "utf16Length": 1,
+              "glyphIndices": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": []
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ],
+      "notes": "Outer explicitResources F1 mapsX; Inner omittedResources must fall back ROOT PAGE F1 mapsA, not nearest invoker. RepeatedOuter emits independently; inheritedCTM+bothFormMatrices; BBox clips but extraction not visibility-filtered."
+    }
+  ],
+  "metricQuadQualification": "PDF descriptor typographic bounds; not tight ink oracle"
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "Actual preparation host/public option defaults, not benchmark/capture",
+  "runtime": "10.0.12",
+  "framework": ".NET 10.0.12",
+  "processArchitecture": "X64",
+  "osArchitecture": "X64",
+  "osDescription": "Microsoft Windows 10.0.26200",
+  "powershell": "7.6.6",
+  "buildOptions": {
+    "maxFonts": 16,
+    "maxTextCodeUnitsPerRun": 4096,
+    "maxLifetimeTextCodeUnits": 1048576,
+    "maxContentCommandsPerPage": 100000,
+    "maxGraphicsStateDepth": 64,
+    "maxContentBytesPerStream": 67108864,
+    "maxLifetimeContentBytes": 536870912,
+    "maxDocumentInfoBytes": 65536,
+    "maxPages": 10000,
+    "maxIndirectObjects": 250000,
+    "maxAccountedStorageBytes": 134217728,
+    "maxWorkPerOperation": 10000000,
+    "maxLifetimeWork": 100000000,
+    "deadlineMilliseconds": 30000.0
+  },
+  "fontOptions": {
+    "leaveOpen": true,
+    "maxInputBytes": 4194304,
+    "maxTables": 256,
+    "maxGlyphs": 65535
+  },
+  "saveDefaults": {
+    "contentCompression": "None",
+    "maxOutputBytes": 536870912,
+    "leaveOpen": true,
+    "deadlineMilliseconds": 30000.0
+  },
+  "saveRecipeOverride": {
+    "maxOutputBytes": 262144
+  },
+  "runtimeFiles": [
+    {
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.6.6.0_x64__8wekyb3d8bbwe\\System.Private.CoreLib.dll",
+      "bytes": 16033616,
+      "sha256": "63D83DD8169F23820F5D3BF0F0399F60E5E26200361787DFCB1C24CABC76E423"
+    },
+    {
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.6.6.0_x64__8wekyb3d8bbwe\\System.IO.Compression.dll",
+      "bytes": 419664,
+      "sha256": "9362497FA6D4ABE5B8D3DD9F2256564E9A5C84BFB8E9C709A741503DC602EBAA"
+    },
+    {
+      "path": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.6.6.0_x64__8wekyb3d8bbwe\\System.Private.CoreLib.dll",
+      "bytes": 16033616,
+      "sha256": "63D83DD8169F23820F5D3BF0F0399F60E5E26200361787DFCB1C24CABC76E423"
+    }
+  ]
+}

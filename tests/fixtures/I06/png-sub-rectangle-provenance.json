@@ -1,0 +1,29 @@
+{
+  "file": "png-sub-rectangle.pdf",
+  "bytes": 576,
+  "sha256": "3FC08D09BB335A1C011BF249F91BD9591091A0FB83C21D1DD989F0613D29831B",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 413,
+  "memberHex": "7801012500daff0131fff011fff04d9d2ff7f011fff04c9e2ff7f019f7f04c9e27fff019f7f04c9e5ea25ca49f3c160c",
+  "predictedHex": "0131fff011fff04d9d2ff7f011fff04c9e2ff7f019f7f04c9e27fff019f7f04c9e5ea25ca4",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 8 /Columns 36",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Independent Sub byte differences, one tag1 plus36 bytes. First token31/30/20 becomes31/FF/F0 without left reconstruction; six required operators distinguish decoded content.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

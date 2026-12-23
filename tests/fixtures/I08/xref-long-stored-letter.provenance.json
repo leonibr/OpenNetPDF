@@ -1,0 +1,25 @@
+{
+  "kind": "independent fixed1000-entry stored member",
+  "bytes": 7353,
+  "sha256": "8F2AABA13DA34E0B73533DB512A6FCB5E3C36971EDE0CB7358251F686F58AEA8",
+  "C": 7011,
+  "D": 7000,
+  "entries": 1000,
+  "W": [
+    1,
+    4,
+    2
+  ],
+  "startxref": 203,
+  "encodedStart": 304,
+  "physicalFaultOffset": 4096,
+  "rowSha256": "A471BB51478701285B54B04EE83D630049D51062845682B67096563388CAED65",
+  "adler32": "E1A5C227",
+  "requiredOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "freeFillerCount": 995
+}

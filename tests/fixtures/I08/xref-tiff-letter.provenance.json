@@ -1,0 +1,28 @@
+{
+  "kind": "independent worked TIFF2 row sample arithmetic",
+  "bytes": 446,
+  "sha256": "89228E98A835C1A57F68736EBDED47BF70FE2E6BAC1CDE5518947AEBE14665D6",
+  "C": 36,
+  "P": 25,
+  "R": 25,
+  "W": [
+    1,
+    2,
+    2
+  ],
+  "rowBytes": 5,
+  "Columns": 5,
+  "Colors": 1,
+  "BitsPerComponent": 8,
+  "Predictor": 2,
+  "predictedHex": "000000FF0001FF09F70001FF3AC60001FF738D0001FFCB3500",
+  "reconstructedHex": "000000FFFF010009000001003A000001007300000100CB0000",
+  "memberHex": "7801011900E6FF000000FF0001FF09F70001FF3AC60001FF738D0001FFCB35006B880900",
+  "startxref": 203,
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

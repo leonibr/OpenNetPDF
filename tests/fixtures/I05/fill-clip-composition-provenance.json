@@ -1,0 +1,82 @@
+[
+  {
+    "name": "nested-nonzero",
+    "bytes": 501,
+    "sha256": "488B140283451E58BE2D5334F107BAFD123159488B17E15939CE9AF345331C6C",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 338,
+    "streamLength": 70,
+    "literalContent": "10 10 m\n90 10 l\n90 90 l\n10 90 l\nh\n30 30 m\n70 30 l\n70 70 l\n30 70 l\nh\nf\n",
+    "geometry": [
+      100,
+      100
+    ],
+    "creator": "AM",
+    "licenseStatus": "Internal fixture; product redistribution license undecided"
+  },
+  {
+    "name": "nested-evenodd",
+    "bytes": 502,
+    "sha256": "DB57E7875D98994F08E828240EF37538F2F3FBD386C6910BA6780218D2D5FA5B",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 339,
+    "streamLength": 71,
+    "literalContent": "10 10 m\n90 10 l\n90 90 l\n10 90 l\nh\n30 30 m\n70 30 l\n70 70 l\n30 70 l\nh\nf*\n",
+    "geometry": [
+      100,
+      100
+    ],
+    "creator": "AM",
+    "licenseStatus": "Internal fixture; product redistribution license undecided"
+  },
+  {
+    "name": "clip-restored",
+    "bytes": 546,
+    "sha256": "74B485CF31BDBA8FCC64FC169000B5C78CF2F1C74FD6ED7E57086B9AE6B9E251",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 383,
+    "streamLength": 114,
+    "literalContent": "q\n10 10 m\n30 10 l\n30 30 l\n10 30 l\nh\nW n\n0 0 m\n100 0 l\n100 100 l\n0 100 l\nh\nf\nQ\n60 60 m\n80 60 l\n80 80 l\n60 80 l\nh\nf\n",
+    "geometry": [
+      100,
+      100
+    ],
+    "creator": "AM",
+    "licenseStatus": "Internal fixture; product redistribution license undecided"
+  },
+  {
+    "name": "composed-transform",
+    "bytes": 489,
+    "sha256": "2733C0361DBFD310D40F6C214BBD19A918BBDAED928775EDE9297407A8CEA074",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 326,
+    "streamLength": 58,
+    "literalContent": "1 0 0 1 10 20 cm\n2 0 0 3 0 0 cm\n10 10 m\n30 10 l\n30 30 l\nf\n",
+    "geometry": [
+      100,
+      150
+    ],
+    "creator": "AM",
+    "licenseStatus": "Internal fixture; product redistribution license undecided"
+  }
+]

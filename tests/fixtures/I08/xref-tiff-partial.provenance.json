@@ -1,0 +1,13 @@
+{
+  "kind": "independent fixed prediction terminal literal",
+  "bytes": 447,
+  "sha256": "4C48444847D1B4C710EF647CEF385D9B4565435C076F59CC472EBAEAAEDBE80E",
+  "C": 37,
+  "P": 26,
+  "declaredFinalExtent": 25,
+  "Predictor": 2,
+  "Columns": 5,
+  "predictedHex": "000000FF0001FF09F70001FF3AC60001FF738D0001FFCB350000",
+  "reconstructedHex": null,
+  "startxref": 203
+}

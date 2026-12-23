@@ -1,0 +1,41 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /OCProperties << /OCGs [5 0 R 6 0 R] /D << /Name (Initial OFF) /BaseState /OFF /ON [5 0 R] /Intent /View /AS [<< /Event /View /Category [/View] /AMNote (Omitted targets retained) >>] /AMConfiguration << /Note (Original inert configuration metadata) >> >> /Configs [<< /Name (Both enabled) /BaseState /ON /Intent /View >>] /AMCatalog << /Note (Original inert catalog metadata) >> >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /Resources << /Properties << /Choice 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 56 >>
+stream
+q /OC /Choice BDC 0.2 0.4 0.7 rg 20 20 80 30 re f EMC Q
+endstream
+endobj
+5 0 obj
+<< /Type /OCG /Name (Shared display name) /Intent /View /Usage << /View << /ViewState /ON /AMNote (Nested inert usage) >> >> /AMGroup << /Note (Original inert group metadata) >> >>
+endobj
+6 0 obj
+<< /Type /OCG /Name (Shared display name) /Intent /View >>
+endobj
+7 0 obj
+<< /Type /OCMD /OCGs [5 0 R 6 0 R] /P /AnyOn /VE [/Or 5 0 R [/Not 6 0 R]] /AMMember (Original inert membership) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000446 00000 n 
+0000000503 00000 n 
+0000000639 00000 n 
+0000000744 00000 n 
+0000000940 00000 n 
+0000001014 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1144
+%%EOF

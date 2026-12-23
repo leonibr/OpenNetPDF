@@ -1,0 +1,17 @@
+{
+  "bytes": 975,
+  "sha256": "AA60F1369F0F2B2D26B0D3C6001B34ACA5D9CC1098EC711CAA43808516FD48DF",
+  "encodedBegin": 760,
+  "encodedBytes": 35,
+  "predictedBytes": 24,
+  "reconstructedBytes": 21,
+  "payloadHex": "0200000006000001000001C6000001000002670000",
+  "predictedHex": "00020000000600000001000001C600000001000002670000",
+  "encodedHex": "7801011800E7FF00020000000600000001000001C6000000010000026700000A99013B",
+  "latestXref": 813,
+  "supplementalXref": 615,
+  "physicalRows": 11,
+  "effectiveKeys": 7,
+  "expectedTitle": "Latest revision",
+  "lifetimeContentBytes": 128
+}

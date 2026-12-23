@@ -1,0 +1,37 @@
+@page "/render/text"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Render.TextModel
+@{ ViewData["Title"] = "Managed text rendering"; }
+<h1>Managed text rendering</h1>
+<p>Implemented — verification deferred. Nineteen fixed native PDF sources connect the selected I47-03 glyph, metric, text-mode and binding consumers. No request, render, browser, build, test or pixel comparison has run.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach (var recipe in RasterTextSample.Recipes)
+{
+    <option value="@recipe">@recipe</option>
+}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Rendered PDF text pixels"></canvas>
+<ul>
+@foreach (var recipe in RasterTextSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Sources select all eight text rendering modes, character/word spacing, horizontal scaling, rise, leading, TJ adjustments, quote operators, text/graphics matrices, accented glyphs and an explicit same-document font binding. The clipping sources paint a rectangle after the text object ends. Their glyphs must contribute a union to the text clip. Invisible text paints nothing.</p>
+<p>The first twelve sources use the unchanged <a href="/fonts/abeezee-OFL.txt">licensed ABeeZee font</a>. Their declared PDF advances are deliberately 600 units per character. Those values remain authoritative for text placement; a font's advance does not replace them. The composite source uses é, à and ä.</p>
+<p>Seven metric sources use an original six-glyph AM font with authored outlines. Pen guides follow declared PDF widths. They expose nonzero origins, parent/child left/right/top/bottom phantom anchors, empty loca metrics, nested components, last USE_MY_METRICS and supplied vmtx. Reports include construction facts without claiming measured pixels. The synthetic vertical examples use signed OS/2 ascent/descent, distinct from stored hhea values; the supplied vmtx source uses its real records. Hhea-only fallback is not demonstrated under the current required OS/2 admission.</p>
+<p>Direct-font bindings without an exact resource identity and bare Standard14 fonts without supported authoritative width/descriptor facts retain explicit profile refusals. These remain required compatibility extensions. No supplied font advance is substituted for a missing PDF width.</p>
+<p>The explicit-binding source omits its embedded font program. The server supplies the licensed bytes for the font asset at object 5, generation 0, from that same document. There is no host font search, upload, network resource or arbitrary font path.</p>
+<p>Five unexecuted binding refusal consumers acquire valid sources and font identities before the narrow rendering catch. They cover missing programs, foreign/disposed owners, duplicate source identities and attempted embedded replacement.</p>
+<ul>
+@foreach (var control in RasterTextSample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>The same one-operation admission gate covers both rendering pages; overlap receives HTTP 429 without queuing. Inputs, DPI and resource limits are fixed. The document closes before result row copying. Pixels remain owned and are cleared on disposal. Reports execute separately and are observations without a pixel oracle. Raw RGBA does not imply an image encoder.</p>
+<script src="~/js/raster-paths.js" defer></script>

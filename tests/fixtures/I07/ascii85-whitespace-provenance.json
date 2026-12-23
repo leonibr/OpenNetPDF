@@ -1,0 +1,17 @@
+{
+  "pdfBytes": 779,
+  "pdfSha256": "63DCFD145BB890E5F07E5899D86D9FE2ECE491C4A91CA529AE526E9B9929E8A7",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 616,
+  "encodedText": "0\u0000\t\n\f\r e\u0000\t\n\f\r a\u0000\t\n\f\r _\u0000\t\n\f\r )\u0000\t\n\f\r 0\u0000\t\n\f\r H\u0000\t\n\f\r b\u0000\t\n\f\r 3\u0000\t\n\f\r >\u0000\t\n\f\r 1\u0000\t\n\f\r G\u0000\t\n\f\r B\u0000\t\n\f\r q\u0000\t\n\f\r +\u0000\t\n\f\r 0\u0000\t\n\f\r H\u0000\t\n\f\r b\u0000\t\n\f\r 0\u0000\t\n\f\r =\u0000\t\n\f\r 1\u0000\t\n\f\r G\u0000\t\n\f\r B\u0000\t\n\f\r q\u0000\t\n\f\r -\u0000\t\n\f\r 0\u0000\t\n\f\r H\u0000\t\n\f\r b\u0000\t\n\f\r 0\u0000\t\n\f\r =\u0000\t\n\f\r 0\u0000\t\n\f\r e\u0000\t\n\f\r a\u0000\t\n\f\r _\u0000\t\n\f\r +\u0000\t\n\f\r 0\u0000\t\n\f\r H\u0000\t\n\f\r b\u0000\t\n\f\r 0\u0000\t\n\f\r =\u0000\t\n\f\r B\u0000\t\n\f\r F\u0000\t\n\f\r 8\u0000\t\n\f\r >\u0000\t\n\f\r Y~\u0000\t\n\f\r >\u0000\t\n\f\r ",
+  "encodedBytes": 323,
+  "expectedDecodedBytes": 36,
+  "expectedDecodedHex": "3130203130206D0A3330203130206C0A3330203330206C0A3130203330206C0A680A660A",
+  "qualification": "Independent tuple/zero/partial/comment/whitespace literal plus six required square operators, observable via exact output/lifetime and operator caps; empty ~> intentionally contains zero decoded bytes. Negative/type fixtures describe intended payload only, never successful corrupt decode; malformed/strict-shape expectations come from pinned PDF grammar, not tolerant oracle",
+  "expectedDecodedSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF"
+}

@@ -1,0 +1,146 @@
+{
+  "profile": "hybrid-small",
+  "representation": "hybrid",
+  "bytes": 1011,
+  "sha256": "207CB67E41906AF7D0F8B4093566E9E330F9D393F959768736247849795E3C9E",
+  "primarySections": 2,
+  "supplementalSections": 1,
+  "examinedEntries": 11,
+  "effectiveEntries": 7,
+  "latestSize": 8,
+  "latestSection": 849,
+  "latestRoot": [
+    1,
+    0
+  ],
+  "latestInfo": [
+    4,
+    0
+  ],
+  "selectedObjectNumbers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selectionOrder": "newest primary classic, its supplement if absent, then older primary",
+  "sectionsOldestFirst": [
+    {
+      "kind": "primary-classic",
+      "origin": 306,
+      "rows": 5,
+      "size": 5,
+      "previous": null,
+      "rowBytes": 100,
+      "rowSha256": "8DE66D925121EF84DF6886FE5E891FD864DFFD61441F841E62A87D1C0EDA244B",
+      "encodedBytes": 0,
+      "decodedBytes": 0,
+      "startxrefPosition": 461,
+      "eofPosition": 475
+    },
+    {
+      "kind": "supplemental-unfiltered",
+      "origin": 730,
+      "rows": 3,
+      "size": 8,
+      "containingPrimary": 849,
+      "encodedBegin": 810,
+      "encodedBytes": 21,
+      "decodedBytes": 21,
+      "encodedSha256": "10516719BE17CA78F381AB2C7461DF08EF02F1F16B449272EFDA31AAAF7B0A7F",
+      "payloadSha256": "10516719BE17CA78F381AB2C7461DF08EF02F1F16B449272EFDA31AAAF7B0A7F",
+      "payloadHex": "020000000600000100000239000001000002DA0000",
+      "widths": [
+        1,
+        4,
+        2
+      ],
+      "ranges": [
+        4,
+        1,
+        6,
+        2
+      ],
+      "filters": [],
+      "parameterSlots": [],
+      "stageOutputs": [],
+      "containingStartxrefPosition": 991,
+      "containingEofPosition": 1005
+    },
+    {
+      "kind": "primary-classic",
+      "origin": 849,
+      "rows": 3,
+      "size": 8,
+      "previous": 306,
+      "supplement": 730,
+      "rowBytes": 60,
+      "rowSha256": "C7C3C89C45B27B17735F52A44D70B6CA99D769038E9F94318E4FC6CA8D459CF1",
+      "encodedBytes": 0,
+      "decodedBytes": 0,
+      "startxrefPosition": 991,
+      "eofPosition": 1005
+    }
+  ],
+  "effectiveMap": {
+    "1": {
+      "kind": "ordinary",
+      "offset": 9,
+      "generation": 0
+    },
+    "2": {
+      "kind": "ordinary",
+      "offset": 58,
+      "generation": 0
+    },
+    "3": {
+      "kind": "ordinary",
+      "offset": 481,
+      "generation": 0
+    },
+    "4": {
+      "kind": "compressed",
+      "container": 6,
+      "memberIndex": 0,
+      "generation": 0
+    },
+    "0": {
+      "kind": "free",
+      "offset": 0,
+      "generation": 65535
+    },
+    "6": {
+      "kind": "ordinary",
+      "offset": 569,
+      "generation": 0
+    },
+    "7": {
+      "kind": "ordinary",
+      "offset": 730,
+      "generation": 0
+    }
+  },
+  "objectStreams": [
+    {
+      "container": 569,
+      "encodedBegin": 629,
+      "first": 4,
+      "count": 1,
+      "encodedBytes": 83,
+      "decodedBytes": 83,
+      "payloadSha256": "CABDA3A03CC56B55DAF2B88B6294FA9676DA6BDC38C0D72CA80CDF6893ADB3C5",
+      "objectNumber": 4,
+      "memberIndex": 0
+    }
+  ],
+  "declaredDecodedLifetime": 104,
+  "expectedTitle": "Latest revision",
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "expectedOperators": 0,
+  "qualification": "declared worked maps/counts; private visited/merge/decode/peak counters unavailable"
+}

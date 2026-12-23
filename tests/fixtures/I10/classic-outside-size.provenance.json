@@ -1,0 +1,22 @@
+{
+  "bytes": 551,
+  "sha256": "927F149B2E7B65BB9259D56086EAFDD41671C1A882AFF24DD76299A159F0DF1B",
+  "physicalRows": 6,
+  "effectiveKeys": 4,
+  "latestSize": 4,
+  "outsideRow": {
+    "number": 5,
+    "offset": 0,
+    "generation": 0,
+    "kind": "free"
+  },
+  "originalXref": 203,
+  "replacementPage": 346,
+  "latestXref": 434,
+  "latestBox": [
+    0,
+    0,
+    120,
+    140
+  ]
+}

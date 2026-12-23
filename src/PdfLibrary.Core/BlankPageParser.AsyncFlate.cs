@@ -1,0 +1,265 @@
+using System.Security.Cryptography;
+
+namespace PdfLibrary;
+
+internal sealed partial class BlankPageParser
+{
+    // The admitted65536 category includes buffers/native context and async bookkeeping.
+    private sealed class AsyncFlate
+    {
+        private ReaderBudget? budget;
+        private readonly long origin, allowance;
+        private readonly long lifetimeRemaining;
+        private readonly TiffPrediction? prediction;
+        private readonly string limit;
+        private AsyncFlateRange? range;
+        private PortableZlibDecoderStream? codec;
+        private byte[]? decoded = new byte[1024], quarantine = new byte[1];
+        private int position, count;
+        private long accepted, debited;
+        private long reconstructed;
+        private byte[]? previousRow, currentRow;
+        private int rowPosition, rowCount;
+        private bool complete, closed;
+        internal AsyncFlate(ReaderBudget budget, PdfAsyncLexer input, long origin, long length, TiffPrediction? prediction = null)
+        {
+            this.budget = budget; this.origin = origin;
+            var remaining = budget.Limits.MaxLifetimeContentBytes - budget.LifetimeContentBytes;
+            lifetimeRemaining = remaining; this.prediction = prediction;
+            allowance = Math.Min(remaining, budget.Limits.MaxContentBytesPerStream);
+            limit = remaining < budget.Limits.MaxContentBytesPerStream ? "MaxLifetimeContentBytes" : "MaxContentBytesPerStream";
+            range = new AsyncFlateRange(budget, input, origin, length);
+            try
+            {
+                if (prediction is { } setup) { previousRow = new byte[setup.RowBytes]; currentRow = new byte[setup.RowBytes]; }
+                codec = new PortableZlibDecoderStream(range, leaveOpen: true, checkpoint: () => budget.Check(origin));
+            }
+            catch { range.Invalidate(); range = null; this.budget = null; ClearPlaintext(); throw; }
+        }
+        internal static void CheckHost(ReaderBudget budget, long origin)
+        {
+            budget.Check(origin);
+        }
+        private static PdfException Unsupported(long origin, string operation)
+            => new("UnsupportedFeature", operation, featureId: "PDF-002", sourceOffset: origin);
+        internal async ValueTask<int> ReadByteAsync(bool consume = true, bool completion = false)
+        {
+            var currentBudget = budget!;
+            var currentRange = range!;
+            currentBudget.Storage(512);
+            try
+            {
+                if (consume && prediction is { } setup) return await ReadPredictedByteAsync(setup, completion).ConfigureAwait(false);
+                if (position == count && !complete)
+                {
+                    currentBudget.Work(1, origin);
+                    var remaining = prediction is null ? allowance - accepted :
+                        Math.Min(currentBudget.Limits.MaxContentBytesPerStream - accepted, lifetimeRemaining - accepted - reconstructed);
+                    var ownerRemaining = remaining;
+                    remaining = currentBudget.DecodeAllowance(remaining);
+                    int returned;
+                    try
+                    {
+                        returned = await codec!.ReadAsync(remaining == 0 || completion && prediction is null ? quarantine!.AsMemory() :
+                            decoded!.AsMemory(0, (int)Math.Min(1024, remaining)), currentBudget.Token).ConfigureAwait(false);
+                    }
+                    catch (AsyncFlateRange.Exhausted) { throw currentBudget.Malformed(origin); }
+                    catch (InvalidDataException error) when (!ReferenceEquals(error, currentRange.SourceFailure))
+                    { throw currentBudget.Malformed(origin); }
+                    if (returned > 0) currentBudget.AttachmentProduced(accepted + returned, prediction is null, origin);
+                    currentBudget.Check(origin);
+                    if (returned > 0) currentBudget.Work(returned, origin);
+                    if (completion && prediction is null && returned > 0) throw currentBudget.Malformed(origin);
+                    if (remaining == 0 && returned > 0) throw currentBudget.DecodeLimit(prediction is null ? limit :
+                        lifetimeRemaining - accepted - reconstructed == 0 ? "MaxLifetimeContentBytes" : "MaxContentBytesPerStream", ownerRemaining, origin);
+                    if (returned == 0)
+                    {
+                        if (currentRange.Consumed != currentRange.Length) throw Unsupported(origin, budget!.OperationName);
+                        complete = true;
+                    }
+                    else { currentBudget.AcceptDecoded(returned, origin); accepted += returned; position = 0; count = returned; }
+                }
+                if (position == count) return -1;
+                if (!consume) return decoded![position];
+                currentBudget.Work(1, origin); return decoded![position++];
+            }
+            finally { currentBudget.ReleaseStorage(512); currentBudget = null!; currentRange = null!; }
+        }
+        private async ValueTask<int> ReadPredictedByteAsync(TiffPrediction setup, bool completion)
+        {
+            var currentBudget = budget!; currentBudget.Storage(512);
+            try
+            {
+                if (rowPosition == rowCount)
+                {
+                    if (await ReadByteAsync(false).ConfigureAwait(false) < 0) return -1;
+                    var tag = 0;
+                    if (setup.Predictor >= 10)
+                    {
+                        currentBudget.Work(1, origin);
+                        tag = await ReadByteAsync(false).ConfigureAwait(false); position++;
+                        if (tag is < 0 or > 4) throw currentBudget.Malformed(origin);
+                        (previousRow, currentRow) = (currentRow, previousRow);
+                    }
+                    for (var i = 0; i < setup.RowBytes; i++)
+                    {
+                        var value = await ReadByteAsync(false).ConfigureAwait(false);
+                        if (value < 0) throw currentBudget.Malformed(origin);
+                        currentBudget.Work(1, origin); currentRow![i] = (byte)value; position++;
+                    }
+                    if (!completion)
+                    {
+                        if (setup.RowBytes > currentBudget.Limits.MaxContentBytesPerStream - reconstructed)
+                            throw currentBudget.Limit("MaxContentBytesPerStream", origin);
+                        if (setup.RowBytes > lifetimeRemaining - accepted - reconstructed)
+                            throw currentBudget.Limit("MaxLifetimeContentBytes", origin);
+                        currentBudget.AcceptDecoded(setup.RowBytes, origin);
+                        reconstructed += setup.RowBytes;
+                    }
+                    long attachmentRowBase = completion ? reconstructed : reconstructed - setup.RowBytes;
+                    if (setup.Predictor >= 10)
+                    {
+                        for (var i = 0; i < (completion ? 1 : setup.RowBytes); i++)
+                        {
+                            currentBudget.Work(1, origin);
+                            var value = currentRow![i];
+                            var left = 0; var upper = 0;
+                            if (tag is 1 or 3 or 4 && i >= setup.Stride)
+                            { currentBudget.Work(1, origin); left = currentRow[i - setup.Stride]; }
+                            if (tag is 2 or 3 or 4)
+                            { currentBudget.Work(1, origin); upper = previousRow![i]; }
+                            var prior = tag == 3 ? (left + upper) / 2 : tag == 1 ? left : upper;
+                            if (tag == 4)
+                            {
+                                var corner = 0;
+                                if (i >= setup.Stride)
+                                { currentBudget.Work(1, origin); corner = previousRow![i - setup.Stride]; }
+                                var estimate = left + upper - corner;
+                                var dl = Math.Abs(estimate - left); var du = Math.Abs(estimate - upper); var dc = Math.Abs(estimate - corner);
+                                prior = dl <= du && dl <= dc ? left : du <= dc ? upper : corner;
+                            }
+                            currentBudget.Work(1, origin); currentRow[i] = (byte)((value + prior) & 255);
+                            if (currentBudget.AttachmentProduction is not null)
+                                currentBudget.AttachmentProduced(attachmentRowBase + i + 1, true, origin);
+                        }
+                    }
+                    else for (long sample = 0; sample < (completion
+                        ? Math.Min(setup.Samples, Math.Max(1, 8 / setup.Bits)) : setup.Samples); sample++)
+                    {
+                        currentBudget.Work(1, origin);
+                        // The first 16-bit sample has no left dependency; its high byte alone proves surplus.
+                        var bits = completion && setup.Bits == 16 ? 8 : setup.Bits;
+                        var value = ReadTiffSample(currentBudget, sample, bits);
+                        var left = sample >= setup.Colors ? ReadTiffSample(currentBudget, sample - setup.Colors, bits) : 0;
+                        WriteTiffSample(currentBudget, sample, bits, (value + left) & ((1 << bits) - 1), attachmentRowBase);
+                    }
+                    if (completion)
+                    {
+                        currentBudget.AttachmentProduced(reconstructed + 1, true, origin);
+                        currentBudget.Work(1, origin);
+                        throw currentBudget.Malformed(origin);
+                    }
+                    currentBudget.AttachmentProduced(reconstructed, true, origin);
+                    rowPosition = 0; rowCount = setup.RowBytes;
+                }
+                currentBudget.Work(1, origin); return currentRow![rowPosition++];
+            }
+            finally { currentBudget.ReleaseStorage(512); currentBudget = null!; }
+        }
+        private int ReadTiffSample(ReaderBudget currentBudget, long sample, int bits)
+        {
+            var value = 0;
+            for (var bit = 0; bit < bits; bit++)
+            {
+                currentBudget.Work(1, origin); var offset = sample * bits + bit;
+                value = (value << 1) | ((currentRow![(int)(offset / 8)] >> (7 - (int)(offset % 8))) & 1);
+            }
+            return value;
+        }
+        private void WriteTiffSample(ReaderBudget currentBudget, long sample, int bits, int value, long attachmentRowBase)
+        {
+            for (var bit = 0; bit < bits; bit++)
+            {
+                currentBudget.Work(1, origin); var offset = sample * bits + bit;
+                var index = (int)(offset / 8); var mask = 1 << (7 - (int)(offset % 8));
+                currentRow![index] = (byte)((currentRow[index] & ~mask) | (((value >> (bits - bit - 1)) & 1) * mask));
+                if ((offset & 7) == 7 && currentBudget.AttachmentProduction is not null)
+                    currentBudget.AttachmentProduced(attachmentRowBase + (offset + 1) / 8, true, origin);
+            }
+        }
+        internal async ValueTask CloseAsync(bool abandoning)
+        {
+            if (closed) return;
+            closed = true;
+            var currentBudget = budget!; budget = null;
+            var currentRange = range!; range = null;
+            if (abandoning) currentRange.Invalidate();
+            var current = codec; codec = null;
+            try { if (current is not null) await current.DisposeAsync().ConfigureAwait(false); }
+            finally
+            {
+                currentRange.Invalidate(); current = null;
+                ClearPlaintext();
+                currentBudget.LifetimeContentBytes += accepted + reconstructed - debited; debited = accepted + reconstructed;
+                currentBudget = null!; currentRange = null!;
+            }
+        }
+        private void ClearPlaintext()
+        {
+            CryptographicOperations.ZeroMemory(decoded.AsSpan()); CryptographicOperations.ZeroMemory(quarantine.AsSpan());
+            CryptographicOperations.ZeroMemory(previousRow.AsSpan()); CryptographicOperations.ZeroMemory(currentRow.AsSpan());
+            decoded = quarantine = previousRow = currentRow = null;
+            position = count = rowPosition = rowCount = 0; complete = true;
+        }
+    }
+
+    private sealed class AsyncFlateRange : Stream
+    {
+        private ReaderBudget? budget;
+        private PdfAsyncLexer? input;
+        private readonly long start, length;
+        internal AsyncFlateRange(ReaderBudget budget, PdfAsyncLexer input, long start, long length)
+        { this.budget = budget; this.input = input; this.start = start; this.length = length; }
+        internal sealed class Exhausted : IOException { }
+        private bool invalid;
+        internal long Consumed { get; private set; }
+        internal Exception? SourceFailure { get; private set; }
+        internal void Invalidate() { invalid = true; budget = null; input = null; SourceFailure = null; }
+        public override bool CanRead => !invalid;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => length;
+        public override long Position { get => Consumed; set => throw new NotSupportedException(); }
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            if (invalid) throw new ObjectDisposedException(nameof(AsyncFlateRange));
+            var currentBudget = budget!;
+            var currentInput = input!;
+            currentBudget.Storage(512);
+            try
+            {
+                try
+                {
+                    cancellationToken.ThrowIfCancellationRequested(); currentBudget.Check(start + Consumed);
+                    if (buffer.IsEmpty) return 0;
+                    if (Consumed == length) throw new Exhausted();
+                    currentBudget.Work(1, start + Consumed);
+                    var value = await currentInput.AtAsync(start + Consumed).ConfigureAwait(false);
+                    buffer.Span[0] = (byte)value; Consumed++; return 1;
+                }
+                catch (Exception error) { SourceFailure = error; throw; }
+            }
+            finally { currentBudget.ReleaseStorage(512); currentBudget = null!; currentInput = null!; }
+        }
+        public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+            => ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override int Read(Span<byte> buffer) => throw new NotSupportedException();
+        public override int ReadByte() => throw new NotSupportedException();
+        public override void Flush() { }
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        protected override void Dispose(bool disposing) { Invalidate(); base.Dispose(disposing); }
+    }
+}

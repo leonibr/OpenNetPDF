@@ -1,0 +1,13 @@
+{
+  "bytes": 940,
+  "sha256": "14F47A4741C52FECBE9B1B1580EF42F8FC5B52743FCD3F471A4D8CE7ADE930E5",
+  "xref": 386,
+  "opaqueObject": 572,
+  "originalTail": 661,
+  "container": 306,
+  "encodedBegin": 374,
+  "encodedLength": 307,
+  "encodedEnd": 681,
+  "latestXref": 810,
+  "qualification": "intentional invalid ObjStm encoded extent extends beyond historical startxref and EOF"
+}

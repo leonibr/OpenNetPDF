@@ -1,0 +1,22 @@
+{
+  "pdfBytes": 772,
+  "pdfSha256": "8D18EA19B3FC82B6F903A3DCBBE833EA36DA533E235FC8E2261DE87397305E41",
+  "objectOffsets": [
+    9,
+    58,
+    121,
+    225,
+    329,
+    449
+  ],
+  "startxref": 569,
+  "streamDataStarts": [
+    384,
+    504
+  ],
+  "encodedBytesPerStream": 47,
+  "decodedBytesPerStream": 36,
+  "summedLifetimeBytes": 72,
+  "decodedPerStreamHex": "3130203130206D0A3330203130206C0A3330203330206C0A3130203330206C0A680A660A",
+  "qualification": "Two separate canonical ASCII85 square streams; second origin proves prior36 bytes remain charged"
+}

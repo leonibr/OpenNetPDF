@@ -1,0 +1,29 @@
+{
+  "file": "tiff-bits-three-rectangle.pdf",
+  "bytes": 564,
+  "sha256": "1D9C4EBF8CCAAC30CA969E03599A0087AD3128B1F1121BCD676F7841D98860BC",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 401,
+  "memberHex": "7801012400dbff31fff011fff04d9d2ff7f011fff04c9e2ff7f019f7f04c9e27fff019f7f04c9e5ea25ca49f16160b",
+  "predictedHex": "31fff011fff04d9d2ff7f011fff04c9e2ff7f019f7f04c9e27fff019f7f04c9e5ea25ca4",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 2 /BitsPerComponent 3 /Columns 96",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Six required operators. Wrong sample width/stride, row carry, or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

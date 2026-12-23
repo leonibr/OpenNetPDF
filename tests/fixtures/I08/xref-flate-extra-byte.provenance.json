@@ -1,0 +1,12 @@
+{
+  "kind": "independent negative exact extent, not a recovery oracle",
+  "bytes": 374,
+  "sha256": "6EFCB010877869200E3E4B4FEB0637CB4E105B892C1B9F92D735E7C78BAED258",
+  "C": 37,
+  "declaredD": 25,
+  "actualDecoded": 26,
+  "decodedHex": "000000FFFF010009000001003A000001007300000100CB000000",
+  "memberHex": "7801011A00E5FF000000FFFF010009000001003A000001007300000100CB00000038310384",
+  "startxref": 203,
+  "negative": "one extra decoded NUL after five complete rows"
+}

@@ -1,0 +1,60 @@
+{
+  "profile": "octal",
+  "bytes": 599,
+  "sha256": "D03BC9857DCD01E1C97C35CEF26CE6F1A80F234EDCAFED39CCD5F6F9E654CA7C",
+  "N": 3,
+  "First": 15,
+  "decodedBytes": 195,
+  "rawTextBytes": 36,
+  "expectedTitle": "A(B)",
+  "header": "5 0 3 50 2 139 ",
+  "objectOffsets": {
+    "1": 9,
+    "4": 58,
+    "6": 143,
+    "7": 418
+  },
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      418,
+      0
+    ]
+  ],
+  "scope": "Independent literal lexical controls; positive oracle only"
+}

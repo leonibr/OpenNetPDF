@@ -1,0 +1,27 @@
+{
+  "bytes": 738,
+  "sha256": "C1DD6B50149FFD48C1F736CB7773EC5EAF6FB466877553F8BB397D75F7C6412D",
+  "originalBytes": 481,
+  "originalXref": 306,
+  "replacementInfo": 481,
+  "latestXref": 576,
+  "encodedBegin": 686,
+  "C": 14,
+  "D": 14,
+  "indexHex": "01000001E1000001000002400000",
+  "physicalRows": 7,
+  "effectiveKeys": 6,
+  "latestSize": 6,
+  "oldTitle": "Original revision",
+  "latestTitle": "Latest revision",
+  "box": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "self": {
+    "number": 5,
+    "generation": 0
+  }
+}

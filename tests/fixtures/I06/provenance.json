@@ -1,0 +1,61 @@
+{
+  "provenance": "Self-authored literal byte recipes, Python stdlib independent encoding; internal-only generated artifacts, distribution license undecided",
+  "python": "3.10.1",
+  "zlibCompile": "1.2.11",
+  "zlibRuntime": "1.2.11",
+  "literalRecipes": {
+    "storedAndFixed": "ASCII bounded codec fixture LF repeated64 then byte values0..255 repeated4",
+    "dynamic": "ASCII The bounded codec fixture contains independent known bytes and verifies framing and checksum semantics. LF repeated30",
+    "empty": "zero bytes"
+  },
+  "fixtures": [
+    {
+      "name": "empty",
+      "encodedBytes": 8,
+      "decodedBytes": 0,
+      "encodedSha256": "ACA503DEF43DC086A5AAA5C3D6F86BCBBC2AA6A80007DDEA4A81BCE2B376FCEB",
+      "decodedSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "firstDeflateBlockType": 1,
+      "level": 6,
+      "strategy": 0,
+      "windowBits": 15,
+      "memLevel": 8
+    },
+    {
+      "name": "stored",
+      "encodedBytes": 2443,
+      "decodedBytes": 2432,
+      "encodedSha256": "67898C1DAE1D74CE517FCD65248AABFE9276484DBBB9E0CD53B821CE5EA7ABC4",
+      "decodedSha256": "D008C8C94B9DEAD71DB397DCC7189FFD16BC87AD09703399CA583C716577A4D9",
+      "firstDeflateBlockType": 0,
+      "level": 0,
+      "strategy": 0,
+      "windowBits": 15,
+      "memLevel": 8
+    },
+    {
+      "name": "fixed",
+      "encodedBytes": 321,
+      "decodedBytes": 2432,
+      "encodedSha256": "5ECA4076D0D295CA18D5B92AE8F22501B81B8A8A2A35FD4F1A3578FBB6CE1AFF",
+      "decodedSha256": "D008C8C94B9DEAD71DB397DCC7189FFD16BC87AD09703399CA583C716577A4D9",
+      "firstDeflateBlockType": 1,
+      "level": 6,
+      "strategy": 4,
+      "windowBits": 15,
+      "memLevel": 8
+    },
+    {
+      "name": "dynamic",
+      "encodedBytes": 115,
+      "decodedBytes": 3120,
+      "encodedSha256": "7DF02BAE77BEA368C5A0689458FB9C75A04D949684F8A8D76B2A2E78014BB371",
+      "decodedSha256": "811FDCB27753E87036549DF3476859862F8061ADC29FFB8877AF700428376FD9",
+      "firstDeflateBlockType": 2,
+      "level": 6,
+      "strategy": 0,
+      "windowBits": 15,
+      "memLevel": 8
+    }
+  ]
+}

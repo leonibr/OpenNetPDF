@@ -1,0 +1,119 @@
+{
+  "qualification": "Observed configured per-call search admission; not private work counter, CPU or heap",
+  "sourceDisposedBeforeSearch": true,
+  "query": "ABA",
+  "fixtureSha256": "E0FEB9FC8A6B276F0A914EE18614838BBF0A40BCFF8AB4FD110936328DA5F3CB",
+  "assemblySha256": "AE6F10DBF70F5FE00233BDE702FFE2A646C2CC7880FAE391450F743A89F8EABD",
+  "scriptSha256": "0FB27FCD7BC135AA0215E6859C590AD6FFA68857EE4FBF78018FA25C7A6C43D3",
+  "observedMinimalConfiguredAdmission": 63,
+  "adjacentRefusal": {
+    "limit": 62,
+    "admitted": false,
+    "code": "ResourceLimitExceeded",
+    "featureId": "PDF-080",
+    "operation": "FindText",
+    "limitName": "MaxWork"
+  },
+  "probes": [
+    {
+      "limit": 10000,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 5000,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 2500,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 1250,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 625,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 313,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 157,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 79,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 40,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "FindText",
+      "limitName": "MaxWork"
+    },
+    {
+      "limit": 59,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "FindText",
+      "limitName": "MaxWork"
+    },
+    {
+      "limit": 69,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 64,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 61,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "FindText",
+      "limitName": "MaxWork"
+    },
+    {
+      "limit": 62,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "FindText",
+      "limitName": "MaxWork"
+    },
+    {
+      "limit": 63,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 63,
+      "admitted": true,
+      "count": 2
+    },
+    {
+      "limit": 62,
+      "admitted": false,
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "FindText",
+      "limitName": "MaxWork"
+    }
+  ]
+}

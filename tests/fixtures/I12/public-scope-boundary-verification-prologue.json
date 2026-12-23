@@ -1,0 +1,59 @@
+{
+  "scope": "Literal public configured admission/failure-phase/rollback verification; not private work or physical heap",
+  "bindings": [
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\src\\PdfLibrary.Core\\bin\\Release\\net10.0\\PdfLibrary.Core.dll",
+      "bytes": 217600,
+      "sha256": "5D1BEB9C5C1B1EC11817086E0BF4ED4D97AD1762376D1D389A75C9E379BF7955"
+    },
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\tests\\fixtures\\I12\\literal-rollback-two-pages.pdf",
+      "bytes": 48430,
+      "sha256": "FE9941FE2B513E70733A7DFF43FB4C30F764ED4780772C934562294A0D6D5BC1"
+    },
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\tests\\fixtures\\I12\\public-scope-boundaries-prologue.json",
+      "bytes": 10907,
+      "sha256": "FE099BA4ECDCBB7258B760F5D984A18446B1ADB02965F0CA1FC018C88D3BB66E"
+    },
+    {
+      "path": "C:\\Users\\AshleyMarques\\orca\\workspaces\\pdf-engine\\taniwha\\tests\\fixtures\\I12\\verify-public-scope-boundaries-prologue.ps1",
+      "bytes": 3933,
+      "sha256": "CBC397DDC8E6B314EDC4E2EC0E4ABC262F213CAC4508AEAC4A04173AD45D8B7C"
+    }
+  ],
+  "results": [
+    {
+      "kind": "storage",
+      "limit": 157695,
+      "admitted": true,
+      "finalPhase": "ShortRetryAfterStorageRefusal"
+    },
+    {
+      "kind": "storage",
+      "limit": 157694,
+      "admitted": false,
+      "finalPhase": "ShortGetPageText",
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxAccountedStorageBytes"
+    },
+    {
+      "kind": "work",
+      "limit": 31860,
+      "admitted": true,
+      "finalPhase": "ShortGetPageText"
+    },
+    {
+      "kind": "work",
+      "limit": 31859,
+      "admitted": false,
+      "finalPhase": "ShortGetPageText",
+      "code": "ResourceLimitExceeded",
+      "featureId": "PDF-080",
+      "operation": "GetPageText",
+      "limitName": "MaxLifetimeWork"
+    }
+  ]
+}

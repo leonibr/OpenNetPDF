@@ -1,0 +1,34 @@
+{
+  "bytes": 1007,
+  "sha256": "5DDD9740415833E217EAE883E49081FB049D52351F22A3CF0FFC816DA6EA6071",
+  "originalBytes": 593,
+  "originalXref": 412,
+  "latestXref": 902,
+  "latestContainer": {
+    "kind": "Ordinary",
+    "offset": 593,
+    "generation": 0
+  },
+  "inheritedCompressedRows": {
+    "2": [
+      6,
+      2
+    ],
+    "3": [
+      6,
+      1
+    ],
+    "5": [
+      6,
+      0
+    ]
+  },
+  "physicalRows": 9,
+  "effectiveKeys": 8,
+  "N": 3,
+  "First": 15,
+  "D": 229,
+  "decodedSha256": "C80440A68F91737CB1FB63B8D4B4573DE365F17AA81713EF7D88E694D3A2B84E",
+  "expected": "Latest container; box120x140",
+  "qualification": "only replace is a valid positive oracle profile; negatives assert current-container refusal"
+}

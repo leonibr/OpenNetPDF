@@ -1,0 +1,55 @@
+{
+  "bytes": 567,
+  "sha256": "EB71854C3D6F0BBF24E95D5F5F436D9E92044CB5835467CC6C34670115F091A3",
+  "N": 2,
+  "First": 8,
+  "header": "5 0 3 5 ",
+  "selectedValueHex": "3C3C202F54797065202F50616765202F506172656E74203220302052202F4D65646961426F78205B30203020313030203130305D202F5265736F7572636573203C3C203E3E202F436F6E74656E7473203420302052203E3E0A73747265616D0A0A656E6473747265616D",
+  "decodedBytes": 119,
+  "decodedSha256": "6FB3B5128F787FA9F3652334A259D330F1B82550CF66215BF1AE11D5552ADF2D",
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      115,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      200,
+      0
+    ],
+    [
+      1,
+      398,
+      0
+    ]
+  ],
+  "startxref": 398,
+  "expectedRefusal": "MalformedInput/PDF-001",
+  "scope": "Intentional stream selected-value/required-representation violation; offsets and framing coherent, not a valid-page oracle"
+}

@@ -1,0 +1,17 @@
+@using PdfLibrary.Web
+<h2>Checkbox and radio fill</h2>
+<p>Checkbox/radio fills and appearances have automated behavior coverage. Rendering and visual fidelity remain unverified.</p>
+<p>Two-page original forms demonstrate checkbox null/Off, radio widget ordinals, distinct export text, unison selection and NoToggleToOff. Generated Off/on appearances use bounded vector decoration and marks without font glyphs. Native exact state artwork is preserved; deliberate canonical redesign requires explicit permission.</p>
+<ul>
+@foreach(var recipe in FormButtonFillSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=ButtonReport&amp;recipe=@recipe">Async I/O report</a> · <a href="?handler=ButtonReport&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> · <a href="?handler=ButtonDownload&amp;recipe=@recipe">PDF</a></li>
+}
+</ul>
+<ul>
+@foreach(var control in FormButtonFillSample.Controls)
+{
+    <li><a href="?handler=ButtonControl&amp;control=@control">@control refusal</a> · <a href="?handler=ButtonControl&amp;control=@control&amp;asynchronous=false">Sync I/O source</a></li>
+}
+</ul>
+<p>All widget states commit together; default values remain independent. Acquisition, save and reopen use genuine sync or async APIs, while filling is an in-memory operation. Sources close before destination edits. Automated tests check these values and states; rendered appearance comparisons remain deferred.</p>

@@ -1,0 +1,34 @@
+{
+  "bytes": 1007,
+  "sha256": "C3B5BCA97025E1CA8F4CB668E94D3A4DABC5032E5D5EC8F5E8EF2C034B8C5FA9",
+  "originalBytes": 593,
+  "originalXref": 412,
+  "latestXref": 902,
+  "latestContainer": {
+    "kind": "Ordinary",
+    "offset": 593,
+    "generation": 1
+  },
+  "inheritedCompressedRows": {
+    "2": [
+      6,
+      2
+    ],
+    "3": [
+      6,
+      1
+    ],
+    "5": [
+      6,
+      0
+    ]
+  },
+  "physicalRows": 9,
+  "effectiveKeys": 8,
+  "N": 3,
+  "First": 15,
+  "D": 229,
+  "decodedSha256": "C80440A68F91737CB1FB63B8D4B4573DE365F17AA81713EF7D88E694D3A2B84E",
+  "expected": "MalformedInput/PDF-001/Open",
+  "qualification": "only replace is a valid positive oracle profile; negatives assert current-container refusal"
+}

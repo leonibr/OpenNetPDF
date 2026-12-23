@@ -1,0 +1,40 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [3 0 R 4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Resources << >> /Annots [5 0 R 6 0 R] >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Resources << >> >>
+endobj
+5 0 obj
+<< /Type /Annot /Subtype /Link /Rect [20 40 120 80] /QuadPoints [20 40 120 40 120 80 20 80] /Contents (Native red appearance) /F 4 /Dest [4 0 R /XYZ 20 360 null] /Border [0 0 2] /C [1 0 0] /H /P /AP << /N 7 0 R >> >>
+endobj
+6 0 obj
+<< /Type /Annot /Subtype /Link /Rect [20 100 220 140] /F 4 /A << /S /URI /URI (https://example.invalid/native) >> /Border [0 0 1] /H /N >>
+endobj
+7 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 100 40] /Resources << >> /Length 32 >>
+stream
+q 1 0 0 RG 2 w 1 1 98 38 re S Q
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000059 00000 n 
+0000000122 00000 n 
+0000000232 00000 n 
+0000000320 00000 n 
+0000000552 00000 n 
+0000000706 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+853
+%%EOF

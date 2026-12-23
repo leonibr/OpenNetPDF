@@ -1,0 +1,26 @@
+{
+  "scope": "Additive independent literal input for activated I12 public rollback controls",
+  "sourceSha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75",
+  "producerSha256": "7C13439A4063508F339DA4341D7FA030540B2A8D03C753CB0F92CC0A30A005D4",
+  "file": "literal-rollback-two-pages.pdf",
+  "bytes": 48430,
+  "sha256": "FE9941FE2B513E70733A7DFF43FB4C30F764ED4780772C934562294A0D6D5BC1",
+  "pages": [
+    {
+      "index": 0,
+      "expectedText": "H A!",
+      "glyphs": 4
+    },
+    {
+      "index": 1,
+      "expectedText": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "glyphs": 300,
+      "lastBaseline": [
+        2037.32,
+        700
+      ]
+    }
+  ],
+  "embeddedFont": "Exact unchanged accepted ABeeZee/OFL font from source wrapper; no font program rewrite",
+  "qualification": "Secondpage text extends beyondLetter; extraction is not clipped-visible ink/reading order"
+}

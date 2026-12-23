@@ -1,0 +1,11 @@
+{
+  "bytes": 901,
+  "sha256": "C243C9B2680C1672C13A2747E25D8BE7754E609D299D00AE24E013499F7AC2C3",
+  "unchangedPrefixBytes": 734,
+  "latestXref": 734,
+  "xrefStm": "99999999",
+  "primaryPrev": "203",
+  "expected": "MalformedInput/PDF-001/Open",
+  "mode": "outside",
+  "qualification": "intentional refusal; repeated points primaryPrev and XRefStm to same meaningful615 target; main/indirect selectedUnsupported"
+}

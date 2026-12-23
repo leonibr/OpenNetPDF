@@ -1,0 +1,1582 @@
+{
+  "method": "Ordinal overlapping UTF16-code-unit literal matching, no inferred spaces; whole contributing glyph metric quads retained even when a match occupies part of a one-to-many mapping",
+  "manifests": [
+    {
+      "file": "literal-pdfs.json",
+      "sha256": "9C157B7B73E0B09B1616842730EF7E39FD1D9122948CD2CF8C71A9A4972A74B6"
+    },
+    {
+      "file": "additional-literal-pdfs.json",
+      "sha256": "6B12C9FC5DF90E30E978D8C2223DD23A66F8DC34FEEFD906C7782108700C09B0"
+    }
+  ],
+  "fixtures": [
+    {
+      "file": "simple-truetype-basic.pdf",
+      "pdfSha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    50.15,
+                    697.38
+                  ],
+                  [
+                    56.83,
+                    697.38
+                  ],
+                  [
+                    56.83,
+                    709.2
+                  ],
+                  [
+                    50.15,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": []
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    47.15,
+                    697.38
+                  ],
+                  [
+                    47.15,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "simple-truetype-unicode-spans.pdf",
+      "pdfSha256": "4E939F9A678E4C1F7B0C3E8F142E99920617FFF3FFB827D495E9333A0073798B",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 6,
+              "utf16Length": 1,
+              "glyphIndices": [
+                4
+              ],
+              "metricQuads": [
+                [
+                  [
+                    64.47,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    709.2
+                  ],
+                  [
+                    64.47,
+                    709.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 8,
+              "utf16Length": 1,
+              "glyphIndices": [
+                4
+              ],
+              "metricQuads": [
+                [
+                  [
+                    64.47,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    709.2
+                  ],
+                  [
+                    64.47,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": [
+            {
+              "utf16Start": 6,
+              "utf16Length": 2,
+              "glyphIndices": [
+                4
+              ],
+              "metricQuads": [
+                [
+                  [
+                    64.47,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    709.2
+                  ],
+                  [
+                    64.47,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABA",
+          "matches": [
+            {
+              "utf16Start": 6,
+              "utf16Length": 3,
+              "glyphIndices": [
+                4
+              ],
+              "metricQuads": [
+                [
+                  [
+                    64.47,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    709.2
+                  ],
+                  [
+                    64.47,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "BA",
+          "matches": [
+            {
+              "utf16Start": 7,
+              "utf16Length": 2,
+              "glyphIndices": [
+                4
+              ],
+              "metricQuads": [
+                [
+                  [
+                    64.47,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    697.38
+                  ],
+                  [
+                    69.82,
+                    709.2
+                  ],
+                  [
+                    64.47,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "fi",
+          "matches": [
+            {
+              "utf16Start": 1,
+              "utf16Length": 2,
+              "glyphIndices": [
+                1
+              ],
+              "metricQuads": [
+                [
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": [
+            {
+              "utf16Start": 3,
+              "utf16Length": 2,
+              "glyphIndices": [
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    58.92,
+                    697.38
+                  ],
+                  [
+                    58.92,
+                    709.2
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "\u00e9",
+          "matches": [
+            {
+              "utf16Start": 5,
+              "utf16Length": 1,
+              "glyphIndices": [
+                3
+              ],
+              "metricQuads": [
+                [
+                  [
+                    58.92,
+                    697.38
+                  ],
+                  [
+                    64.47,
+                    697.38
+                  ],
+                  [
+                    64.47,
+                    709.2
+                  ],
+                  [
+                    58.92,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "simple-empty-destination.pdf",
+      "pdfSha256": "956A43F97E4DD931148C96E0DB73040A8FADCAADA4772C43E7E76240A3E25326",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": []
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "simple-skew-rotation-spacing.pdf",
+      "pdfSha256": "84E88BF75878B04117D722BA38C061E7586FFDB9E50E3497ACC35B1ADFAD10BA",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    178.62,
+                    110.69
+                  ],
+                  [
+                    177.785,
+                    114.03
+                  ],
+                  [
+                    165.965,
+                    119.94
+                  ],
+                  [
+                    166.8,
+                    116.6
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": []
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "type0-cross-byte-last-wins.pdf",
+      "pdfSha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 2,
+              "glyphIndices": [
+                0,
+                1
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": [
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    59.05,
+                    697.38
+                  ],
+                  [
+                    59.05,
+                    709.2
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "type0-rectangular-codespace.pdf",
+      "pdfSha256": "2F5075E9FF9AE38211D5DA965EC024AD79054DA35175B4C1DC1BE8E599638521",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 2,
+              "glyphIndices": [
+                0,
+                1
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "type0-width-range-default.pdf",
+      "pdfSha256": "3A0FDA89B638D05CF505CE1C9C7E47325B61625840B524E2ECCC9B3B65CB9A1C",
+      "queries": [
+        {
+          "query": "A",
+          "matches": []
+        },
+        {
+          "query": "AB",
+          "matches": []
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    47.15,
+                    697.38
+                  ],
+                  [
+                    47.15,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 1,
+              "utf16Length": 1,
+              "glyphIndices": [
+                1
+              ],
+              "metricQuads": [
+                [
+                  [
+                    47.15,
+                    697.38
+                  ],
+                  [
+                    54.3,
+                    697.38
+                  ],
+                  [
+                    54.3,
+                    709.2
+                  ],
+                  [
+                    47.15,
+                    709.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    54.3,
+                    697.38
+                  ],
+                  [
+                    64.3,
+                    697.38
+                  ],
+                  [
+                    64.3,
+                    709.2
+                  ],
+                  [
+                    54.3,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "type0-word-spacing-distinction.pdf",
+      "pdfSha256": "06D3379ECA924A44A8723C6431AE38B4F469725DAFB9D9015423E5A757307905",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    43.34,
+                    697.38
+                  ],
+                  [
+                    43.34,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": []
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "simple-tj-quotes.pdf",
+      "pdfSha256": "9C38243F470F932FEED725B699BC21682559D832D1EB469C9A1CD6616A06F126",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 3,
+              "utf16Length": 1,
+              "glyphIndices": [
+                3
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    673.38
+                  ],
+                  [
+                    46.68,
+                    673.38
+                  ],
+                  [
+                    46.68,
+                    685.2
+                  ],
+                  [
+                    40.0,
+                    685.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 2,
+              "glyphIndices": [
+                0,
+                1
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    45.48,
+                    697.38
+                  ],
+                  [
+                    51.78,
+                    697.38
+                  ],
+                  [
+                    51.78,
+                    709.2
+                  ],
+                  [
+                    45.48,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": [
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    685.38
+                  ],
+                  [
+                    47.15,
+                    685.38
+                  ],
+                  [
+                    47.15,
+                    697.2
+                  ],
+                  [
+                    40.0,
+                    697.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "simple-ordered-content-array.pdf",
+      "pdfSha256": "AE4E3733A0460C9E1C4023CC630997CCB3B0E2679AE0A6FCB030AFF1C208A9D1",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    709.2
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 2,
+              "glyphIndices": [
+                0,
+                1
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABA",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 3,
+              "glyphIndices": [
+                0,
+                1,
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    40.0,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ],
+                  [
+                    40.0,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    709.2
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "BA",
+          "matches": [
+            {
+              "utf16Start": 1,
+              "utf16Length": 2,
+              "glyphIndices": [
+                1,
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    46.68,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ],
+                  [
+                    46.68,
+                    709.2
+                  ]
+                ],
+                [
+                  [
+                    52.98,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    697.38
+                  ],
+                  [
+                    59.66,
+                    709.2
+                  ],
+                  [
+                    52.98,
+                    709.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": []
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "file": "simple-nested-repeated-form-resource-scope.pdf",
+      "pdfSha256": "2403838F765B2B5E25883FFE455ADC07B842D4DDF6C3AA1260286D1412A89B8A",
+      "queries": [
+        {
+          "query": "A",
+          "matches": [
+            {
+              "utf16Start": 1,
+              "utf16Length": 1,
+              "glyphIndices": [
+                1
+              ],
+              "metricQuads": [
+                [
+                  [
+                    53.0,
+                    621.38
+                  ],
+                  [
+                    59.68,
+                    621.38
+                  ],
+                  [
+                    59.68,
+                    633.2
+                  ],
+                  [
+                    53.0,
+                    633.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 3,
+              "utf16Length": 1,
+              "glyphIndices": [
+                3
+              ],
+              "metricQuads": [
+                [
+                  [
+                    53.0,
+                    621.38
+                  ],
+                  [
+                    59.68,
+                    621.38
+                  ],
+                  [
+                    59.68,
+                    633.2
+                  ],
+                  [
+                    53.0,
+                    633.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "AB",
+          "matches": []
+        },
+        {
+          "query": "ABA",
+          "matches": []
+        },
+        {
+          "query": "BA",
+          "matches": []
+        },
+        {
+          "query": "fi",
+          "matches": []
+        },
+        {
+          "query": "\ud83d\ude00",
+          "matches": []
+        },
+        {
+          "query": "\u00e9",
+          "matches": []
+        },
+        {
+          "query": "X",
+          "matches": [
+            {
+              "utf16Start": 0,
+              "utf16Length": 1,
+              "glyphIndices": [
+                0
+              ],
+              "metricQuads": [
+                [
+                  [
+                    50.0,
+                    617.38
+                  ],
+                  [
+                    56.68,
+                    617.38
+                  ],
+                  [
+                    56.68,
+                    629.2
+                  ],
+                  [
+                    50.0,
+                    629.2
+                  ]
+                ]
+              ]
+            },
+            {
+              "utf16Start": 2,
+              "utf16Length": 1,
+              "glyphIndices": [
+                2
+              ],
+              "metricQuads": [
+                [
+                  [
+                    50.0,
+                    617.38
+                  ],
+                  [
+                    56.68,
+                    617.38
+                  ],
+                  [
+                    56.68,
+                    629.2
+                  ],
+                  [
+                    50.0,
+                    629.2
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "query": "H",
+          "matches": []
+        }
+      ]
+    }
+  ]
+}

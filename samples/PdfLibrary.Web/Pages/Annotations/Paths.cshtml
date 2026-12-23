@@ -1,0 +1,42 @@
+@page "/annotations/paths"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Annotations.PathsModel
+@{ViewData["Title"]="Polygon and PolyLine annotations";}
+<h1>Polygon and PolyLine annotations</h1>
+<p>Implemented — verification deferred. Original fixed presets author bounded vectors with solid or dashed black outlines, transparent default interiors, explicit color and Normal opacity resources. Vertex order is preserved. Rect contains the complete painted bounds; geometry is neither sorted nor smoothed. Width zero omits outlines while selected interior fills can remain.</p>
+@foreach(var kind in new[]{"polygon","polyline"})
+{
+    <section>
+        <h2>@kind</h2>
+        @if(kind=="polygon")
+        {
+            <p>Polygon requires at least three vertices and closes the last edge. Explicit InteriorColor fills with the nonzero winding rule. Self intersections and repeated vertices retain their path order; no simple-polygon reinterpretation is applied. The self-intersection preset exposes this design without a rendering claim.</p>
+        }
+        else
+        {
+            <p>PolyLine requires at least two vertices and stays open. All ten selected Line ending styles use the actual first and last nonzero segment directions. Filled closed endings require explicit InteriorColor; it does not fill the open main path. Circle, Square, Diamond and closed arrows are real vector geometry, and reverse endings invert their inward tangent.</p>
+        }
+        <ul>
+        @foreach(var recipe in AnnotationPathsSample.Recipes)
+        {
+            @if(AnnotationPathsSample.ValidRecipe(kind,recipe))
+            {
+                <li>@recipe: <a href="?handler=Report&amp;kind=@kind&amp;recipe=@recipe">report</a> · <a href="?handler=Download&amp;kind=@kind&amp;recipe=@recipe">PDF</a> · <a href="?handler=Report&amp;kind=@kind&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+            }
+        }
+        </ul>
+        <ul>
+        @foreach(var control in AnnotationPathsSample.Controls)
+        {
+            @if(AnnotationPathsSample.ValidControl(kind,control))
+            {
+                <li>@control: <a href="?handler=Control&amp;kind=@kind&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;kind=@kind&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+            }
+        }
+        </ul>
+    </section>
+}
+<p>Native ordered Vertices, IC, ending names, intent and stored border-effect facts remain separate from native N/R/D artwork and resources. Polygon LE is an ignored stored fact, and PolyLine solid BE is likewise inert; neither invents painted endings or effects. Unknown PolyLine endings require a usable admitted normal AP. Cloudy/unselected border effects, measurement and external-data semantics retain named unsupported boundaries. Whole replacement selects the canonical authored design.</p>
+<p>Uniform Polygon fallback resizing scales stored widths/dashes and may materialize an originally implicit width-one solid BS when neither BS nor Border was stored. Nonuniform Polygon fallback resizing refuses. PolyLine missing or unmatched usable normal AP refuses every nonidentity scaling. Stored nonzero scalar border styles also prevent nonuniform scaling where their affine image cannot be represented. Native AP identity and framing remain intact in supported operations.</p>
+<p>Source-close presets import repeated occurrences independently. Page edits reorder, crop, rotate, uniformly resize and remove a blank page. Reports observe detached snapshots before and after edits, then reopen two saves after closing sources and the builder. Valid setup remains outside narrow refusal catches. Annotation indices belong to the current ordered sequence or snapshot.</p>
+<p>Automated checks cover selected public workflows; independent visual fidelity remains unverified. Removing annotations is not redaction or secure erasure. Comment Contents remains independent data; this page does not turn it into painted captions. Locked/group/reply members and owned popup children cannot be edited independently. Tagged-edit ownership remains with the structure API.</p>

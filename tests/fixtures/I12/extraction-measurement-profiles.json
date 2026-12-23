@@ -1,0 +1,1088 @@
+{
+  "scope": "Six-profile schema8 preparation manifest; not collector certification or benchmark capture",
+  "profileOrder": [
+    "simple-short",
+    "identity-short",
+    "simple-long",
+    "identity-long",
+    "form-short",
+    "form-repeated"
+  ],
+  "canonicalEncoding": "ASCII pipe-separated lines ending LF; invariant integers; finite coordinates round half-even to six fixed decimal places. Glyph fields: code,start,length,baselineXY,advanceXY,quad BL/BR/TR/TL XY,mode,sourceObject,sourceGeneration,absolute sourceOffset. Match fields: start,length,comma-separated glyph indices,all associated metric quad XY. Text/query hashes are UTF8 without BOM or appended newline.",
+  "preparationHost": {
+    "qualification": "Preparation host/options snapshot outside measurement counters; not future child host",
+    "runtimeVersion": "10.0.12",
+    "framework": ".NET 10.0.12",
+    "os": "Microsoft Windows 10.0.26200",
+    "architecture": "X64",
+    "open": {
+      "MaxFilterChainLength": 4,
+      "MaxContentOperatorsPerPage": 100000,
+      "MaxGraphicsStateDepth": 64,
+      "MaxContentBytesPerStream": 67108864,
+      "MaxLifetimeContentBytes": 536870912,
+      "MaxPredictorRowBytes": 1048576,
+      "MaxDocumentInfoBytes": 65536,
+      "LeaveOpen": true,
+      "MaxInputBytes": 262144,
+      "MaxIndirectObjects": 250000,
+      "MaxPages": 10000,
+      "MaxDirectNesting": 64,
+      "MaxReferenceTraversalDepth": 128,
+      "MaxTokenBytes": 1048576,
+      "MaxCollectionEntries": 100000,
+      "MaxAccountedStorageBytes": 134217728,
+      "MaxWorkPerOperation": 10000000,
+      "MaxLifetimeWork": 100000000,
+      "Deadline": {
+        "ticks": 300000000,
+        "seconds": 30.0
+      }
+    },
+    "extraction": {
+      "MaxTextCodeUnits": 1048576,
+      "MaxGlyphs": 100000,
+      "MaxCMapEntries": 65536,
+      "MaxCMapCodeUnits": 1048576,
+      "MaxFormInvocations": 10000,
+      "MaxFormDepth": 64,
+      "Deadline": {
+        "ticks": 300000000,
+        "seconds": 30.0
+      }
+    },
+    "search": {
+      "MaxQueryCodeUnits": 65536,
+      "MaxMatches": 10000,
+      "MaxWork": 10000000,
+      "MaxAccountedStorageBytes": 16777216,
+      "Deadline": {
+        "ticks": 300000000,
+        "seconds": 30.0
+      }
+    },
+    "runtimeFiles": [
+      {
+        "path": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.6.6.0_x64__8wekyb3d8bbwe\\System.Private.CoreLib.dll",
+        "sha256": "63D83DD8169F23820F5D3BF0F0399F60E5E26200361787DFCB1C24CABC76E423",
+        "bytes": 16033616
+      }
+    ]
+  },
+  "admission": {
+    "receiptSha256": "97E817B75E229AF4FEB96984C08B72253709BA6BF3AB1F0600EBF924A5C9B804",
+    "checks": 346307,
+    "qualification": "Finite default public admission and independent literal geometry/domain checks; not timing, benchmark or private counter"
+  },
+  "limitations": [
+    "Canonical expected digest derived independently; public digest equality verification remains pending.",
+    "Entry measurements binary is current historical schema7; schema8 collector is not implemented.",
+    "Preserved legacy cleanupComplete=false remains unresolved; no benchmark eligibility claim.",
+    "Full per-stream decoded appearances/source accounting and independent preparation review remain pending."
+  ],
+  "profiles": [
+    {
+      "profile": "simple-short",
+      "representation": "SimpleTrueType",
+      "input": "tests/fixtures/I12/simple-truetype-basic.pdf",
+      "inputBytes": 47926,
+      "inputSha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75",
+      "fontSha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+      "pageIndex": 0,
+      "box": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "expectedTextUtf8Sha256": "EBF6A1648026F8404B453F68F2DC58B0D9B0EA66ADD28487C08A79840F4C1740",
+      "expectedUtf16Units": 4,
+      "expectedGlyphs": 4,
+      "query": "A",
+      "queryUtf8Sha256": "559AEAD08264D5795D3909718CDD05ABD49572E84FE55590EEF31A88A08FDFFD",
+      "expectedMatches": 1,
+      "expectedGlyphDigest": "809CFB4822DE55A108C1BAA41121F637D3A685693302CB705C534EB271E6707C",
+      "expectedMatchDigest": "DA37C6FBB3D698EC93301F7769B6EE359748B75D4205A5B297EE403A3B4061B4",
+      "openOptions": {
+        "MaxFilterChainLength": 4,
+        "MaxContentOperatorsPerPage": 100000,
+        "MaxGraphicsStateDepth": 64,
+        "MaxContentBytesPerStream": 67108864,
+        "MaxLifetimeContentBytes": 536870912,
+        "MaxPredictorRowBytes": 1048576,
+        "MaxDocumentInfoBytes": 65536,
+        "LeaveOpen": true,
+        "MaxInputBytes": 262144,
+        "MaxIndirectObjects": 250000,
+        "MaxPages": 10000,
+        "MaxDirectNesting": 64,
+        "MaxReferenceTraversalDepth": 128,
+        "MaxTokenBytes": 1048576,
+        "MaxCollectionEntries": 100000,
+        "MaxAccountedStorageBytes": 134217728,
+        "MaxWorkPerOperation": 10000000,
+        "MaxLifetimeWork": 100000000,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "extractionOptions": {
+        "MaxTextCodeUnits": 1048576,
+        "MaxGlyphs": 100000,
+        "MaxCMapEntries": 65536,
+        "MaxCMapCodeUnits": 1048576,
+        "MaxFormInvocations": 10000,
+        "MaxFormDepth": 64,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "searchOptions": {
+        "MaxQueryCodeUnits": 65536,
+        "MaxMatches": 10000,
+        "MaxWork": 10000000,
+        "MaxAccountedStorageBytes": 16777216,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "callerInputCapacity": 47926,
+      "proofSha256": "A893314F8D2DB8C782DD1FF729778F75B6FF46F3463D7203B7B0A28588089149",
+      "traversal": {
+        "extractionsPerWorkflow": 2,
+        "formInvocationsPerExtraction": 0,
+        "qualification": "Source/fixture declarations, not private observed counters; decoded byte appearance witness pending"
+      }
+    },
+    {
+      "profile": "identity-short",
+      "representation": "Type0IdentityH",
+      "input": "tests/fixtures/I12/type0-cross-byte-last-wins.pdf",
+      "inputBytes": 49424,
+      "inputSha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E",
+      "fontSha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+      "pageIndex": 0,
+      "box": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "expectedTextUtf8Sha256": "E0BD6ECC84683F3A2323BBD5161F83AC179CEFD62D3EFCC6A9B3237B2BB16BB2",
+      "expectedUtf16Units": 7,
+      "expectedGlyphs": 7,
+      "query": "XD",
+      "queryUtf8Sha256": "7A77DEC6CCEA995EDDFF86FAD0769B88AB10898B2893887CEB47E7D8F1DB8D38",
+      "expectedMatches": 1,
+      "expectedGlyphDigest": "0202F7F431994D4302B2D455A9AA2469607757D2755DF808D17E3B76430B6135",
+      "expectedMatchDigest": "5B7228EDACD60D7F8A991A72D20418DCCE6AADC7246BF332C178B05737D7DD62",
+      "openOptions": {
+        "MaxFilterChainLength": 4,
+        "MaxContentOperatorsPerPage": 100000,
+        "MaxGraphicsStateDepth": 64,
+        "MaxContentBytesPerStream": 67108864,
+        "MaxLifetimeContentBytes": 536870912,
+        "MaxPredictorRowBytes": 1048576,
+        "MaxDocumentInfoBytes": 65536,
+        "LeaveOpen": true,
+        "MaxInputBytes": 262144,
+        "MaxIndirectObjects": 250000,
+        "MaxPages": 10000,
+        "MaxDirectNesting": 64,
+        "MaxReferenceTraversalDepth": 128,
+        "MaxTokenBytes": 1048576,
+        "MaxCollectionEntries": 100000,
+        "MaxAccountedStorageBytes": 134217728,
+        "MaxWorkPerOperation": 10000000,
+        "MaxLifetimeWork": 100000000,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "extractionOptions": {
+        "MaxTextCodeUnits": 1048576,
+        "MaxGlyphs": 100000,
+        "MaxCMapEntries": 65536,
+        "MaxCMapCodeUnits": 1048576,
+        "MaxFormInvocations": 10000,
+        "MaxFormDepth": 64,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "searchOptions": {
+        "MaxQueryCodeUnits": 65536,
+        "MaxMatches": 10000,
+        "MaxWork": 10000000,
+        "MaxAccountedStorageBytes": 16777216,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "callerInputCapacity": 49424,
+      "proofSha256": "A893314F8D2DB8C782DD1FF729778F75B6FF46F3463D7203B7B0A28588089149",
+      "traversal": {
+        "extractionsPerWorkflow": 2,
+        "formInvocationsPerExtraction": 0,
+        "qualification": "Source/fixture declarations, not private observed counters; decoded byte appearance witness pending"
+      }
+    },
+    {
+      "profile": "simple-long",
+      "representation": "SimpleTrueType",
+      "input": "tests/fixtures/I12/extraction-simple-long.pdf",
+      "inputBytes": 51983,
+      "inputSha256": "F9AF8BDFA1752ECC09EB3540CCD7FF1A59AB19440E5A3DF0F4D5AFBFBBC69EAE",
+      "fontSha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+      "pageIndex": 0,
+      "box": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "expectedTextUtf8Sha256": "0880F4F80C54D945FA5E8C63C0396BBF98973761809E93790788531C83B1314C",
+      "expectedUtf16Units": 4096,
+      "expectedGlyphs": 4096,
+      "query": "HH",
+      "queryUtf8Sha256": "A417AA4975C55A9B975CCD869A6444593FEE6FFF2868BF7A5811509F66B7224D",
+      "expectedMatches": 4095,
+      "expectedGlyphDigest": "DCC9E9C234C02242820EAA421213228984C170153CD3CA71CC9CDE769143E23A",
+      "expectedMatchDigest": "6B9E645FF6A4B822FBBA612306973555CEDF269EC0B61875A1EA8621E097F849",
+      "openOptions": {
+        "MaxFilterChainLength": 4,
+        "MaxContentOperatorsPerPage": 100000,
+        "MaxGraphicsStateDepth": 64,
+        "MaxContentBytesPerStream": 67108864,
+        "MaxLifetimeContentBytes": 536870912,
+        "MaxPredictorRowBytes": 1048576,
+        "MaxDocumentInfoBytes": 65536,
+        "LeaveOpen": true,
+        "MaxInputBytes": 262144,
+        "MaxIndirectObjects": 250000,
+        "MaxPages": 10000,
+        "MaxDirectNesting": 64,
+        "MaxReferenceTraversalDepth": 128,
+        "MaxTokenBytes": 1048576,
+        "MaxCollectionEntries": 100000,
+        "MaxAccountedStorageBytes": 134217728,
+        "MaxWorkPerOperation": 10000000,
+        "MaxLifetimeWork": 100000000,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "extractionOptions": {
+        "MaxTextCodeUnits": 1048576,
+        "MaxGlyphs": 100000,
+        "MaxCMapEntries": 65536,
+        "MaxCMapCodeUnits": 1048576,
+        "MaxFormInvocations": 10000,
+        "MaxFormDepth": 64,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "searchOptions": {
+        "MaxQueryCodeUnits": 65536,
+        "MaxMatches": 10000,
+        "MaxWork": 10000000,
+        "MaxAccountedStorageBytes": 16777216,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "callerInputCapacity": 51983,
+      "proofSha256": "A893314F8D2DB8C782DD1FF729778F75B6FF46F3463D7203B7B0A28588089149",
+      "traversal": {
+        "extractionsPerWorkflow": 2,
+        "formInvocationsPerExtraction": 0,
+        "qualification": "Source/fixture declarations, not private observed counters; decoded byte appearance witness pending"
+      }
+    },
+    {
+      "profile": "identity-long",
+      "representation": "Type0IdentityH",
+      "input": "tests/fixtures/I12/extraction-identity-long.pdf",
+      "inputBytes": 64231,
+      "inputSha256": "9A50E2DE671350A47D579A64B975B349BD5FE3D9E64B74C9F5AB4D4AAF6C1CD7",
+      "fontSha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+      "pageIndex": 0,
+      "box": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "expectedTextUtf8Sha256": "0880F4F80C54D945FA5E8C63C0396BBF98973761809E93790788531C83B1314C",
+      "expectedUtf16Units": 4096,
+      "expectedGlyphs": 4096,
+      "query": "HH",
+      "queryUtf8Sha256": "A417AA4975C55A9B975CCD869A6444593FEE6FFF2868BF7A5811509F66B7224D",
+      "expectedMatches": 4095,
+      "expectedGlyphDigest": "CF74C9DD8AC2A2B0C3183FA4ED615377519C6B658E85B896F51CF1FB80F59E13",
+      "expectedMatchDigest": "6B9E645FF6A4B822FBBA612306973555CEDF269EC0B61875A1EA8621E097F849",
+      "openOptions": {
+        "MaxFilterChainLength": 4,
+        "MaxContentOperatorsPerPage": 100000,
+        "MaxGraphicsStateDepth": 64,
+        "MaxContentBytesPerStream": 67108864,
+        "MaxLifetimeContentBytes": 536870912,
+        "MaxPredictorRowBytes": 1048576,
+        "MaxDocumentInfoBytes": 65536,
+        "LeaveOpen": true,
+        "MaxInputBytes": 262144,
+        "MaxIndirectObjects": 250000,
+        "MaxPages": 10000,
+        "MaxDirectNesting": 64,
+        "MaxReferenceTraversalDepth": 128,
+        "MaxTokenBytes": 1048576,
+        "MaxCollectionEntries": 100000,
+        "MaxAccountedStorageBytes": 134217728,
+        "MaxWorkPerOperation": 10000000,
+        "MaxLifetimeWork": 100000000,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "extractionOptions": {
+        "MaxTextCodeUnits": 1048576,
+        "MaxGlyphs": 100000,
+        "MaxCMapEntries": 65536,
+        "MaxCMapCodeUnits": 1048576,
+        "MaxFormInvocations": 10000,
+        "MaxFormDepth": 64,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "searchOptions": {
+        "MaxQueryCodeUnits": 65536,
+        "MaxMatches": 10000,
+        "MaxWork": 10000000,
+        "MaxAccountedStorageBytes": 16777216,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "callerInputCapacity": 64231,
+      "proofSha256": "A893314F8D2DB8C782DD1FF729778F75B6FF46F3463D7203B7B0A28588089149",
+      "traversal": {
+        "extractionsPerWorkflow": 2,
+        "formInvocationsPerExtraction": 0,
+        "qualification": "Source/fixture declarations, not private observed counters; decoded byte appearance witness pending"
+      }
+    },
+    {
+      "profile": "form-short",
+      "representation": "SimpleTrueType",
+      "input": "tests/fixtures/I12/simple-nested-repeated-form-resource-scope.pdf",
+      "inputBytes": 49030,
+      "inputSha256": "2403838F765B2B5E25883FFE455ADC07B842D4DDF6C3AA1260286D1412A89B8A",
+      "fontSha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+      "pageIndex": 0,
+      "box": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "expectedTextUtf8Sha256": "C9A22CB511D814C4B641968624F645CFE76AE094B3848853C24EF96D546003F9",
+      "expectedUtf16Units": 4,
+      "expectedGlyphs": 4,
+      "query": "XA",
+      "queryUtf8Sha256": "AE3D0DD541417A13B17CB41393242588E82AA8B2DBBECDBD53121CF30FAAE088",
+      "expectedMatches": 2,
+      "expectedGlyphDigest": "84215675B533FC29D8DA89E1F0DFEC4C9EC7EE42B5ADC7980A91053D457B6A9E",
+      "expectedMatchDigest": "5A6AE9E0EF11BA8CB0FB34C60299CBAE650FF9A17D8ED83F46035E8248F0AD5F",
+      "openOptions": {
+        "MaxFilterChainLength": 4,
+        "MaxContentOperatorsPerPage": 100000,
+        "MaxGraphicsStateDepth": 64,
+        "MaxContentBytesPerStream": 67108864,
+        "MaxLifetimeContentBytes": 536870912,
+        "MaxPredictorRowBytes": 1048576,
+        "MaxDocumentInfoBytes": 65536,
+        "LeaveOpen": true,
+        "MaxInputBytes": 262144,
+        "MaxIndirectObjects": 250000,
+        "MaxPages": 10000,
+        "MaxDirectNesting": 64,
+        "MaxReferenceTraversalDepth": 128,
+        "MaxTokenBytes": 1048576,
+        "MaxCollectionEntries": 100000,
+        "MaxAccountedStorageBytes": 134217728,
+        "MaxWorkPerOperation": 10000000,
+        "MaxLifetimeWork": 100000000,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "extractionOptions": {
+        "MaxTextCodeUnits": 1048576,
+        "MaxGlyphs": 100000,
+        "MaxCMapEntries": 65536,
+        "MaxCMapCodeUnits": 1048576,
+        "MaxFormInvocations": 10000,
+        "MaxFormDepth": 64,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "searchOptions": {
+        "MaxQueryCodeUnits": 65536,
+        "MaxMatches": 10000,
+        "MaxWork": 10000000,
+        "MaxAccountedStorageBytes": 16777216,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "callerInputCapacity": 49030,
+      "proofSha256": "A893314F8D2DB8C782DD1FF729778F75B6FF46F3463D7203B7B0A28588089149",
+      "traversal": {
+        "extractionsPerWorkflow": 2,
+        "formInvocationsPerExtraction": 4,
+        "qualification": "Source/fixture declarations, not private observed counters; decoded byte appearance witness pending"
+      }
+    },
+    {
+      "profile": "form-repeated",
+      "representation": "SimpleTrueType",
+      "input": "tests/fixtures/I12/extraction-form-repeated.pdf",
+      "inputBytes": 50292,
+      "inputSha256": "6FEC8145D8BFDC54EB8BBF645B3D6545866900E2827C8EBB0EF5E7E55A629EFF",
+      "fontSha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+      "pageIndex": 0,
+      "box": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "expectedTextUtf8Sha256": "63F135AB73E5437170598EC5701ECDEAB09E0FD17CEB20CC203CE9A03F247B74",
+      "expectedUtf16Units": 256,
+      "expectedGlyphs": 256,
+      "query": "XA",
+      "queryUtf8Sha256": "AE3D0DD541417A13B17CB41393242588E82AA8B2DBBECDBD53121CF30FAAE088",
+      "expectedMatches": 128,
+      "expectedGlyphDigest": "6273312B986D3A4B0B125F26DB0343BEA90DA2489F501D129A94DF6924D315DA",
+      "expectedMatchDigest": "1D2335179BA9479C1BF59C2DCF2E914AEE5106DBB2FE740CE29810DF2D933510",
+      "openOptions": {
+        "MaxFilterChainLength": 4,
+        "MaxContentOperatorsPerPage": 100000,
+        "MaxGraphicsStateDepth": 64,
+        "MaxContentBytesPerStream": 67108864,
+        "MaxLifetimeContentBytes": 536870912,
+        "MaxPredictorRowBytes": 1048576,
+        "MaxDocumentInfoBytes": 65536,
+        "LeaveOpen": true,
+        "MaxInputBytes": 262144,
+        "MaxIndirectObjects": 250000,
+        "MaxPages": 10000,
+        "MaxDirectNesting": 64,
+        "MaxReferenceTraversalDepth": 128,
+        "MaxTokenBytes": 1048576,
+        "MaxCollectionEntries": 100000,
+        "MaxAccountedStorageBytes": 134217728,
+        "MaxWorkPerOperation": 10000000,
+        "MaxLifetimeWork": 100000000,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "extractionOptions": {
+        "MaxTextCodeUnits": 1048576,
+        "MaxGlyphs": 100000,
+        "MaxCMapEntries": 65536,
+        "MaxCMapCodeUnits": 1048576,
+        "MaxFormInvocations": 10000,
+        "MaxFormDepth": 64,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "searchOptions": {
+        "MaxQueryCodeUnits": 65536,
+        "MaxMatches": 10000,
+        "MaxWork": 10000000,
+        "MaxAccountedStorageBytes": 16777216,
+        "Deadline": {
+          "ticks": 300000000,
+          "seconds": 30.0
+        }
+      },
+      "callerInputCapacity": 50292,
+      "proofSha256": "A893314F8D2DB8C782DD1FF729778F75B6FF46F3463D7203B7B0A28588089149",
+      "traversal": {
+        "extractionsPerWorkflow": 2,
+        "formInvocationsPerExtraction": 256,
+        "qualification": "Source/fixture declarations, not private observed counters; decoded byte appearance witness pending"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "path": "Directory.Build.props",
+      "bytes": 181,
+      "sha256": "30B55E97814A29C59599727133392B2C7FB2FAE176F73FA1B5BD61D98E7B9446"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "bytes": 508,
+      "sha256": "4D097092AF5425A35E70B226726137B5DC1E63BA1E360DEBCB5369CF61CDA006"
+    },
+    {
+      "path": "docs/architecture/decisions/I12-measurement-and-accounting-contract.md",
+      "bytes": 10356,
+      "sha256": "19080413861B17C96E6874CF1FE712E089D886D03F075D20BBCAC6B6E78528AF"
+    },
+    {
+      "path": "docs/architecture/decisions/I12-operative-binding-and-dispatch.md",
+      "bytes": 6033,
+      "sha256": "84D6347CE052437512FEAD1BA53CEF5F2CFAD14AED6E50EC058D2EB5E2A0E50E"
+    },
+    {
+      "path": "docs/implementation/evidence/I12-functional-checkpoint-review.md",
+      "bytes": 5525,
+      "sha256": "A442016D028582474E91C858E6BE69B53A3FCB0CF0A8CA079EA9056856BC3A9D"
+    },
+    {
+      "path": "docs/implementation/evidence/I12-functional-source-identity.json",
+      "bytes": 48623,
+      "sha256": "3DCF5B285E03204E62E43D2FF1154670D8684DA6E68E2281D84910CEF7ED2686"
+    },
+    {
+      "path": "docs/implementation/evidence/I12-legacy-cleanup-observation.json",
+      "bytes": 46163,
+      "sha256": "55709FBBD3754879EE2E18468B32ACFF75A3E296A1542163F2E28B6644EDD92B"
+    },
+    {
+      "path": "global.json",
+      "bytes": 105,
+      "sha256": "4E7D5022B2A5A8D02BB951BB264A4C8613EABC332572A0AF5F9743D23F23D84E"
+    },
+    {
+      "path": "src/PdfLibrary.Core/Ascii85ContentCursor.cs",
+      "bytes": 4039,
+      "sha256": "D6209D49FFF434A2DADF1C56C0F3387A8A9F7D1060DAE9B828B0E6526480C914"
+    },
+    {
+      "path": "src/PdfLibrary.Core/AsciiHexContentCursor.cs",
+      "bytes": 3229,
+      "sha256": "E832E7A78A4303582C6A16105EF6C21162285B015CA42060D6B645A21613D956"
+    },
+    {
+      "path": "src/PdfLibrary.Core/bin/Release/net10.0/PdfLibrary.Core.dll",
+      "bytes": 245760,
+      "sha256": "0509195ADDDD753553319CF6DA9C7CFFE52FB216761122FFDE75734DAC87929C"
+    },
+    {
+      "path": "src/PdfLibrary.Core/BlankPageParser.cs",
+      "bytes": 32468,
+      "sha256": "842CA68B48833D64BEA31BD7A657691F98019C0BCFAF55577F0A57ED5452DD8F"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ConcatenatedTextContent.cs",
+      "bytes": 9868,
+      "sha256": "48B7495E0C03FF970616B2A24ECAB44E86E1FBC82BB301CFD89803931EAF388D"
+    },
+    {
+      "path": "src/PdfLibrary.Core/DecodedVectorTokenCursor.cs",
+      "bytes": 3402,
+      "sha256": "B3C34EAAC7EBAABE5D002739F8A82357E8847870621481D95351D7B6BD4FA522"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FilterChainContentCursor.cs",
+      "bytes": 19396,
+      "sha256": "458CC17D092601F43818E92A7D491CFC340BFE59C340128DF80599BB56DA7BF7"
+    },
+    {
+      "path": "src/PdfLibrary.Core/FlateContentCursor.cs",
+      "bytes": 10562,
+      "sha256": "23B58724A07759A277654FF77677858C0DB3A5902E76F99BA092CD5CAE0609EF"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamCollections.cs",
+      "bytes": 4751,
+      "sha256": "8A38F007FFE27B03CA36DFF28D8512C8299E0F771370F37D391C9A131B0057B4"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ObjectStreamParser.cs",
+      "bytes": 19040,
+      "sha256": "196F80589763B7950B46C34518F9990EA6B729190A0E0B3556C2928905A250FA"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocument.cs",
+      "bytes": 6867,
+      "sha256": "B55F28A204634E8D9FC91432C52AC5DAE5A0396DFD280D0B0D757659413CA0EB"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocumentBuilder.cs",
+      "bytes": 35228,
+      "sha256": "D4F28D36EB6C1CD4259333B8A14E42419E1B5A68D375A154B2E38D83BD45FF13"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfDocumentInfo.cs",
+      "bytes": 316,
+      "sha256": "8CB80F6A91BAD79FFB906E2C08E262489C211AFA13F496D2E6D0BD2DD9F6D72D"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfException.cs",
+      "bytes": 616,
+      "sha256": "EAFE8E371E154CC9A8C6A753FA6115A6A90F31A73D2FF562476748D9672ECF72"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfFont.cs",
+      "bytes": 769,
+      "sha256": "C36D89D3B35DC91C5B213F63EB14CEF6DDE095511641AF203ED169E537FF06A8"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLexer.cs",
+      "bytes": 7281,
+      "sha256": "C0BF1DFDED49BA1390BC0BDD70F59ABFCF5C7311AA8E8766214D9B6F8EC5D6DE"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfLibrary.Core.csproj",
+      "bytes": 432,
+      "sha256": "AD7DDA1E6DD1FB8D4976A803AD212A5A23D799070670A5E90B20421F860A1051"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfOpenOptions.cs",
+      "bytes": 1266,
+      "sha256": "EFAC145D1DAF9BCD30339BCCF0DB182B2BC1B39BA5FE7181EAD89686E8FCE150"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfOptions.cs",
+      "bytes": 1351,
+      "sha256": "1D61BA52D485BE2751A0778D238A85AAF5106D417C358DF5210061F79AEB09BF"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfPageInfo.cs",
+      "bytes": 181,
+      "sha256": "5120D5C56D9AC8CDB0273657311F7A92F81F114BF43B09C16053EE3B92B323A9"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfPageText.cs",
+      "bytes": 2213,
+      "sha256": "7C8EE542543E97643950FE08D44E81BBE4A9B154AE8C5CB39C08A0C798854531"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfPageValues.cs",
+      "bytes": 2689,
+      "sha256": "672986F769B84B8DEB61A5CA420E59D87797A64F90E176CFD7BD84DF2A202CC0"
+    },
+    {
+      "path": "src/PdfLibrary.Core/PdfTextReader.cs",
+      "bytes": 5343,
+      "sha256": "4E65347CA35C116805DD5038D219041779B94A11715955ECE2660A28E7768436"
+    },
+    {
+      "path": "src/PdfLibrary.Core/ReaderBudget.cs",
+      "bytes": 5851,
+      "sha256": "1E576018CC0DB625DB5180C3A4B186748FA4DB46685B5133D358CAA3FE63B2D2"
+    },
+    {
+      "path": "src/PdfLibrary.Core/RevisionParser.cs",
+      "bytes": 20401,
+      "sha256": "C823D36A2EAC7F6CF87176BD89CD06B052490F138FFEB6541CD65252E89205E5"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContent.cs",
+      "bytes": 5925,
+      "sha256": "8CAABE02A410CC77F1F7CF379000F9F9FD839592B16B110270A75234BFB50303"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextContentExtraction.cs",
+      "bytes": 22705,
+      "sha256": "D55B76120D39331B6BC5E238829D8A53FEBEA3136AAE5774A38ADAF39241F133"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextExtractionParser.cs",
+      "bytes": 5564,
+      "sha256": "8C43E609850F8A7C340E953BB8B1756BD7BCC3F7669D7AFA9771CA1C1DFCAF66"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFontParser.cs",
+      "bytes": 16374,
+      "sha256": "F3A8B33C0115F7919D2FBA26AFFBE29460289D357801EAAC56936E50CF425863"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextFormTraversal.cs",
+      "bytes": 4653,
+      "sha256": "076549D22C653520EDFD800A3D6D370CD899F3B1C5184A44B2C5AE3394B98219"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSearch.cs",
+      "bytes": 6754,
+      "sha256": "357F8E1427B66F563CFECB6332C56C513C6A2BEAB1223D0A1776B21A530ACD98"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TextSerialization.cs",
+      "bytes": 6361,
+      "sha256": "5E1998440E00B6762CBB9B18784D784CCD9B0697947990365F2CB6B1335C117C"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TrueTypeMetrics.cs",
+      "bytes": 14261,
+      "sha256": "96B85EEBAB2049D08F1076FA201875E5A07154BE6AF1B8CFC82A480D2A97D7FE"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TrueTypeRegistration.cs",
+      "bytes": 6645,
+      "sha256": "6BB40178E3213F6D5AC144686D5ADB774663D6D101BB227DC9C9DD08409B129C"
+    },
+    {
+      "path": "src/PdfLibrary.Core/TrueTypeValidation.cs",
+      "bytes": 36108,
+      "sha256": "F47FC3DE517781BD51F6B639B14648AE8ED3AC0359432A999D48558C5D03C651"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorCompression.cs",
+      "bytes": 7143,
+      "sha256": "294D9C6094D3A963FB770627ED0A2A0B4523ECEBEC9FCDF6EC1F209230BDB005"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContent.cs",
+      "bytes": 10352,
+      "sha256": "06A8AEE02AC0BE508003DF0FB24BF2BE317215BD4D0B6B1EE3EF9F9E824A8E0A"
+    },
+    {
+      "path": "src/PdfLibrary.Core/VectorContentParser.cs",
+      "bytes": 20045,
+      "sha256": "6866B4317D567A98882BFC9462148B451D6DC757E14D7421E557F9D1BBCB87AD"
+    },
+    {
+      "path": "src/PdfLibrary.Core/XrefStreamParser.cs",
+      "bytes": 14877,
+      "sha256": "C7D7A88D5978521DA890A96254B3A97D9F99A535A606E159415DBBD1DB0EF611"
+    },
+    {
+      "path": "tests/fixtures/I12/author-extraction-measurement-domains.py",
+      "bytes": 4946,
+      "sha256": "612B13670600642E3842801B4D6E8F3BD24014F9946D23027D67004E8126244F"
+    },
+    {
+      "path": "tests/fixtures/I12/author-extraction-measurement-inputs.py",
+      "bytes": 4803,
+      "sha256": "A98C76C0F2FE920E17C9F40446516AAFCBD880BF8B42D64E3397F1FA5AD50652"
+    },
+    {
+      "path": "tests/fixtures/I12/author-extraction-measurement-manifest.py",
+      "bytes": 5127,
+      "sha256": "0FE898B67E978DFA7A7690F589D8A7123B1FCA86AB49E00CD0089E2EF43CC56C"
+    },
+    {
+      "path": "tests/fixtures/I12/combined-package-identity.json",
+      "bytes": 9803,
+      "sha256": "4D5B5A75C74780A89B14A1E02E7A5B62CA329B55E92D72A04B68EABF72BC6A96"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-form-repeated.pdf",
+      "bytes": 50292,
+      "sha256": "6FEC8145D8BFDC54EB8BBF645B3D6545866900E2827C8EBB0EF5E7E55A629EFF"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-identity-long.pdf",
+      "bytes": 64231,
+      "sha256": "9A50E2DE671350A47D579A64B975B349BD5FE3D9E64B74C9F5AB4D4AAF6C1CD7"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-admission.json",
+      "bytes": 2599,
+      "sha256": "97E817B75E229AF4FEB96984C08B72253709BA6BF3AB1F0600EBF924A5C9B804"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-domain-proof.json",
+      "bytes": 14446259,
+      "sha256": "A893314F8D2DB8C782DD1FF729778F75B6FF46F3463D7203B7B0A28588089149"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-input-proof.json",
+      "bytes": 6392110,
+      "sha256": "8885DE9473DBED39ACF28F923FDAE318E764EA0CDF4D26B55C734D3FA7B4C5F1"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-measurement-runtime-defaults.json",
+      "bytes": 1760,
+      "sha256": "93374B15A70FAD613CC0D38073F6FE82A60DD8720774E8F3602F343201B1B08B"
+    },
+    {
+      "path": "tests/fixtures/I12/extraction-simple-long.pdf",
+      "bytes": 51983,
+      "sha256": "F9AF8BDFA1752ECC09EB3540CCD7FF1A59AB19440E5A3DF0F4D5AFBFBBC69EAE"
+    },
+    {
+      "path": "tests/fixtures/I12/OFL.txt",
+      "bytes": 4516,
+      "sha256": "F0376D04EB58FB19E9F1690A99A1EB37380AD0246F7D503F2ABD8E8A74ED12BE"
+    },
+    {
+      "path": "tests/fixtures/I12/prove-extraction-measurement-admission.ps1",
+      "bytes": 5328,
+      "sha256": "1FCC6CB94E56493C00791627C5D9FB1AC267E74991204C8F8A15089B2A169BD7"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-nested-repeated-form-resource-scope.pdf",
+      "bytes": 49030,
+      "sha256": "2403838F765B2B5E25883FFE455ADC07B842D4DDF6C3AA1260286D1412A89B8A"
+    },
+    {
+      "path": "tests/fixtures/I12/simple-truetype-basic.pdf",
+      "bytes": 47926,
+      "sha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75"
+    },
+    {
+      "path": "tests/fixtures/I12/type0-cross-byte-last-wins.pdf",
+      "bytes": 49424,
+      "sha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/AsciiCollector.cs",
+      "bytes": 4308,
+      "sha256": "45DC9F77ECB0B792CA9E691036344501A8073B491D83944B7CEF3044F7721AB5"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/AsciiEvidence.cs",
+      "bytes": 3623,
+      "sha256": "DA783C262A309E937BDB64ED105A67B784B056BBB95F11D1AF272851BDBA0E7F"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/AsciiPreflight.cs",
+      "bytes": 7785,
+      "sha256": "FECC5FA4EDB700ED0C9706B88C7FC9124012A369083F557A8E95FF9FA02E803C"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/AsciiSummary.cs",
+      "bytes": 6441,
+      "sha256": "1543EEBBA94E804927D787D29562AB34D3D679E54CE986A4C44058A243501BB3"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/bin/Release/net10.0/PdfLibrary.Measurements.dll",
+      "bytes": 935936,
+      "sha256": "884AEA9EB10B4750803210B6A18FC43DA1961AEEF1A25914F25A2288A0D16DA2"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/CapturedSummary.cs",
+      "bytes": 37958,
+      "sha256": "77A26CAB826965E588A416F10453939A427126EAD61B6174FBB1E491ECAB1756"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlateCollector.cs",
+      "bytes": 2632,
+      "sha256": "3095EB9F75C1B64F7E5557AC3A1528D520EA138501EB22F7E243162A62A8D4F5"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlateEvidence.cs",
+      "bytes": 6964,
+      "sha256": "71BE10EA47E565D8DA25FCE8755E128C8B0BC0B29FD68290FF03B69CB0C11414"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlateExperiment.cs",
+      "bytes": 6993,
+      "sha256": "49DA3F9BAF9E0D3FA140F3BFFF127AE3706500BA3FB3E0DF2E4EE1384E8296D5"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlatePayload.cs",
+      "bytes": 1890,
+      "sha256": "FC9A4EF090BD36E501EDDCB7F9BB368ECF7AC4CE82D78C3B428BC30369596F65"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlatePreflight.cs",
+      "bytes": 5604,
+      "sha256": "E8EFC0FD753BBB6BBB241CC0A4140BD1B5E85CF858B6CE72C11EAC06E078F9B2"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlateReaderCollector.cs",
+      "bytes": 11761,
+      "sha256": "1CA0039D9920FB636C44568E20F3C7997F6548A6332AB755F75C40E902EDB68F"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlateSources.cs",
+      "bytes": 10824,
+      "sha256": "4AED4D76961D44C7AC35604AB88F620C9E3B4E368C7E00BA6C54CEBF17522669"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/FlateSummary.cs",
+      "bytes": 224,
+      "sha256": "E75A64C30DB1D845247ECFB4CC68958FA7B724003A7474EBD4A78C1111BDAF57"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/HeapCollector.cs",
+      "bytes": 3951,
+      "sha256": "259930FB6E1E3AA3676DD7AA0A3F05C3E8F716E803B37062F6D72B1A08AD2437"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/MeasurementSummary.cs",
+      "bytes": 18742,
+      "sha256": "9126F2F64B8D94EF819847611891294CB166E7FE708D9E0DAD08E93251010EFF"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/MultipageCollector.cs",
+      "bytes": 10129,
+      "sha256": "0D79AD4A68DE5F910578F0E0EE6A65687C3317F203E0659309C933F9E3B8882B"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/MultipageEvidence.cs",
+      "bytes": 5483,
+      "sha256": "265DFDCA4048980CD31B4CF254503A5C673C10E7299369460F44D496CF2404DF"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/MultipageExperiment.cs",
+      "bytes": 10556,
+      "sha256": "3176F65D6AE5A6DC20C9A0BF79A5BF6FF8505783499B697C4D35F965085FB048"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/MultipageSummary.cs",
+      "bytes": 16411,
+      "sha256": "FBF7671CDD7B6E6B732BC77717592A42236C466912B2CAF7C9B677794A34A9CA"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/ObjectCollector.cs",
+      "bytes": 6310,
+      "sha256": "90B7124202A1FA8FAA1F4A61917ED3AD1476055790041D56F50B74CB2453FC73"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/ObjectEvidence.cs",
+      "bytes": 5676,
+      "sha256": "6B8AA046DD16D195C2FD6691157523966D5DFB02F7463E828065B324C8DE71F9"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/ObjectPreflight.cs",
+      "bytes": 5959,
+      "sha256": "FDE5E191836A6B6E2715C9E8516957214B14B377B1CAF561841868EEAEDEAADE"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/ObjectSummary.cs",
+      "bytes": 2993,
+      "sha256": "61A37B1C31E8A753D5C96097D1EA371CAA6D744399315ECB1713ADECCB3D04FE"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/PdfLibrary.Measurements.csproj",
+      "bytes": 360,
+      "sha256": "DA0ED6371B000D8F94174DF0C793B009CAC64F3B720130AF76B7898E772753B2"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/ProcessExperiment.cs",
+      "bytes": 22296,
+      "sha256": "1CF8227227B37BAC54E87634C8D31EA98B58D969C859FC16B036C278753CC16B"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/Program.cs",
+      "bytes": 14795,
+      "sha256": "AD06CE2AFCE7CD68E136BC7D387A4EEBB94A52382C7F9ACAC97027EBE646B1C6"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/RevisionCollector.cs",
+      "bytes": 7980,
+      "sha256": "C09219587AB5CBA730BE803990B752E8C638E803AD2B6E5A82CD871CB322FF25"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/RevisionEvidence.cs",
+      "bytes": 7966,
+      "sha256": "BDAC45B67913B7D148E803341DF91A76B6FFCAF36300242D50C9A69D5B971BAD"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/RevisionPreflight.cs",
+      "bytes": 7051,
+      "sha256": "71CB3C6D36B6CCFBAA56ACACFBA6F00614F256E64649FCA39581F8B49C3F26D5"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/RevisionSummary.cs",
+      "bytes": 12279,
+      "sha256": "BDF22E6553AEFA52E057E31E613FBC37320AAC9F44868B3961D5161C436C0BDB"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/SummaryBundle.cs",
+      "bytes": 11219,
+      "sha256": "D06188E94B2038CA2F97D2435905511A9B11E07496D2218DFC6066E6D1155BC3"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/TextCollector.cs",
+      "bytes": 11327,
+      "sha256": "AA45DF15CD632C0E91CD6DFC1B614B16D3CC7A13AD5EE2F91DD5DE062308C782"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/TextEvidence.cs",
+      "bytes": 7970,
+      "sha256": "7005FFE756FA9E77D1BB133EB5D5F3A0DB20F87BD9FC18DD9D01B0F6BCBCE316"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/TextExperiment.cs",
+      "bytes": 5431,
+      "sha256": "B93F75897DBA305937292792AE74869A8440B514FB59A6A9672EBEB862AA1108"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/TextPreflight.cs",
+      "bytes": 3640,
+      "sha256": "7AB82D02B0F4B198295D7BB035DDE01D0C6567127B11FEC8D01C616A807185D8"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/TextSummary.cs",
+      "bytes": 6952,
+      "sha256": "BA35D19BE0936E8964C22AEFB30F68C3083B41B9A12CAE8F93555DABEB1CBD8A"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/TimingCollector.cs",
+      "bytes": 5796,
+      "sha256": "C5837E77EB072C201022DB2E78F13ADF9A2AE8D36ACDD9AFF4D64BB977C528CF"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/VectorCollector.cs",
+      "bytes": 12545,
+      "sha256": "CD2AD0D836D7BB4837DF0A823C8766043180A4AAE2EE7F62976254AAD8F397AD"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/VectorEvidence.cs",
+      "bytes": 6027,
+      "sha256": "1306463D2AF290A0B2C32A393C84E55E97155A642CE221C755F8A84BC245DFC4"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/VectorExperiment.cs",
+      "bytes": 7944,
+      "sha256": "E4A3AFD20F596E7BD073D1A5B1791EF7D91806455FA6716BAC177BE3A35999FB"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/VectorSummary.cs",
+      "bytes": 17344,
+      "sha256": "BC35BE597103BB3E6EDB7003A5ADAE8911F0B286339D382B746A9C0FBBC82AB6"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/XrefCollector.cs",
+      "bytes": 5277,
+      "sha256": "8666716FCB51FA3E29CBC5BB0029F6A9182DAD8D831269243EE012F7E8D0BC8F"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/XrefEvidence.cs",
+      "bytes": 4743,
+      "sha256": "FA825F6283D71E58B36CEFDCF70E9240BBE81EB7F390C8906207009B8E10D92E"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/XrefPreflight.cs",
+      "bytes": 4933,
+      "sha256": "1FC425054799CAD1F52D71E1DE7F81CE7CB541411AD86472E9FB8EDC3125EC0B"
+    },
+    {
+      "path": "tools/PdfLibrary.Measurements/XrefSummary.cs",
+      "bytes": 3552,
+      "sha256": "9721E9F8D7474C8B478A0FCCBE96B927CFF05D2607EDCAC67FA619B10F5F604B"
+    }
+  ]
+}

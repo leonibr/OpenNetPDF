@@ -1,0 +1,15 @@
+{
+  "bytes": 517,
+  "sha256": "4A93DF9D1B20F4519519502B47EC025A9DEE268FA862153BC6E992B1899D96D3",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "xref": 354,
+  "streamLength": 86,
+  "literalContent": "q\n10 10 m\n30 10 l\n30 30 l\n10 30 l\nW* n\n0 0 m\n100 0 l\n100 100 l\n0 100 l\nf*\nQ\n50 50 m\nn\n",
+  "creator": "AM",
+  "licenseStatus": "Internal test fixture; product redistribution license undecided"
+}

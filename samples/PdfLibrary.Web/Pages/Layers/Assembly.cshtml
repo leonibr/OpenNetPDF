@@ -1,0 +1,32 @@
+@page "/layers/assembly"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Layers.AssemblyModel
+@{ ViewData["Title"] = "Layer assembly and lifecycle"; }
+<h1>Layer assembly and lifecycle</h1>
+<p>@LayerAssemblySample.Status</p>
+<ul>
+@foreach (var recipe in LayerAssemblySample.Recipes)
+{
+    <li>@recipe:
+        <a href="?handler=Report&amp;recipe=@recipe">Async report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe">Download PDF</a></li>
+}
+</ul>
+<p>Adopt-off imports an original OFF-based source graph with an explicitly enabled group, omitted AS targets and inert catalog/configuration/group metadata. Its path-only page has no logical text. Shared-selection imports the same source page twice in one transaction; separate-imports performs two transactions. Reports expose distinct IDs with duplicate display names, membership references and observed state without merging by name.</p>
+<p>The lifecycle recipe begins with an authored destination graph, imports repeated selections and a separate copy, closes the source, then reorders, scales, adds an unconditional stamp and removes a page. Declared groups and configurations remain document-level. All recipes save twice to separate caller buffers. The revision recipe appends a page rotation and reports the latest graph and logical text.</p>
+<p>Alternates are applied interactively to the initial state so an imported Unchanged configuration preserves unrelated groups. AllContent and VisibleOnly reports describe logical text; hidden content stays in the PDF. Layer hiding is not redaction.</p>
+<p>Set-graph explicitly replaces known fields imported from the original OFF source while retaining referenced identities: group display names change and the default turns all groups off. Native inert metadata remains governed by the preservation contract; this recipe does not inspect unknown output objects or claim byte preservation.</p>
+<p>Prune-unused additionally removes five declared memberships that this fixed source never paints. It retains both groups and the expression membership used by its markers. Unused resource declarations must not prevent that graph edit; genuinely used identities remain protected.</p>
+<p>Inline-membership imports an original Form invoked twice with one inline OCMD operand referring to source groups. The scoped import rewrite relocates that operand to a resource alias of the same membership identity. Reports expose the retained graph and content; they do not render the PDF.</p>
+<p>Empty-catalog imports an original catalog with zero groups and retained default-configuration name/creator and inert metadata. A zero group count does not mean the native catalog is absent. Its first save and downloadable PDF retain that catalog. Before the second save the recipe explicitly sets the canonical empty graph, then reports the reopened replacement. Its path-only page has no logical text. Observations are not assertions that either output is correct.</p>
+<ul>
+@foreach (var control in LayerAssemblySample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a> ·
+        <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">Sync refusal</a></li>
+}
+</ul>
+<p>Controls isolate incompatible alternate-configuration intents and an import graph-node cap. The intent source has a valid View default and a Design alternate, so setup respects the authoring contract. Setup is outside the intended import-error catches. Unexpected success, unrelated failures and cancellation propagate. Source inputs are fixed and the font retains its <a href="/fonts/abeezee-OFL.txt">SIL OFL notice</a>; there are no uploads or network resources.</p>
+<p>Requests use bounded pages, graph nodes, object closure, copied bytes, work/storage and deadlines. Caller PDF slabs are fixed at 1 MiB; detached arrays and metadata remain bounded separately. Reports describe retained data and logical extraction; they do not establish visual fidelity or measured performance.</p>
+<p><a href="/layers">Layer inventory</a> · <a href="/layers/create">Authoring</a> · <a href="/">All features</a></p>

@@ -1,0 +1,51 @@
+{
+  "bytes": 611,
+  "sha256": "B649F8A3FD245EDC651A7A402ED39484D26A1290FEBFFD270A0D7405020C6912",
+  "dictionaryFields": "/N 2 /First 8 /Length 101 /Filter null /DecodeParms null /Extends null /Unexpected null",
+  "decodedBytes": 101,
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      115,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      200,
+      0
+    ],
+    [
+      1,
+      442,
+      0
+    ]
+  ],
+  "startxref": 442,
+  "expected": "Supported",
+  "scope": "Required typed dictionary validation; raw offsets/actual encoded extent/self coherent, absent or wrong Length deliberately violates required dictionary rather than declaring valid framing."
+}

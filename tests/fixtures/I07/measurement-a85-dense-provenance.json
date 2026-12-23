@@ -1,0 +1,25 @@
+{
+  "file": "measurement-a85-dense.pdf",
+  "bytes": 75459,
+  "sha256": "3435860AFA7B0494CB56AB65859256AF3EFF22E24FD8C5F4BF9CCE804C9A1636",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 75294,
+  "C": 74999,
+  "U": 59997,
+  "filters": [
+    "ASCII85Decode"
+  ],
+  "stageBytes": [
+    59997
+  ],
+  "encodedSha256": "23A255AB8773C3E1083E5347756DA6ED7CB2970CBE87871BD8DD13F77DEC584C",
+  "decodedSha256": "A223DF0A6C0639CF735DE96D431CF038BCEB045F47A5CAB5F33835D12A0CABAD",
+  "operators": 10000,
+  "recipe": "14999 full five-digit groups, final two digits, then ~>; no z",
+  "provenance": "Self-authored independent literal and standard-library inverse; no product expected bytes"
+}

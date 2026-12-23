@@ -1,0 +1,77 @@
+{
+  "bytes": 2676,
+  "sha256": "39928B2DD310AF5B0BFA648447350F01F90CE03ADE64CD73D6BD5EAE613E3421",
+  "encodedBytes": 2249,
+  "encodedSha256": "21406E0316F33439EEB4B2DF9E2C6B79DB9E645BBAB8430CD3C7739410A91F94",
+  "decodedBytes": 2237,
+  "decodedSha256": "940D755386E8A7045D47D6BFE1F5B9BD3238D3BE6F412F73B584FE263081BE47",
+  "N": 3,
+  "First": 15,
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      2494,
+      0
+    ]
+  ],
+  "startxref": 2494,
+  "fullDecodeLifetime": 6803,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Intentional encoded-tail refusal derived from independently validated complete stored member; decoded sizes/hashes describe the original literal, not accepted product bytes",
+  "expectedRefusal": "UnsupportedFeature/PDF-002"
+}

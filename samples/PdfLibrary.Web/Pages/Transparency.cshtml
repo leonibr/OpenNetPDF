@@ -1,0 +1,18 @@
+@page "/transparency"
+@model PdfLibrary.Web.Pages.TransparencyModel
+@{ ViewData["Title"] = "Transparency and group masks"; }
+<h1>Transparency and group masks</h1>
+<p><strong>Alpha, all sixteen blend modes, reusable groups, group masks and the import/edit/revision graph journey: implemented; verification deferred.</strong> These fixed recipes do not establish runtime correctness, visual fidelity or acceptance.</p>
+<table>
+<thead><tr><th>Ticket</th><th>Recipe</th><th>Selected behavior</th></tr></thead>
+<tbody>
+<tr><td>I31-01</td><td><a href="/transparency/alpha">Alpha state</a></td><td>Stroke/fill 0, 0.5, 1; AIS, TK, q/Q, reset and opaque stamps</td></tr>
+<tr><td>I31-02/03</td><td><a href="/transparency/blends">All sixteen blends</a></td><td>Twelve separable and four nonseparable modes in DeviceGray and DeviceRGB</td></tr>
+<tr><td>I31-04</td><td><a href="/transparency/groups">Reusable groups</a></td><td>All I/K combinations, nested and reused handles, transforms and Bounds</td></tr>
+<tr><td>I31-05</td><td><a href="/transparency/alpha-mask">Alpha group masks</a></td><td>Captured CTM, outside-BBox alpha zero, AIS and PNG mask precedence</td></tr>
+<tr><td>I31-06</td><td><a href="/transparency/luminosity-mask">Luminosity group masks</a></td><td>Gray/RGB, black/nonblack BC, outside-BBox behavior, reuse and strict source controls</td></tr>
+<tr><td>I31-07</td><td><a href="/transparency/journey">Full graph journey</a></td><td>Create, read/extract, import, source close, stamp, resize/rotate, save/reopen and typed revision</td></tr>
+</tbody></table>
+<p>Every recipe offers synchronous or genuine asynchronous byte I/O, generated PDF download and structural text/geometry JSON. No renderer, pixel simulation or independent output oracle runs here. Device colors are uncalibrated. Extraction is structural: transparency, clipping or zero alpha do not securely remove text.</p>
+<p>Each row reads and saves newly authored transparency. The graph journey also imports resources, closes the source, applies opaque stamps and preserves painting through geometry edits and typed revisions.</p>
+<p>Fixed assets only; no uploads, paths, URIs or arbitrary blend names. Each response uses at most eight pages and a fixed 1 MiB nonexpanding output slab. Finite transparency, work, memory, image/font and deadline quotas apply. Request cancellation is propagated. Downloads are generated PDFs, with compositing delegated to the PDF consumer.</p>

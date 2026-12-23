@@ -1,0 +1,15 @@
+{
+  "origin": "independent literal catalog Metadata declaration; empty XML stream, no actual XML claims/Core writer",
+  "permission": "internal only; distribution undecided",
+  "bytes": 461,
+  "sha256": "ca566af88e9d1c18b49bda22be3eec8f1da0697d1ef1f4cca1481bb836bc877f",
+  "objectOffsets": [
+    9,
+    74,
+    131,
+    219
+  ],
+  "xrefOffset": 298,
+  "expected": "UnsupportedFeature/PDF-022/Open before XML processing",
+  "source": "I04 known XMP refusal; ISO32000-1 14.3.2"
+}

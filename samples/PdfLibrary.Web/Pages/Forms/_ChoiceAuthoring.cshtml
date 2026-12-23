@@ -1,0 +1,22 @@
+@using PdfLibrary.Web
+<h2>Choice fields</h2>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in FormChoiceAuthoringSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=ChoiceReport&amp;recipe=@recipe">Async save/reopen report</a> ·
+        <a href="?handler=ChoiceReport&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=ChoiceDownload&amp;recipe=@recipe">Download structural PDF</a></li>
+}
+</ul>
+<p>Fixed recipes cover combo and editable combo, single and multiple selection lists, ordered export/display option pairs, duplicate exports and display names, widgetless data, empty options and already sorted choices. Each creates two pages and registers an explicit Full basic font, saves twice, reopens the first output and retains metadata after the builder and document close. The reports make no equality or appearance assertions.</p>
+<p>Value and DefaultValue are stored display/name strings, not export strings. Lists select exact sorted, unique option indices; current I preserves their identities even when display names repeat. DefaultSelectedIndexes produces DV display strings, with no invented default-index PDF key. In the duplicate recipe the authored default index is 1; reopened native defaults are ambiguous and expose empty DefaultSelectedIndexes while preserving the exact default string. TopIndex controls the first visible list option; Sort requires options already in ordinal display order and does not reorder them.</p>
+<p>Editable Unicode values are structural data without a matching-glyph or display promise. Canonical DA/DR use the shared owned Full font; widgets have no AP and NeedAppearances leaves eventual appearance to the viewer. This section generates no visible appearances, fills no existing forms and dispatches no interaction or submission. ReadOnly, Required, NoExport, spellcheck and selection-commit flags remain metadata. No user input, secrets, uploads or external resources are used.</p>
+<ul>
+@foreach (var control in FormChoiceAuthoringSample.Controls)
+{
+    <li><a href="?handler=ChoiceControl&amp;control=@control">@control refusal</a> ·
+        <a href="?handler=ChoiceControl&amp;control=@control&amp;asynchronous=false">Sync source</a></li>
+}
+</ul>
+<p>Controls isolate ambiguous combo labels, export strings used as values, unsorted/duplicate/out-of-range indices, multiple selections on a single list, invalid TopIndex, caller discriminator flags, list spellcheck, unsorted Sort options and the aggregate option ceiling. A valid original form is set before the narrowly caught candidate operation. Before/after snapshots expose rollback observations without assertions; unrelated errors and cancellation propagate. The shared field, widget, depth, option, text, appearance, node, storage, work, output and deadline limits apply. No checks or runtime requests ran.</p>

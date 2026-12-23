@@ -1,0 +1,17 @@
+{
+  "bytes": 906,
+  "sha256": "1C7E8293F4911E47712890A7FB1C6FF46E5F99CAEF2E2E0FE0D88E76EF58E822",
+  "originalBytes": 724,
+  "originalXref": 536,
+  "latestXref": 801,
+  "replacementObject": 8,
+  "replacementOffset": 724,
+  "generation": 0,
+  "physicalRows": 10,
+  "effectiveKeys": 9,
+  "selectedContainer": 6,
+  "link": "8 0 R",
+  "latestValue": "<< /Type /ObjStm /N 0 /First 0 /Length 0 >>\nstream\n\nendstream",
+  "expected": "object stream; box100x100",
+  "qualification": "current effective descriptor replacement; negatives no validity oracle claim, original historical Length fixtures are separate"
+}

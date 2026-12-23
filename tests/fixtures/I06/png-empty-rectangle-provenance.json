@@ -1,0 +1,30 @@
+{
+  "file": "png-empty-rectangle.pdf",
+  "bytes": 539,
+  "sha256": "9C8F72A6C18C8BA2CAD4A2B62F88F17C1EBD9D7392D3653306DBF60146F55B0A",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 376,
+  "memberHex": "7801010000ffff00000001",
+  "predictedHex": "",
+  "reconstructedHex": "",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 8 /Columns 36",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Independent row differences and six required operators. Sub first31/30/20 differences31/FF/F0; Up uses six6-byte reconstructed rows, requiring previous reconstructed data rather than encoded data.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

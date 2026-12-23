@@ -1,0 +1,142 @@
+{
+  "author": "AM",
+  "origin": "Independently authored literal syntax; no Core serialization used. Lengths and offsets counted over these exact ASCII declarations. Filter and array variants intentionally unsupported, not conformance certificates.",
+  "licenseStatus": "Internal repository test artifacts; product distribution license undecided.",
+  "fixtures": [
+    {
+      "path": "padded-number.pdf",
+      "bytes": 468,
+      "sha256": "C8E7528BB6358B202001BECAE04322A82642096F300A91247138D80900B86EC5",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 305,
+      "contentStart": 251,
+      "declaredLength": 37,
+      "payloadSha256": "CFDA7CE5DA171D14C893D0F3864D0EFE7B34FA8A33C642397268B373BCFD2FB9"
+    },
+    {
+      "path": "range-edge.pdf",
+      "bytes": 460,
+      "sha256": "9F31B2592F694AC74CA19104C96D1BCED0F33EF75538E46C890464263C184101",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 297,
+      "contentStart": 251,
+      "declaredLength": 29,
+      "payloadSha256": "B472898A3E74710F5DCDA0C8C470B62AF936E01626996A106CE598696FDBF59A"
+    },
+    {
+      "path": "range-outside.pdf",
+      "bytes": 452,
+      "sha256": "8F2B3DB9DFF202771DEAADB80EA89CBBBBFC11153828AD5FB32518156768AB48",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 289,
+      "contentStart": 251,
+      "declaredLength": 21,
+      "payloadSha256": "6179F0EE2F158AD3283EA51F5D9EF8C553AF72A12911EEAC092A5F73207DBFAC"
+    },
+    {
+      "path": "exponent-number.pdf",
+      "bytes": 441,
+      "sha256": "302762E79FF603558B59DA83EC5FFFEE8235110FC4501FC75ABB4D97F75A3D3A",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 278,
+      "contentStart": 251,
+      "declaredLength": 10,
+      "payloadSha256": "A8EE32D10361108E8CD74B001646E3731F1F45FACA9D96D4F74D0A08A92C7893"
+    },
+    {
+      "path": "state-underflow.pdf",
+      "bytes": 432,
+      "sha256": "A6101486ACBD792CC71270B97A84656DFFF32FB9237E0EDF75391BD9392A659D",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 269,
+      "contentStart": 250,
+      "declaredLength": 2,
+      "payloadSha256": "282F82A2D55DBFE663906EECF403EAD5ECAD4A750D37F8A09D16D99C2283CD61"
+    },
+    {
+      "path": "in-path-transform.pdf",
+      "bytes": 456,
+      "sha256": "1AFB7CFF1C6A02731D30A51E315B2B81475BA3A143B64E9FC3BDC9E34737C4D2",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 293,
+      "contentStart": 251,
+      "declaredLength": 25,
+      "payloadSha256": "EFFF23F88A4EEAD00D86EA42B694B84324E6914938284654FD1323A52E6B82D0"
+    },
+    {
+      "path": "filtered-content.pdf",
+      "bytes": 453,
+      "sha256": "58D0858D361F82F89BC49D0879970CB25C0F01A20276800A36D2EE87DAD56A35",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 290,
+      "contentStart": 271,
+      "declaredLength": 2,
+      "payloadSha256": "092FCFBBCFCA3B5BE7AE1B5E58538E92C35AB273AE13664FED0D67484C8E78A6"
+    },
+    {
+      "path": "contents-array.pdf",
+      "bytes": 434,
+      "sha256": "C10BD308B1AF6A9D7734CBC3E51CB53072F59DA3941F7200534D55F5EB4112DC",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        221
+      ],
+      "xref": 271,
+      "contentStart": 252,
+      "declaredLength": 2,
+      "payloadSha256": "092FCFBBCFCA3B5BE7AE1B5E58538E92C35AB273AE13664FED0D67484C8E78A6"
+    },
+    {
+      "path": "long-comment.pdf",
+      "bytes": 9438,
+      "sha256": "210E3FE0E3AB06032CD233858F63DA0EC11ACD09C4C8E9FB4D2D3C7F0A2EF79E",
+      "objectOffsets": [
+        9,
+        58,
+        115,
+        219
+      ],
+      "xref": 9274,
+      "contentStart": 253,
+      "declaredLength": 9004,
+      "payloadSha256": "690EA98899C5722ACB150AA05473B55364CB74BF205F2E216218C0B0D02C5A82"
+    }
+  ]
+}

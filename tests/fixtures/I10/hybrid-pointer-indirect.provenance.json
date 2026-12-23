@@ -1,0 +1,11 @@
+{
+  "bytes": 898,
+  "sha256": "02336D63FC5D28DEC395D4768BE9FFF13C554EAF70549F3A58377ADD23CBE7A0",
+  "unchangedPrefixBytes": 734,
+  "latestXref": 734,
+  "xrefStm": "7 0 R",
+  "primaryPrev": "203",
+  "expected": "UnsupportedFeature/PDF-001/Open",
+  "mode": "indirect",
+  "qualification": "intentional refusal; repeated points primaryPrev and XRefStm to same meaningful615 target; main/indirect selectedUnsupported"
+}

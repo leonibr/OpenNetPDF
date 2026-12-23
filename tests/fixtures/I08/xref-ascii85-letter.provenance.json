@@ -1,0 +1,22 @@
+{
+  "kind": "independent stdlib ASCII85 over worked index literal",
+  "bytes": 373,
+  "sha256": "9F039D42B71E261DFE59E7EF328BED238CB3A3C9BF533A7766736E48EC146FD6",
+  "C": 34,
+  "D": 25,
+  "literalHex": "000000FFFF010009000001003A000001007300000100CB0000",
+  "encodedAscii": "!!!$!rrE*+!!!$\"3WK-\\!-8,?!<C:C!!~>",
+  "startxref": 203,
+  "W": [
+    1,
+    2,
+    2
+  ],
+  "Size": 5,
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

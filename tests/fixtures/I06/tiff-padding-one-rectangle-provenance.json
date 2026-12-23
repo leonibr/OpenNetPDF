@@ -1,0 +1,29 @@
+{
+  "file": "tiff-padding-one-rectangle.pdf",
+  "bytes": 540,
+  "sha256": "C856D2F9DD1F9922FACD127C59ED6E3B3FC3814EDFD07922D622801C96EB814E",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 377,
+  "memberHex": "7801010200fdff0f7b009b008b",
+  "predictedHex": "0f7b",
+  "reconstructedHex": "0a53",
+  "parameters": "/Predictor 2 /Colors 1 /BitsPerComponent 1 /Columns 15",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "One required operator with nonzero unused low padding. Zeroing padding changes S to R (depth1), or n to l (depth2), or n to backtick (depth4), changing required public parsing.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

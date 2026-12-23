@@ -1,0 +1,7 @@
+{
+  "bytes": 698,
+  "sha256": "117354ECC589E83C1494E7A55981A144F109F5A3767946825157FC6B4C98C995",
+  "expectedCode": "MalformedInput",
+  "case": "two-primary-cycle",
+  "qualification": "intentional known framing/checksum failure; final latest EOF remains intact"
+}

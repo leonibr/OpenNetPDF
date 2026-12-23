@@ -1,0 +1,16 @@
+{
+  "pdfBytes": 530,
+  "pdfSha256": "4968322AC8C7899810F5ABF47B4CDEE2597692959A18CE05B61D4ACF288E7146",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 367,
+  "encodedBytes": 74,
+  "encodedHex": "333133303230333133303230366430613333333032303331333032303663306133333330323033333330323036633061333133303230333333303230366330613638306136363061303E",
+  "expectedDecodedBytes": 37,
+  "expectedDecodedHex": "3130203130206D0A3330203130206C0A3330203330206C0A3130203330206C0A680A660A00",
+  "qualification": "Independent PDF whitespace/lowercase literal; odd0 pads low0 and adds one PDF-white NUL, observable via37/36 byte limits"
+}

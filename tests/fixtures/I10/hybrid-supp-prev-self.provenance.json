@@ -1,0 +1,24 @@
+{
+  "bytes": 906,
+  "sha256": "823FEE0C1A5D95C46A10AD9D2C21D2752D2E236CC988E7D062ED5D222A7FD4B0",
+  "originalBytes": 366,
+  "originalXref": 203,
+  "prefixBytes": 615,
+  "supplementalXref": 615,
+  "supplementalPrev": "615",
+  "primaryPrev": 203,
+  "encodedBegin": 705,
+  "C": 21,
+  "D": 21,
+  "latestXref": 744,
+  "physicalRows": 11,
+  "effectiveKeys": 7,
+  "expectedTitle": "Latest revision",
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "qualification": "Table17 ignored field; normal syntactic parse only, no range/type/reference/cycle validation and no external-oracle claim"
+}

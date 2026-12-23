@@ -1,0 +1,44 @@
+@page "/features/PDF-022"
+@model PdfLibrary.Web.Pages.DocumentInformationModel
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Document information</title></head><body>
+<main><h1>Document information</h1>
+<p>Limited demo: six explicit Unicode information fields on three blank pages. These values were read through the public API and remain usable after the reader is disposed.</p>
+<dl><dt>Title</dt><dd>@Model.Info?.Title</dd><dt>Author</dt><dd>@Model.Info?.Author</dd><dt>Subject</dt><dd>@Model.Info?.Subject</dd><dt>Keywords</dt><dd>@Model.Info?.Keywords</dd><dt>Creator</dt><dd>@Model.Info?.Creator</dd><dt>Producer</dt><dd>@Model.Info?.Producer</dd></dl>
+<p><a href="?handler=Inspect">Inspect the fields and page boxes as JSON</a> · <a href="?handler=MetadataLimit">Try the information limit</a> · <a href="/features/PDF-003?handler=Multipage">Download the three-page PDF</a></p>
+<h2>Public API and detached values</h2>
+<pre><code>using var source = new MemoryStream(16384);
+using (var builder = PdfDocumentBuilder.Create())
+{
+    builder.SetDocumentInfo(new PdfDocumentInfo
+    {
+        Title = "I04 multipage Ω 😀", Author = "Example author",
+        Subject = "Fixed blank-page workflow", Keywords = "blank,multipage",
+        Creator = "Measurement fixture", Producer = "Explicit sample value"
+    }, cancellationToken);
+    foreach (var size in new[] { new PdfPageSize(612, 792),
+        new PdfPageSize(300, 400), new PdfPageSize(200, 250) })
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        builder.AddPage(size);
+    }
+    builder.Save(source, new PdfSaveOptions
+        { MaxOutputBytes = 16384, LeaveOpen = true }, cancellationToken);
+}
+source.Position = 0;
+PdfDocumentInfo? info;
+PdfPageInfo[] pages;
+using (var reader = PdfDocument.Open(source, new PdfOpenOptions
+    { MaxInputBytes = 16384, LeaveOpen = true }, cancellationToken))
+{
+    pages = new PdfPageInfo[reader.PageCount];
+    for (var index = 0; index &lt; pages.Length; index++)
+        pages[index] = reader.GetPageInfo(index, cancellationToken);
+    info = reader.GetDocumentInfo(cancellationToken);
+}
+cancellationToken.ThrowIfCancellationRequested();
+// info and pages are detached values; the reader is now disposed.</code></pre>
+<p>No uploads, paths or document settings are accepted. XMP, custom metadata and date fields remain planned. No fields are added automatically.</p>
+<p>Offline examples use fixed inputs. They do not establish performance or general rendering compatibility.</p>
+<p><a href="/features/PDF-001">Read page geometry and inheritance</a> · <a href="/">All feature sections</a></p>
+</main></body></html>

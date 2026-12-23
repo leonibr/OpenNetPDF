@@ -1,0 +1,28 @@
+@page "/layers/extract"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Layers.ExtractModel
+@{ ViewData["Title"] = "Extract logical text with optional content"; }
+<h1>Extract logical text with optional content</h1>
+<p>@LayerExtractionSample.Status</p>
+<ul>
+@foreach (var recipe in LayerExtractionSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Async report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a></li>
+}
+</ul>
+<p>Default extraction keeps AllContent, including text hidden by optional content. Explicit AllContent also reports logical text when supplied a source-bound all-OFF state. VisibleOnly uses either default initial evaluation or an explicit immutable state belonging to this source graph. Search runs over each chosen extraction result.</p>
+<p>The markers program includes nested optional contexts, an AllOn membership, an inner hidden text-spacing change before TAIL, and a marker that survives Q until its own EMC. Another marker spans two concatenated page streams. Glyph baselines and advances are reported without coordinate assertions. Hidden operators still execute and remain subject to resource and security limits.</p>
+<p>The forms program has its own balanced markers and lexical properties, invoked both unconditionally and inside a hidden page context. Marker stacks never cross an independent Form boundary.</p>
+<p>Uniform ActualText replacements are projected as whole units. The mixed-all-on recipe supplies an all-ON state to a source containing one indivisible replacement around optional and unconditional glyphs. Its default mixed visibility is demonstrated separately as a refusal; no partial replacement is invented. Nested ActualText remains outside this feature's selected scope.</p>
+<ul>
+@foreach (var control in LayerExtractionSample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">Async refusal</a> ·
+        <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">Sync refusal</a></li>
+}
+</ul>
+<p>The foreign-state controls construct a distinct graph with equal-looking values and pass its state to VisibleOnly or AllContent. The mixed ActualText control handles only the intended unsupported projection diagnostic. AllContent is observed before and after a refusal. Unexpected success, unrelated errors and cancellation propagate.</p>
+<p>Original PDFs, selectors and resources are fixed. The embedded ABeeZee font is licensed under the repository's <a href="/fonts/abeezee-OFL.txt">SIL OFL notice</a>. Explicit input, graph, decode, glyph, work, storage and deadline limits apply. Reader and input stream close before detached text, metrics and search results are reported.</p>
+<p>Reports are observations without comparisons or independent oracles. Logical extraction is not raster visibility or OCR. Layer hiding retains content and is not redaction or secure erasure. No tests, builds, requests, output validation, browser/render checks or performance measurements have run.</p>
+<p><a href="/layers">Layer inventory</a> · <a href="/layers/evaluate">Visibility decisions</a> · <a href="/layers/create">Author optional programs</a></p>

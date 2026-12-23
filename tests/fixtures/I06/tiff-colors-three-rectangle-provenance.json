@@ -1,0 +1,29 @@
+{
+  "file": "tiff-colors-three-rectangle.pdf",
+  "bytes": 574,
+  "sha256": "78F61BC3E7DE4B335E3EE69E2B8EB99CA09665BD03520DB896670DD5C3D0AF4E",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 411,
+  "memberHex": "7801012400dbff3130200000003cda19c316f800003bda19c41600000033da11c41608000033da489e5ca2ae530a7b",
+  "predictedHex": "3130200000003cda19c316f800003bda19c41600000033da11c41608000033da489e5ca2",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 2 /Colors 3 /BitsPerComponent 8 /Columns 12",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "One 36-byte row. Six required operators. Wrong sample width/stride or missing prediction changes required tokens, not only ignored comments.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

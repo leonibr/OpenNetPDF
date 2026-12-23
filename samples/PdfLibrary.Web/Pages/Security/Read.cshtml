@@ -1,0 +1,84 @@
+@page "/security/read"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Security.ReadModel
+@{ ViewData["Title"]="Encrypted PDF reading"; }
+<h1>Encrypted PDF reading</h1>
+<p>@SecurityReadSample.Status. Fifty-two delivered journeys and fourteen controls cover selected R6 and opt-in historical R5 reading. No fixture generation, cryptography, Open, rendering, browser, build, test or performance check has run.</p>
+<p>These original teaching inputs use known credentials: user <code>sample-user</code> and owner <code>sample-owner</code>. Empty-user recipes use an empty user credential; the Unicode recipe supplies I, soft hyphen, X and prepares IX. The byte-truncation recipe uses126 A characters followed by é; its first127 UTF-8 bytes end inside that character. The fixture authoring code uses deterministic keys, salts and IVs and is unsuitable for real data. It is not a supported encryption-writing API.</p>
+<label for="raster-recipe">Journey</label>
+<select id="raster-recipe">
+@foreach(var recipe in SecurityReadSample.Recipes){<option value="@recipe">@recipe</option>}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous reader source I/O</label>
+<button id="raster-draw" type="button">Render teaching page</button>
+<p id="raster-status" role="status">No reading requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Decrypted teaching page pixels"></canvas>
+<ul>
+@foreach(var recipe in SecurityReadSample.Recipes){
+    <li>@recipe — @SecurityReadSample.StatusFor(recipe): <a href="?handler=Report&amp;recipe=@recipe">async report</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">encrypted teaching PDF</a></li>
+}
+</ul>
+<p>Reports contain safe profile, authentication-role and permission facts, metadata presence and source ownership observations. They omit credentials, keys and decrypted metadata values. The encrypted Info title and content stream pass through actual Open and rendering. The document closes before owned pixel access. Authentication/decryption provides confidentiality; it does not establish a signature or authenticate document integrity. This page supplies no clear PDF download.</p>
+<p>The object-stream journeys place Page and Info dictionaries in one encrypted object stream and keep their xref stream clear. Member strings are plaintext after the containing stream decrypts; they must not decrypt a second time. The font-image journey encrypts the original bundled <a href="/fonts/abeezee-OFL.txt">SIL OFL ABeeZee font</a>, raw RGB image and paint stream with the same file key, then renders actual glyphs and pixels. Its declared PDF metrics are source facts, not independent font measurements.</p>
+<p>Direct-Encrypt and indirect-filter-metadata journeys expose the bounded clear descriptor bootstrap. Standard-handler CF Length32 is bytes; an optional V5 encryption-dictionary Length256 is bits. Ordinary references resolve under bounded actual revision views; credential strings remain direct. Public reports do not expose bootstrap credentials or key material.</p>
+<p>Fourteen delivered mixed-filter sources cover Identity strings/streams/defaults, named/default Crypt selection, clear/encrypted metadata, EFF Identity/AES/EFOpen, mixed content arrays, a coherent incremental section and keyed static inspection. Their consumers use actual XMP/attachment readers and a bounded attachment copy destination; reports include only byte/count observations. The inspection journey performs version, Info and stream-feature inspection sequentially before live Open with separately owned inputs. Embedded-file Type is deliberately absent to require real EF-binding dispatch. EFF-only sources still authenticate at Open. None has run; integration is not proof of correctness.</p>
+<h2>Historical R5 compatibility — verification deferred</h2>
+<p>@SecurityReadSample.StatusFor("r5-user"). The fixed <code>r5-</code> selections explicitly set <code>AllowRevision5=true</code>, except the default-disabled refusal. R5 is historical compatibility and is not recommended security. Successful facts must identify revision5 and the historical-profile warning. Sources directly emit V5/R5 with the exact PDF1.7 ADBE ExtensionLevel3 declaration; they do not relabel R6 ciphertext.</p>
+<p>R5 fixture authentication hashes the prepared password, salt and complete48-byte U owner input once using SHA-256. It shares the existing AES data, wrapped-key and permissions source writers. It never runs the R6 repeated AES/hash loop. The <code>r5-one-hash-round</code> journey sets the reader's hash-round ceiling to1 as a positive consumer; it is not an iterative R5 KDF or early-success cutoff.</p>
+<p>The twenty-five R5 counterparts cover all twelve original sources and thirteen mixed sources, excluding the R6 EFOpen journey. They include owner/user, absent/explicit-empty user, Unicode mapping and byte truncation, source closure, object streams, font/image streams, direct/indirect bootstrap metadata, Identity/default Crypt, metadata, EFF, incremental input and keyed inspections. Mixed R5 dictionaries have one StdCF/AESV3/DocOpen definition plus reserved Identity; alternate named filters and EFOpen remain explicit R5 profile refusals. Clear-metadata permissions use the actual F marker, and attachment streams still omit optional Type to require real EF-binding proof.</p>
+<p>Passwords are selected on the server by fixed recipe; no password input, user upload or arbitrary source is accepted. Source authoring is bounded CPU work on both request modes. Async reader input rejects synchronous reads/disposal. One sample operation runs at a time with HTTP429 for overlap; input, password, dictionary, KDF rounds, decrypted bytes, pixels, storage, work and deadlines are finite.</p>
+<p>Decrypted-byte limits include attempted wrapped-key/permissions outputs and padded payload extents, including failed attempts. They do not count only successfully returned plaintext.</p>
+<h2>Explicit controls</h2>
+<p>Fixed fixture acquisition precedes narrow wrong/missing credential, permissions/padding or pre-cancelled-reader attempts. The round-limit refusal applies only to R6. R5 additionally exposes default-disabled, named-filter and EFOpen profile refusals with their exact security reasons. Controls have not run.</p>
+<ul>
+@foreach(var control in SecurityReadSample.Controls){
+    <li>@control — @SecurityReadSample.StatusFor(control): <a href="?handler=Control&amp;control=@control">async refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<h2>Authorized imports and retained permissions</h2>
+<p>@SecurityImportSample.Status. Eighteen additional import journeys and ten additional controls are separate from the original fifty-two reader journeys/fourteen controls above. They call the actual page, navigation or attachment import APIs and close each source reader before builder inventories or bounded attachment export. These operations do not produce a clear PDF download.</p>
+<p>Fixed permission words are written coherently to both <code>/P</code> and the clear permissions block before its encryption. Reports distinguish declared from effective rights. Owner authentication expands only that source; mixed-source imports retain the intersection of effective rights. <code>-260</code> clears declared filling but still permits effective filling through Annotate; <code>-292</code> clears both rights but retains Modify. Source closure, repeated imports and removal do not reset retained authorization. Actual edit/removal journeys follow below.</p>
+<p>The navigation profile contains an encrypted bookmark title, internal link and named destination. The import-only font/image profile adds an original encrypted one-glyph ToUnicode map to the existing licensed font input without changing the original reader profile. Explicit Crypt AES/Identity, Identity streams, content arrays, object streams and opt-in R5 use their actual source routes. Attachment destinations hold at most8KiB, reject synchronous writes in async journeys and clear their owned plaintext buffers.</p>
+<ul>
+@foreach(var recipe in SecurityImportSample.Recipes){
+    <li>@recipe — <a href="?handler=ImportReport&amp;recipe=@recipe">async import report</a> · <a href="?handler=ImportReport&amp;recipe=@recipe&amp;asynchronous=false">sync import report</a></li>
+}
+</ul>
+<p>Page/navigation copies require source Extract plus Assemble or Modify. Attachment extraction requires source Extract; adding attachments to an authorization-bearing destination requires its Modify right. Payload snapshots and attachment exports use actual Extract guards. The controls below catch only their precise permission, cancellation or consent refusal. Stable aliases retain their routes: <code>pending-edit</code> expects Modify denial, <code>pending-save</code> expects UnrestrictedClearOutput denial, and <code>pending-owner-save</code> expects CleartextOutputConsentRequired. Source construction and authentication happen before the expected-operation catch.</p>
+<ul>
+@foreach(var control in SecurityImportSample.Controls){
+    <li>@control — <a href="?handler=ImportControl&amp;control=@control">async refusal</a> · <a href="?handler=ImportControl&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>Encrypted-derived builders enforce actual edit categories. Ordinary clear output requires every effective permission and explicit consent on each Save call. Restricted User-origin clear output remains refused even with consent. <a href="/security/write">I56-02 encrypted output</a> preserves retained permissions using a private generated Owner and normalized subset checks. No proprietary policy metadata claims to enforce permissions after arbitrary external reconstruction. Authorized payload extraction is cooperative plaintext access, not DRM. All sources, imports/exports, saves, controls and ownership observations remain unexecuted.</p>
+<p>The exact PDF1.7 ADBE ExtensionLevel8, V5/R6 AESV3 reader is implemented with verification deferred, including selected named/Identity/Crypt, metadata and EFF dispatch. Historical R5/EL3 integration is delivered with explicit opt-in and profile warnings. Ordinary strings/streams, object streams and delivered consumers use a persistent guarded security context, with historical descriptor coherence, revision-bound descriptor binding before key reuse and bounded plaintext retirement. I55-04A/B/C add selected independently owned authorized imports, retained payload-export guards, category-safe edits and explicit eligible ordinary clear rewriting; I56-01/02 add selected ordinary and restricted encrypted output; encrypted recovery, general PDF2 and legacy crypto retain separate scopes. Unkeyed encrypted inspection explicitly refuses; keyed inspection or live document APIs use the admitted context. Descriptor binding does not authenticate PDF contents. Unsupported profiles refuse explicitly. No release or security-completion claim is made.</p>
+<h2>Retained authorization and builder edits</h2>
+<p>@SecurityImportSample.EditStatus. Twelve edit journeys and ten narrow denial controls are separate from the fifty-two/fourteen reader cases and eighteen/ten import cases. Actual source authentication and imports finish, then source readers close before editing the destination builder. These consumers do not produce a clear PDF download.</p>
+<ul>
+@foreach(var recipe in SecurityImportSample.EditRecipes){
+    <li>@recipe — <a href="?handler=EditReport&amp;recipe=@recipe">async source import and edit</a> · <a href="?handler=EditReport&amp;recipe=@recipe&amp;asynchronous=false">sync source import and edit</a></li>
+}
+</ul>
+<p>Assembly means Assemble or Modify; annotation means Annotate or Modify; filling means effective FillForms or Modify. General paint/resource/form-definition/metadata edits require Modify. A combined mutation must satisfy each category it actually changes. The fixed denied-fill input clears FillForms, Annotate and Modify together; clearing only the declared fill flag would still leave other authorization routes.</p>
+<ul>
+@foreach(var control in SecurityImportSample.EditControls){
+    <li>@control — <a href="?handler=EditControl&amp;control=@control">async refusal observation</a> · <a href="?handler=EditControl&amp;control=@control&amp;asynchronous=false">sync refusal observation</a></li>
+}
+</ul>
+<p>Old page/recorder handles honor the current aggregate after restrictive imports. The removal journey removes the last imported page while retaining the authored page, encrypted origin and effective restrictions. Core retirement stages the live-resource set before publication and clears/refunds independently owned dead buffers while preserving aliases still in use. This is not a secure-erasure or measured-memory claim. An Owner source expands only its own rights. Reports inspect all four possible page indexes for actual addressability/content/annotation counts and show form and authorization snapshots. Rotation/crop values are labeled requests with an operation-return result: no public builder geometry getter exists. Reports do not assert unrun geometry or atomicity checks. Source construction, edits, cleanup, quotas and permission verification remain deferred.</p>
+<h2>Explicit ordinary clear rewrite</h2>
+<p>@SecurityImportSample.ClearStatus. Sixteen clear-rewrite journeys and nineteen controls are separate from the unchanged reader52/14, import18/10 and edit12/10 totals. <strong>Unencrypted copy — password protection removed.</strong> The report actions below actually save twice with separate explicit per-call consent, open the first clear PDF without a password, import its selected pages/navigation/attachments and save that builder after reader closure. They return facts, not clear payloads or downloads. No operation has run during implementation.</p>
+<ul>
+@foreach(var recipe in SecurityImportSample.ClearRecipes){
+    <li>@recipe — <a href="?handler=ClearReport&amp;recipe=@recipe">async clear-rewrite report</a> · <a href="?handler=ClearReport&amp;recipe=@recipe&amp;asynchronous=false">sync clear-rewrite report</a></li>
+}
+</ul>
+<p>All eight effective rights must be true: Print, Modify, Extract, Annotate, FillForms, ExtractForAccessibility, Assemble and HighQualityPrint. Owner authentication expands only its own source; another restricted User still limits the mixed builder. Explicit consent is supplied anew to all three saves. The reopened PDF truthfully reports no encryption or password role; a builder importing that eligible clear output has no authenticated history to retain. Reports include actual save Security facts for every completion, safe reopened inventories and ownership observations, without claiming archival identity, signature preservation, content authentication, secure erasure or DRM.</p>
+<ul>
+@foreach(var control in SecurityImportSample.ClearControls){
+    <li>@control — <a href="?handler=ClearControl&amp;control=@control">async control observation</a> · <a href="?handler=ClearControl&amp;control=@control&amp;asynchronous=false">sync control observation</a></li>
+}
+</ul>
+<p>Default/repeat-consent controls expect CleartextOutputConsentRequired. Restricted, mixed, print-only, accessibility-only, high-quality-print-only and removal controls expect UnrestrictedClearOutput even with consent. Additional controls use a one-byte output cap, pre-cancellation, cancellation/write failure after a thirty-two-byte prefix, LeaveOpen, invalid policy and disposal failures. The successful-disposal-failure control follows the existing successful-save CleanupFailed report convention. Failures return their actual bounded prefix/ownership facts, without rollback claims. Async destinations reject synchronous writes, flush and disposal. Each output is capped at256KiB; the clear reader caps four pages/512 objects/256KiB input, source/builder storage64MiB each and the shared request120s. Fixed plaintext arrays are wiped on release. Source/crypto/save/open/import/cleanup/HTTP/build/test verification remains deferred.</p>
+<p><a href="/">Feature catalog</a> · <a href="/render/paths">Rendering</a> · <a href="/render/transparency">Transparency</a></p>
+<script src="~/js/raster-paths.js" defer></script>

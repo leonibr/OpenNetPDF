@@ -1,0 +1,12 @@
+@page "/color"
+@using PdfLibrary.Web
+@{ ViewData["Title"] = "Native PDF color"; }
+<h1>Native PDF color</h1>
+<p>Each recipe states its current integration status. Executable verification is deferred.</p>
+<ul>
+@foreach (var recipe in ColorSample.Recipes)
+{
+    <li><a href="/color/@recipe">@recipe</a> — @ColorSample.StatusFor(recipe)</li>
+}
+</ul>
+<p>Fixed process, calibrated, Lab and ICC descriptors share this web application. Each recipe creates colored paths and text, saves twice, imports reversed pages, closes its source, rewrites and reopens for text extraction. These observations do not establish color fidelity or standards conformance.</p>

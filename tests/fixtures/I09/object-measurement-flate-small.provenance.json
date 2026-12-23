@@ -1,0 +1,107 @@
+{
+  "profile": "flate-small",
+  "representation": "object-flate",
+  "bytes": 574,
+  "sha256": "D261B6C3E653D56AC56747AB2980AD162C3FA16827907BC016F93C437ACA42E9",
+  "correspondingMemberCount": 3,
+  "indexedEntryCount": 8,
+  "Size": 8,
+  "W": [
+    1,
+    4,
+    2
+  ],
+  "Index": null,
+  "indexEncodedBytes": 56,
+  "indexDecodedBytes": 56,
+  "indexPayloadSha256": "84E91452C7D37D88C7C605869CD533627FD32BABF54AFAD84B728DE9011968D5",
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      143,
+      0
+    ],
+    [
+      1,
+      393,
+      0
+    ]
+  ],
+  "startxref": 393,
+  "objectOffsets": {
+    "1": 9,
+    "4": 58,
+    "6": 143,
+    "7": 393
+  },
+  "objectStreamN": 3,
+  "objectStreamFirst": 15,
+  "objectEncodedBytes": 149,
+  "objectDecodedBytes": 189,
+  "objectPayloadSha256": "6B3D5960FC394DCEEA2B925B15074507B3C1AC95D7B0DB90F21F2E82A666919B",
+  "objectEncodedSha256": "37AAC6766182ADD07B0E7F4618A0A9B8AFD2FB5AEEAD3321D0C1D7A3CF2D2F20",
+  "headerPairs": [
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      44
+    ],
+    [
+      2,
+      133
+    ]
+  ],
+  "requiredObjects": [
+    2,
+    3,
+    5
+  ],
+  "declaredDistinctMemberDecodes": 3,
+  "declaredRepeatedDecodedBytes": 567,
+  "declaredDecodedLifetimeBytes": 659,
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "contentBytes": 36,
+  "contentSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "authorRuntime": "3.10.1",
+  "zlibRuntime": "1.2.11",
+  "scope": "Independent literal values, header offsets/index/framing and stdlib complete member inverse. Declared redecodes/lifetime are source/fixture arithmetic, not observed private counters."
+}

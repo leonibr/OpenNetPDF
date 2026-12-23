@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "b9bd3f3522d91aca81eb668f56d40c2c62a90125",
+  "fontUrl": "https://raw.githubusercontent.com/googlefonts/abeezee/b9bd3f3522d91aca81eb668f56d40c2c62a90125/fonts/ttf/ABeeZee-Regular.ttf",
+  "licenseUrl": "https://raw.githubusercontent.com/googlefonts/abeezee/b9bd3f3522d91aca81eb668f56d40c2c62a90125/OFL.txt",
+  "font": {
+    "path": "ABeeZee-Regular.ttf",
+    "bytes": 46016,
+    "sha256": "2901C8DF256648CC2BB2E3AFB381CB8D28E65ED3DBE11DE20695AE4D5FFDEDA9",
+    "modified": false
+  },
+  "license": {
+    "path": "OFL.txt",
+    "bytes": 4516,
+    "sha256": "F0376D04EB58FB19E9F1690A99A1EB37380AD0246F7D503F2ABD8E8A74ED12BE",
+    "spdx": "OFL-1.1",
+    "reservedFontName": "ABeeZee",
+    "copyright": "2011 The ABeeZee Project Authors"
+  },
+  "negativeFixtures": "No modified named font files are published; later negative tests mutate licensed bytes in memory.",
+  "rightsQualification": "OS/2 version4 fsType0 is fixture evidence, distinct from redistribution license and unimplemented product rights policy.",
+  "descriptorQualification": "Flags4 follows whole-program repertoire, not the emitted ASCII subset. StemV95 is this face’s independent H literal, not a constant for arbitrary fonts.",
+  "acceptance": "Test-data publication only; no product API, font registration, PDF embedding, native font opening or render/extraction acceptance."
+}

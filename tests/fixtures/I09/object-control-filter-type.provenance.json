@@ -1,0 +1,54 @@
+{
+  "bytes": 560,
+  "sha256": "3C55E3F7F44275B2C5C8FEE9D1F31F7A2E3C6E8AD76270C5FF525317FEC7E1EE",
+  "decodedBytes": 101,
+  "decodedSha256": "9FD04921A483FD862B8EBB504F63CFA0EC8B3D44B037AAEF80770D2BCA996689",
+  "N": 2,
+  "First": 8,
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      58,
+      0
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      1,
+      115,
+      0
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      200,
+      0
+    ],
+    [
+      1,
+      391,
+      0
+    ]
+  ],
+  "startxref": 391,
+  "extraDictionary": " /Filter 42",
+  "expected": "MalformedInput/PDF-001",
+  "scope": "Independent raw offsets/Length/self/index framing. Negative selector profiles intentionally do not encode the declared codec and target preconstruction validation; no valid-PDF oracle claim for refusals."
+}

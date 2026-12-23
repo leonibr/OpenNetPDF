@@ -1,0 +1,7 @@
+{
+  "bytes": 661,
+  "sha256": "921CE98023E09C3B0C929C99EBA9F8FAC12DAFD479B0DB212894F0FC887F5A4B",
+  "expectedCode": "MalformedInput",
+  "case": "truncated-older-rows",
+  "qualification": "intentional known framing/checksum failure; final latest EOF remains intact"
+}

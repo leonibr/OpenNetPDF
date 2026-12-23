@@ -1,0 +1,45 @@
+{
+  "profile": "classic-small",
+  "representation": "classic",
+  "indexedEntryCount": 7,
+  "Size": 7,
+  "W": null,
+  "Index": null,
+  "bytes": 593,
+  "sha256": "B0A9DC349E1F7AA25D1EDBE17B6F56A09DBFB4FDE1A147051B7AF34DCFD1CD62",
+  "startxref": 378,
+  "objectOffsets": {
+    "1": 9,
+    "2": 58,
+    "3": 115,
+    "4": 219,
+    "5": 304,
+    "6": 357
+  },
+  "contentBytes": 36,
+  "contentSha256": "A9603AE08BCEAD2BAD237DCC9F32BF6C8670BB048BB739D7A0206FEF0A9F18CF",
+  "indexEncodedBytes": null,
+  "finalDecodedBytes": null,
+  "indexPayloadSha256": null,
+  "indexEncodedSha256": null,
+  "classicTableRowBytes": 140,
+  "orderedFilters": [],
+  "parameterSlots": [],
+  "stageOutputs": [],
+  "expectedTitle": "xref index",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "pathBounds": [
+    10,
+    10,
+    30,
+    30
+  ],
+  "pythonVersion": "3.10.1",
+  "zlibRuntime": "1.2.11",
+  "adler32": null
+}

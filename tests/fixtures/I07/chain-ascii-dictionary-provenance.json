@@ -1,0 +1,16 @@
+{
+  "pdfBytes": 592,
+  "pdfSha256": "BA658C969F3EFDFB542F9E4E921677EFD892BC5DBE0C08DD375A56206E1DBEE4",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 429,
+  "payloadHex": "373830313031323430304442464633313330323033313330323036443041333333303230333133303230364330413333333032303333333032303643304133313330323033333330323036433041363830413636304137424136303643433e",
+  "filters": "[/ASCIIHexDecode /FlateDecode]",
+  "parameters": " /DecodeParms [<< >> null]",
+  "expectedCode": "UnsupportedFeature",
+  "expectationSource": "I07 strict ordered filter/parameter/member/row contract; no tolerant negative oracle"
+}

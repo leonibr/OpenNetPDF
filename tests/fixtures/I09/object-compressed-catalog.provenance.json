@@ -1,0 +1,73 @@
+{
+  "bytes": 610,
+  "sha256": "479BC381F1A7A622F0B74E83D55E0EA7AC21D66D6242C2527C5445C3D9499E89",
+  "N": 1,
+  "First": 4,
+  "decodedBytes": 37,
+  "headerPairs": [
+    [
+      1,
+      0
+    ]
+  ],
+  "decodedHex": "312030203c3c202f54797065202f436174616c6f67202f5061676573203220302052203e3e",
+  "indexRows": [
+    [
+      0,
+      0,
+      65535
+    ],
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      9,
+      0
+    ],
+    [
+      1,
+      66,
+      0
+    ],
+    [
+      1,
+      170,
+      0
+    ],
+    [
+      1,
+      255,
+      0
+    ],
+    [
+      1,
+      314,
+      0
+    ],
+    [
+      1,
+      429,
+      0
+    ]
+  ],
+  "startxref": 429,
+  "objectOffsets": {
+    "2": 9,
+    "3": 66,
+    "4": 170,
+    "5": 255,
+    "6": 314,
+    "7": 429
+  },
+  "expectedTitle": "object stream",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "scope": "Independent literal compressed Catalog positive; other required values ordinary, all raw offsets/self/framing worked."
+}

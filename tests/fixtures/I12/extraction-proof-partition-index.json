@@ -1,0 +1,192 @@
+{
+  "representation": "I12-lossless-per-profile-proof-v1",
+  "originalProof": {
+    "file": "extraction-measurement-domain-proof-v2.json",
+    "bytes": 14446595,
+    "sha256": "C646990298047C35DEE927D51142C53A0F12950EE9292403D46B4E7BE189A8B4",
+    "qualification": "Retained original provenance; oversize original is not archived byte-for-byte"
+  },
+  "canonicalEncoding": "UTF8 JSON no BOM/no final newline, original object field order and array order; strings standard JSON escaped without ASCII forcing; finite exact Decimal numbers normalized to non-exponent decimal form. No binary floating conversion. Numeric trailing zero spelling is canonicalized without loss of numeric value.",
+  "canonicalCombinedSemanticBytes": 4186622,
+  "canonicalCombinedSemanticSha256": "34F7A96F15530EB447F6DE80997B6EBA15CF1051A4A155CD85908D5C25934EF6",
+  "rootFieldOrder": [
+    "scope",
+    "encoding",
+    "qualification",
+    "priorProofSha256",
+    "correction",
+    "authorSha256",
+    "inputs",
+    "profiles"
+  ],
+  "profileOrder": [
+    "simple-short",
+    "identity-short",
+    "form-short",
+    "simple-long",
+    "identity-long",
+    "form-repeated"
+  ],
+  "expectedDomains": [
+    {
+      "profile": "simple-short",
+      "glyphCount": 4,
+      "matchCount": 1,
+      "glyphDigest": "809CFB4822DE55A108C1BAA41121F637D3A685693302CB705C534EB271E6707C",
+      "matchDigest": "DA37C6FBB3D698EC93301F7769B6EE359748B75D4205A5B297EE403A3B4061B4",
+      "inputSha256": "5634DED45DD28F00B2B25F8F08A9DBA45143AD3F4C199395DCBF63E07E7B2A75"
+    },
+    {
+      "profile": "identity-short",
+      "glyphCount": 7,
+      "matchCount": 1,
+      "glyphDigest": "0202F7F431994D4302B2D455A9AA2469607757D2755DF808D17E3B76430B6135",
+      "matchDigest": "5B7228EDACD60D7F8A991A72D20418DCCE6AADC7246BF332C178B05737D7DD62",
+      "inputSha256": "1703048FAF7864DC0DA568F606556A3AABF86E2A9D47001A2DB13323853C918E"
+    },
+    {
+      "profile": "form-short",
+      "glyphCount": 4,
+      "matchCount": 2,
+      "glyphDigest": "74214B030DAB662D2F899FA633F391F3E0BD4EF9781C7BA6C83DEC72C90C5C8B",
+      "matchDigest": "5A6AE9E0EF11BA8CB0FB34C60299CBAE650FF9A17D8ED83F46035E8248F0AD5F",
+      "inputSha256": "2403838F765B2B5E25883FFE455ADC07B842D4DDF6C3AA1260286D1412A89B8A"
+    },
+    {
+      "profile": "simple-long",
+      "glyphCount": 4096,
+      "matchCount": 4095,
+      "glyphDigest": "DCC9E9C234C02242820EAA421213228984C170153CD3CA71CC9CDE769143E23A",
+      "matchDigest": "6B9E645FF6A4B822FBBA612306973555CEDF269EC0B61875A1EA8621E097F849",
+      "inputSha256": "F9AF8BDFA1752ECC09EB3540CCD7FF1A59AB19440E5A3DF0F4D5AFBFBBC69EAE"
+    },
+    {
+      "profile": "identity-long",
+      "glyphCount": 4096,
+      "matchCount": 4095,
+      "glyphDigest": "CF74C9DD8AC2A2B0C3183FA4ED615377519C6B658E85B896F51CF1FB80F59E13",
+      "matchDigest": "6B9E645FF6A4B822FBBA612306973555CEDF269EC0B61875A1EA8621E097F849",
+      "inputSha256": "9A50E2DE671350A47D579A64B975B349BD5FE3D9E64B74C9F5AB4D4AAF6C1CD7"
+    },
+    {
+      "profile": "form-repeated",
+      "glyphCount": 256,
+      "matchCount": 128,
+      "glyphDigest": "FD774B16BE204E3BD2439187A0CB8C86C06B85879092CB8F22693DA651DBDC50",
+      "matchDigest": "1D2335179BA9479C1BF59C2DCF2E914AEE5106DBB2FE740CE29810DF2D933510",
+      "inputSha256": "6FEC8145D8BFDC54EB8BBF645B3D6545866900E2827C8EBB0EF5E7E55A629EFF"
+    }
+  ],
+  "parts": [
+    {
+      "path": "extraction-proof-parts/shared.json",
+      "role": "shared",
+      "profile": null,
+      "ordinal": 0,
+      "bytes": 1474,
+      "sha256": "DF030FB5D27598C1FAD87588F07FECD110C4638E55A7115F8E71C0D75EAD30AF",
+      "glyphExtent": null,
+      "matchExtent": null
+    },
+    {
+      "path": "extraction-proof-parts/simple-short.json",
+      "role": "profile",
+      "profile": "simple-short",
+      "ordinal": 1,
+      "bytes": 1753,
+      "sha256": "A39A07EFAE4C7C678A0A479757C37FDD5CA57200402C6E630886C1286DCC7531",
+      "glyphExtent": {
+        "start": 0,
+        "count": 4
+      },
+      "matchExtent": {
+        "start": 0,
+        "count": 1
+      }
+    },
+    {
+      "path": "extraction-proof-parts/identity-short.json",
+      "role": "profile",
+      "profile": "identity-short",
+      "ordinal": 2,
+      "bytes": 2601,
+      "sha256": "0BA8B15F7467E4032E6C09B01AFC16712C52D10E390937D48E130F96DC40C543",
+      "glyphExtent": {
+        "start": 0,
+        "count": 7
+      },
+      "matchExtent": {
+        "start": 0,
+        "count": 1
+      }
+    },
+    {
+      "path": "extraction-proof-parts/form-short.json",
+      "role": "profile",
+      "profile": "form-short",
+      "ordinal": 3,
+      "bytes": 1989,
+      "sha256": "F22C3E6F5B9D479E0BBE3B22E8D43D94A879042E0549CCBF0C4D0181AAADFD3F",
+      "glyphExtent": {
+        "start": 0,
+        "count": 4
+      },
+      "matchExtent": {
+        "start": 0,
+        "count": 2
+      }
+    },
+    {
+      "path": "extraction-proof-parts/simple-long.json",
+      "role": "profile",
+      "profile": "simple-long",
+      "ordinal": 4,
+      "bytes": 2045064,
+      "sha256": "7FF3DCB98999BD79656300D109346B7873AE7006582DB407FA61F92D6C46271E",
+      "glyphExtent": {
+        "start": 0,
+        "count": 4096
+      },
+      "matchExtent": {
+        "start": 0,
+        "count": 4095
+      }
+    },
+    {
+      "path": "extraction-proof-parts/identity-long.json",
+      "role": "profile",
+      "profile": "identity-long",
+      "ordinal": 5,
+      "bytes": 2045068,
+      "sha256": "EDB2CEB181695C49390ABDBCFE59A7BBF1FB49CFF1EB01188E6B0D54D2811C03",
+      "glyphExtent": {
+        "start": 0,
+        "count": 4096
+      },
+      "matchExtent": {
+        "start": 0,
+        "count": 4095
+      }
+    },
+    {
+      "path": "extraction-proof-parts/form-repeated.json",
+      "role": "profile",
+      "profile": "form-repeated",
+      "ordinal": 6,
+      "bytes": 88661,
+      "sha256": "D89530CF2785E7A59F59BDC213AD9AFDCD9799D5A7F146C8288FFCB947055ACB",
+      "glyphExtent": {
+        "start": 0,
+        "count": 256
+      },
+      "matchExtent": {
+        "start": 0,
+        "count": 128
+      }
+    }
+  ],
+  "partBytesTotal": 4186610,
+  "fileLimitBytes": 4194304,
+  "archiveAggregateLimitBytes": 67108864,
+  "producerSha256": "FEA19C419891A83DD9F8A9FE9525F7F0B03187F3877CA0C155EDDBE5E0391F9C"
+}

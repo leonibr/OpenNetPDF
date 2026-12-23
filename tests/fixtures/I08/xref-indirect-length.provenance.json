@@ -1,0 +1,12 @@
+{
+  "kind": "coherent legal indirect length refusal",
+  "D": 30,
+  "literalHex": "000000FFFF010009000001003A000001007300000100DD00000100CB0000",
+  "lengthObject": 5,
+  "lengthValue": 30,
+  "lengthObjectOffset": 203,
+  "startxref": 221,
+  "Size": 6,
+  "bytes": 367,
+  "sha256": "82674DFA889EE7B66F759FF53F6CE99E1A0183F5AF0ABC2FADE452140E7FF3BA"
+}

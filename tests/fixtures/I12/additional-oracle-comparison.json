@@ -1,0 +1,209 @@
+{
+  "scope": "Literal/oracle comparison; no I12 implementation or full fixture gate acceptance",
+  "bindings": [
+    {
+      "path": "additional-literal-pdfs.json",
+      "sha256": "6B12C9FC5DF90E30E978D8C2223DD23A66F8DC34FEEFD906C7782108700C09B0"
+    },
+    {
+      "path": "additional-oracle-observations.json",
+      "sha256": "F6BB14EDFB2C9B4C9DAB1C8C1D7FED8A1BFE14028BFD74E30571C7A8F1452A63"
+    },
+    {
+      "path": "verify-additional-oracle.py",
+      "sha256": "DBF4ADE981A37CF324EA7F9E7C9827678524A62E31E186BED08B79AD6EEA2B21"
+    }
+  ],
+  "tolerance": 1e-08,
+  "results": [
+    {
+      "file": "simple-tj-quotes.pdf",
+      "textMatch": true,
+      "glyphCount": 6,
+      "actualUtf16Spans": [
+        {
+          "glyphIndex": 0,
+          "utf16Start": 0,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 1,
+          "utf16Start": 1,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 2,
+          "utf16Start": 2,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 3,
+          "utf16Start": 3,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 4,
+          "utf16Start": 4,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 5,
+          "utf16Start": 5,
+          "utf16Length": 1
+        }
+      ],
+      "differences": [],
+      "metricQuadStatus": "Primary-rule Decimal worked literal only; PdfPig ink rectangle is not an equivalent metric-quad oracle"
+    },
+    {
+      "file": "simple-ordered-content-array.pdf",
+      "textMatch": true,
+      "glyphCount": 3,
+      "actualUtf16Spans": [
+        {
+          "glyphIndex": 0,
+          "utf16Start": 0,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 1,
+          "utf16Start": 1,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 2,
+          "utf16Start": 2,
+          "utf16Length": 1
+        }
+      ],
+      "differences": [],
+      "metricQuadStatus": "Primary-rule Decimal worked literal only; PdfPig ink rectangle is not an equivalent metric-quad oracle"
+    },
+    {
+      "file": "simple-nested-repeated-form-resource-scope.pdf",
+      "textMatch": false,
+      "glyphCount": 4,
+      "actualUtf16Spans": [
+        {
+          "glyphIndex": 0,
+          "utf16Start": 0,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 1,
+          "utf16Start": 1,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 2,
+          "utf16Start": 2,
+          "utf16Length": 1
+        },
+        {
+          "glyphIndex": 3,
+          "utf16Start": 3,
+          "utf16Length": 1
+        }
+      ],
+      "differences": [
+        {
+          "kind": "UnicodeSpan",
+          "glyphIndex": 1,
+          "expected": {
+            "characterCode": 65,
+            "utf16Start": 1,
+            "utf16Length": 1,
+            "unicode": "A",
+            "baseline": [
+              53.0,
+              624.0
+            ],
+            "advance": [
+              6.68,
+              0.0
+            ],
+            "metricQuad": [
+              [
+                53.0,
+                621.38
+              ],
+              [
+                59.68,
+                621.38
+              ],
+              [
+                59.68,
+                633.2
+              ],
+              [
+                53.0,
+                633.2
+              ]
+            ],
+            "renderingMode": 0,
+            "sourceObject": 12,
+            "sourceGeneration": 0
+          },
+          "actualSpan": {
+            "glyphIndex": 1,
+            "utf16Start": 1,
+            "utf16Length": 1
+          },
+          "actualUnicode": "X"
+        },
+        {
+          "kind": "UnicodeSpan",
+          "glyphIndex": 3,
+          "expected": {
+            "characterCode": 65,
+            "utf16Start": 3,
+            "utf16Length": 1,
+            "unicode": "A",
+            "baseline": [
+              53.0,
+              624.0
+            ],
+            "advance": [
+              6.68,
+              0.0
+            ],
+            "metricQuad": [
+              [
+                53.0,
+                621.38
+              ],
+              [
+                59.68,
+                621.38
+              ],
+              [
+                59.68,
+                633.2
+              ],
+              [
+                53.0,
+                633.2
+              ]
+            ],
+            "renderingMode": 0,
+            "sourceObject": 12,
+            "sourceGeneration": 0
+          },
+          "actualSpan": {
+            "glyphIndex": 3,
+            "utf16Start": 3,
+            "utf16Length": 1
+          },
+          "actualUnicode": "X"
+        }
+      ],
+      "metricQuadStatus": "Primary-rule Decimal worked literal only; PdfPig ink rectangle is not an equivalent metric-quad oracle"
+    }
+  ],
+  "knownOracleDifference": "PdfPig uses nearest-invoker Form resources: actualXXXX versus contractXAXA using root-page fallback for omitted Inner resources. Literal remains unchanged.",
+  "unproved": [
+    "Independent descriptor-metric quadrilateral oracle",
+    "External oracle agreement for corrected root-page Form fallback",
+    "Product GetPageText and Search behavior; I12 is inactive"
+  ]
+}

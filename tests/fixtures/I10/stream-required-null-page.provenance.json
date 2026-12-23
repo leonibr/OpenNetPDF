@@ -1,0 +1,17 @@
+{
+  "bytes": 496,
+  "sha256": "5F91206E772419510CF6DEB84E6FC250B5347CFEA0D5F9D3419D6A8FA5C282FE",
+  "originalBytes": 346,
+  "originalXref": 203,
+  "latestXref": 346,
+  "encodedBegin": 444,
+  "C": 14,
+  "D": 14,
+  "indexHex": "03000000000000010000015A0000",
+  "requiredReference": "3 0 R",
+  "latestPageKind": "Null",
+  "latestGeneration": 0,
+  "physicalRows": 6,
+  "effectiveKeys": 5,
+  "qualification": "intentional required-page failure: unknown type3 shadows old live Page3; no valid-PDF oracle claim"
+}

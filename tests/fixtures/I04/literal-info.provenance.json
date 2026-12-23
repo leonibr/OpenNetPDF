@@ -1,0 +1,16 @@
+{
+  "origin": "independent literal ASCII octal UTF16 bytes and escaped LF continuation; no Core writer",
+  "permission": "internal fixture only; distribution undecided",
+  "bytes": 445,
+  "sha256": "4ff2a7b1af3c32b4e812a98e2765653117cd678074cf213b59704380acbbc40e",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    203
+  ],
+  "xrefOffset": 270,
+  "expectedTitle": "AΩ😀",
+  "decodedHex": "FEFF004103A9D83DDE00",
+  "source": "ISO32000-1 7.3.4.2/7.9.2.2"
+}

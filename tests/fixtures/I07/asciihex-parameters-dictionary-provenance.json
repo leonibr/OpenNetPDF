@@ -1,0 +1,16 @@
+{
+  "pdfBytes": 548,
+  "pdfSha256": "FB13C1A786EBCA156D51546114D0F67EA30C16820E2CCAA0FE1048C72247A3D2",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 385,
+  "encodedBytes": 73,
+  "encodedHex": "3331333032303331333032303664306133333330323033313330323036633061333333303230333333303230366330613331333032303333333032303663306136383061363630613E",
+  "expectedDecodedBytes": 36,
+  "expectedDecodedHex": "3130203130206D0A3330203130206C0A3330203330206C0A3130203330206C0A680A660A",
+  "qualification": "Invalid digit or missing EOD is malformed; trailing nonwhite is unsupported; wrong declaration types are malformed and nonnull ASCII dictionary unsupported. Expected literal is intended payload only, not a successful corrupt decode claim"
+}

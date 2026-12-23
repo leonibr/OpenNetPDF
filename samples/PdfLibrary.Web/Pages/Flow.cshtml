@@ -1,0 +1,111 @@
+@page "/Flow"
+@model PdfLibrary.Web.Pages.FlowModel
+@{
+    ViewData["Title"] = "Unicode document flow";
+}
+<h1>Unicode document flow · PDF-017</h1>
+<p><strong>@FlowSample.Status</strong></p>
+<p>The same sample project combines explicit Latin, Arabic and Japanese font bindings,
+real paragraph shaping and legal line-break candidates. Literal spaces, hard breaks
+and logical bidi context remain part of the original text. There is no automatic
+font discovery, normalization, hyphen insertion or visual UTF-16 reversal.</p>
+<p>The fixed fonts are AMSerif (Latin), Amiri (Arabic fallback from an AMSerif
+primary) and AMJapanese (M PLUS1p derivative). All explicitly use Subset and keep
+their existing license notices. Text uses12point type with24point line height to
+admit the actual selected-font metrics. This is a source-authoring choice,
+not runtime font-admission or rendering evidence.</p>
+<ul>
+@foreach (var preset in FlowSample.Presets)
+{
+    <li><strong>@preset</strong>:
+        <a href="?handler=Inspect&amp;preset=@preset">inspect actual plan in HTML</a> ·
+        <a href="?handler=Run&amp;preset=@preset">JSON and logical recovery</a> ·
+        <a href="?handler=Run&amp;preset=@preset&amp;download=true">PDF</a></li>
+}
+</ul>
+<p>Lists include decimal9/10, alphabetic z/aa, Roman3998/3999 and nested bullets.
+Columns progress physically left to right and preserve list continuation and
+indivisible image placement. Components are finite declarative definitions with
+instance-qualified anchors; they execute no callbacks. Contents/reference recipes
+start page labels at9 so a short document exercises the9/10 boundary. Labels here
+do not create PDF PageLabels, outlines or clickable PDF destinations.</p>
+<p>Footnotes reserve one full-width bottom band per page and stay with their first
+reference. Repeated references reuse the same note number. Notes are indivisible
+in this selected profile. The combined recipe uses lists, columns, components,
+forward/backward page references and notes in one actual document.</p>
+<p>The fixed negative presets expect an unresolved forward reference, a component
+cycle, an oversized note, attempt exhaustion or lack of a confirming reference
+pass. Only the exact corresponding Plan error becomes HTTP422; unexpected success,
+other errors and all registration, emission and I/O faults propagate.</p>
+@if (Model.Report is { } report)
+{
+    @if (report.Plan is { } plan)
+    {
+        <h2>Actual plan · @Model.Preset</h2>
+        <p>@plan.PageCount pages, @plan.LayoutPassCount layout passes,
+            @plan.ImageCount image placements. Values below were copied while the plan
+            was live; the plan was then emitted and disposed before saving.</p>
+        @foreach (var flowPage in plan.Pages)
+        {
+            <h3 id="flow-page-@flowPage.PageIndex">Page @flowPage.Label · index @flowPage.PageIndex</h3>
+            <p>Body width @flowPage.BodyWidth, body height @flowPage.BodyHeight,
+                note band @flowPage.FootnoteHeight PDF points.</p>
+            <table>
+                <thead><tr><th>Kind / column</th><th>Escaped logical text</th>
+                    <th>Original source</th><th>X / baseline / advance</th></tr></thead>
+                <tbody>
+                @foreach (var text in plan.Text.Where(item => item.PageIndex == flowPage.PageIndex))
+                {
+                    <tr><td>@text.Kind / @text.ColumnIndex</td><td><code>@text.TextEscaped</code></td>
+                        <td><code>@text.Source.BlockPath</code>, inline @text.Source.InlineIndex,
+                            original @text.Source.Utf16Start + @text.Source.Utf16Length,
+                            generated @text.Source.GeneratedKind</td>
+                        <td>@text.X / @text.BaselineY / @text.Advance</td></tr>
+                }
+                </tbody>
+            </table>
+        }
+        <h3>Resolved anchors and notes</h3>
+        <ul>
+        @foreach (var anchor in plan.Anchors)
+        {
+            <li><code>@anchor.QualifiedKey</code> →
+                <a href="#flow-page-@anchor.PageIndex">page @anchor.PageLabel</a></li>
+        }
+        @foreach (var note in plan.Footnotes)
+        {
+            <li>Note @note.Number (<code>@note.Key</code>) →
+                <a href="#flow-page-@note.PageIndex">page index @note.PageIndex</a>,
+                reserved height @note.Height</li>
+        }
+        </ul>
+        <h3>Source-linked diagnostics</h3>
+        <table>
+            <thead><tr><th>Code / severity</th><th>Source</th><th>Page / column</th>
+                <th>Available / required geometry</th></tr></thead><tbody>
+            @foreach (var diagnostic in plan.Diagnostics)
+            {
+                <tr><td>@diagnostic.Code / @diagnostic.Severity</td>
+                    <td><code>@diagnostic.Source.BlockPath</code> @diagnostic.Source.GeneratedKind</td>
+                    <td>@diagnostic.PageIndex / @diagnostic.ColumnIndex</td>
+                    <td>@diagnostic.AvailableWidth × @diagnostic.AvailableHeight /
+                        @diagnostic.RequiredWidth × @diagnostic.RequiredHeight</td></tr>
+            }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <h2>Expected fixed refusal · @Model.Preset</h2>
+        <pre>@System.Text.Json.JsonSerializer.Serialize(report.Description)</pre>
+    }
+}
+<p>Plan and Emit use synchronous CPU APIs; font/image input, SaveAsync, OpenAsync and
+extraction use real awaited I/O. A fresh builder is discarded after any Emit failure,
+which can leave earlier pages committed. Successful recipes dispose their plan,
+save twice, reopen and report escaped extracted text/search observations on every page.</p>
+<p>Fixed inputs only, explicit Subset, at most8pages and1MiB output, finite layout
+work/storage/attempt/pass caps, RequestAborted, operation deadlines and a180-second
+request ceiling. No uploads, runtime assets or renderer. Logical reservations are
+not measured memory or CPU. Compilation, HTTP, layout/conformance/output checks,
+rendering and performance measurements remain deferred.</p>

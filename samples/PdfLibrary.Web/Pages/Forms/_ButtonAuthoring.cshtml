@@ -1,0 +1,19 @@
+@using PdfLibrary.Web
+<h2>Checkboxes, radio buttons and pushbuttons</h2>
+<ul>
+@foreach (var recipe in FormButtonAuthoringSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=ButtonReport&amp;recipe=@recipe">Async report</a> ·
+        <a href="?handler=ButtonReport&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=ButtonDownload&amp;recipe=@recipe">Structural PDF</a></li>
+}
+</ul>
+<p>Current and reset states are independent. Repeated checkbox widgets share an on-state unless ordinal Opt exports are used. Radios demonstrate distinct choices, ordinal exports, explicit unison and NoToggleToOff with selected current/default values. Empty widget collections remain data-only fields.</p>
+<p>Checkbox/radio normal appearances contain exactly Off and the on-state, with empty Form streams as structural placeholders. They do not draw a checkmark or selected radio circle. Pushbuttons carry inert captions and no action or generated AP. Filling and visible appearance generation belong to later features.</p>
+<ul>
+@foreach (var control in FormButtonAuthoringSample.Controls)
+{
+    <li><a href="?handler=ButtonControl&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Controls isolate reserved names, incomplete/nonordinal exports, inconsistent checkbox states, ambiguous radio selection, NoToggleToOff, unknown values and invalid flags. Only the prepared SetForm call is caught. All checks remain deferred.</p>

@@ -1,0 +1,30 @@
+{
+  "kind": "independent literal index and six-operator square",
+  "bytes": 447,
+  "sha256": "CF5C191DFB640D80371202D64013969EF27DB0E4E55D6A56731CF9D3A112ECB6",
+  "D": 30,
+  "contentBytes": 36,
+  "lifetime": 66,
+  "literalHex": "000000FFFF010009000001003A0000010073000001013000000100DB0000",
+  "offsets": {
+    "1": 9,
+    "2": 58,
+    "3": 115,
+    "5": 219,
+    "4": 304
+  },
+  "startxref": 304,
+  "contentHex": "3130203130206D0A3330203130206C0A3330203330206C0A3130203330206C0A680A660A",
+  "mediaBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "pathBounds": [
+    10,
+    10,
+    30,
+    30
+  ]
+}

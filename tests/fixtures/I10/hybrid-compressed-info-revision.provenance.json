@@ -1,0 +1,68 @@
+{
+  "bytes": 896,
+  "sha256": "6490323E026E3A298742328586ACF9623A2EBB4408421C4D00E8FB39BA21EE67",
+  "originalBytes": 366,
+  "originalXref": 203,
+  "latestXref": 734,
+  "updatedPage": 366,
+  "objectContainer": 454,
+  "N": 1,
+  "First": 4,
+  "objectBegin": 514,
+  "objectD": 83,
+  "objectPayloadSha256": "CABDA3A03CC56B55DAF2B88B6294FA9676DA6BDC38C0D72CA80CDF6893ADB3C5",
+  "supplement": 615,
+  "supplementBegin": 695,
+  "C": 21,
+  "D": 21,
+  "supplementalRows": [
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      454,
+      0
+    ],
+    [
+      1,
+      615,
+      0
+    ]
+  ],
+  "indexHex": "0200000006000001000001C6000001000002670000",
+  "primaryKeys": [
+    3,
+    6,
+    7
+  ],
+  "previousFreeInfo": {
+    "number": 4,
+    "generation": 65535
+  },
+  "currentCompressedInfo": [
+    6,
+    0
+  ],
+  "physicalRows": 11,
+  "effectiveKeys": 7,
+  "effectiveNumbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "expectedTitle": "Latest revision",
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "qualification": "current classic omits4; supplement supplies4 before olderfree; self7 repeated across physical sections is legal"
+}

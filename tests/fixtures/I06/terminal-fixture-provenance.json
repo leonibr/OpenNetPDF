@@ -1,0 +1,9 @@
+{
+  "provenance": "Independent Python stdlib encoding of literal ASCII A, internal-only no distribution license selected",
+  "decodedHex": "41",
+  "decodedBytes": 1,
+  "encodedBytes": 9,
+  "encodedHex": "789C73040000420042",
+  "encodedSha256": "D9E0F423B7A63AC0E9644A140CF29B4822EDA2525C5EE7E8BA85C96527BEEAF1",
+  "zlibRuntime": "1.2.11"
+}

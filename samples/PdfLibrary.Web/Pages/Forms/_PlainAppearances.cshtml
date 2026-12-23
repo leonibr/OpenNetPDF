@@ -1,0 +1,24 @@
+@using PdfLibrary.Web
+<p>Plain-text fill and appearances have automated behavior coverage. Rendering and visual fidelity remain unverified.</p>
+<ul>
+@foreach (var recipe in FormFillSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Async I/O report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe">PDF</a></li>
+}
+</ul>
+<p>Fixed examples use an explicit owned font and independent current/reset values. Text fills target an exact logical field name and update all its widgets. Regeneration updates artwork without changing the value. This section uses fixed sizes; the separate layout section handles bounded auto-sizing. Widgetless fields retain data without appearances.</p>
+<p>The native-tx journey saves a generated appearance, imports it into a new owner, closes the source and replaces the variable text. Native-redesign starts with absent AP and deliberately permits canonical white background, black border and explicit text color. Native designs are never implicitly authorized for replacement. No installed font lookup, script, submission or user secret is involved.</p>
+<p>Separate original inputs use a nonzero native BBox, reflection/shear, quarter-turn Matrix and a nonisolated transparency group with stream layer membership. Their N/R/D appearances share the source program; the fill must preserve the native dictionary and map variable text into its coordinate frame. These declarations describe the authored inputs, not verified output transforms. Two controls isolate ambiguous Tx regions and unclassified text outside Tx. The originals embed the same licensed Full ABeeZee input; their byte writer uses standard-library font table reads and never opens generated PDFs.</p>
+<p>CFF recipes explicitly register the licensed basic-ASCII Sans fixture derived from Source Sans 3, embedding that complete supplied font in Full mode. Conservative glyph ink follows the bounded Type2 interpreter's declared binary64 policy, including curves/subroutines/components. This is design-space accounting, not independent raster or viewer proof. <a href="/fonts/sourcesans-LICENSE.txt">Source Sans license</a>.</p>
+<p>Filling and regeneration are synchronous in-memory operations; acquisition/save/reopen use real sync or async APIs. Automated tests check literal values, independent defaults, detached snapshots and refusal rollback. Rendered output and performance measurements remain separate.</p>
+<ul>
+@foreach (var control in FormFillSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a> ·
+        <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">Sync I/O source</a></li>
+}
+</ul>
+<p>Controls isolate fixed-size overflow, unknown/duplicate update names, a mismatched field kind and prohibited new password text. Required flags do not imply submission, and clearing a current password does not erase defaults/history.</p>
+<p><a href="/fonts/abeezee-OFL.txt">ABeeZee license</a> · <a href="/forms/create">Structural authoring</a> · <a href="/">All features</a></p>

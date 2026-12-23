@@ -1,0 +1,43 @@
+{
+  "bytes": 975,
+  "sha256": "4552E8C60EF40B536311FC6DC815CB716FEABD49220BE656F48FD6A98F13A5DB",
+  "originalBytes": 366,
+  "a": 203,
+  "b": 454,
+  "c": 837,
+  "middlePage": 366,
+  "primaryPrev": 454,
+  "supplementalPrev": 203,
+  "container": 547,
+  "supplement": 708,
+  "encodedBegin": 798,
+  "C": 21,
+  "D": 21,
+  "supplementalRows": [
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      547,
+      0
+    ],
+    [
+      1,
+      708,
+      0
+    ]
+  ],
+  "physicalRows": 11,
+  "effectiveKeys": 7,
+  "expectedTitle": "Latest revision",
+  "expectedBox": [
+    0,
+    0,
+    110,
+    130
+  ],
+  "qualification": "only primary Prev follows chronology; unselected B bytes remain physically present in primary-a"
+}

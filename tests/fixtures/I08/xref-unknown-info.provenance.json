@@ -1,0 +1,22 @@
+{
+  "kind": "independent unknown-null optional reference, Table18",
+  "bytes": 358,
+  "sha256": "27E0BE681AB253DA879A87AFF3E9E1B10C25072A583257B715B4D9E0150A2648",
+  "Size": 6,
+  "W": [
+    1,
+    2,
+    2
+  ],
+  "Length": 30,
+  "startxref": 203,
+  "decodedHex": "000000FFFF010009000001003A000001007300000100CB000003FFFFFFFF",
+  "Info": "5 0 R resolves to null",
+  "unknownPayload": "FFFF FFFF not an offset or generation",
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

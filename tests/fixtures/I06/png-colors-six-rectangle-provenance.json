@@ -1,0 +1,30 @@
+{
+  "file": "png-colors-six-rectangle.pdf",
+  "bytes": 575,
+  "sha256": "2B0997CEF6B8A65A4B08AAD0E9A27DA05BD45D6E8C0D58C53B5179E9B2975C3D",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 412,
+  "memberHex": "7801012500daff013130203130203cda19fff011c31633da19fff019c41633da11f7f019c4163bda48d136ea0de9105a",
+  "predictedHex": "013130203130203cda19fff011c31633da19fff019c41633da11f7f019c4163bda48d136ea",
+  "reconstructedHex": "3130203130206d0a3930203130206c0a3930203930206c0a3130203930206c0a680a660a",
+  "parameters": "/Predictor 11 /Colors 6 /BitsPerComponent 8 /Columns 6",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Independent row differences and six required operators. Sub first31/30/20 differences31/FF/F0; Up uses six6-byte reconstructed rows, requiring previous reconstructed data rather than encoded data.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.4/Table10",
+    "RFC2083 section6",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

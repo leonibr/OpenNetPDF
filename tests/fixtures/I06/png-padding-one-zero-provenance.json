@@ -1,0 +1,29 @@
+{
+  "file": "png-padding-one-zero.pdf",
+  "bytes": 542,
+  "sha256": "6451DDE308A6C1D938779757540CD18FE0C24FDBD55BAEF06BEF1BF8ADA5D71A",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 379,
+  "memberHex": "7801010300fcff000a520069005d",
+  "predictedHex": "000a52",
+  "reconstructedHex": "0a52",
+  "parameters": "/Predictor 11 /Colors 1 /BitsPerComponent 1 /Columns 15",
+  "expectedBox": [
+    0,
+    0,
+    100,
+    100
+  ],
+  "notes": "Negative sensitivity control: only unused final packed padding zeroed; required S/n changes to R/l/backtick. Not a valid vector control.",
+  "provenance": "AM self-authored literal fixture; internal test permission; distribution license undecided",
+  "sources": [
+    "ISO32000-1 7.4.4.3/Table8",
+    "RFC1950",
+    "RFC1951 3.2.4"
+  ]
+}

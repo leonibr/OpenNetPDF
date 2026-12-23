@@ -1,0 +1,11 @@
+{
+  "bytes": 683,
+  "sha256": "ACFA8AD9C977D8B47BA758D800D8D94B76CA80B0C7C23E05D4FA93DC3CDBE002",
+  "preservedPrefixBytes": 576,
+  "originalXref": 306,
+  "latestXref": 576,
+  "before": "/Prev 306",
+  "after": "/Prev 1 0 R",
+  "expectedCode": "UnsupportedFeature",
+  "qualification": "intentional typed bootstrap refusal; no tolerant validity oracle claim"
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "name": "wrong-arity",
+    "bytes": 437,
+    "sha256": "7FA6828BBCF2898DFAFE31B079322B389E93EF405BEAD4AC9F2B358EF927681C",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 274,
+    "declaredLength": 7,
+    "actualContentLength": 7,
+    "contentLiteral": "10 m\nf\n",
+    "creator": "AM",
+    "licenseStatus": "Internal test fixture; product redistribution license undecided"
+  },
+  {
+    "name": "missing-point",
+    "bytes": 441,
+    "sha256": "EFF8A09D9B9F424977F6D268CFE3C6771DB3B3D4428ED02E5F47BB603B0FC3D9",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 278,
+    "declaredLength": 10,
+    "actualContentLength": 10,
+    "contentLiteral": "10 10 l\nf\n",
+    "creator": "AM",
+    "licenseStatus": "Internal test fixture; product redistribution license undecided"
+  },
+  {
+    "name": "unfinished-path",
+    "bytes": 438,
+    "sha256": "299DF199D0DF35426B955AAF789CDF30178A311DFAE1C57F9BBD0CD27A016206",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 275,
+    "declaredLength": 8,
+    "actualContentLength": 8,
+    "contentLiteral": "10 10 m\n",
+    "creator": "AM",
+    "licenseStatus": "Internal test fixture; product redistribution license undecided"
+  },
+  {
+    "name": "outside-grid",
+    "bytes": 448,
+    "sha256": "F5CEA9271BA2656DFA9F6589108A01B80BE1E3E40C65B708378ED5BF7FDC35FF",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 285,
+    "declaredLength": 17,
+    "actualContentLength": 17,
+    "contentLiteral": "0.0000001 10 m\nf\n",
+    "creator": "AM",
+    "licenseStatus": "Internal test fixture; product redistribution license undecided"
+  },
+  {
+    "name": "stream-cr",
+    "bytes": 432,
+    "sha256": "D2BAA6604194DE5479DE5D9FF0E9637707E9FFB960372583A08C179ACA928CF7",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 269,
+    "declaredLength": 2,
+    "actualContentLength": 2,
+    "contentLiteral": "f\n",
+    "creator": "AM",
+    "licenseStatus": "Internal test fixture; product redistribution license undecided"
+  },
+  {
+    "name": "length-truncation",
+    "bytes": 435,
+    "sha256": "BB583E8B1739E8E01AE194B57FF92B3BF74054DF86CD6D76CA5B3D6581BAFA78",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 272,
+    "declaredLength": 1000,
+    "actualContentLength": 2,
+    "contentLiteral": "f\n",
+    "creator": "AM",
+    "licenseStatus": "Internal test fixture; product redistribution license undecided"
+  },
+  {
+    "name": "rectangle-crlf",
+    "bytes": 470,
+    "sha256": "B145FBB0DFB245F29694F2B0CFDA7143A056BD278C9431AADD1C3C698983CD7B",
+    "objectOffsets": [
+      9,
+      58,
+      115,
+      219
+    ],
+    "xref": 307,
+    "declaredLength": 36,
+    "actualContentLength": 36,
+    "contentLiteral": "10 10 m\n30 10 l\n30 30 l\n10 30 l\nh\nf\n",
+    "creator": "AM",
+    "licenseStatus": "Internal test fixture; product redistribution license undecided"
+  }
+]

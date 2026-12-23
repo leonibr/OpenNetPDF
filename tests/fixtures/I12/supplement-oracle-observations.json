@@ -1,0 +1,231 @@
+{
+  "scope": "Existing licensed managed PdfPig independent observations; no Core reader implementation or I12 acceptance",
+  "method": "Fresh public PdfDocument.Open(byte[], ParsingOptions) per pinned input, GetPage(1), Text and Letters; Dispose in finally",
+  "limitations": [
+    "GlyphRectangle is ink geometry, not the PDF descriptor ascent/descent metric quad.",
+    "EndBaseLine excludes following character/word spacing; compare subsequent start positions separately.",
+    "Oracle differences remain recorded and do not rewrite literal expectations."
+  ],
+  "manifestSha256": "0D84D5DA6276401B121C4B10DBF9C15694DAF5B1202CDD189B799CAFF5694139",
+  "scriptSha256": "38814F2E00450750CDB6C5533E8C62B287EA6DBAF8574F7CDF9231CD6EB6EDBF",
+  "host": {
+    "powershell": "7.6.6",
+    "runtime": ".NET 10.0.12",
+    "os": "Microsoft Windows 10.0.26200",
+    "architecture": "X64"
+  },
+  "oracleBindings": [
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Core.dll",
+      "bytes": 49664,
+      "sha256": "70D93534A6573CB6674D94F6D3C2235C09A6A9E09D1D13B032A2A4A1C3B19818",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.dll",
+      "bytes": 4225536,
+      "sha256": "E062781488D3A8557BCF670C57D6776EA7E723FAA683B49EC4C6D449C087F5A1",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.DocumentLayoutAnalysis.dll",
+      "bytes": 248320,
+      "sha256": "3A763E3AFD8B290FD46BBC91750459D057D6F64B8DC11ECD6527C977044086BE",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Fonts.dll",
+      "bytes": 1089024,
+      "sha256": "AADE3F7C3211C961303B136D78888DA4194C183A1EA6503B72818B24CBD3A72A",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Package.dll",
+      "bytes": 4608,
+      "sha256": "6DA637D4A06099ADF02036D632C3F4A7EA93F01C37145534E6D061725B0361B5",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokenization.dll",
+      "bytes": 22528,
+      "sha256": "AD06282EB18BED04E3DA01C757BCC16BC6FBFD8471660C1CDDB5F75CBD643758",
+      "assemblyVersion": "0.1.14.0"
+    },
+    {
+      "path": "tests/PdfLibrary.Core.Tests/bin/Release/net10.0/UglyToad.PdfPig.Tokens.dll",
+      "bytes": 44032,
+      "sha256": "128195B9C82ECF521BA2DDBFB358FF033C6D0A67938C87493CA8BF0991FFF91D",
+      "assemblyVersion": "0.1.14.0"
+    }
+  ],
+  "observations": [
+    {
+      "file": "simple-overlapping-search.pdf",
+      "inputSha256": "E0FEB9FC8A6B276F0A914EE18614838BBF0A40BCFF8AB4FD110936328DA5F3CB",
+      "outcome": "Opened",
+      "pageCount": 1,
+      "expectedText": "ABABA",
+      "actualText": "ABABA",
+      "exactTextMatch": true,
+      "actualUtf16CodeUnits": 5,
+      "actualUtf8Sha256": "41A807AFE27629AEF41D4F9338D7C2B903F658690FD5000AC6355F6D35E70BE2",
+      "letters": [
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            40.0,
+            700.0
+          ],
+          "endBaseline": [
+            46.68,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              40.1,
+              699.9
+            ],
+            "bottomRight": [
+              46.58,
+              699.9
+            ],
+            "topRight": [
+              46.58,
+              707.0
+            ],
+            "topLeft": [
+              40.1,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "B",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            46.68,
+            700.0
+          ],
+          "endBaseline": [
+            52.98,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              47.58,
+              699.92
+            ],
+            "bottomRight": [
+              52.53,
+              699.92
+            ],
+            "topRight": [
+              52.53,
+              707.08
+            ],
+            "topLeft": [
+              47.58,
+              707.08
+            ]
+          }
+        },
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            52.98,
+            700.0
+          ],
+          "endBaseline": [
+            59.66,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              53.08,
+              699.9
+            ],
+            "bottomRight": [
+              59.559999999999995,
+              699.9
+            ],
+            "topRight": [
+              59.559999999999995,
+              707.0
+            ],
+            "topLeft": [
+              53.08,
+              707.0
+            ]
+          }
+        },
+        {
+          "value": "B",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            59.66,
+            700.0
+          ],
+          "endBaseline": [
+            65.96,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              60.559999999999995,
+              699.92
+            ],
+            "bottomRight": [
+              65.50999999999999,
+              699.92
+            ],
+            "topRight": [
+              65.50999999999999,
+              707.08
+            ],
+            "topLeft": [
+              60.559999999999995,
+              707.08
+            ]
+          }
+        },
+        {
+          "value": "A",
+          "utf16CodeUnits": 1,
+          "startBaseline": [
+            65.96,
+            700.0
+          ],
+          "endBaseline": [
+            72.64,
+            700.0
+          ],
+          "fontSize": 10.0,
+          "inkRectangle": {
+            "bottomLeft": [
+              66.05999999999999,
+              699.9
+            ],
+            "bottomRight": [
+              72.53999999999999,
+              699.9
+            ],
+            "topRight": [
+              72.53999999999999,
+              707.0
+            ],
+            "topLeft": [
+              66.05999999999999,
+              707.0
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

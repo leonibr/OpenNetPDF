@@ -1,0 +1,105 @@
+{
+  "status": "Source-authored/unexecuted/unaccepted, no library/HTTP/runtime proof",
+  "fixture": {
+    "resource": "sample-image/mixed-filtered.pdf",
+    "bytes": 52118,
+    "inputs": [
+      {
+        "path": "samples/PdfLibrary.Web/Fixtures/I14/mixed-filtered.pdf",
+        "bytes": 52118,
+        "sha256": "14CCF5DE60D14045065DCBDC8CAD011B385C4EF6E12CA782F8C9787BA989B84E"
+      },
+      {
+        "path": "samples/PdfLibrary.Web/Fixtures/I14/PROVENANCE.md",
+        "bytes": 3417,
+        "sha256": "7C7F2F10F9EE345085FC24984425591AA2250544A0F08399BC1A60555D29AF2D"
+      },
+      {
+        "path": "samples/PdfLibrary.Web/wwwroot/fixtures/i14/CC0-1.0.txt",
+        "bytes": 7048,
+        "sha256": "A2010F343487D3F7618AFFE54F789F5487602331C0A8D03F49E9A7C547CF0499"
+      },
+      {
+        "path": "samples/PdfLibrary.Web/wwwroot/fixtures/i14/PROVENANCE.md",
+        "bytes": 1975,
+        "sha256": "4CD829B1C3E1F621FEB0A455BF51FB53068434D01A1A6EC305C6827D493DB1A9"
+      },
+      {
+        "path": "samples/PdfLibrary.Web/wwwroot/fonts/abeezee-OFL.txt",
+        "bytes": 4516,
+        "sha256": "F0376D04EB58FB19E9F1690A99A1EB37380AD0246F7D503F2ABD8E8A74ED12BE"
+      }
+    ],
+    "declaredText": "H A!H A!",
+    "grammar": "Classic page + ASCIIHex page/Form + JPEG Image + licensed I12 font/ToUnicode"
+  },
+  "provider": {
+    "scope": "private Web fixed memory lease, not a production/default/aggregate provider",
+    "maximumCapacity": 65536,
+    "logicalAllocation": "B(C,1)+2048 <=67648",
+    "initialPosition": 0,
+    "initialLength": 0,
+    "identity": "fresh independently owned array/stream per CreateAsync"
+  },
+  "actions": [
+    {
+      "handler": "ScratchExact",
+      "inputCap": 52118,
+      "scratchCap": 52118,
+      "leaveOriginalOpen": true
+    },
+    {
+      "handler": "ScratchOwned",
+      "inputCap": 52118,
+      "scratchCap": 52118,
+      "leaveOriginalOpen": false
+    },
+    {
+      "handler": "ScratchMissing",
+      "optIn": false,
+      "expected": {
+        "code": "UnsupportedFeature",
+        "feature": "PDF-001",
+        "operation": "OpenAsync",
+        "limit": null,
+        "http": 422
+      }
+    },
+    {
+      "handler": "ScratchOverflow",
+      "inputCap": 52118,
+      "scratchCap": 52117,
+      "expected": {
+        "code": "ResourceLimitExceeded",
+        "feature": "PDF-080",
+        "operation": "OpenAsync",
+        "limit": "MaxScratchBytes",
+        "http": 422
+      }
+    },
+    {
+      "handler": "ScratchInputOverflow",
+      "inputCap": 52117,
+      "scratchCap": 52118,
+      "expected": {
+        "code": "ResourceLimitExceeded",
+        "feature": "PDF-080",
+        "operation": "OpenAsync",
+        "limit": "MaxInputBytes",
+        "http": 422
+      }
+    }
+  ],
+  "limits": {
+    "coreAccountedStorage": 16777216,
+    "workPerOperation": 2000000,
+    "lifetimeWork": 10000000,
+    "pages": 1,
+    "textUnits": 64,
+    "glyphs": 64,
+    "imagePixels": 4096,
+    "imageResources": 1
+  },
+  "ownership": "Borrowed original disposed by sample after document/lease; owned original transferred to Open on Task return, retained by document and not separately disposed by sample; all results detached after awaited cleanup",
+  "claim": "Expected declared recipes only, not observed output/cleanup/platform/async behavior"
+}

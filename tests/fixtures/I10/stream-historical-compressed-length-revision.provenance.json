@@ -1,0 +1,17 @@
+{
+  "bytes": 926,
+  "sha256": "41FCD56F35C17F83117B863A318C9E8B0CDAE31726A03EED88FEBB7150835D5C",
+  "xref": 389,
+  "payloadLength": 63,
+  "opaqueObject": 575,
+  "encodedLength": 37,
+  "historicalLengthObject": 306,
+  "latestLengthObject": 779,
+  "latestLength": 1,
+  "originalTail": 664,
+  "originalBytes": 684,
+  "latestXref": 796,
+  "physicalRows": 11,
+  "effectiveKeys": 9,
+  "qualification": "opaque matching markers precede true old envelope; later Length8 replacement must not be used"
+}

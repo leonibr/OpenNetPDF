@@ -1,0 +1,31 @@
+@page "/structure/streams"
+@model PdfLibrary.Web.Pages.Structure.StreamsModel
+@using PdfLibrary.Web
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ ViewData["Title"]="Form and appearance stream structure"; }
+<h1>Form and appearance stream structure</h1>
+<p>Implemented — verification deferred. These fixed journeys exercise caller-authored structure and native Form stream preservation; they make no accessibility or PDF/UA claim.</p>
+<h2>Ordinary Form streams</h2>
+<p>A completed group with internal structural MCIDs requires one actual invocation on its declared page, including calls through nested groups. To paint a Form repeatedly, use page structure wrappers around an internally unstructured Form. An unplaced structured group cannot produce a structure snapshot or save.</p>
+<table><thead><tr><th>Journey</th><th>Async I/O</th><th>Sync I/O</th></tr></thead><tbody>
+@foreach(var recipe in StructureStreamsSample.Recipes){
+<tr><td>@recipe</td><td><a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=true">Report</a> · <a href="?handler=Download&amp;recipe=@recipe&amp;asynchronous=true">PDF</a></td><td><a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Report</a> · <a href="?handler=Download&amp;recipe=@recipe&amp;asynchronous=false">PDF</a></td></tr>
+}
+</tbody></table>
+<p>The native input is original fixed ASCII PDF with sparse stream-local inverse arrays. The sparse-domains journey uses the same MCID in two independent streams. Source-close, repeated-import and page-lifecycle close the source before destination saves. Page-lifecycle includes content scaling; revision-preserve appends page rotation while retaining the structure. Reports reopen both saves after builder closure as observations without assertions or output checks.</p>
+<h2>Explicit boundaries</h2>
+<p><a href="?handler=MultiWidgetButtons&amp;asynchronous=true">Run the tagged multi-widget checkbox/radio journey</a>. One caller-authored Form structure element owns each two-widget field; the report summarizes widget and generated normal-state relationships before and after fill, regeneration, and save/reopen without exposing values or state names.</p>
+<p><a href="?handler=MultiWidgetText&amp;asynchronous=true">Run the tagged multi-widget text-field journey</a>. One caller-authored Form element owns both widgets of one text field; the fixed report checks direct generated normal-appearance ownership through changed-value fill, regeneration and save/reopen, and refuses a different field under that owner.</p>
+<p><a href="?handler=MultiWidgetTextScale&amp;asynchronous=true">Run the tagged multi-widget text scaling journey</a>. One two-page text field is scaled with <code>ScaleContent</code> once per page; the report compares page-local widget rectangles and per-widget OBJR/MCR counts before, between, and after the resizes and after reopening. An incomplete relationship group demonstrates an atomic refusal.</p>
+<p><a href="?handler=MultiWidgetButtonScale&amp;asynchronous=true">Run the tagged multi-widget checkbox/radio scaling journey</a>. One two-page button field is scaled with <code>ScaleContent</code> once per page; exact Off/on state MCRs remain tied to their widgets while only the selected page's geometry changes. An incomplete state group demonstrates atomic refusal.</p>
+<table><thead><tr><th>Control</th><th>Async I/O</th><th>Sync I/O</th></tr></thead><tbody>
+@foreach(var control in StructureStreamsSample.Controls){
+<tr><td>@control</td><td><a href="?handler=Control&amp;control=@control&amp;asynchronous=true">Diagnostic</a></td><td><a href="?handler=Control&amp;control=@control&amp;asynchronous=false">Diagnostic</a></td></tr>
+}
+</tbody></table>
+<p>Controls catch only the expected operation and category. Other failures and cancellation propagate. Repeated Do, wrong-page placement, structural overlap and associated-page removal refuse before mutation; unbalanced or unplaced recording is an invalid operation. The unassociated-marker control reports <code>UnassociatedStreamMarkedContent</code> with the validated MCID and no stream identity when an admitted ordinary Form stream contains a marker without an MCR association. The missing-inverse control reports <code>MissingStreamParentTreeEntry</code> with the bounded MCID and expected element index. The missing-inverse-array control reports <code>MissingStreamParentTreeArray</code> when the ParentTree is admitted without the stream domain. The unobserved-marker control reports <code>UnobservedStreamMcr</code> when one invoked ordinary Form stream has a valid inverse but no matching marker. The orphan-inverse control reports <code>OrphanStreamParentTreeEntry</code> with the MCID and target element index. The stream-owner-mismatch control reports <code>StreamParentTreeElementMismatch</code> with expected and actual element indices. These findings withhold stream and ParentTree identity; malformed values retain generic refusal.</p>
+<p>Native AP-owner streams are integrated below. Authored semantic AP attachment, association-aware content edits, pruning and relocation outside the fixed generated pattern-scope profile remain separate required work. A Form inverse owner with no MCR association is an explicit unsupported profile. No source data, tags, IDs or resource owner keys are silently discarded.</p>
+<p><strong>generated-pattern-page-mcid-relocation</strong> follows the reachable order: add a page and admitted pattern, frame the page, then author page MCIDs. Save moves those MCRs and their ParentTree inverse to the generated page-scope Form without changing the builder snapshot. The multi-page journey below extends the same profile to multiple pages in one save.</p>
+<h2>Multiple generated page-scope Forms</h2>
+<p><a href="?handler=MultiPagePatternRelocationReport&amp;asynchronous=true">Run the multi-page relocation report</a> demonstrates the same MCID value on two framed pages, separate generated Form domains and ParentTree keys, repeated saves, and the late-frame refusal.</p>
+@await Html.PartialAsync("_Appearances")

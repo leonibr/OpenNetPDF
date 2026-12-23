@@ -1,0 +1,24 @@
+{
+  "pdfBytes": 616,
+  "pdfSha256": "15960983050588D62393A0FC2B3C0B39332A89AF0D26773A6891AD9C8C9F7F08",
+  "objectOffsets": [
+    9,
+    58,
+    115,
+    219
+  ],
+  "startxref": 453,
+  "stageBytes": [
+    95,
+    47,
+    36,
+    36
+  ],
+  "predictor": 2,
+  "columns": 3,
+  "bits": 8,
+  "colors": 1,
+  "predictedHex": "31fff031fff06d9d2930f01130f04c0a29fd2013fd204c9e31fff033fdf06c9e5e0a5ca4",
+  "decodedHex": "3130203130206d0a3330203130206c0a3330203330206c0a3130203330206c0a680a660a",
+  "literal": "independent row-reset modular TIFF prediction of fixed six-operator36 square; aligned null/dictionary"
+}

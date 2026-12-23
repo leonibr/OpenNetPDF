@@ -1,0 +1,70 @@
+{
+  "bytes": 1003,
+  "sha256": "04A55E2FB527A6F9C7B259DDD4D7F614F597FE6319E185FB353A9B6196708BF4",
+  "originalBytes": 366,
+  "originalXref": 203,
+  "latestXref": 821,
+  "updatedPage": 366,
+  "objectContainer": 541,
+  "N": 1,
+  "First": 4,
+  "objectBegin": 601,
+  "objectD": 83,
+  "objectPayloadSha256": "CABDA3A03CC56B55DAF2B88B6294FA9676DA6BDC38C0D72CA80CDF6893ADB3C5",
+  "supplement": 702,
+  "supplementBegin": 782,
+  "C": 21,
+  "D": 21,
+  "supplementalRows": [
+    [
+      2,
+      6,
+      0
+    ],
+    [
+      1,
+      541,
+      0
+    ],
+    [
+      1,
+      702,
+      0
+    ]
+  ],
+  "indexHex": "02000000060000010000021D000001000002BE0000",
+  "primaryKeys": [
+    3,
+    4,
+    6,
+    7
+  ],
+  "previousFreeInfo": {
+    "number": 4,
+    "generation": 65535
+  },
+  "currentCompressedInfo": [
+    6,
+    0
+  ],
+  "physicalRows": 12,
+  "effectiveKeys": 7,
+  "effectiveNumbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "expectedTitle": "Current table",
+  "expectedBox": [
+    0,
+    0,
+    120,
+    140
+  ],
+  "mode": "table-live",
+  "qualification": "current table first-found priority; freegen0 matchesInfo4gen0; null-body is ordinary4, not an impossible classic null descriptor; negatives have no valid-oracle claim"
+}

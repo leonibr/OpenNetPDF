@@ -1,0 +1,32 @@
+{
+  "bytes": 604,
+  "sha256": "7D5CCC390916B202638008EA82988CD9825B507E440F2BE63A97C5ADEBBCE9AC",
+  "originalBytes": 434,
+  "originalXref": 291,
+  "latestXref": 491,
+  "olderPage": {
+    "offset": 203,
+    "generation": 7,
+    "box": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "latestPage": {
+    "offset": 115,
+    "generation": 0,
+    "box": [
+      0,
+      0,
+      120,
+      140
+    ]
+  },
+  "latestPages": 434,
+  "requiredReference": "3 0 R",
+  "physicalRows": 6,
+  "effectiveKeys": 4,
+  "qualification": "valid positive chronology control; latest descriptor reuses earlier generation-zero body"
+}

@@ -1,0 +1,25 @@
+@page "/content/forms"
+@using PdfLibrary.Web
+@model PdfLibrary.Web.Pages.Content.NestedModel
+@{ ViewData["Title"] = "Edit one nested occurrence"; }
+<h1>Edit one nested occurrence</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in ContentNestedSample.Recipes)
+{
+    <li>@recipe.Id: <a href="?handler=Report&amp;recipe=@recipe.Id">Async journey</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe.Id&amp;asynchronous=false">Sync journey</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe.Id">Download PDF</a></li>
+}
+</ul>
+<p>Each fixed source has a child Form invoked twice inside a parent Form, with that parent invoked twice on the page. Add <code>occurrence=0</code>, <code>1</code>, <code>2</code> or <code>3</code> to select one lexical invocation. Authored journeys edit owned reusable groups; native journeys first save/open/import and close the source. Text, image and path recipes replace or remove one occurrence while retaining other uses by contract.</p>
+<p>Before/after/reimport snapshots expose all repeated paths, a retained hidden marker and image object membership. Hidden branches stay inventoried. Replacement geometry uses the selected paint-time local coordinates. Text replacement is a whole-show operation using the existing font mapping; it does not reflow. Successful edits stale earlier selections. Refresh inventory before another edit.</p>
+<p>Each journey saves twice and reimports after owner closure. These are unexecuted observations, not preservation or pixel assertions. Removal is not secure erasure or redaction. Existing ActualText/text-clip, incompatible membership and combined-clip replacement boundaries remain.</p>
+<ul>
+@foreach (var control in ContentNestedSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Fixed licensed/original resources, finite command/depth/invocation/element/path/replacement/work/storage/output limits and deadlines apply. Native preparation uses an additional fixed output slab. Controls keep setup outside narrow catches. No uploads, host paths or network resolution. No tests, builds, requests, output/browser/render checks or measurements ran.</p>
+<p><a href="/fonts/abeezee-OFL.txt">ABeeZee OFL notice</a> · <a href="/content/text">Text edits</a> · <a href="/content/images">Image edits</a> · <a href="/content/paths">Path edits</a> · <a href="/">All features</a></p>

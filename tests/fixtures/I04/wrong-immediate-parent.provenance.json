@@ -1,0 +1,18 @@
+{
+  "origin": "independent literal hierarchical declarations with single selected semantic invariant violation; no Core writer",
+  "permission": "internal only; distribution undecided",
+  "bytes": 631,
+  "sha256": "f7eaf835996acf98f003a3f1e0917a9f179a60633dc6711cbb7d807df6777625",
+  "objectOffsets": [
+    9,
+    58,
+    162,
+    263,
+    310,
+    381
+  ],
+  "xrefOffset": 428,
+  "expected": "MalformedInput/PDF-001/Open",
+  "violation": "wrong-immediate-parent",
+  "source": "ISO32000-1 7.7.3.2-4 + I04 graph/inheritance contract"
+}

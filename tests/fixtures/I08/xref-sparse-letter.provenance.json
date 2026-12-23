@@ -1,0 +1,33 @@
+{
+  "kind": "independent sparse index ranges, absent objects need no slots",
+  "bytes": 359,
+  "sha256": "0599FCEDFBB73711B69FBBBE27B474D1C61EAA63237919DA646A30466F96918B",
+  "W": [
+    1,
+    2,
+    2
+  ],
+  "Size": 10,
+  "Index": [
+    0,
+    2,
+    7,
+    3
+  ],
+  "entryCount": 5,
+  "D": 25,
+  "startxref": 203,
+  "objectHeaders": {
+    "1": 9,
+    "7": 58,
+    "8": 115,
+    "9": 203
+  },
+  "decodedHex": "000000FFFF010009000001003A000001007300000100CB0000",
+  "mediaBox": [
+    0,
+    0,
+    612,
+    792
+  ]
+}

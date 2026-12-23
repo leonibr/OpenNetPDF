@@ -1,0 +1,35 @@
+{
+  "bytes": 631,
+  "sha256": "4364EEAAC73409F0F0216F146C6D6F4595903DDBEF50E6597974B24E91E03511",
+  "objectOffsets": {
+    "1": 9,
+    "2": 58,
+    "3": 162,
+    "4": 209,
+    "5": 310,
+    "6": 357
+  },
+  "startxref": 428,
+  "expectedBoxes": [
+    [
+      0,
+      0,
+      612,
+      792
+    ],
+    [
+      0,
+      0,
+      300,
+      400
+    ],
+    [
+      0,
+      0,
+      200,
+      250
+    ]
+  ],
+  "licenseStatus": "Self-authored internal sample fixture; no redistribution license selected",
+  "provenance": "Explicit independently authored PDF syntax; stdlib mechanical ASCII byte offsets, no Core writer or external PDF generator"
+}

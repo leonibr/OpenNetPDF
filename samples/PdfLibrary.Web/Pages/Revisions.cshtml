@@ -1,0 +1,37 @@
+@page "/features/PDF-004/revisions"
+@model PdfLibrary.Web.Pages.RevisionsModel
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Incremental PDF revisions</title></head>
+<body><main><h1>Incremental PDF revisions</h1>
+<p><strong>Implemented; verification deferred.</strong> These I23-01–05 recipes use the integrated public contract. They have not been built, executed, independently inspected or rendered.</p>
+<p><a href="/">All features</a> · <a href="/features/PDF-020/edits">Page editing</a></p>
+<table><caption>Fixed two-page sources; actual before/latest metadata and save reports</caption><thead><tr><th>Preset</th><th>Workflow</th><th>Reopen/describe</th><th>Download</th></tr></thead><tbody>
+@foreach (var preset in new[] { "classic", "classic-repeat", "remove", "stream", "stream-remove", "hybrid", "hybrid-remove", "repeat", "hybrid-repeat" })
+{
+    @foreach (var workflow in new[] { "sync", "async", "scratch" })
+    {
+        <tr><td>@preset</td><td>@workflow</td><td><a href="?handler=Describe&amp;preset=@preset&amp;workflow=@workflow">JSON</a></td><td><a href="?handler=Download&amp;preset=@preset&amp;workflow=@workflow">PDF</a></td></tr>
+    }
+}
+</tbody></table>
+<p>Classic rotates original page 0 to -450 degrees (270 normalized) and replaces supported Info. Remove deletes original page 0 and clears Info; its nested branch becomes empty, while the second page survives. Reports expose replaced, added and freed object counts and the latest xref offset. Latest reader metadata reports page count, every page box/rotation and Info. Prefix comparison compares bounded chunks of the original bytes with the completed output. It is authored demo behavior, not executed evidence or an independent xref/free-chain oracle.</p>
+<p>Stream and hybrid fixtures begin with compressed page 3 and Info 6 in object stream 8. Their ordinary replacements must override type-2 entries; other old objects remain. Stream-remove and hybrid-remove exercise deletion/Info-clear on those representations. Hybrid begins with a primary table and supplemental xref stream. Repeat uses a pure xref stream source; classic-repeat and hybrid-repeat use their named representations. Each appends twice and reopens the latest revision (rotation 180 and second Info). Variant sources carry a direct two-byte-string ID array; fixed recipe-specific replacement identifiers change its second component. No random, clock, filesystem or general-purpose identifier policy is selected.</p>
+<h2>Structural signature impact and refusal</h2>
+<ul>
+@foreach (var preset in new[] { "signed", "historical-signed", "indeterminate" })
+{
+    <li>@preset:
+    @foreach (var workflow in new[] { "sync", "async", "scratch" })
+    {
+        <a href="?handler=Policy&amp;preset=@preset&amp;workflow=@workflow">@workflow inspection + expected 422</a>
+    }
+    </li>
+}
+</ul>
+<p>The signed fixture has AcroForm Fields → FT Sig → V signature dictionary. Historical-signed appends a Catalog that removes AcroForm; inspection must still detect the earlier field/value. These contain synthetic empty signature contents and do not assert valid cryptography. Indeterminate declares an unknown Catalog extension: /Extensions &lt;&lt; /AM &lt;&lt; /BaseVersion /1.7 /ExtensionLevel 1 &gt;&gt; &gt;&gt;. Each handler independently calls structural inspection, then Save, and exposes only the exact expected SignatureImpactRequiresPolicy/PDF-004/SaveRevision or SaveRevisionAsync refusal, with zero destination bytes. Other failures and cancellation propagate.</p>
+<p>Inspection does not validate CMS, ByteRange integrity, authorization or trust. No signed-change permission or acknowledgement override exists. NoSignatureDetected means bounded absence in the inspected structures and historical revisions. It does not prove authenticity or absence of signatures in arbitrary unreferenced bytes.</p>
+<h2>Async, ownership and bounds</h2>
+<p>Async uses awaited inspection/SaveAsync/OpenAsync with wrappers that refuse synchronous source reads and destination writes/flush. Ordinary seek/position metadata remains available. Scratch additionally hides source seekability and supplies the existing explicit sample-only async memory scratch factory. It caps its full live grant at 64 KiB; original source and scratch lease remain owned through the operation and cleanup. Both normal and repeat scratch inputs must fit that cap. No default provider or hidden file is used.</p>
+<p>No uploads, free text, raw object input, remote sources, in-place edits or native/crypto validation. Sources are fixed original synthetic blank pages with inherited geometry/resources. Every operation has finite page/object/token/collection/storage/work/deadline caps; at most eight pages and 1 MiB individual input/combined output. Fixture slab: 64 KiB; output slab: 1 MiB each, never expanding. Repeat can overlap two output slabs plus source, a scratch grant, library state and at most one detached 1 MiB response. Other paths overlap one output slab, source, optional scratch, library state and one response. Each Core operation has a shared reader/writer storage cap of 16 MiB and 4,000,000 work units, not independent reader/writer grants. Reopen is sequential. Bounded metadata/JSON and framework serialization are extra host allocations; these logical envelopes are not measured heap peaks.</p>
+<p>RequestAborted, disposal, no-store/nosniff and a fixed download filename are explicit. Failed or partial output is discarded. Original streams are never written; final positions are unspecified. All earlier page, Info and resource bytes remain in the prefix: removal is not redaction, sanitization, space reclamation or secure erasure. Exact offsets/Prev/Size/ID/free lists, historical inspection, alias/fault/cleanup/cancellation/limits, async parity, HTTP/interoperability/rendering and performance verification remain deferred. Full source copying is part of every operation; no constant-time performance claim is made.</p>
+</main></body></html>
