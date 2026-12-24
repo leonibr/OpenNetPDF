@@ -58,6 +58,40 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         return RefillAsync(offset);
     }
 
+    // Bulk readers reuse admitted bytes from a normal source refill. Observers
+    // and caller-defined streams stay on the individual byte path.
+    private bool CanUseBufferedRange(long offset)
+        => SecurityWindow is null && budget.SecurityDictionaryStart is null &&
+            budget.AssetEncoded is null && budget.ActiveRecoveryScan is null &&
+            offset >= bufferStart && offset < bufferStart + bufferCount &&
+            (budget.Source.GetType() == typeof(MemoryStream) || budget.Source.GetType() == typeof(FileStream));
+
+    internal int CopyMeteredBufferedBytes(long offset, Span<byte> destination)
+    {
+        if (!CanUseBufferedRange(offset)) return 0;
+        int start = (int)(offset - bufferStart);
+        int count = Math.Min(destination.Length, bufferCount - start);
+        if (count < 8) return 0;
+        if (!budget.TryWorkWithinLimits(2L * count, offset)) return 0;
+        buffer!.AsSpan(start, count).CopyTo(destination);
+        return count;
+    }
+
+    private int CopyBufferedTokenTail(Span<char> destination, long origin)
+    {
+        if (destination.Length < 2 || !CanUseBufferedRange(position)) return 0;
+        int start = (int)(position - bufferStart);
+        int maximum = (int)Math.Min(End - position, Math.Min(destination.Length, bufferCount - start));
+        var data = buffer!.AsSpan(start, maximum);
+        int count = 0;
+        while (count < data.Length && !White(data[count]) && !Delimiter(data[count])) count++;
+        // Each character incurs three byte visits and one character copy.
+        if (count < 2 || !budget.TryWorkWithinLimits(4L * count, origin)) return 0;
+        for (int i = 0; i < count; i++) destination[i] = (char)data[i];
+        position += count;
+        return count;
+    }
+
     private async ValueTask<int> RefillAsync(long offset)
     {
         try
@@ -187,6 +221,14 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
             var length = 1;
             while (position < End)
             {
+                var room = Math.Min(current.Characters.Length - current.Count, budget.Limits.MaxTokenBytes - length);
+                var copied = CopyBufferedTokenTail(current.Characters.AsSpan(current.Count, room), offset);
+                if (copied > 0)
+                {
+                    current.Count += copied;
+                    length += copied;
+                    continue;
+                }
                 var next = await AtAsync(position).ConfigureAwait(false);
                 if (White(next)) break;
                 // Preserve the second byte-visit of the current token delimiter test.

@@ -106,15 +106,15 @@ internal sealed partial class BlankPageParser
             var selectedStart = first + pairs[selected].Offset;
             var selectedEnd = selected + 1 == pairCount ? long.MaxValue : first + pairs[selected + 1].Offset;
             cursor.End = long.MaxValue;
-            while (cursor.Position < selectedStart)
-                if (await cursor.TakeAsync().ConfigureAwait(false) < 0) throw budget.Malformed(origin);
+            await cursor.SkipUnparsedObjectBytesAsync(selectedStart).ConfigureAwait(false);
+            if (cursor.Position < selectedStart) throw budget.Malformed(origin);
             cursor.End = selectedEnd;
             budget.Storage(64, origin);
             var value = await ReadValueAsync(0, cursor).ConfigureAwait(false);
             if (value is Reference || (await cursor.NextAsync().ConfigureAwait(false)).Text.Length != 0)
                 throw budget.Malformed(origin);
             cursor.End = long.MaxValue;
-            while (await cursor.TakeAsync().ConfigureAwait(false) >= 0) { }
+            await cursor.SkipUnparsedObjectBytesAsync(long.MaxValue).ConfigureAwait(false);
             if (cursor.Position < first || pairs[pairCount - 1].Offset > cursor.Position - first) throw budget.Malformed(origin);
             cursor.Clear(); cursor = null;
             await body.FinishAsync().ConfigureAwait(false);

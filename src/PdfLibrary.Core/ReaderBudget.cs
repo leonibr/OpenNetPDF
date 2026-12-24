@@ -149,6 +149,15 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
         lifetimeWork += amount;
     }
 
+    internal bool TryWorkWithinLimits(long amount, long offset)
+    {
+        if (ownedWork is not null) return false;
+        try { Work(amount, offset); return true; }
+        catch (PdfException error) when (error.Code == "ResourceLimitExceeded" &&
+            error.LimitName is "MaxWorkPerOperation" or "MaxLifetimeWork" or "AggregateWork")
+        { return false; }
+    }
+
     internal void Storage(long amount, long? offset = null)
     {
         if (ImportOperation is not null) Check(offset);

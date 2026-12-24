@@ -168,6 +168,24 @@ internal sealed partial class BlankPageParser
             }
             finally { budget.ReleaseStorage(512); }
         }
+        internal async ValueTask SkipUnparsedObjectBytesAsync(long end)
+        {
+            while (Position < end)
+            {
+                CheckReplay();
+                if (cached == -2 && body is AsyncObjectBody { Lease.Flate: { } flate })
+                {
+                    int count = flate.SkipBufferedObjectBytes(end - Position);
+                    if (count > 0)
+                    {
+                        Position += count;
+                        continue;
+                    }
+                }
+                if (await TakeAsync().ConfigureAwait(false) < 0) return;
+            }
+        }
+
         public void Push(PdfLexer.Token token)
             => PushWithStamp(token, TokenStamp);
         internal void PushWithStamp(PdfLexer.Token token, AsyncByteStamp stamp)

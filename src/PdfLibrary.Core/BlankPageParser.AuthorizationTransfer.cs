@@ -22,8 +22,18 @@ internal sealed partial class BlankPageParser
             if (size < 0 || size > System.Array.MaxLength) throw budget.Limit("MaxInputBytes", start);
             payload?.Invoke(size); reserve(checked((64L + size + 7) & ~7L)); charge(size);
             bytes = new byte[(int)size]; plaintext?.Own(bytes, plaintextReserve??reserve);
+            bool useBuffer = asynchronous && window is null && budget.OperationName == "ImportPagesAsync";
             for (var at = 0; at < bytes.Length; at++)
             {
+                if (useBuffer)
+                {
+                    int copied = asyncLexer!.CopyMeteredBufferedBytes(start + at, bytes.AsSpan(at));
+                    if (copied > 0)
+                    {
+                        at += copied - 1;
+                        continue;
+                    }
+                }
                 budget.Work(1, start + at);
                 var value = asynchronous ? await asyncLexer!.AtAsync(start + at).ConfigureAwait(false) : lexer.At(start + at);
                 if (value < 0) throw budget.Malformed(start + at);

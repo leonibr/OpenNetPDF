@@ -1,18 +1,20 @@
 namespace NPdf;
 
-// The single-byte supplier prevents consuming any byte beyond the member trailer.
+// Unbounded suppliers provide one byte at a time so the trailer ends at the source cursor.
 internal sealed class PortableZlibDecoderStream : Stream
 {
     private Stream? source;
     private PortableZlibInflater? inflater;
     private Action? checkpoint;
     private readonly bool leaveOpen;
-    private readonly byte[] encoded = new byte[1];
-    private int available;
+    private readonly byte[] encoded;
+    private int position, available;
+    internal int BufferedInput => available;
     private bool finished, disposed;
 
-    internal PortableZlibDecoderStream(Stream source, bool leaveOpen, Action checkpoint)
+    internal PortableZlibDecoderStream(Stream source, bool leaveOpen, Action checkpoint, int inputCapacity = 1)
     {
+        encoded = new byte[inputCapacity];
         this.leaveOpen = leaveOpen;
         Initialize(source, checkpoint);
     }
@@ -61,6 +63,7 @@ internal sealed class PortableZlibDecoderStream : Stream
             checkpoint!();
             // Supplier exceptions may represent a resumable filter-chain demand.
             // They must leave the engine and its partial bit fields intact.
+            position = 0;
             available = source!.Read(encoded, 0, 1);
             checkpoint!();
             if (available == 0) throw Truncated();
@@ -74,7 +77,13 @@ internal sealed class PortableZlibDecoderStream : Stream
         return ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
     }
 
-    public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+    public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        => ReadCoreAsync(buffer, cancellationToken, 1);
+
+    internal ValueTask<int> ReadBufferedAsync(Memory<byte> buffer, CancellationToken cancellationToken)
+        => ReadCoreAsync(buffer, cancellationToken, encoded.Length);
+
+    private async ValueTask<int> ReadCoreAsync(Memory<byte> buffer, CancellationToken cancellationToken, int readLength)
     {
         try
         {
@@ -91,7 +100,8 @@ internal sealed class PortableZlibDecoderStream : Stream
                 if (status == PortableZlibStatus.Finished) { finished = true; break; }
                 if (status == PortableZlibStatus.NeedOutput || total != 0) break;
                 checkpoint!();
-                Memory<byte> borrowed = encoded.AsMemory(0, 1);
+                position = 0;
+                Memory<byte> borrowed = encoded.AsMemory(0, readLength);
                 try { available = await source!.ReadAsync(borrowed, cancellationToken).ConfigureAwait(false); }
                 finally { borrowed = default; }
                 checkpoint!();
@@ -104,9 +114,11 @@ internal sealed class PortableZlibDecoderStream : Stream
 
     private PortableZlibStatus Process(Span<byte> output, out int written)
     {
-        var status = inflater!.Process(encoded.AsSpan(0, available), output, out var consumed, out written);
+        var bytes = encoded.AsSpan(position, available);
+        var status = inflater!.Process(bytes, output, out var consumed, out written);
+        bytes[..consumed].Clear();
+        position += consumed;
         available -= consumed;
-        if (consumed != 0) encoded[0] = 0;
         return status;
     }
 
@@ -158,7 +170,7 @@ internal sealed class PortableZlibDecoderStream : Stream
         inflater = null;
         retiredInflater?.Return();
         Array.Clear(encoded);
-        available = 0;
+        position = available = 0;
         return retiredSource;
     }
 

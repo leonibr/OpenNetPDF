@@ -23,7 +23,7 @@ internal sealed partial class BlankPageParser
         private long reconstructed;
         private byte[]? previousRow, currentRow;
         private int rowPosition, rowCount;
-        private bool complete, closed;
+        private bool complete, closed, bufferEncoded;
         private AsyncFlate() => checkpoint = CheckDecoder;
 
         internal static AsyncFlate Rent(ReaderBudget budget, PdfAsyncLexer input, long origin, long length, TiffPrediction? prediction)
@@ -44,11 +44,14 @@ internal sealed partial class BlankPageParser
             allowance = Math.Min(remaining, budget.Limits.MaxContentBytesPerStream);
             limit = remaining < budget.Limits.MaxContentBytesPerStream ? "MaxLifetimeContentBytes" : "MaxContentBytesPerStream";
             range.Initialize(budget, input, origin, length);
+            bufferEncoded = prediction is null && budget.OperationName is ("OpenAsync" or "ImportPagesAsync")
+                && budget.Security is null && budget.AttachmentProduction is null && budget.AssetEncoded is null
+                && !budget.Limits.SanitizationSource && !budget.Limits.SanitizationActions && !budget.Limits.SanitizationMetadata;
             try
             {
                 decoded = ArrayPool<byte>.Shared.Rent(1024);
                 if (prediction is { } setup) { previousRow = new byte[setup.RowBytes]; currentRow = new byte[setup.RowBytes]; }
-                if (codec is null) codec = new PortableZlibDecoderStream(range, leaveOpen: true, checkpoint);
+                if (codec is null) codec = new PortableZlibDecoderStream(range, leaveOpen: true, checkpoint, inputCapacity: 256);
                 else codec.Reopen(range, checkpoint);
                 closed = complete = false;
             }
@@ -62,6 +65,26 @@ internal sealed partial class BlankPageParser
         }
         private static PdfException Unsupported(long origin, string operation)
             => new("UnsupportedFeature", operation, featureId: "PDF-002", sourceOffset: origin);
+        internal int SkipBufferedObjectBytes(long maximum)
+        {
+            if (prediction is not null || maximum < 8) return 0;
+            int length = (int)Math.Min(count - position, maximum);
+            if (length < 8) return 0;
+            var currentBudget = budget!;
+            var sourceType = currentBudget.Source.GetType();
+            if (sourceType != typeof(MemoryStream) && sourceType != typeof(FileStream)) return 0;
+
+            // Keep the cursor, object body and decoder's combined live allowance.
+            currentBudget.Storage(2048, origin);
+            try
+            {
+                if (!currentBudget.TryWorkWithinLimits(2L * length, origin)) return 0;
+                position += length;
+                return length;
+            }
+            finally { currentBudget.ReleaseStorage(2048); }
+        }
+
         internal async ValueTask<int> ReadByteAsync(bool consume = true, bool completion = false)
         {
             var currentBudget = budget!;
@@ -80,8 +103,11 @@ internal sealed partial class BlankPageParser
                     int returned;
                     try
                     {
-                        returned = await codec!.ReadAsync(remaining == 0 || completion && prediction is null ? quarantine.AsMemory() :
-                            decoded!.AsMemory(0, (int)Math.Min(1024, remaining)), currentBudget.Token).ConfigureAwait(false);
+                        var output = remaining == 0 || completion && prediction is null ? quarantine.AsMemory() :
+                            decoded!.AsMemory(0, (int)Math.Min(1024, remaining));
+                        returned = bufferEncoded
+                            ? await codec!.ReadBufferedAsync(output, currentBudget.Token).ConfigureAwait(false)
+                            : await codec!.ReadAsync(output, currentBudget.Token).ConfigureAwait(false);
                     }
                     catch (AsyncFlateRange.Exhausted) { throw currentBudget.Malformed(origin); }
                     catch (InvalidDataException error) when (!ReferenceEquals(error, currentRange.SourceFailure))
@@ -94,7 +120,7 @@ internal sealed partial class BlankPageParser
                         lifetimeRemaining - accepted - reconstructed == 0 ? "MaxLifetimeContentBytes" : "MaxContentBytesPerStream", ownerRemaining, origin);
                     if (returned == 0)
                     {
-                        if (currentRange.Consumed != currentRange.Length) throw Unsupported(origin, budget!.OperationName);
+                        if (currentRange.Consumed - codec!.BufferedInput != currentRange.Length) throw Unsupported(origin, budget!.OperationName);
                         complete = true;
                     }
                     else { currentBudget.AcceptDecoded(returned, origin); accepted += returned; position = 0; count = returned; }
@@ -275,9 +301,22 @@ internal sealed partial class BlankPageParser
                     cancellationToken.ThrowIfCancellationRequested(); currentBudget.Check(start + Consumed);
                     if (buffer.IsEmpty) return 0;
                     if (Consumed == length) throw new Exhausted();
-                    currentBudget.Work(1, start + Consumed);
-                    var value = await currentInput.AtAsync(start + Consumed).ConfigureAwait(false);
-                    buffer.Span[0] = (byte)value; Consumed++; return 1;
+                    var count = (int)Math.Min(buffer.Length, length - Consumed);
+                    for (var i = 0; i < count; i++)
+                    {
+                        var copied = currentInput.CopyMeteredBufferedBytes(start + Consumed, buffer.Span[i..count]);
+                        if (copied > 0)
+                        {
+                            Consumed += copied;
+                            i += copied - 1;
+                            continue;
+                        }
+                        currentBudget.Work(1, start + Consumed);
+                        var value = await currentInput.AtAsync(start + Consumed).ConfigureAwait(false);
+                        buffer.Span[i] = (byte)value;
+                        Consumed++;
+                    }
+                    return count;
                 }
                 catch (Exception error) { SourceFailure = error; throw; }
             }
