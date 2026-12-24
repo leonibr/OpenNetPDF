@@ -18,6 +18,13 @@ The first command downloads the photos and fonts. PDF generation uses only the r
 files. Both PDFs are written to the supplied output directory. Print the greenhouse report at
 100% scale to preserve the specimen ruler.
 
+To validate both generated PDFs and render per-page PNGs and a contact sheet, install PyMuPDF
+and run the preview helper against the output directory.
+
+```sh
+python3 samples/PdfLibrary.ReportSamples/render-preview.py artifacts/report-samples
+```
+
 ## Asset credits
 
 The reports use these photos under the [Pexels license](https://www.pexels.com/license/).
