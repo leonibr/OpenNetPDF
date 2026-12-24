@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static class FormSnapshotProjection
 {

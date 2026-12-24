@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached facts from a completed modern encrypted rewrite, without secrets.</summary>
 public sealed class PdfEncryptedSaveInfo

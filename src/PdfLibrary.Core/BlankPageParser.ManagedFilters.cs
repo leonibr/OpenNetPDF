@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -71,7 +71,7 @@ internal sealed partial class BlankPageParser
             var storage = checked(128L + 96L * dictionary.Items.Count + 160L
                 + (parameters is not null and not Null and not Array ? 160L : 0));
             budget.Storage(storage, origin);
-            var items = new SortedDictionary<byte[], Value>(dictionary.Items.Comparer);
+            var items = new SortedDictionary<byte[], Value>(dictionary.Comparer);
             foreach (var pair in dictionary.Items)
             {
                 budget.Work(1, origin);
@@ -89,7 +89,7 @@ internal sealed partial class BlankPageParser
         {
             var storage = checked(128L + 96L * dictionary.Items.Count + 160L);
             budget.Storage(storage, origin);
-            var items = new SortedDictionary<byte[], Value>(dictionary.Items.Comparer);
+            var items = new SortedDictionary<byte[], Value>(dictionary.Comparer);
             foreach (var pair in dictionary.Items)
             {
                 budget.Work(1, origin);

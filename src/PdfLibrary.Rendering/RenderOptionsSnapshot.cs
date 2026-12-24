@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record RenderOptionsSnapshot(double Dpi,PdfRenderPageBox Box,PdfPageBox? Region,int Rotation,
     PdfRgba32 Background,PdfRenderFontBinding[] Bindings):IDisposable

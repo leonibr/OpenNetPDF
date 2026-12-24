@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfPngPixelMode { Rgba8 = 0, Rgb8 = 1 }
 

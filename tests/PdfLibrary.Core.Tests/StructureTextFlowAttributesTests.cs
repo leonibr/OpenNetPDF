@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -10,10 +10,10 @@ public sealed class StructureTextFlowAttributesTests
     {
         using var builder = PdfDocumentBuilder.Create();
         builder.AddPage(new(100, 100));
-        var document = builder.AddStructureElement(new("Document") { Language = "en" });
-        var list = builder.AddStructureElement(new("L"), document);
-        builder.SetStructureElementListNumbering(list, PdfStructureAttributeListNumbering.Decimal);
-        var original = builder.GetStructure()!;
+        var document = builder.AddStructureElement(new("Document") { Language = "en" }, cancellationToken: TestContext.Current.CancellationToken);
+        var list = builder.AddStructureElement(new("L"), document, cancellationToken: TestContext.Current.CancellationToken);
+        builder.SetStructureElementListNumbering(list, PdfStructureAttributeListNumbering.Decimal, cancellationToken: TestContext.Current.CancellationToken);
+        var original = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
 
         builder.SetStructureElementTextFlowAttributes(list, new()
         {
@@ -24,9 +24,9 @@ public sealed class StructureTextFlowAttributesTests
             TextAlign = PdfStructureAttributeTextAlign.Justify,
             LineHeightKind = PdfStructureAttributeLineHeightKind.Number,
             LineHeightNumber = 16
-        });
+        }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var set = Find(builder.GetStructure()!, "L");
+        var set = Find(builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!, "L");
         Assert.Equal("Decimal", set.EffectiveList.ListNumberingName);
         Assert.Equal(PdfStructureAttributePlacement.Block, set.EffectiveLayout.Placement);
         Assert.Equal(PdfStructureAttributeWritingMode.TbRl, set.EffectiveLayout.WritingMode);
@@ -42,8 +42,8 @@ public sealed class StructureTextFlowAttributesTests
             WritingMode = PdfStructureAttributeWritingMode.RlTb,
             SpaceAfter = 5,
             LineHeightKind = PdfStructureAttributeLineHeightKind.Normal
-        });
-        var replaced = Find(builder.GetStructure()!, "L");
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        var replaced = Find(builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!, "L");
         Assert.Equal(0, replaced.EffectiveLayout.SpaceBefore);
         Assert.Equal(5, replaced.EffectiveLayout.SpaceAfter);
         Assert.Equal(0, replaced.EffectiveLayout.TextIndent);
@@ -53,8 +53,8 @@ public sealed class StructureTextFlowAttributesTests
         Assert.Null(storedLayout.TextIndent);
         Assert.Equal("Decimal", replaced.EffectiveList.ListNumberingName);
 
-        builder.ClearStructureElementTextFlowAttributes(list);
-        var cleared = Find(builder.GetStructure()!, "L");
+        builder.ClearStructureElementTextFlowAttributes(list, cancellationToken: TestContext.Current.CancellationToken);
+        var cleared = Find(builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!, "L");
         Assert.DoesNotContain(cleared.Attributes!.Entries,
             entry => entry.AttributeObject is PdfStructureLayoutAttributesInfo);
         Assert.Contains(cleared.Attributes.Entries,
@@ -64,10 +64,10 @@ public sealed class StructureTextFlowAttributesTests
             .FirstOrDefault(entry => entry.AttributeObject is PdfStructureLayoutAttributesInfo));
 
         using var output = new MemoryStream();
-        builder.Save(output);
+        builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
-        var reopenedList = Find(reopened.GetStructure()!, "L");
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var reopenedList = Find(reopened.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!, "L");
         Assert.Equal("Decimal", reopenedList.EffectiveList.ListNumberingName);
         Assert.DoesNotContain(reopenedList.Attributes!.Entries,
             entry => entry.AttributeObject is PdfStructureLayoutAttributesInfo);
@@ -78,21 +78,21 @@ public sealed class StructureTextFlowAttributesTests
     {
         using var builder = PdfDocumentBuilder.Create();
         builder.AddPage(new(100, 100));
-        var document = builder.AddStructureElement(new("Document") { Language = "en" });
-        var paragraph = builder.AddStructureElement(new("P"), document);
-        var before = builder.GetStructure()!;
+        var document = builder.AddStructureElement(new("Document") { Language = "en" }, cancellationToken: TestContext.Current.CancellationToken);
+        var paragraph = builder.AddStructureElement(new("P"), document, cancellationToken: TestContext.Current.CancellationToken);
+        var before = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
 
         Assert.Throws<InvalidOperationException>(() => builder.SetStructureElementTextFlowAttributes(paragraph,
-            new() { BlockAlign = PdfStructureAttributeBlockAlign.Middle }));
+            new() { BlockAlign = PdfStructureAttributeBlockAlign.Middle }, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Throws<ArgumentOutOfRangeException>(() => builder.SetStructureElementTextFlowAttributes(paragraph,
-            new() { Placement = (PdfStructureAttributePlacement)int.MaxValue }));
+            new() { Placement = (PdfStructureAttributePlacement)int.MaxValue }, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Throws<ArgumentOutOfRangeException>(() => builder.SetStructureElementTextFlowAttributes(paragraph,
-            new() { SpaceBefore = double.NaN }));
+            new() { SpaceBefore = double.NaN }, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Throws<ArgumentException>(() => builder.SetStructureElementTextFlowAttributes(paragraph,
-            new() { LineHeightKind = PdfStructureAttributeLineHeightKind.Normal, LineHeightNumber = 12 }));
-        Assert.Throws<ArgumentException>(() => builder.SetStructureElementTextFlowAttributes(paragraph, new()));
+            new() { LineHeightKind = PdfStructureAttributeLineHeightKind.Normal, LineHeightNumber = 12 }, cancellationToken: TestContext.Current.CancellationToken));
+        Assert.Throws<ArgumentException>(() => builder.SetStructureElementTextFlowAttributes(paragraph, new(), cancellationToken: TestContext.Current.CancellationToken));
 
-        Assert.Same(before, builder.GetStructure());
+        Assert.Same(before, builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Null(Find(before, "P").Attributes);
     }
 

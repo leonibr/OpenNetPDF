@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Closed immutable standard structure attributes; not a public COS object.</summary>
 public abstract class PdfStructureAttributeObjectInfo

@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 
 // Dormant I14 preparation definitions, not collector rows or an assigned record schema.
 internal static class JpegProfileDefinitions

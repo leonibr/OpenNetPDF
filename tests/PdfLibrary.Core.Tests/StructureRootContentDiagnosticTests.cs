@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -35,14 +35,14 @@ public sealed class StructureRootContentDiagnosticTests
     public void ASingleRootContentChildHasOrdinalZeroAndStrictAcquisitionStillFails(string child)
     {
         using var source = new MemoryStream(RootContentPdf(child), writable: false);
-        using var document = PdfDocument.Open(source, OpenOptions());
+        using var document = PdfDocument.Open(source, OpenOptions(), cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("RootStructureContentChild", result.Issue?.Code);
         Assert.Null(result.Issue?.StructureParentElementIndex);
         Assert.Equal(0, result.Issue?.StructureChildIndex);
-        var error = Assert.Throws<PdfException>(() => document.GetStructure());
+        var error = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", error.Code);
         Assert.Equal("PDF-055", error.FeatureId);
     }
@@ -51,9 +51,9 @@ public sealed class StructureRootContentDiagnosticTests
     public void IssueLimitRetainsOnlyTheDeterministicRootSequencePrefix()
     {
         using var source = new MemoryStream(RootContentPdf("[0 << /Type /MCR >> << /Type /OBJR >> 5 0 R]"), writable: false);
-        using var document = PdfDocument.Open(source, OpenOptions(maxInspectionIssues: 2));
+        using var document = PdfDocument.Open(source, OpenOptions(maxInspectionIssues: 2), cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.True(result.TotalIssueCount == 3, $"Expected three root findings; got {result.TotalIssueCount}: "
             + string.Join(", ", result.Issues.Select(issue => $"{issue.Code}@{issue.SourceOffset}:{issue.StructureChildIndex}")));
@@ -65,9 +65,9 @@ public sealed class StructureRootContentDiagnosticTests
     public void LaterUnsafeRootChildDiscardsEarlierFindings()
     {
         using var source = new MemoryStream(RootContentPdf("[0 << /Type /MCR >> true]"), writable: false);
-        using var document = PdfDocument.Open(source, OpenOptions());
+        using var document = PdfDocument.Open(source, OpenOptions(), cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(1, result.TotalIssueCount);
         Assert.False(result.IsTruncated);

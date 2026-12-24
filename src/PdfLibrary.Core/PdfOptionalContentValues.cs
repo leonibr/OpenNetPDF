@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfOptionalContentPolicy { AnyOn = 0, AllOn = 1, AnyOff = 2, AllOff = 3 }
 

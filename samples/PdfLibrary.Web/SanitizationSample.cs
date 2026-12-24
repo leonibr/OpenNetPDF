@@ -626,13 +626,13 @@ internal static class SanitizationSample
         bool HasNormalAppearance, bool NormalAppearanceIsStateDictionary);
     private sealed record ChoiceListFieldFact(int FieldHierarchyIndex, PdfFormFieldFlags FieldFlags,
         int OptionCount, bool OptionsMatchExpectedOrder, bool SelectedValueMatchesExpected, int WidgetAnnotationIndex, int WidgetPageIndex,
-        PdfPageBox Rectangle, PdfAnnotationFlags AnnotationFlags, PdfFormWidgetFlags WidgetFlags, int Rotation,
+        PdfPageBox? Rectangle, PdfAnnotationFlags AnnotationFlags, PdfFormWidgetFlags WidgetFlags, int Rotation,
         bool HasNormalAppearance, bool NormalAppearanceIsStateDictionary);
     private sealed record ThreeWidgetedChoiceRootFact(PdfFormFieldFlags FieldFlags, int OptionCount,
-        bool OptionsMatchExpectedOrder, bool SelectedValueMatchesExpected, PdfPageBox Rectangle,
+        bool OptionsMatchExpectedOrder, bool SelectedValueMatchesExpected, PdfPageBox? Rectangle,
         bool HasNormalAppearance);
     private sealed record ChoiceOptionListRootFact(PdfFormFieldFlags FieldFlags, int OptionCount,
-        bool OptionsMatchExpectedOrder, bool SelectedValueMatchesExpected, PdfPageBox Rectangle,
+        bool OptionsMatchExpectedOrder, bool SelectedValueMatchesExpected, PdfPageBox? Rectangle,
         bool HasNormalAppearance, bool SelectedIndexesMatchExpected, int SelectedIndexCount,
         bool DefaultValueMatchesExpected, bool DefaultIndexesMatchExpected, bool TopIndexMatchesExpected,
         bool AlternateNameMatchesExpected, bool MappingNameMatchesExpected,
@@ -7722,8 +7722,8 @@ internal static class SanitizationSample
                     {
                         expected = new[] { new PdfPageLabel(0, "i"), new PdfPageLabel(1, "App-7") },
                         source = sourceInventory?.PageLabels,
-                        first = firstInventory.PageLabels,
-                        second = secondInventory.PageLabels,
+                        first = firstInventory!.PageLabels,
+                        second = secondInventory!.PageLabels,
                         firstMatchesSource = firstInventory.PageLabels?.SequenceEqual(sourceInventory!.PageLabels ?? Array.Empty<PdfPageLabel>()) == true,
                         secondMatchesSource = secondInventory.PageLabels?.SequenceEqual(sourceInventory!.PageLabels ?? Array.Empty<PdfPageLabel>()) == true,
                         removedActionOwners = new[] { firstReport.RemovedActionOwnerOccurrences, secondReport.RemovedActionOwnerOccurrences }
@@ -11448,7 +11448,7 @@ internal static class SanitizationSample
             "widgeted-choice-field-one-widget-two-associated-files-removal" => PdfSanitizationPolicy.AttachmentsAndPortfolio,
             "widgeted-choice-two-files-per-owner-removal" => PdfSanitizationPolicy.AttachmentsAndPortfolio,
             _ when IsWidgetedChoiceBoundedMultiRootJourney(journey) => PdfSanitizationPolicy.AttachmentsAndPortfolio,
-            _ when IsWidgetedChoiceOptionListJourney(journey) => PdfSanitizationPolicy.AttachmentsAndPortfolio,
+            _ when journey is not null && IsWidgetedChoiceOptionListJourney(journey) => PdfSanitizationPolicy.AttachmentsAndPortfolio,
             "widgeted-choice-cardinality-list-field-removal" or "widgeted-choice-cardinality-list-widget-removal"
                 or "widgeted-choice-cardinality-list-dual-removal"
                 or "widgeted-choice-cardinality-dropdown-field-removal" or "widgeted-choice-cardinality-dropdown-widget-removal"
@@ -11584,9 +11584,9 @@ internal static class SanitizationSample
                 or "hidden-optional-content-image-xobject-indirect-off-array-multi-entry-unsupported"
                 or "hidden-optional-content-image-xobject-multi-group-all-off-fully-off-unsupported" or "hidden-optional-content-image-xobject-multi-group-all-on-all-groups-on-unsupported" or "hidden-optional-content-image-xobject-multi-group-any-on-mixed-visible-unsupported" or "hidden-optional-content-image-xobject-multi-group-any-on-default-on-mixed-visible-unsupported"
                 => PdfSanitizationPolicy.HiddenContent,
-            _ when control.StartsWith("hidden-optional-content-page-text-multi-group-any-", StringComparison.Ordinal)
+            _ when control?.StartsWith("hidden-optional-content-page-text-multi-group-any-", StringComparison.Ordinal) == true
                 => PdfSanitizationPolicy.HiddenContent,
-            _ when control is "hidden-optional-content-form-xobject-default-on-unsupported" or "hidden-optional-content-form-xobject-indirect-off-array-multi-entry-unsupported" or "hidden-optional-content-form-xobject-flate-mismatch-unsupported" or "hidden-optional-content-form-xobject-page-flate-mismatch-unsupported" or "hidden-optional-content-form-xobject-visible-array-companion-unsupported" or "hidden-optional-content-form-xobject-visible-indirect-array-companion-unsupported" or "hidden-optional-content-form-xobject-flate-visible-array-companion-unsupported" or "hidden-optional-content-form-xobject-nonempty-form-resources-unsupported" or "hidden-optional-content-form-xobject-indirect-nonempty-resources-unsupported" or "hidden-optional-content-form-xobject-any-off-membership-unsupported" or "hidden-optional-content-form-xobject-not-group-expression-unsupported" or "hidden-optional-content-form-xobject-ve-proper-subset-visible-unsupported" or "hidden-optional-content-form-xobject-ve-proper-subset-leaf-mismatch-unsupported" or "hidden-optional-content-form-xobject-nonidentity-matrix-unsupported" or "hidden-optional-content-form-xobject-nonstandard-formtype-unsupported" or "hidden-optional-content-form-xobject-different-bbox-unsupported" or "hidden-optional-content-form-xobject-nonname-name-unsupported" or "hidden-optional-content-form-xobject-implicit-any-on-extra-entry-unsupported" || control.StartsWith("hidden-zero-alpha-", StringComparison.Ordinal) || control is "hidden-text-annotation-extra-owner-unsupported" or "hidden-text-annotation-without-hidden-flag-unsupported" or "hidden-uri-link-action-policy-missing-unsupported" or "hidden-mode-three-page-visible-content-unsupported" or "hidden-mode-three-page-non-base14-font-unsupported" or "hidden-off-page-page-text-non-helvetica-font-unsupported" or "hidden-mode-three-page-content-array-visible-extra-stream-unsupported" or "hidden-mode-three-page-flate-visible-content-unsupported" or "hidden-mode-seven-page-text-flate-visible-content-unsupported" or "hidden-off-page-page-text-boundary-visible-content-unsupported" or "hidden-optional-content-page-text-array-visible-extra-stream-unsupported" or "hidden-mode-seven-page-text-array-visible-extra-stream-unsupported" => PdfSanitizationPolicy.HiddenContent,
+            _ when control is "hidden-optional-content-form-xobject-default-on-unsupported" or "hidden-optional-content-form-xobject-indirect-off-array-multi-entry-unsupported" or "hidden-optional-content-form-xobject-flate-mismatch-unsupported" or "hidden-optional-content-form-xobject-page-flate-mismatch-unsupported" or "hidden-optional-content-form-xobject-visible-array-companion-unsupported" or "hidden-optional-content-form-xobject-visible-indirect-array-companion-unsupported" or "hidden-optional-content-form-xobject-flate-visible-array-companion-unsupported" or "hidden-optional-content-form-xobject-nonempty-form-resources-unsupported" or "hidden-optional-content-form-xobject-indirect-nonempty-resources-unsupported" or "hidden-optional-content-form-xobject-any-off-membership-unsupported" or "hidden-optional-content-form-xobject-not-group-expression-unsupported" or "hidden-optional-content-form-xobject-ve-proper-subset-visible-unsupported" or "hidden-optional-content-form-xobject-ve-proper-subset-leaf-mismatch-unsupported" or "hidden-optional-content-form-xobject-nonidentity-matrix-unsupported" or "hidden-optional-content-form-xobject-nonstandard-formtype-unsupported" or "hidden-optional-content-form-xobject-different-bbox-unsupported" or "hidden-optional-content-form-xobject-nonname-name-unsupported" or "hidden-optional-content-form-xobject-implicit-any-on-extra-entry-unsupported" || control?.StartsWith("hidden-zero-alpha-", StringComparison.Ordinal) == true || control is "hidden-text-annotation-extra-owner-unsupported" or "hidden-text-annotation-without-hidden-flag-unsupported" or "hidden-uri-link-action-policy-missing-unsupported" or "hidden-mode-three-page-visible-content-unsupported" or "hidden-mode-three-page-non-base14-font-unsupported" or "hidden-off-page-page-text-non-helvetica-font-unsupported" or "hidden-mode-three-page-content-array-visible-extra-stream-unsupported" or "hidden-mode-three-page-flate-visible-content-unsupported" or "hidden-mode-seven-page-text-flate-visible-content-unsupported" or "hidden-off-page-page-text-boundary-visible-content-unsupported" or "hidden-optional-content-page-text-array-visible-extra-stream-unsupported" or "hidden-mode-seven-page-text-array-visible-extra-stream-unsupported" => PdfSanitizationPolicy.HiddenContent,
             _ when control is "link-action-destination-conflict" or "non-link-annotation-primary-action-unsupported" or "circle-primary-action-extra-owner-unsupported" or "text-primary-action-extra-owner-unsupported" or "freetext-primary-action-extra-owner-unsupported" or "caret-primary-action-extra-owner-unsupported" or "highlight-primary-action-extra-owner-unsupported" or "remaining-markup-primary-action-extra-owner-unsupported" or "drawn-annotation-primary-action-extra-owner-unsupported" or "popup-primary-action-extra-owner-unsupported" or "redact-primary-action-extra-owner-unsupported" => PdfSanitizationPolicy.ActionsAndScripts,
             _ => control == "af-unsupported" ? PdfSanitizationPolicy.AttachmentsAndPortfolio : PdfSanitizationPolicy.DocumentMetadata
         },
@@ -11844,7 +11844,7 @@ internal static class SanitizationSample
                 || WidgetedChoiceDaRenderingModeJourneys.Contains(journey) || WidgetedChoiceDaTextMatrixJourneys.Contains(journey)
                 || WidgetedChoiceDaLineWidthJourneys.Contains(journey)
                 || WidgetedChoiceDaCapJoinJourneys.Contains(journey)) && form is not null
-                ? ReadWidgetedChoiceDaFontFacts(form.Fields, sourceBytes)
+                ? ReadWidgetedChoiceDaFontFacts(form.Fields, sourceBytes!)
                 : null;
             MultiSelectListFieldFact? multiSelectListFieldFacts = journey is "multiselect-list-field-xmp-removal" or "multiselect-list-field-and-widget-xmp-removal"
                 && form?.Fields.OfType<PdfListBoxFieldInfo>().SingleOrDefault() is { Widgets.Count: 1 } multiSelectListField
@@ -12175,7 +12175,7 @@ internal static class SanitizationSample
                 field.Options[0].ExportValue == "Draft" && field.Options[0].DisplayText == "Draft"
                     && field.Options[1].ExportValue == "Approved" && field.Options[1].DisplayText == "Approved",
                 field.Value is { Count: 1 } values && values[0] == expectedValue,
-                annotation?.Index ?? -1, widget.PageIndex, annotation?.Rectangle ?? default,
+                annotation?.Index ?? -1, widget.PageIndex, annotation?.Rectangle,
                 annotation?.Flags ?? default, widget.Flags, widget.Rotation,
                 annotation?.Appearance.HasNormal ?? false, annotation?.Appearance.NormalIsStateDictionary ?? false);
         }
@@ -12220,7 +12220,7 @@ internal static class SanitizationSample
             result[i] = new(field.Flags, options.Count,
                 options[0].ExportValue == "Draft" && options[0].DisplayText == "Draft"
                     && options[1].ExportValue == "Approved" && options[1].DisplayText == "Approved",
-                valueMatches, annotation?.Rectangle ?? default, annotation?.Appearance.HasNormal ?? false);
+                valueMatches, annotation?.Rectangle, annotation?.Appearance.HasNormal ?? false);
         }
         return result;
     }
@@ -12336,7 +12336,7 @@ internal static class SanitizationSample
             var annotation = annotations.Items.OfType<PdfWidgetAnnotationInfo>()
                 .SingleOrDefault(item => item.Rectangle == rectangle);
             facts[i] = new(field.Flags, options.Count, optionsMatch, selected == expectedValue,
-                annotation?.Rectangle ?? default, annotation?.Appearance.HasNormal ?? false,
+                annotation?.Rectangle, annotation?.Appearance.HasNormal ?? false,
                 selectedIndexesMatch, field is PdfListBoxFieldInfo selectedList ? selectedList.SelectedIndexes.Count : 0,
                 defaultValueMatches, defaultIndexesMatch, topIndexMatches, alternateNameMatches, mappingNameMatches,
                 quaddingMatches, nativeQuaddingMatches, flagsMatch, nativeFlagsMatch);
@@ -14166,8 +14166,8 @@ internal static class SanitizationSample
 
     private static bool IsWidgetedChoiceTwoFilesPerOwnerJourney(string journey)
         => WidgetedChoiceTwoFilesPerOwnerJourneys.Contains(journey);
-    private static bool IsWidgetedChoiceBoundedMultiRootJourney(string journey)
-        => WidgetedChoiceBoundedMultiRootAssociatedFileJourneys.Contains(journey);
+    private static bool IsWidgetedChoiceBoundedMultiRootJourney(string? journey)
+        => journey is not null && WidgetedChoiceBoundedMultiRootAssociatedFileJourneys.Contains(journey);
     private static bool IsWidgetedChoiceBoundedMultiRootControl(string? control)
         => control is not null && WidgetedChoiceBoundedMultiRootAssociatedFileControls.Contains(control);
     private static bool IsWidgetedChoiceOptionListJourney(string journey)

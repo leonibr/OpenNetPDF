@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>The password role that authenticated the current reader.</summary>
 public enum PdfSecurityAuthentication { None, User, Owner }

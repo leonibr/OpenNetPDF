@@ -1,0 +1,87 @@
+# NPdf public API review
+
+This is the proposed support boundary for the unpublished 0.1.0-alpha.1 packages.
+The [Core inventory](../api/PdfLibrary.Core.txt) and [Layout inventory](../api/PdfLibrary.Layout.txt)
+classify each public type and declared public member. Review individual overloads and
+option properties before relying on them. A supported type can contain experimental members.
+
+| Classification | Core types | Core members | Layout types | Layout members |
+| --- | ---: | ---: | ---: | ---: |
+| S · Supported | 43 | 342 | 21 | 231 |
+| E · Experimental | 389 | 3,270 | 33 | 380 |
+| I · Implementation-only | 0 | 2 | 0 | 0 |
+| Total | 432 | 3,614 | 54 | 611 |
+
+- **Supported** covers the [preview workflows and limits](implementation/examples/r1-guide.md). The preview can still change before a stable release.
+- **Experimental** APIs are callable and subject to change. Keep them out of the default examples. This includes recovery, advanced flow layout and tagged structure editing.
+- **Implementation-only** covers `PdfException.ResourceLimit` and `PdfException.UnsupportedFeature`. Other assemblies use these factories to report Core errors. Consumer code should catch `PdfException` and read its properties. Both factories remain public pending review.
+
+## Namespace migration
+
+Install `NPdf` and use `using NPdf;`. For paragraphs or tables install `NPdf.Layout`
+and add `using NPdf.Layout;`. Layout references Core transitively.
+
+Earlier project consumers must replace `PdfLibrary` and `PdfLibrary.Layout` imports,
+update fully qualified names, including reflection strings, and recompile. This breaks
+source and binary compatibility. Project paths, assembly names (`PdfLibrary.Core.dll`
+and `PdfLibrary.Layout.dll`) and exception data keys are unchanged. The namespace move
+preserves the types, members and parameter names.
+
+## Recommended boundary for the first release
+
+| Workflow | Supported entry points | Boundary |
+| --- | --- | --- |
+| Open and inspect | `PdfDocument.Open`, `GetPageInfo`, `GetDocumentInfo`, `InspectStreamFeatures` | Use the supported properties in `PdfOpenOptions`. Recovery is experimental. |
+| Extract and search | `GetPageText`, `PdfPageText.FindText` | Search uses content order. `AllContent` is supported and `VisibleOnly` is experimental. |
+| Create and draw | `PdfDocumentBuilder.Create`, `AddPage`, `PdfPageBuilder.DrawText`, `DrawImage`, path and paint methods | Use supported TrueType, JPEG and PNG profiles. Check individual options in the inventory. |
+| Assemble | `ImportPages`, `ReorderPages`, `RemovePage`, `ResizePage`, `AddTextStamp` | The simple removal overload is supported. Overloads that also manage navigation or structure are experimental. |
+| Save | `Save`, `SaveAsync`, `PdfSaveReport` | Set `MaxOutputBytes` to bound output. Discard partial output on failure. |
+| Paginate | `PdfParagraphLayout` and `PdfTableReportLayout` planning and emission | Use `NPdf.Layout.PdfTableCell` for authoring. The extraction type `NPdf.PdfTableCell` is experimental. |
+
+Keep the current classifications for `0.1.0-alpha.1`. The supported surface
+covers opening, creating and assembling a document and, with Layout, planning and
+emitting a report. Include sync and async entry points where listed in the inventory.
+
+| Keep experimental | Reason |
+| --- | --- |
+| Recovery, incremental writes, optimization and linearization | Admission, rewrite and preservation behavior need their own compatibility evidence. |
+| Encryption, signing, redaction and sanitization | These workflows need independent verification of their security and output guarantees. |
+| Forms, annotations, attachments, navigation and tagged structure | Document relationships and preservation need explicit support boundaries. The preview's basic page edits cover page content and geometry. |
+| Visible-only extraction, pattern search, reading-order analysis and table extraction | The supported extraction contract is content-order text and glyph metrics with ordinal literal search. |
+| Rendering, broader color and graphics profiles, advanced font handling and `PdfFlow*` | The initial graphics and layout contracts cover the documented resource profiles and paragraph and table pagination. |
+
+Keep the caller-supplied scratch interfaces supported because they enable the
+documented nonseekable stream workflows. Keep stream feature inspection supported
+as an inventory of declarations. Its completeness flags describe the inventory
+and its limits. Keep table placement and report-band results supported so callers
+can inspect a plan before emitting it. The report feature set includes repeating
+headers, page numbers, image cells and optional bands.
+
+For `PdfTextExtractionOptions.OptionalContentMode`, support `AllContent` and
+document it as the default. `VisibleOnly` and `OptionalContentState` stay
+experimental. For removal, support `RemovePage(int, CancellationToken)`. The
+overloads that manage navigation or structure stay experimental. Keep the two
+exception factories classified as implementation-only.
+
+The largest review decisions concern the shared Core types. Of 156 declared members
+on `PdfDocumentBuilder`, 23 are supported. The corresponding counts are 11 of 51 on
+`PdfDocument` and 17 of 44 on `PdfPageBuilder`. Only 29 of 134 `PdfOpenOptions`
+properties and 17 of 115 `PdfBuildOptions` properties are in scope. Start with
+[the settings for your task](../README.md#configure-a-workflow).
+
+Keep the parameter name `token` on `PdfTableReportLayout.Emit` for now. Changing it
+to `cancellationToken` would break named arguments. No proposed visibility reductions,
+type removals or parameter renames have been applied.
+
+## Verification and documentation
+
+The [release script](../release.ps1) compares Release assemblies to both inventories,
+including experimental and implementation-only entries. Each property counts once.
+Constructors, enum values and generated public record members count separately.
+Inherited and protected members are excluded. The check detects signature drift.
+Behavioral compatibility and independent PDF interoperability require separate review.
+
+The [Core](../src/PdfLibrary.Core/Package.md) and [Layout](../src/PdfLibrary.Layout/Package.md)
+quickstarts run against locally packed dependencies. XML documentation covers supported
+types and members except generated record helpers such as equality, cloning and
+deconstruction. See [contributing](../CONTRIBUTING.md#review-public-api-changes) for the review process.

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -11,8 +11,8 @@ internal sealed partial class BlankPageParser
         double Right, double Top, double Ascent, double Descent, double CapHeight, double StemV, double Angle);
 
     private UnicodeCidFont? ReadUnicodeCidFont(Dictionary font, Dictionary descendant,
-        Dictionary descriptor, SortedDictionary<int, double> widths, double defaultWidth,
-        SortedDictionary<int, byte[]> unicode, Dictionary? scope = null)
+        Dictionary descriptor, FontCodeMap<double> widths, double defaultWidth,
+        FontCodeMap<byte[]> unicode, Dictionary? scope = null)
     {
         var pending = ReadReusableUnicodeCidFont(font, descendant, descriptor, widths, defaultWidth, unicode, false, scope, 2);
         if (!pending.IsCompleted) throw new InvalidOperationException("Synchronous Unicode font read suspended.");
@@ -41,8 +41,8 @@ internal sealed partial class BlankPageParser
     }
 
     private async ValueTask<UnicodeCidFont?> ReadUnicodeCidFontCore(Dictionary font, Dictionary descendant,
-        Dictionary descriptor, SortedDictionary<int, double> widths, double defaultWidth,
-        SortedDictionary<int, byte[]> unicode, bool asynchronous)
+        Dictionary descriptor, FontCodeMap<double> widths, double defaultWidth,
+        FontCodeMap<byte[]> unicode, bool asynchronous)
     {
         if (!TryGet(descendant, "CIDToGIDMap", out var mapping)) return null;
         if (mapping is not Reference mapReference)
@@ -231,8 +231,8 @@ internal sealed partial class BlankPageParser
         }
     }
 
-    private bool IsLegacyUnicodeReadMap(byte[] map, SortedDictionary<int, double> widths,
-        double defaultWidth, SortedDictionary<int, byte[]> unicode)
+    private bool IsLegacyUnicodeReadMap(byte[] map, FontCodeMap<double> widths,
+        double defaultWidth, FontCodeMap<byte[]> unicode)
     {
         budget.Work(1);
         if (map.Length != 254 || defaultWidth != 1000 || widths.Count != 95 || unicode.Count != 95) return false;

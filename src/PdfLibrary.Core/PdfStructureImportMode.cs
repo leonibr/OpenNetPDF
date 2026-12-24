@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Controls logical structure projection during a whole-page import.</summary>
 public enum PdfStructureImportMode

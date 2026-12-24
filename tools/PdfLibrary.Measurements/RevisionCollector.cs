@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using PdfLibrary;
+using NPdf;
 
 // Closed fixed input facade; declarations are projected after workflow counters.
 internal static class RevisionCollector

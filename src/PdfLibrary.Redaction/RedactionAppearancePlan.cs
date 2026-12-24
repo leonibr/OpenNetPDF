@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Owns only the exact, page-rooted Stamp appearance command stream. Its source
 // facts are detached by the parser and candidate before any replacement occurs.

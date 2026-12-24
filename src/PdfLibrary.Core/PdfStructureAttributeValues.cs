@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfStructureAttributeOwner { Layout, List, Table }
 public enum PdfStructureAttributePlacement { Block, Inline, Before, Start, End }

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -23,6 +23,7 @@ public sealed partial class PdfDocumentBuilder
                 Charge(1); if ((!use.Shaped && use.Font.Unicode is null) || use.Id == 0) continue;
                 if (!use.Shaped)
                 {
+                    var unicode = use.Font.Unicode!;
                     var mapLength = CmapStart.Length + 95 * 14 + CmapEnd.Length;
                     var fixedStorage = 512 + ArrayStorage(254) + ArrayStorage(mapLength) + ArrayStorage(127, 2) + ArrayStorage(127, 16);
                     Reserve(fixedStorage + 128);
@@ -33,7 +34,7 @@ public sealed partial class PdfDocumentBuilder
                     {
                         Charge(1); var gid = code >= 32 ? use.Font.Metrics!.Glyphs[code - 32] : (ushort)0;
                         fixedGlyphs[code] = gid; fixedMap[2 * code] = (byte)(gid >> 8); fixedMap[2 * code + 1] = (byte)gid;
-                        fixedWidths[code] = use.Font.Unicode.AdvanceUnits(gid) * 1000m / use.Font.Unicode.Facts.UnitsPerEm;
+                        fixedWidths[code] = unicode.AdvanceUnits(gid) * 1000m / unicode.Facts.UnitsPerEm;
                         if (code >= 32) Write("<" + code.ToString("X4", System.Globalization.CultureInfo.InvariantCulture) + "> <" + code.ToString("X4", System.Globalization.CultureInfo.InvariantCulture) + ">\n");
                     }
                     Write(CmapEnd);

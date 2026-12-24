@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {

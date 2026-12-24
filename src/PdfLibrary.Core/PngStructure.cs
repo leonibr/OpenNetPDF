@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Owned input is parsed before decoding. IDAT segments share one finite supplier and inflater.
 internal sealed class PngStructure

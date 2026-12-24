@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Owner supplies Normal blend, /ANgs opacity, original-coordinate BBox/clip and
 // resources, plus emitted bytes/operators and this fixed formatting scratch.

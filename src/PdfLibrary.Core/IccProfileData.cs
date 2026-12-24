@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Validation-only native profile parser. Validate includes the envelope, all
 // selected tag structures and role admission; it never invokes a CMM.

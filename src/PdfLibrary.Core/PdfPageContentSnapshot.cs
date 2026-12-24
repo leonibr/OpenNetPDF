@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>A detached inventory of ordinary painting occurrences on one page.</summary>
 /// <remarks>

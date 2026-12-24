@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct PdfRenderRectangle(double Left,double Bottom,double Right,double Top);
 internal sealed record PdfRenderSoftMask(long Identity,bool Luminosity,ReadOnlyMemory<double> Backdrop,

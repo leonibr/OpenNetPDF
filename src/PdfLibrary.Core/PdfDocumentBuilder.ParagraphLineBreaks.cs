@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public readonly record struct PdfParagraphLineBreak(int Utf16Offset, bool Mandatory);
 

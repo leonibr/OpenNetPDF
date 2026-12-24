@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -213,8 +213,8 @@ public sealed class StructureMultiWidgetTextScaleTests
         Assert.Equal(2, appearances.Length);
         Assert.All(appearances, item => Assert.Null(item.AppearanceStateName));
         Assert.Equal(2, appearances.Select(item => item.StreamIndex).Distinct().Count());
-        Assert.All(objects, widget => Assert.Single(appearances.Where(item =>
-            item.PageIndex == widget.PageIndex && item.AnnotationIndex == widget.AnnotationIndex)));
+        Assert.All(objects, widget => Assert.Single(appearances, item =>
+            item.PageIndex == widget.PageIndex && item.AnnotationIndex == widget.AnnotationIndex));
     }
 
     private static (double Left, double Bottom, double Right, double Top)[] WidgetRectanglesAcrossPages(

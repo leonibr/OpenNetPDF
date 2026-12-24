@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {

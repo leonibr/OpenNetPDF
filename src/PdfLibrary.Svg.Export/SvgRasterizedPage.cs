@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The renderer owns pixels; the export owns its sole aggregate budget and XML.
 // Nothing is published as a PdfRenderedPage or given a fresh copy/work allowance.

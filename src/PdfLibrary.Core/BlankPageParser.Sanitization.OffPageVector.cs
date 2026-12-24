@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -67,7 +67,7 @@ internal sealed partial class BlankPageParser
         return true;
     }
 
-    private bool TrySanitizationOffPageVectorContents(Value rawContents, out Reference content,
+    private bool TrySanitizationOffPageVectorContents(Value rawContents, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Reference? content,
         out Reference? companion, out Reference? arrayIdentity)
     {
         content = default;

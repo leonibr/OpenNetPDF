@@ -76,7 +76,7 @@ internal static partial class LinearizationSample
     private static object NavigationView(PdfNavigation value) => new { value.PageLabels, value.PageLabelRanges, value.NamedDestinations,
         bookmarks = value.Bookmarks.Select(BookmarkView).ToArray(),
         links = value.PageLinks.Select(page => new { page.PageIndex,
-            items = page.Links.Select(link => new { link.Rectangle, target = (object)link.Target, link.Contents }).ToArray() }).ToArray() };
+            items = page.Links.Select(link => new { link.Rectangle, target = (object?)link.Target, link.Contents }).ToArray() }).ToArray() };
     private static object BookmarkView(PdfBookmark value) => new { value.Title, target = (object?)value.Target,
         value.Expanded, value.Bold, value.Italic, children = value.Children.Select(BookmarkView).ToArray() };
     private static object? StructureView(PdfStructure? value) => value is null ? null : new {

@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Immutable facts: geometry/advances/cap in original design units, ItalicAngle
 // in degrees, StemV in1000-em units and flags/rights unscaled. A successful

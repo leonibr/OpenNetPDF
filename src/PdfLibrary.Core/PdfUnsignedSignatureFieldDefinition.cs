@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Defines an unsigned signature field without a value, lock, seed constraints or signing behavior.</summary>
 public sealed class PdfUnsignedSignatureFieldDefinition : PdfFormFieldDefinition

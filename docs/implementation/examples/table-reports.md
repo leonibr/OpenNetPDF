@@ -1,6 +1,6 @@
 # Tables, reports and illustrative invoices
 
-Seat: Implementer. Core/Layout and shared sample are implemented; verification is deferred.
+Run the [standalone table example](../../../src/PdfLibrary.Layout/Package.md#table-with-a-repeating-header) in a .NET 10 console project with NPdf.Layout installed.
 The same web sample adds `/features/PDF-011/invoices` alongside paragraph layout.
 
 `PdfTableReportLayout.Plan(builder, report, options, token)` snapshots explicit

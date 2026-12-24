@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed record PdfImageInfo(int PixelWidth, int PixelHeight);
 

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>A detached graph-version-bound visibility snapshot. Hiding is not redaction.</summary>
 public sealed class PdfOptionalContentState

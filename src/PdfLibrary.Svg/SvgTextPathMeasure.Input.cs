@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Angle is SVG degrees.
 internal readonly record struct SvgTextPathLocation(double X,double Y,double Angle,bool Present);

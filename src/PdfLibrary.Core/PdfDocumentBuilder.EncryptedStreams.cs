@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -32,14 +32,15 @@ public sealed partial class PdfDocumentBuilder
         ByteFragment output, bool counting) : IDisposable
     {
         private PdfEncryptionCipher? cipher;
+        private readonly long initialLength = plaintextLength;
         private long remaining = plaintextLength;
         private bool complete, disposed, entered;
         internal void Start()
         {
-            security.MeasureValue(plaintextLength, true);
+            security.MeasureValue(initialLength, true);
             if (!counting)
             {
-                cipher = PdfEncryptionCipher.Create(security, plaintextLength, true);
+                cipher = PdfEncryptionCipher.Create(security, initialLength, true);
                 builder.saveEncryptionStreamDepth++; entered = true;
                 output(cipher.InitializationVector.Span);
             }
@@ -85,7 +86,7 @@ public sealed partial class PdfDocumentBuilder
             if (complete || remaining != 0) throw new InvalidOperationException("Protected stream is incomplete.");
             if (counting)
             {
-                long length = security.MeasureValue(plaintextLength, true);
+                long length = security.MeasureValue(initialLength, true);
                 security.Work(1024);
                 Span<byte> synthetic = stackalloc byte[1024]; synthetic.Clear();
                 while (length != 0)

@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -11,10 +11,10 @@ public sealed class StructureInspectionTests
     public void SupportedStructureReturnsDetachedSnapshotAndNoIssue()
     {
         using var source = new MemoryStream(SupportedPdf(), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var existing = document.GetStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var existing = document.GetStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.NotNull(result.Structure);
         Assert.Null(result.Issue);
@@ -26,9 +26,9 @@ public sealed class StructureInspectionTests
     public void MissingStructureReturnsTheDistinctAbsentState()
     {
         using var source = new MemoryStream(PlainPdf(""), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Null(result.Issue);
@@ -40,10 +40,10 @@ public sealed class StructureInspectionTests
     public void RefusalReturnsOnlyFixedIssueAndPreservesParserOffset(string markInfo, string issueCode, string parserCode)
     {
         using var source = new MemoryStream(PlainPdf("/MarkInfo " + markInfo), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(parserCode, original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -61,10 +61,10 @@ public sealed class StructureInspectionTests
     public async Task UnassociatedPageMarkedContentHasFixedLocationAndAcquisitionStillThrows()
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: 7), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("UnsupportedFeature", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -75,8 +75,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(original.SourceOffset, result.Issue?.SourceOffset);
 
         using var asyncSource = new MemoryStream(SupportedPdf(contentMcid: 7), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("UnsupportedFeature", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -85,9 +85,9 @@ public sealed class StructureInspectionTests
     public async Task AsyncInspectionReportsTheSameUnassociatedPageMarkedContentLocation()
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: 7), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = await document.ValidateStructureAsync();
+        var result = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("UnassociatedPageMarkedContent", result.Issue?.Code);
@@ -99,11 +99,11 @@ public sealed class StructureInspectionTests
     public async Task UnobservedPageMcrWithValidInverseHasFixedLocationAndAcquisitionStillThrows()
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: null, structureMcid: 7), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -118,8 +118,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.MarkedContentId, asyncResult.Issue?.MarkedContentId);
 
         using var asyncSource = new MemoryStream(SupportedPdf(contentMcid: null, structureMcid: 7), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -129,10 +129,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = PageAndFormContentFindingsPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(4, result.TotalIssueCount);
@@ -155,16 +155,16 @@ public sealed class StructureInspectionTests
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 2
-        });
-        var capped = cappedDocument.ValidateStructure();
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(4, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(new[] { "UnassociatedPageMarkedContent", "UnobservedPageMcr" },
             capped.Issues.Select(issue => issue.Code));
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("UnsupportedFeature", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
     }
@@ -173,9 +173,9 @@ public sealed class StructureInspectionTests
     public void LaterUnsafeContentRefusalDiscardsEarlierContentFindings()
     {
         using var source = new MemoryStream(PageAndFormContentFindingsPdf(malformedLaterPageMarker: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);
@@ -190,10 +190,10 @@ public sealed class StructureInspectionTests
     public async Task DuplicatePageAndFormMcidsAreReportedOncePerRepeatedOccurrence()
     {
         using var source = new MemoryStream(DuplicateObservedContentPdf(), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(3, result.TotalIssueCount);
@@ -212,22 +212,22 @@ public sealed class StructureInspectionTests
         using var cappedSource = new MemoryStream(DuplicateObservedContentPdf(), writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
-        var capped = cappedDocument.ValidateStructure();
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Single(capped.Issues);
         Assert.Null(capped.Issue?.StreamIndex);
 
         using var strictSource = new MemoryStream(DuplicateObservedContentPdf(), writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
 
         using var strictAsyncSource = new MemoryStream(DuplicateObservedContentPdf(), writable: false);
-        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictAsync = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync());
+        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictAsync = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictAsync.Code);
         Assert.Equal("PDF-055", strictAsync.FeatureId);
     }
@@ -236,14 +236,14 @@ public sealed class StructureInspectionTests
     public void UniquePageAndFormMcidsRemainValidAndLaterUnsafeContentDiscardsDuplicateFindings()
     {
         using var validSource = new MemoryStream(DuplicateObservedContentPdf(duplicatePage: false, duplicateForm: false), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        var valid = validDocument.ValidateStructure();
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var valid = validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.NotNull(valid.Structure);
         Assert.Empty(valid.Issues);
 
         using var unsafeSource = new MemoryStream(DuplicateObservedContentPdf(malformedLaterPageMarker: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(unsafeResult.Structure);
         Assert.Single(unsafeResult.Issues);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
@@ -257,10 +257,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = DuplicateSameOwnerMcrPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(2, result.TotalIssueCount);
@@ -284,21 +284,21 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(1, Assert.Single(capped.Issues).StructureChildIndex);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
 
         using var strictAsyncSource = new MemoryStream(pdf, writable: false);
-        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictAsync = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync());
+        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictAsync = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictAsync.Code);
         Assert.Equal("PDF-055", strictAsync.FeatureId);
     }
@@ -308,16 +308,16 @@ public sealed class StructureInspectionTests
     {
         using var validSource = new MemoryStream(
             DuplicateSameOwnerMcrPdf(duplicatePage: false, duplicateForm: false), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        var valid = validDocument.ValidateStructure();
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var valid = validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.NotNull(valid.Structure);
         Assert.Empty(valid.Issues);
 
         byte[] duplicatePdf = CrossOwnerDuplicateMcrPdf();
         using var crossOwnerSource = new MemoryStream(duplicatePdf, writable: false);
-        using var crossOwnerDocument = PdfDocument.Open(crossOwnerSource, new PdfOpenOptions { LeaveOpen = true });
-        var crossOwner = crossOwnerDocument.ValidateStructure();
-        var crossOwnerAsync = await crossOwnerDocument.ValidateStructureAsync();
+        using var crossOwnerDocument = PdfDocument.Open(crossOwnerSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var crossOwner = crossOwnerDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var crossOwnerAsync = await crossOwnerDocument.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(crossOwner.Structure);
         Assert.Equal(2, crossOwner.TotalIssueCount);
         Assert.Equal(new[] { "DuplicateMcrAssociationAcrossOwners", "DuplicateMcrAssociationAcrossOwners" },
@@ -343,19 +343,19 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(duplicatePdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal("DuplicateMcrAssociationAcrossOwners", Assert.Single(capped.Issues).Code);
 
         using var strictSource = new MemoryStream(duplicatePdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var unsafeSource = new MemoryStream(CrossOwnerDuplicateMcrPdf(malformedLaterPageMarker: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(unsafeResult.Structure);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Null(unsafeResult.Issue?.ExpectedElementIndex);
@@ -366,9 +366,9 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = InvalidStructureChildValuePdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(12, result.TotalIssueCount);
@@ -392,19 +392,19 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 3 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 3 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(12, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(new int?[] { 0, 1, 2 }, capped.Issues.Select(issue => issue.StructureChildIndex));
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("UnsupportedFeature", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("UnsupportedFeature", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var unsafeSource = new MemoryStream(InvalidStructureChildValuePdf(malformedLater: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(unsafeResult.Structure);
         Assert.Single(unsafeResult.Issues);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
@@ -416,9 +416,9 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = DirectNullStructureChildPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(2, result.TotalIssueCount);
@@ -435,31 +435,31 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal("NullStructureChild", Assert.Single(capped.Issues).Code);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var validSource = new MemoryStream(DirectNullStructureChildPdf(null, null), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.NotNull(validDocument.ValidateStructure().Structure);
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.NotNull(validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken).Structure);
 
         using var unsafeSource = new MemoryStream(DirectNullStructureChildPdf(malformedLater: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("UnsupportedStructureProfile", unsafeResult.Issue?.Code);
         Assert.Single(unsafeResult.Issues);
         Assert.Null(unsafeResult.Issue?.StructureChildIndex);
 
         using var indirectSource = new MemoryStream(
             DirectNullStructureChildPdf("9 0 R", "9 0 R"), writable: false);
-        using var indirectDocument = PdfDocument.Open(indirectSource, new PdfOpenOptions { LeaveOpen = true });
-        var indirect = indirectDocument.ValidateStructure();
+        using var indirectDocument = PdfDocument.Open(indirectSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var indirect = indirectDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, indirect.TotalIssueCount);
         Assert.All(indirect.Issues, issue => Assert.Equal("BrokenStructureChildReference", issue.Code));
     }
@@ -469,9 +469,9 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = UnsupportedTypedStructureChildPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(4, result.TotalIssueCount);
@@ -495,24 +495,24 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(4, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(new int?[] { 0, 1 }, capped.Issues.Select(issue => issue.StructureChildIndex));
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("UnsupportedFeature", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("UnsupportedFeature", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var validSource = new MemoryStream(SupportedPdf(), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.NotNull(validDocument.ValidateStructure().Structure);
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.NotNull(validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken).Structure);
 
         using var unsafeSource = new MemoryStream(
             UnsupportedTypedStructureChildPdf(malformedLater: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Single(unsafeResult.Issues);
         Assert.Null(unsafeResult.Issue?.StructureParentElementIndex);
@@ -524,9 +524,9 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = InvalidMcrMcidPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(6, result.TotalIssueCount);
@@ -549,23 +549,23 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(6, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(new int?[] { 0, 1 }, capped.Issues.Select(issue => issue.StructureChildIndex));
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var validSource = new MemoryStream(SupportedPdf(), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.NotNull(validDocument.ValidateStructure().Structure);
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.NotNull(validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken).Structure);
 
         using var unsafeSource = new MemoryStream(InvalidMcrMcidPdf(malformedLater: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Single(unsafeResult.Issues);
         Assert.Null(unsafeResult.Issue?.StructureParentElementIndex);
@@ -577,9 +577,9 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = InvalidMcrAssociationFieldsPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(3, result.TotalIssueCount);
@@ -593,24 +593,24 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(3, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(0, capped.Issues[0].StructureChildIndex);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var validSource = new MemoryStream(SupportedPdf(), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.NotNull(validDocument.ValidateStructure().Structure);
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.NotNull(validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken).Structure);
 
         using var unsafeSource = new MemoryStream(
             InvalidMcrAssociationFieldsPdf(malformedLater: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Single(unsafeResult.Issues);
         Assert.Null(unsafeResult.Issue?.StructureParentElementIndex);
@@ -622,9 +622,9 @@ public sealed class StructureInspectionTests
     {
         using var source = new MemoryStream(
             DuplicateSameOwnerMcrPdf(malformedLaterPageMarker: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);
@@ -645,11 +645,11 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = RoleMapPdf(roleMap);
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(parserCode, original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -674,8 +674,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.ExpectedElementIndex, asyncResult.Issue?.ExpectedElementIndex);
 
         using var strictAsyncSource = new MemoryStream(pdf, writable: false);
-        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictAsync = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync());
+        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictAsync = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal(parserCode, strictAsync.Code);
         Assert.Equal("PDF-055", strictAsync.FeatureId);
     }
@@ -685,10 +685,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = MultipleUnsupportedRolePdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(2, result.TotalIssueCount);
@@ -707,15 +707,15 @@ public sealed class StructureInspectionTests
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
-        var capped = cappedDocument.ValidateStructure();
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal<int?>(1, Assert.Single(capped.Issues).ExpectedElementIndex);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("UnsupportedFeature", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
     }
@@ -725,10 +725,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = ParentBacklinkPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(2, result.TotalIssueCount);
@@ -742,15 +742,15 @@ public sealed class StructureInspectionTests
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
-        var capped = cappedDocument.ValidateStructure();
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal<int?>(2, Assert.Single(capped.Issues).ActualElementIndex);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
     }
@@ -759,14 +759,14 @@ public sealed class StructureInspectionTests
     public void ValidAndMalformedParentBacklinksKeepTheirExistingStates()
     {
         using var validSource = new MemoryStream(ParentBacklinkPdf(valid: true), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        var valid = validDocument.ValidateStructure();
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var valid = validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.NotNull(valid.Structure);
         Assert.Empty(valid.Issues);
 
         using var malformedSource = new MemoryStream(ParentBacklinkPdf(unsafeLaterElement: true), writable: false);
-        using var malformedDocument = PdfDocument.Open(malformedSource, new PdfOpenOptions { LeaveOpen = true });
-        var malformed = malformedDocument.ValidateStructure();
+        using var malformedDocument = PdfDocument.Open(malformedSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var malformed = malformedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(malformed.Structure);
         Assert.Single(malformed.Issues);
         Assert.Equal("MalformedStructure", malformed.Issue?.Code);
@@ -780,9 +780,9 @@ public sealed class StructureInspectionTests
     public async Task BrokenNestedParentBacklinksAreAggregatedAndUnsafeLaterInputDiscardsThem()
     {
         using var source = new MemoryStream(ParentBacklinkPdf(figureParent: null, formulaParent: "true"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);
@@ -790,19 +790,19 @@ public sealed class StructureInspectionTests
         Assert.True(result.IsTruncated);
         Assert.Equal("BrokenStructureParentBacklink", result.Issue?.Code);
         Assert.Equal<int?>(1, result.Issue?.ExpectedElementIndex);
-        var asyncResult = await document.ValidateStructureAsync();
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(result.Issues.Select(issue => (issue.Code, issue.ExpectedElementIndex)),
             asyncResult.Issues.Select(issue => (issue.Code, issue.ExpectedElementIndex)));
 
         using var strictSource = new MemoryStream(ParentBacklinkPdf(figureParent: "null"), writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
 
         using var unsafeSource = new MemoryStream(ParentBacklinkPdf(figureParent: "null", unsafeLaterElement: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(unsafeResult.Structure);
         Assert.Single(unsafeResult.Issues);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
@@ -819,10 +819,10 @@ public sealed class StructureInspectionTests
     {
         using var source = new MemoryStream(ParentBacklinkPdf(rootParent: parent,
             figureParent: "5 0 R", formulaParent: "5 0 R"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("BrokenStructureParentBacklink", result.Issue?.Code);
@@ -834,15 +834,15 @@ public sealed class StructureInspectionTests
 
         using var strictSource = new MemoryStream(ParentBacklinkPdf(rootParent: parent,
             figureParent: "5 0 R", formulaParent: "5 0 R"), writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
 
         using var asyncStrictSource = new MemoryStream(ParentBacklinkPdf(rootParent: parent,
             figureParent: "5 0 R", formulaParent: "5 0 R"), writable: false);
-        using var asyncStrictDocument = PdfDocument.Open(asyncStrictSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncStrict = await Assert.ThrowsAsync<PdfException>(() => asyncStrictDocument.GetStructureAsync());
+        using var asyncStrictDocument = PdfDocument.Open(asyncStrictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncStrict = await Assert.ThrowsAsync<PdfException>(() => asyncStrictDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncStrict.Code);
         Assert.Equal("PDF-055", asyncStrict.FeatureId);
     }
@@ -852,10 +852,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = ParentBacklinkPdf(rootParent: "true", figureParent: "3 0 R", formulaParent: "5 0 R");
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(new[] { "BrokenStructureParentBacklink", "BrokenStructureParentBacklink" },
             result.Issues.Select(issue => issue.Code));
@@ -865,8 +865,8 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal<int?>(0, Assert.Single(capped.Issues).ExpectedElementIndex);
@@ -877,9 +877,9 @@ public sealed class StructureInspectionTests
     {
         using var source = new MemoryStream(
             ParentBacklinkPdf(figureParent: "5 0 R", formulaParent: "3 0 R"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("BrokenStructureParentBacklink", result.Issue?.Code);
         Assert.Equal<int?>(2, result.Issue?.ExpectedElementIndex);
@@ -887,15 +887,15 @@ public sealed class StructureInspectionTests
 
         using var strictSource = new MemoryStream(
             ParentBacklinkPdf(figureParent: "5 0 R", formulaParent: "3 0 R"), writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strict = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strict.Code);
         Assert.Equal("PDF-055", strict.FeatureId);
 
         using var unsafeSource = new MemoryStream(
             ParentBacklinkPdf(rootParent: "true", formulaParent: "3 0 R", unsafeLaterElement: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(unsafeResult.Structure);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Null(unsafeResult.Issue?.ExpectedElementIndex);
@@ -909,9 +909,9 @@ public sealed class StructureInspectionTests
     public void DirectNullNonReferenceAndDanglingReferenceParentsUseFixedFinding(string parent)
     {
         using var source = new MemoryStream(ParentBacklinkPdf(figureParent: parent), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("BrokenStructureParentBacklink", result.Issue?.Code);
         Assert.Equal<int?>(1, result.Issue?.ExpectedElementIndex);
@@ -922,9 +922,9 @@ public sealed class StructureInspectionTests
     public void LaterGenericRefusalDiscardsAggregatedUnsupportedRoles()
     {
         using var source = new MemoryStream(MultipleUnsupportedRolePdf(malformedLaterIdTreeValue: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);
@@ -938,9 +938,9 @@ public sealed class StructureInspectionTests
     public void RoleDependentAttributeValidationUsesGenericRefusalAndDiscardsRoleFindings()
     {
         using var source = new MemoryStream(MultipleUnsupportedRolePdf(roleDependentAttributes: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);
@@ -953,11 +953,11 @@ public sealed class StructureInspectionTests
     public async Task ValidButWrongPageParentTreeOwnerReportsFixedFindingAndAcquisitionStillThrows()
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: 7, structureMcid: 7, parentSlot: "6 0 R"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -972,8 +972,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.MarkedContentId, asyncResult.Issue?.MarkedContentId);
 
         using var asyncSource = new MemoryStream(SupportedPdf(contentMcid: 7, structureMcid: 7, parentSlot: "6 0 R"), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -985,11 +985,11 @@ public sealed class StructureInspectionTests
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: 7, structureMcid: 7,
             parentSlot: parentArrayLength == 8 ? "null" : null, parentArrayLength: parentArrayLength), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1007,8 +1007,8 @@ public sealed class StructureInspectionTests
 
         using var asyncSource = new MemoryStream(SupportedPdf(contentMcid: 7, structureMcid: 7,
             parentSlot: parentArrayLength == 8 ? "null" : null, parentArrayLength: parentArrayLength), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1017,9 +1017,9 @@ public sealed class StructureInspectionTests
     public void MissingPageParentTreeArrayKeepsGenericFinding()
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: null, structureMcid: 7, includeParentTree: false), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1031,11 +1031,11 @@ public sealed class StructureInspectionTests
     public async Task PageParentTreeSlotWithoutMcrReportsFixedLocationAndAcquisitionStillThrows()
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: null, includePageMcr: false), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1052,8 +1052,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.MarkedContentId, asyncResult.Issue?.MarkedContentId);
 
         using var asyncSource = new MemoryStream(SupportedPdf(contentMcid: null, includePageMcr: false), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1064,9 +1064,9 @@ public sealed class StructureInspectionTests
     public void InvalidOrUnadmittedPageParentTreeOwnerRetainsGenericFinding(string parentSlot)
     {
         using var source = new MemoryStream(SupportedPdf(contentMcid: null, structureMcid: 7, parentSlot: parentSlot), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1078,11 +1078,11 @@ public sealed class StructureInspectionTests
     public async Task IdTreeEntryForDifferentAdmittedElementReportsSafeIndicesAndAcquisitionStillThrows()
     {
         using var source = new MemoryStream(IdTreePdf(firstTreeValue: "7 0 R"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1099,8 +1099,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.ActualElementIndex, asyncResult.Issue?.ActualElementIndex);
 
         using var asyncSource = new MemoryStream(IdTreePdf(firstTreeValue: "7 0 R"), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1110,11 +1110,11 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = IdTreePdf(firstTreeValue: "7 0 R", secondTreeValue: "6 0 R");
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var firstError = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var firstError = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", firstError.Code);
         Assert.Null(result.Structure);
@@ -1132,8 +1132,8 @@ public sealed class StructureInspectionTests
             .Add(result.Issue!));
 
         using var asyncSource = new MemoryStream(pdf, writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1144,9 +1144,9 @@ public sealed class StructureInspectionTests
         using var source = new MemoryStream(IdTreePdf(firstTreeValue: "7 0 R", secondTreeValue: "6 0 R"), writable: false);
         using var document = PdfDocument.Open(source, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
+        }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);
@@ -1160,9 +1160,9 @@ public sealed class StructureInspectionTests
     public void UnsafeLaterIdTreeEntryDiscardsEarlierClassifiableFinding()
     {
         using var source = new MemoryStream(IdTreePdf(firstTreeValue: "7 0 R", secondTreeValue: "true"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);
@@ -1178,11 +1178,11 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = MultiMissingPageParentTreePdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var strictError = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var strictError = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", strictError.Code);
         Assert.Null(result.Structure);
@@ -1196,8 +1196,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issues.Select(issue => issue.Code), asyncResult.Issues.Select(issue => issue.Code));
 
         using var strictAsyncSource = new MemoryStream(pdf, writable: false);
-        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync());
+        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictAsyncError.Code);
         Assert.Equal("PDF-055", strictAsyncError.FeatureId);
     }
@@ -1206,9 +1206,9 @@ public sealed class StructureInspectionTests
     public void ParentTreeNextKeyAboveEveryDomainKeyIsAccepted()
     {
         using var source = new MemoryStream(SupportedPdf(parentTreeNextKey: "1"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.NotNull(result.Structure);
         Assert.Empty(result.Issues);
@@ -1222,10 +1222,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = SupportedPdf(parentTreeNextKey: nextKey, parentTreeDomainKey: 1);
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("ParentTreeNextKeyNotGreaterThanExistingKey", result.Issue?.Code);
@@ -1239,12 +1239,12 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.SourceOffset, asyncResult.Issue?.SourceOffset);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var strictAsyncSource = new MemoryStream(pdf, writable: false);
-        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync());
+        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictAsyncError.Code);
         Assert.Equal("PDF-055", strictAsyncError.FeatureId);
     }
@@ -1255,9 +1255,9 @@ public sealed class StructureInspectionTests
         using var source = new MemoryStream(MultiMissingPageParentTreePdf(nextKey: "0"), writable: false);
         using var document = PdfDocument.Open(source, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
+        }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Single(result.Issues);
         Assert.Equal(3, result.TotalIssueCount);
@@ -1271,9 +1271,9 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = InvalidParentTreeDomainValuesPdf();
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(5, result.TotalIssueCount);
@@ -1291,24 +1291,24 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(5, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(new int?[] { 0, 1 }, capped.Issues.Select(issue => issue.PageIndex));
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var validSource = new MemoryStream(SupportedPdf(), writable: false);
-        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.NotNull(validDocument.ValidateStructure().Structure);
+        using var validDocument = PdfDocument.Open(validSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.NotNull(validDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken).Structure);
 
         using var unsafeSource = new MemoryStream(
             InvalidParentTreeDomainValuesPdf(malformedLater: true), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Single(unsafeResult.Issues);
         Assert.Null(unsafeResult.Issue?.PageIndex);
@@ -1318,9 +1318,9 @@ public sealed class StructureInspectionTests
     public async Task ScalarFormStreamParentTreeValueReportsOnlyStreamCoordinate()
     {
         using var source = new MemoryStream(InvalidParentTreeFormStreamValuePdf(), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("InvalidParentTreeValue", result.Issue?.Code);
@@ -1330,8 +1330,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.Code, asyncResult.Issue?.Code);
         Assert.Equal(result.Issue?.StreamIndex, asyncResult.Issue?.StreamIndex);
         using var strictSource = new MemoryStream(InvalidParentTreeFormStreamValuePdf(), writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
     }
 
     [Theory]
@@ -1342,21 +1342,21 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = SupportedPdf(parentTreeNextKey: nextKey);
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedStructure", result.Issue?.Code);
         Assert.Equal("MalformedStructure", asyncResult.Issue?.Code);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure()).Code);
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("MalformedInput", Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var strictAsyncSource = new MemoryStream(pdf, writable: false);
-        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync());
+        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictAsyncError.Code);
     }
 
@@ -1364,9 +1364,9 @@ public sealed class StructureInspectionTests
     public void ParentTreeIssuesPrecedeIdTreeIssuesWhenBothAreAggregated()
     {
         using var source = new MemoryStream(MultiMissingPageParentTreePdf(includeIdTree: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(4, result.TotalIssueCount);
         Assert.Equal(new[] {
@@ -1382,8 +1382,8 @@ public sealed class StructureInspectionTests
     public void UnsafeLaterParentTreeEntryDiscardsEarlierFindingAndCapKeepsOrderedPrefix()
     {
         using var unsafeSource = new MemoryStream(ObjrPdf("true", pageParentTreeSlot: "6 0 R"), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Single(unsafeResult.Issues);
         Assert.Equal(1, unsafeResult.TotalIssueCount);
@@ -1391,8 +1391,8 @@ public sealed class StructureInspectionTests
         using var cappedSource = new MemoryStream(MultiMissingPageParentTreePdf(), writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
-        var capped = cappedDocument.ValidateStructure();
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Single(capped.Issues);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
@@ -1406,18 +1406,18 @@ public sealed class StructureInspectionTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => PdfDocument.Open(source, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 0
-        }));
+        }, cancellationToken: TestContext.Current.CancellationToken));
     }
 
     [Fact]
     public async Task IdTreeValueToAdmittedPageReportsExpectedElementWithoutTargetIdentity()
     {
         using var source = new MemoryStream(IdTreePdf(firstTreeValue: "3 0 R"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1432,8 +1432,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.ExpectedElementIndex, asyncResult.Issue?.ExpectedElementIndex);
 
         using var asyncSource = new MemoryStream(IdTreePdf(firstTreeValue: "3 0 R"), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1442,11 +1442,11 @@ public sealed class StructureInspectionTests
     public async Task IdTreeKeyWithoutMatchingElementIdReportsOnlySafeTargetIndex()
     {
         using var source = new MemoryStream(IdTreePdf(firstTreeKey: "aardvark"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1463,8 +1463,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.ActualElementIndex, asyncResult.Issue?.ActualElementIndex);
 
         using var asyncSource = new MemoryStream(IdTreePdf(firstTreeKey: "aardvark"), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1473,9 +1473,9 @@ public sealed class StructureInspectionTests
     public void CorrectIdTreePairRemainsSupported()
     {
         using var source = new MemoryStream(StructureFixture("structure-idtree-valid-control.pdf"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.NotNull(result.Structure);
         Assert.Null(result.Issue);
@@ -1485,11 +1485,11 @@ public sealed class StructureInspectionTests
     public async Task MissingIdTreeEntryReportsFirstUnmappedElementAndAcquisitionStillThrows()
     {
         using var source = new MemoryStream(IdTreePdf(omitSecondEntry: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1505,8 +1505,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.ExpectedElementIndex, asyncResult.Issue?.ExpectedElementIndex);
 
         using var asyncSource = new MemoryStream(IdTreePdf(omitSecondEntry: true), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1516,10 +1516,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = IdTreePdf(omitIdTree: true);
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(2, result.TotalIssueCount);
@@ -1530,11 +1530,11 @@ public sealed class StructureInspectionTests
             asyncResult.Issues.Select(issue => (issue.Code, issue.ExpectedElementIndex)));
         Assert.Equal(result.TotalIssueCount, asyncResult.TotalIssueCount);
 
-        var strictError = Assert.Throws<PdfException>(() => document.GetStructure());
+        var strictError = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictError.Code);
         using var asyncStrictSource = new MemoryStream(pdf, writable: false);
-        using var asyncStrictDocument = PdfDocument.Open(asyncStrictSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncStrictError = await Assert.ThrowsAsync<PdfException>(() => asyncStrictDocument.GetStructureAsync());
+        using var asyncStrictDocument = PdfDocument.Open(asyncStrictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncStrictError = await Assert.ThrowsAsync<PdfException>(() => asyncStrictDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncStrictError.Code);
     }
 
@@ -1542,9 +1542,9 @@ public sealed class StructureInspectionTests
     public void AbsentIdTreeWithoutElementIdsRemainsValid()
     {
         using var source = new MemoryStream(IdTreePdf(omitIdTree: true, omitElementIds: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.NotNull(result.Structure);
         Assert.Empty(result.Issues);
@@ -1557,10 +1557,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = IdTreePdf(omitIdTree: true, duplicateElementId: true);
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(2, result.TotalIssueCount);
         Assert.Equal(new[]
@@ -1573,8 +1573,8 @@ public sealed class StructureInspectionTests
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource,
-            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 });
-        var capped = cappedDocument.ValidateStructure();
+            new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Single(capped.Issues);
@@ -1593,9 +1593,9 @@ public sealed class StructureInspectionTests
             _ => throw new ArgumentOutOfRangeException(nameof(defect))
         };
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1609,10 +1609,10 @@ public sealed class StructureInspectionTests
     public async Task DuplicateElementIdentifiersReportFirstAndRepeatedElementIndicesButAcquisitionRemainsStrict()
     {
         using var source = new MemoryStream(StructureFixture("structure-duplicate-element-id.pdf"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("DuplicateStructureIdentifier", result.Issue?.Code);
@@ -1623,11 +1623,11 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issues.Select(issue => (issue.Code, issue.ExpectedElementIndex, issue.ActualElementIndex)),
             asyncResult.Issues.Select(issue => (issue.Code, issue.ExpectedElementIndex, issue.ActualElementIndex)));
 
-        var syncError = Assert.Throws<PdfException>(() => document.GetStructure());
+        var syncError = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", syncError.Code);
         using var asyncSource = new MemoryStream(StructureFixture("structure-duplicate-element-id.pdf"), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
     }
 
@@ -1636,10 +1636,10 @@ public sealed class StructureInspectionTests
     {
         byte[] pdf = StructureFixture("structure-duplicate-idtree-key.pdf");
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(2, result.TotalIssueCount);
@@ -1652,18 +1652,18 @@ public sealed class StructureInspectionTests
         Assert.Null(result.Issues[0].MarkedContentId);
         Assert.Equal(result.Issues.Select(issue => issue.Code), asyncResult.Issues.Select(issue => issue.Code));
 
-        var strictError = Assert.Throws<PdfException>(() => document.GetStructure());
+        var strictError = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictError.Code);
         using var asyncStrictSource = new MemoryStream(pdf, writable: false);
-        using var asyncStrictDocument = PdfDocument.Open(asyncStrictSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncStrictError = await Assert.ThrowsAsync<PdfException>(() => asyncStrictDocument.GetStructureAsync());
+        using var asyncStrictDocument = PdfDocument.Open(asyncStrictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncStrictError = await Assert.ThrowsAsync<PdfException>(() => asyncStrictDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncStrictError.Code);
 
         using var cappedSource = new MemoryStream(pdf, writable: false);
         using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
-        var capped = cappedDocument.ValidateStructure();
+        }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(2, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal("DuplicateStructureIdentifier", capped.Issue?.Code);
@@ -1673,8 +1673,8 @@ public sealed class StructureInspectionTests
     public void DuplicateElementAndTreeIdentifiersAreReportedIndependentlyAndLaterUnsafeDuplicateDiscardsFindings()
     {
         using var source = new MemoryStream(StructureFixture("structure-duplicate-identifiers.pdf"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
-        var result = document.ValidateStructure();
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(new[] { "DuplicateStructureIdentifier", "DuplicateStructureIdentifier" },
             result.Issues.Select(issue => issue.Code));
         Assert.Equal<int?>(0, result.Issues[0].ExpectedElementIndex);
@@ -1683,8 +1683,8 @@ public sealed class StructureInspectionTests
         Assert.Equal<int?>(0, result.Issues[1].ActualElementIndex);
 
         using var unsafeSource = new MemoryStream(StructureFixture("structure-duplicate-idtree-key-unsafe.pdf"), writable: false);
-        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true });
-        var unsafeResult = unsafeDocument.ValidateStructure();
+        using var unsafeDocument = PdfDocument.Open(unsafeSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var unsafeResult = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("MalformedStructure", unsafeResult.Issue?.Code);
         Assert.Equal(1, unsafeResult.TotalIssueCount);
         Assert.Null(unsafeResult.Issue?.ExpectedElementIndex);
@@ -1695,9 +1695,9 @@ public sealed class StructureInspectionTests
     public void RepeatedIdTreeKeyWithDifferentAdmittedTargetsRemainsGeneric()
     {
         using var source = new MemoryStream(StructureFixture("structure-duplicate-idtree-key-inconsistent.pdf"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1719,9 +1719,9 @@ public sealed class StructureInspectionTests
             _ => throw new ArgumentOutOfRangeException(nameof(defect))
         };
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1733,11 +1733,11 @@ public sealed class StructureInspectionTests
     public async Task ObjrScalarWithWrongAdmittedOwnerReportsSafeIndicesAndAcquisitionStillThrows()
     {
         using var source = new MemoryStream(ObjrPdf("7 0 R"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1754,8 +1754,8 @@ public sealed class StructureInspectionTests
         Assert.Equal(result.Issue?.ActualElementIndex, asyncResult.Issue?.ActualElementIndex);
 
         using var asyncSource = new MemoryStream(ObjrPdf("7 0 R"), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1764,9 +1764,9 @@ public sealed class StructureInspectionTests
     public void CorrectObjrScalarOwnerRemainsSupported()
     {
         using var source = new MemoryStream(ObjrPdf("6 0 R"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.NotNull(result.Structure);
         Assert.Null(result.Issue);
@@ -1776,11 +1776,11 @@ public sealed class StructureInspectionTests
     public async Task MissingObjrScalarReportsExpectedOwnerAfterParentTreeTraversal()
     {
         using var source = new MemoryStream(ObjrPdf("6 0 R", omitParentTreeEntry: true), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var original = Assert.Throws<PdfException>(() => document.GetStructure());
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var original = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("MalformedInput", original.Code);
         Assert.Equal("PDF-055", original.FeatureId);
@@ -1797,8 +1797,8 @@ public sealed class StructureInspectionTests
         Assert.Null(asyncResult.Issue?.ActualElementIndex);
 
         using var asyncSource = new MemoryStream(ObjrPdf("6 0 R", omitParentTreeEntry: true), writable: false);
-        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync());
+        using var asyncDocument = PdfDocument.Open(asyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var asyncError = await Assert.ThrowsAsync<PdfException>(() => asyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", asyncError.Code);
         Assert.Equal("PDF-055", asyncError.FeatureId);
     }
@@ -1807,9 +1807,9 @@ public sealed class StructureInspectionTests
     public void MissingObjrParentTreeRootRemainsGeneric()
     {
         using var source = new MemoryStream(ObjrPdf("6 0 R", includeParentTreeRoot: false), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1823,9 +1823,9 @@ public sealed class StructureInspectionTests
     public void InvalidObjrScalarOwnerRemainsGeneric(string scalar)
     {
         using var source = new MemoryStream(ObjrPdf(scalar), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1843,9 +1843,9 @@ public sealed class StructureInspectionTests
     public void NonReferenceOrUnadmittedIdTreeValueRetainsGenericFinding(string firstTreeValue, string firstTreeKey)
     {
         using var source = new MemoryStream(IdTreePdf(firstTreeValue, firstTreeKey: firstTreeKey), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -1861,9 +1861,9 @@ public sealed class StructureInspectionTests
     public async Task AsyncInspectionMatchesTheSynchronousRefusal(string markInfo, string issueCode)
     {
         using var source = new MemoryStream(PlainPdf("/MarkInfo " + markInfo), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = await document.ValidateStructureAsync();
+        var result = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(issueCode, result.Issue?.Code);
@@ -1873,14 +1873,14 @@ public sealed class StructureInspectionTests
     public async Task AsyncInspectionPreservesSupportedAndAbsentStates()
     {
         using var supportedSource = new MemoryStream(SupportedPdf(), writable: false);
-        using var supportedDocument = PdfDocument.Open(supportedSource, new PdfOpenOptions { LeaveOpen = true });
-        var supported = await supportedDocument.ValidateStructureAsync();
+        using var supportedDocument = PdfDocument.Open(supportedSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var supported = await supportedDocument.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
         Assert.NotNull(supported.Structure);
         Assert.Null(supported.Issue);
 
         using var absentSource = new MemoryStream(PlainPdf(""), writable: false);
-        using var absentDocument = PdfDocument.Open(absentSource, new PdfOpenOptions { LeaveOpen = true });
-        var absent = await absentDocument.ValidateStructureAsync();
+        using var absentDocument = PdfDocument.Open(absentSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var absent = await absentDocument.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Null(absent.Structure);
         Assert.Null(absent.Issue);
     }
@@ -1889,26 +1889,26 @@ public sealed class StructureInspectionTests
     public void ResourceLimitCancellationDisposalAndExistingThrowingApiRemainUnchanged()
     {
         using var limitedSource = new MemoryStream(SupportedPdf(), writable: false);
-        using var limited = PdfDocument.Open(limitedSource, new PdfOpenOptions { LeaveOpen = true, MaxStructureElements = 1 });
-        var limit = Assert.Throws<PdfException>(() => limited.ValidateStructure());
+        using var limited = PdfDocument.Open(limitedSource, new PdfOpenOptions { LeaveOpen = true, MaxStructureElements = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var limit = Assert.Throws<PdfException>(() => limited.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("ResourceLimitExceeded", limit.Code);
         Assert.Equal("PDF-080", limit.FeatureId);
 
         using var unsupportedSource = new MemoryStream(PlainPdf("/MarkInfo << /UserProperties true >>"), writable: false);
-        using var unsupported = PdfDocument.Open(unsupportedSource, new PdfOpenOptions { LeaveOpen = true });
-        Assert.Equal("UnsupportedStructureProfile", unsupported.ValidateStructure().Issue?.Code);
-        Assert.Equal("UnsupportedFeature", Assert.Throws<PdfException>(() => unsupported.GetStructure()).Code);
+        using var unsupported = PdfDocument.Open(unsupportedSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("UnsupportedStructureProfile", unsupported.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken).Issue?.Code);
+        Assert.Equal("UnsupportedFeature", Assert.Throws<PdfException>(() => unsupported.GetStructure(cancellationToken: TestContext.Current.CancellationToken)).Code);
 
         using var canceledSource = new MemoryStream(PlainPdf(""), writable: false);
-        using var canceled = PdfDocument.Open(canceledSource, new PdfOpenOptions { LeaveOpen = true });
+        using var canceled = PdfDocument.Open(canceledSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         using var cancellation = new CancellationTokenSource(); cancellation.Cancel();
         var canceledError = Assert.Throws<OperationCanceledException>(() => canceled.ValidateStructure(cancellation.Token));
         Assert.Equal(cancellation.Token, canceledError.CancellationToken);
 
         var disposedSource = new MemoryStream(PlainPdf(""), writable: false);
-        var disposed = PdfDocument.Open(disposedSource);
+        var disposed = PdfDocument.Open(disposedSource, cancellationToken: TestContext.Current.CancellationToken);
         disposed.Dispose();
-        Assert.Throws<ObjectDisposedException>(() => disposed.ValidateStructure());
+        Assert.Throws<ObjectDisposedException>(() => disposed.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken));
     }
 
     private static byte[] PlainPdf(string catalogEntries)
@@ -2289,8 +2289,8 @@ public sealed class StructureInspectionTests
         string? figureParent = "", string? formulaParent = "", bool unsafeLaterElement = false)
     {
         string rootBacklink = rootParent is null ? "" : "/P " + rootParent + " ";
-        string figureValue = valid ? "5 0 R" : figureParent != "" ? figureParent : "7 0 R";
-        string formulaValue = valid ? "5 0 R" : formulaParent != "" ? formulaParent : "6 0 R";
+        string? figureValue = valid ? "5 0 R" : figureParent != "" ? figureParent : "7 0 R";
+        string? formulaValue = valid ? "5 0 R" : formulaParent != "" ? formulaParent : "6 0 R";
         string figureBacklink = figureParent is null ? "" : "/P " + figureValue + " ";
         string formulaBacklink = formulaParent is null ? "" : "/P " + formulaValue + " ";
         string formula = unsafeLaterElement

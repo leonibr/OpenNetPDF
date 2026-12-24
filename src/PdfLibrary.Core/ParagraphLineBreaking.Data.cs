@@ -1,5 +1,5 @@
 // Unicode 17.0.0 immutable range triples; see ParagraphLineBreaking.LICENSE.txt.
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum ParagraphLineClass : byte
 {

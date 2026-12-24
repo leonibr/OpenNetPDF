@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Forward-only cursor: offsets are relative to the caller's current position.
 // The outer importer owns stream cleanup and must finish it before committing.

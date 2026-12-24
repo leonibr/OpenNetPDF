@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Embedded organisation only (ITU T.88 clauses 6..8 and Annex D.3).
 // Bitmaps internally use the JBIG2 convention: 1 foreground/black, 0 white.
@@ -98,7 +98,7 @@ internal sealed partial class Jbig2Decoder : IImageRowDecoder
             byte[] retain;
             if (refs == 7)
             {
-                var all = ((uint)first << 24) | ((uint)reader.Byte() << 16) | ((uint)reader.Byte() << 8) | reader.Byte();
+                var all = ((uint)first << 24) | ((uint)reader.Byte() << 16) | ((uint)reader.Byte() << 8) | (byte)reader.Byte();
                 var longCount = all & 0x1FFFFFFF;
                 if (longCount <= 4) throw budget.Malformed(origin);
                 if (longCount > budget.Limits.MaxJbig2Segments) throw budget.Limit("MaxJbig2Segments", origin);

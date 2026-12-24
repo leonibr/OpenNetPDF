@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;

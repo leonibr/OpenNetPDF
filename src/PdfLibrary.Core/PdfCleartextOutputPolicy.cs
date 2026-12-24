@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Per-save consent for ordinary unencrypted output derived from encrypted input.</summary>
 public enum PdfCleartextOutputPolicy

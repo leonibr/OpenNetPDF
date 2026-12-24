@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Immutable source facts, borrowed during one guarded render. Function-array
 // order and native component domains remain intact until after evaluation.

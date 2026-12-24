@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The PNG encoder writes only into the guarded, bounded private XML plan.
 // No whole-PNG/base64 string, external stream or borrowed source escapes.

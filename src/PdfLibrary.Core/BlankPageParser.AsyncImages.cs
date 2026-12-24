@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -29,7 +29,7 @@ internal sealed partial class BlankPageParser
             if (!TryAsyncEntry(reference.Object, out var entry) || !entry.InUse || entry.Generation != reference.Generation)
                 throw budget.Malformed();
             budget.Storage(16640, entry.Offset);
-            try { lease = new AsyncRawVectorLease(this); }
+            try { lease = RentRawVectorLease(); }
             catch { budget.ReleaseStorage(16640); throw; }
             var input = asyncLexer!;
             lease.HeaderReference = reference; lease.HeaderOrigin = entry.Offset; lease.HeaderBound = AsyncObjectEnd(reference.Object);

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -24,7 +24,13 @@ internal sealed partial class BlankPageParser
         var rootScope = rootResources ?? resources;
         try
         {
-            if (textProgram is null) { budget.Storage(8192L + 96L * Math.Max(17, budget.Limits.MaxCompatibilityOperands)); textProgram = new TextProgram(Math.Max(17, budget.Limits.MaxCompatibilityOperands)) { Compatibility = new CompatibilityTracking(budget) }; }
+            if (textProgram is null)
+            {
+                var capacity = Math.Max(17, budget.Limits.MaxCompatibilityOperands);
+                budget.Storage(8192L + 96L * capacity);
+                var compatibility = new CompatibilityTracking(budget);
+                textProgram = new TextProgram(capacity, pooledOperands: capacity <= 1024) { Compatibility = compatibility };
+            }
             state = textProgram;
             state.StructureStream = formRoot ? contents as Reference : null;
             state.StructureExecution = !formRoot && structureWitnessPage is not null;
@@ -67,6 +73,7 @@ internal sealed partial class BlankPageParser
         var baseGraphicsDepth = 0;
         while (true)
         {
+            if (tokens is null) throw new InvalidOperationException("The active text program has no token reader.");
             var token = await tokens.NextAsync().ConfigureAwait(false);
             if (token.Text.Length == 0)
             {
@@ -114,7 +121,7 @@ internal sealed partial class BlankPageParser
             if (token.Text.StartsWith('/') || token.Text is "(" or "<" or "[" or "<<" or "true" or "false" or "null" || token.Text[0] is >= '0' and <= '9' or '+' or '-' or '.')
             {
                 if (count >= budget.Limits.MaxCompatibilityOperands && state.Compatibility.Depth > 0) throw budget.Limit("MaxCompatibilityOperands", token.Offset);
-                if (count == operands.Length) throw budget.Malformed(token.Offset);
+                if (count == state.OperandCapacity) throw budget.Malformed(token.Offset);
                 state.Sources[count] = tokens.TokenStamp.Reference;
                 state.SourceAnchors[count] = token.Offset;
                 state.OperandTokens[count] = token;
@@ -262,7 +269,7 @@ internal sealed partial class BlankPageParser
                             await SelectPatternColorAsync(state,operands,count,resources,token.Text=="SCN",true,token.Offset).ConfigureAwait(false);
                             if(RenderingSelectedPatternMask(token.Text=="SCN") is not { } patternMask)
                             {await dispatcher.ResumeAsync().ConfigureAwait(false);break;}
-                            patternMaskCaller=transparency;transparency=patternMask;identity=patternMask.MaskGroup;
+                            patternMaskCaller=transparency;transparency=patternMask;identity=patternMask.MaskGroup!;
                         }
                         else if (maskInvocation)
                         {
@@ -649,7 +656,7 @@ internal sealed partial class BlankPageParser
         catch (Exception error)
         {
             primary = error;
-            textGlyphs = []; textCharacters = []; glyphCount = characterCount = 0;
+            ClearTextOutputScratch();
             if (state is not null)
             {
                 System.Array.Clear(state.Operands); System.Array.Clear(state.Sources);

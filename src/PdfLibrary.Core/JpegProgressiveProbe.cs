@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // A bounded marker walk selects the stronger, newly admitted SOF2 path. It does
 // not validate entropy or replace either authoritative JPEG admission grammar.

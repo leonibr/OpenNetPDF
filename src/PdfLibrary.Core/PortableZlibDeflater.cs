@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // One final fixed-Huffman block. All mutable storage is included in the existing
 // encoder admission: 32 KiB history, 16,384 absolute hash positions and lookahead.

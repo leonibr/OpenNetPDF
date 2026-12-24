@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The single-byte supplier prevents consuming any byte beyond the member trailer.
 internal sealed class PortableZlibDecoderStream : Stream
@@ -13,13 +13,25 @@ internal sealed class PortableZlibDecoderStream : Stream
 
     internal PortableZlibDecoderStream(Stream source, bool leaveOpen, Action checkpoint)
     {
+        this.leaveOpen = leaveOpen;
+        Initialize(source, checkpoint);
+    }
+
+    internal void Reopen(Stream source, Action checkpoint)
+    {
+        if (!disposed) throw new InvalidOperationException("The decoder is still in use.");
+        Initialize(source, checkpoint);
+    }
+
+    private void Initialize(Stream source, Action checkpoint)
+    {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(checkpoint);
         if (!source.CanRead) throw new ArgumentException("The source must be readable.", nameof(source));
+        inflater = PortableZlibInflater.Rent(checkpoint);
         this.source = source;
-        this.leaveOpen = leaveOpen;
         this.checkpoint = checkpoint;
-        inflater = new PortableZlibInflater(checkpoint);
+        finished = disposed = false;
     }
 
     public override bool CanRead => !disposed;
@@ -142,8 +154,9 @@ internal sealed class PortableZlibDecoderStream : Stream
         var retiredSource = source;
         source = null;
         checkpoint = null;
-        inflater?.Dispose();
+        var retiredInflater = inflater;
         inflater = null;
+        retiredInflater?.Return();
         Array.Clear(encoded);
         available = 0;
         return retiredSource;

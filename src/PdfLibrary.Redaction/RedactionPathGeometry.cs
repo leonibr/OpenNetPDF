@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // A control hull encloses the complete Bezier, regardless of its extrema.
 // Interval arithmetic includes every binary64 transform/expansion rounding step.

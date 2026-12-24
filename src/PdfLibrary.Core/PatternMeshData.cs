@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct PatternMeshDataFacts(int Records, long Vertices,
     long Primitives, long MeaningfulBits);

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record StructureAttributeNodeInput(int Parent, int Depth, string ResolvedRole, long? Revision,
     PdfStructureAttributeAttachmentsInfo? Attributes, PdfStructureAttributeClassAttachmentsInfo? Classes);

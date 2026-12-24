@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Single native-free ASCIIHex stage. CoreCLR x64 fields/header <=96 admitted bytes;
 // one cached output byte, no array, input-sized string or decoded spool.

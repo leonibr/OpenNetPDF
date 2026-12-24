@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfRenderingIntent
 { RelativeColorimetric = 0, AbsoluteColorimetric = 1, Perceptual = 2, Saturation = 3 }

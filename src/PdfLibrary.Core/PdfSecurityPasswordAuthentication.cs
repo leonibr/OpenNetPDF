@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static class PdfSecurityPasswordAuthentication
 {

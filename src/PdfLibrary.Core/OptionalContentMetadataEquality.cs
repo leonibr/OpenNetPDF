@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Conservative equality of admitted closed values. References are identity
 // leaves; no indirect object, stream, or arbitrary extension graph is followed.

@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct FormTextInkBox(decimal Left,decimal Bottom,decimal Right,decimal Top);
 internal readonly record struct FormTextGlyphBounds(bool Empty,FormTextInkBox Box);

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Executes Core's closed, forward-branch instruction stream. No source parsing,
 // procedure objects, external effects, retained operands or independent budgets.

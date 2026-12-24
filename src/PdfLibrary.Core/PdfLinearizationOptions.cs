@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Explicit bounded full-rewrite linearization settings.</summary>
 public sealed class PdfLinearizationOptions

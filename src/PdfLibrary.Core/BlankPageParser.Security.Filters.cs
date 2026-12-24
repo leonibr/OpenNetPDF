@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -92,7 +92,7 @@ internal sealed partial class BlankPageParser
                     // including an explicitly named AESV3 stage.
                     if(metadata&&context.Info.EncryptMetadata==false)decrypt=false;
                     budget.Storage(128L+96L*dictionary.Items.Count+256L+64L*count);
-                    var values=new SortedDictionary<byte[],Value>(dictionary.Items.Comparer);
+                    var values=new SortedDictionary<byte[],Value>(dictionary.Comparer);
                     foreach(var pair in dictionary.Items)
                     {budget.Work(1);if(!Matches(pair.Key,"Filter")&&!Matches(pair.Key,"DecodeParms"))values.Add(pair.Key,pair.Value);}
                     if(count>1)

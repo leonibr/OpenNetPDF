@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Source-tree identity is retained when a <use> instance is expanded: selectors
 // match the authored tree, while computed inherited values use the instance tree.

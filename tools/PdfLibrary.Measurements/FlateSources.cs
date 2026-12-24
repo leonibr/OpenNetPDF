@@ -54,7 +54,7 @@ internal static class FlateSources
         }
         foreach (var path in new[] { "global.json", "Directory.Build.props", "Directory.Packages.props", "src/PdfLibrary.Core/PdfLibrary.Core.csproj", "src/PdfLibrary.Core/packages.lock.json", "tools/PdfLibrary.Measurements/PdfLibrary.Measurements.csproj", "tests/PdfLibrary.Core.Tests/PdfLibrary.Core.Tests.csproj", "tests/PdfLibrary.Core.Tests/packages.lock.json", "tests/PdfLibrary.Web.Tests/packages.lock.json" })
             Copy(root, path, directory, files);
-        foreach (var (source, archive) in new[] { (Assembly.GetExecutingAssembly().Location, "binaries/PdfLibrary.Measurements.dll"), (typeof(PdfLibrary.PdfDocument).Assembly.Location, "binaries/PdfLibrary.Core.dll") })
+        foreach (var (source, archive) in new[] { (Assembly.GetExecutingAssembly().Location, "binaries/PdfLibrary.Measurements.dll"), (typeof(NPdf.PdfDocument).Assembly.Location, "binaries/PdfLibrary.Core.dll") })
         { MultipageExperiment.WriteNew(directory, archive, File.ReadAllBytes(source)); files.Add(MultipageExperiment.Identity(directory, archive)); }
         foreach (var source in new[] { typeof(ZLibStream).Assembly.Location, Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "System.IO.Compression.Native.dll") })
         {

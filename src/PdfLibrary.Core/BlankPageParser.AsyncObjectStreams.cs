@@ -1,4 +1,6 @@
-namespace PdfLibrary;
+using System.Buffers;
+
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -32,7 +34,9 @@ internal sealed partial class BlankPageParser
         var input = asyncLexer!; var saved = input.Position; var end = input.End;
         AsyncObjectBody? body = null; AsyncObjectTokens? cursor = null; AsyncXrefFilterSetup? setup = null;
         AsyncRawVectorLease? initializingLease = null;
-        ObjectPair[]? pairs = null; SortedSet<long>? numbers = null;
+        ObjectPair[]? pairs = null;
+        long[]? smallNumbers = null;
+        SortedSet<long>? numbers = null;
         long temporary = 0; var coordinatorReserved = false; var ownerReserved = false;
         Exception? primary = null;
         try
@@ -79,14 +83,18 @@ internal sealed partial class BlankPageParser
             catch (OverflowException) { throw budget.Limit("MaxAccountedStorageBytes", origin); }
             budget.Storage(pairStorage, origin); temporary += pairStorage;
             budget.Work(count, origin);
-            pairs = new ObjectPair[(int)count]; numbers = new SortedSet<long>(new ObjectNumberComparer(budget, origin));
+            var pairCount = (int)count;
+            pairs = ArrayPool<ObjectPair>.Shared.Rent(pairCount);
+            if (pairCount <= 64) smallNumbers = ArrayPool<long>.Shared.Rent(pairCount);
+            else numbers = new SortedSet<long>(new ObjectNumberComparer(budget, origin));
             cursor = new AsyncObjectTokens(budget, body, origin) { End = first };
-            for (var i = 0; i < pairs.Length; i++)
+            for (var i = 0; i < pairCount; i++)
             {
                 budget.Work(1, origin);
                 var number = Unsigned(await cursor.NextAsync().ConfigureAwait(false), origin);
                 var offset = Unsigned(await cursor.NextAsync().ConfigureAwait(false), origin);
-                if (number == 0 || !numbers.Add(number) || i == 0 && offset != 0
+                if (number == 0 || !(smallNumbers is null ? numbers!.Add(number) : AddObjectNumber(smallNumbers, i, number, origin))
+                    || i == 0 && offset != 0
                     || i > 0 && offset <= pairs[i - 1].Offset || offset > long.MaxValue - first)
                     throw budget.Malformed(origin);
                 pairs[i] = new(number, offset);
@@ -96,7 +104,7 @@ internal sealed partial class BlankPageParser
             var selected = (int)entry.MemberIndex;
             if (pairs[selected].Number != reference.Object) throw budget.Malformed(origin);
             var selectedStart = first + pairs[selected].Offset;
-            var selectedEnd = selected + 1 == pairs.Length ? long.MaxValue : first + pairs[selected + 1].Offset;
+            var selectedEnd = selected + 1 == pairCount ? long.MaxValue : first + pairs[selected + 1].Offset;
             cursor.End = long.MaxValue;
             while (cursor.Position < selectedStart)
                 if (await cursor.TakeAsync().ConfigureAwait(false) < 0) throw budget.Malformed(origin);
@@ -107,7 +115,7 @@ internal sealed partial class BlankPageParser
                 throw budget.Malformed(origin);
             cursor.End = long.MaxValue;
             while (await cursor.TakeAsync().ConfigureAwait(false) >= 0) { }
-            if (cursor.Position < first || pairs[^1].Offset > cursor.Position - first) throw budget.Malformed(origin);
+            if (cursor.Position < first || pairs[pairCount - 1].Offset > cursor.Position - first) throw budget.Malformed(origin);
             cursor.Clear(); cursor = null;
             await body.FinishAsync().ConfigureAwait(false);
             resolved.Add(reference.Object, value);
@@ -116,7 +124,11 @@ internal sealed partial class BlankPageParser
         catch (Exception error) { primary = error; throw; }
         finally
         {
-            cursor?.Clear(); cursor = null; pairs = null; numbers?.Clear(); numbers = null;
+            cursor?.Clear(); cursor = null;
+            if (pairs is not null) ArrayPool<ObjectPair>.Shared.Return(pairs, clearArray: true);
+            if (smallNumbers is not null) ArrayPool<long>.Shared.Return(smallNumbers, clearArray: true);
+            smallNumbers = null;
+            pairs = null; numbers?.Clear(); numbers = null;
             if (setup is not null) { setup.Header = null; setup.Filters = null; setup.GeneralParameters = null; setup.ObjectParameterFilters = null; setup.ObjectParameterSlots = null; setup = null; }
             try
             {
@@ -140,6 +152,24 @@ internal sealed partial class BlankPageParser
                 budget.ReleaseStorage(512);
             }
         }
+    }
+
+    private bool AddObjectNumber(long[] numbers, int count, long number, long origin)
+    {
+        int low = 0, high = count - 1;
+        while (low <= high)
+        {
+            var index = low + (high - low) / 2;
+            budget.Work(1, origin);
+            if (numbers[index] == number) return false;
+            if (numbers[index] < number) low = index + 1;
+            else high = index - 1;
+        }
+        int shifted = count - low;
+        budget.Work(shifted + 1, origin);
+        numbers.AsSpan(low, shifted).CopyTo(numbers.AsSpan(low + 1, shifted));
+        numbers[low] = number;
+        return true;
     }
 
     private async ValueTask ValidateObjectCollectionAsync(Dictionary header, long objectNumber, long origin, int depth)

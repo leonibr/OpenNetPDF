@@ -1,10 +1,12 @@
-namespace PdfLibrary;
+using System.Buffers;
+
+namespace NPdf;
 
 // One bounded random-access buffer; no synchronous source read or parser replay.
 internal sealed class PdfAsyncLexer : IAsyncValueTokens
 {
     private readonly ReaderBudget budget;
-    private byte[]? buffer = new byte[4096];
+    private byte[]? buffer;
     private readonly Stack<PdfLexer.Token> pending = new(3);
     private long bufferStart = -1;
     private int bufferCount;
@@ -17,14 +19,27 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         get => position;
         set { if (value < 0 || value > budget.Length) throw budget.Malformed(value); position = value; pending.Clear(); }
     }
-    internal PdfAsyncLexer(ReaderBudget budget) { this.budget = budget; End = budget.Length; }
+    internal PdfAsyncLexer(ReaderBudget budget)
+    {
+        this.budget = budget;
+        End = budget.Length;
+        buffer = ArrayPool<byte>.Shared.Rent(4096);
+    }
     long IAsyncValueTokens.Position => Position;
     long IAsyncValueTokens.Origin => Position;
     ValueTask<PdfLexer.Token> IAsyncValueTokens.NextAsync() => NextAsync();
     ValueTask<PdfLexer.Token> IAsyncValueTokens.PeekAsync() => PeekAsync();
     void IAsyncValueTokens.Push(PdfLexer.Token token) => Push(token);
     ValueTask<byte[]> IAsyncValueTokens.ReadTextAsync(long offset, bool hex) => ReadTextAsync(offset, hex);
-    internal void Clear() { buffer = null; pending.Clear(); bufferStart = -1; bufferCount = 0; }
+    internal void Clear()
+    {
+        if (buffer is { } retired)
+        {
+            buffer = null;
+            ArrayPool<byte>.Shared.Return(retired, clearArray: true);
+        }
+        pending.Clear(); bufferStart = -1; bufferCount = 0;
+    }
 
     internal ValueTask<int> AtAsync(long offset)
     {
@@ -137,6 +152,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         internal int Count;
         internal TokenChunk? Next;
     }
+    private TokenChunk? shortTokenChunk;
     private TokenChunk AllocateChunk(int capacity, long offset)
     {
         budget.Check(offset); budget.Storage(64 + capacity * 2L, offset);
@@ -155,14 +171,17 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
             if (position >= End) return new("", offset);
             budget.Work(1, offset); budget.Storage(64, offset);
             var first = (char)await AtAsync(position++).ConfigureAwait(false);
-            if (first is '[' or ']' or '(' or ')') return new(first.ToString(), offset);
+            if (first is '[' or ']' or '(' or ')') return new(PdfSyntaxAtoms.Delimiter(first), offset);
             if (first is '<' or '>')
             {
                 if (position < End && await AtAsync(position).ConfigureAwait(false) == first)
-                { position++; return new(new string(first, 2), offset); }
-                return new(first.ToString(), offset);
+                { position++; return new(first == '<' ? "<<" : ">>", offset); }
+                return new(PdfSyntaxAtoms.Delimiter(first), offset);
             }
-            firstChunk = AllocateChunk(Math.Min(32, budget.Limits.MaxTokenBytes), offset);
+            var capacity = Math.Min(32, budget.Limits.MaxTokenBytes);
+            budget.Check(offset); budget.Storage(64 + capacity * 2L, offset);
+            firstChunk = shortTokenChunk ?? new TokenChunk(new char[capacity]);
+            shortTokenChunk = null;
             current = firstChunk;
             budget.Work(1, offset); current.Characters[current.Count++] = first;
             var length = 1;
@@ -179,6 +198,12 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
                 budget.Work(1, offset); current.Characters[current.Count++] = character; length++;
             }
             budget.Check(offset); budget.Storage(24 + length * 2L, offset);
+            if (firstChunk.Next is null && PdfSyntaxAtoms.TryGet(firstChunk.Characters.AsSpan(0, length), out var known))
+            {
+                budget.Work(length, offset);
+                budget.Check(offset);
+                return new(known!, offset);
+            }
             var text = string.Create(length, (Chunks: firstChunk, Budget: budget, Offset: offset), static (destination, state) =>
             {
                 var written = 0;
@@ -191,7 +216,18 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
             });
             return new(text, offset);
         }
-        finally { firstChunk = current = null; budget.ReleaseStorage(512); }
+        finally
+        {
+            if (firstChunk is not null)
+            {
+                firstChunk.Characters.AsSpan(0, firstChunk.Count).Clear();
+                firstChunk.Count = 0;
+                firstChunk.Next = null;
+                shortTokenChunk = firstChunk;
+            }
+            firstChunk = current = null;
+            budget.ReleaseStorage(512);
+        }
     }
 
     private async ValueTask SkipTriviaAsync()

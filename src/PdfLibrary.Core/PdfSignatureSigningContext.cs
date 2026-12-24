@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class PdfSignatureSigningContext : IDisposable
 {

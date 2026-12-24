@@ -54,11 +54,11 @@ internal static class MultipageExperiment
             files.Add(Identity(directory, "environment.json"));
             ArchiveSources(directory, files);
             using (var preflight = new MemoryStream(262144))
-            using (var builder = PdfLibrary.PdfDocumentBuilder.Create())
+            using (var builder = NPdf.PdfDocumentBuilder.Create())
             {
                 builder.SetDocumentInfo(MultipageCollector.FixedInfo(), cancellation.Token);
-                for (var page = 0; page < pages; page++) { cancellation.Token.ThrowIfCancellationRequested(); builder.AddPage(new PdfLibrary.PdfPageSize(612, 792)); }
-                builder.Save(preflight, new PdfLibrary.PdfSaveOptions { MaxOutputBytes = 262144 }, cancellation.Token);
+                for (var page = 0; page < pages; page++) { cancellation.Token.ThrowIfCancellationRequested(); builder.AddPage(new NPdf.PdfPageSize(612, 792)); }
+                builder.Save(preflight, new NPdf.PdfSaveOptions { MaxOutputBytes = 262144 }, cancellation.Token);
                 MultipageEvidence.Require(preflight.Length <= 150L * pages + 5200 && preflight.GetBuffer().Length == 262144);
                 using var fixture = new FileStream(Path.Combine(directory, "preflight.pdf"), FileMode.CreateNew, FileAccess.Write, FileShare.Read);
                 fixture.Write(preflight.GetBuffer().AsSpan(0, checked((int)preflight.Length)));
@@ -126,7 +126,7 @@ internal static class MultipageExperiment
             }
             var archive = "sources/" + path.Replace('\\', '/'); WriteNew(directory, archive, bytes); files.Add(Identity(directory, archive));
         }
-        foreach (var (source, archive) in new[] { (Assembly.GetExecutingAssembly().Location, "binaries/PdfLibrary.Measurements.dll"), (typeof(PdfLibrary.PdfDocument).Assembly.Location, "binaries/PdfLibrary.Core.dll") })
+        foreach (var (source, archive) in new[] { (Assembly.GetExecutingAssembly().Location, "binaries/PdfLibrary.Measurements.dll"), (typeof(NPdf.PdfDocument).Assembly.Location, "binaries/PdfLibrary.Core.dll") })
         { WriteNew(directory, archive, File.ReadAllBytes(source)); files.Add(Identity(directory, archive)); }
     }
 }

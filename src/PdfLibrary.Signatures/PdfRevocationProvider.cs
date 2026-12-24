@@ -1,6 +1,6 @@
 using System.Runtime.ExceptionServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public delegate PdfRevocationProviderResult PdfRevocationEvidenceProvider(PdfRevocationProviderRequest request, CancellationToken cancellationToken);
 public delegate ValueTask<PdfRevocationProviderResult> PdfRevocationEvidenceAsyncProvider(PdfRevocationProviderRequest request, CancellationToken cancellationToken);

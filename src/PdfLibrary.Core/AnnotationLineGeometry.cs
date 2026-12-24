@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class AnnotationLinePath(PdfAnnotationPoint[] owned,bool closed,bool cubic,bool fillable)
 {

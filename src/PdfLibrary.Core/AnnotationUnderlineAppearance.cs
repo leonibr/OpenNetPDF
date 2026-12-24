@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The owner supplies /ANgs opacity, clip/BBox/resources and funds emitted bytes,
 // operators/points plus this fixed formatting floor. This is not a standalone AP.

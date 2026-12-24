@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -12,7 +12,7 @@ public sealed class RepeatedStructureElementReferenceTests
     {
         using var document = Open(StructurePdf("[5 0 R 5 0 R]", Element(4)));
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         var issue = Assert.Single(result.Issues);
         Assert.Equal("RepeatedStructureElementReference", issue.Code);
@@ -27,7 +27,7 @@ public sealed class RepeatedStructureElementReferenceTests
     {
         using var document = Open(StructurePdf("5 0 R", Element(4, "[6 0 R 6 0 R]"), Element(5)));
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         var issue = Assert.Single(result.Issues);
         Assert.Equal("RepeatedStructureElementReference", issue.Code);
@@ -42,7 +42,7 @@ public sealed class RepeatedStructureElementReferenceTests
         using var document = Open(StructurePdf("[5 0 R 6 0 R]",
             Element(4, "7 0 R"), Element(4, "7 0 R"), Element(5)));
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         var issue = Assert.Single(result.Issues);
         Assert.Equal("RepeatedStructureElementReference", issue.Code);
@@ -56,7 +56,7 @@ public sealed class RepeatedStructureElementReferenceTests
     {
         using var document = Open(StructurePdf("5 0 R", Element(4, "6 0 R"), Element(5, "5 0 R")));
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         var issue = Assert.Single(result.Issues);
         Assert.Equal("RepeatedStructureElementReference", issue.Code);
@@ -70,7 +70,7 @@ public sealed class RepeatedStructureElementReferenceTests
     {
         using var document = Open(StructurePdf("[5 0 R 6 0 R]", Element(4), Element(4)));
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.NotNull(result.Structure);
         Assert.Empty(result.Issues);
@@ -81,7 +81,7 @@ public sealed class RepeatedStructureElementReferenceTests
     {
         using var document = Open(StructurePdf("[5 0 R 5 0 R]", Element(4)));
 
-        var error = Assert.Throws<PdfException>(() => document.GetStructure());
+        var error = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
 
         Assert.Equal("MalformedInput", error.Code);
         Assert.Equal("PDF-055", error.FeatureId);
@@ -92,7 +92,7 @@ public sealed class RepeatedStructureElementReferenceTests
     {
         using (var capped = Open(StructurePdf("[5 0 R 5 0 R 5 0 R]", Element(4)), maxIssues: 1))
         {
-            var result = capped.ValidateStructure();
+            var result = capped.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
             Assert.Equal(2, result.TotalIssueCount);
             Assert.True(result.IsTruncated);
             Assert.Equal(1, result.Issue?.StructureChildIndex);
@@ -100,7 +100,7 @@ public sealed class RepeatedStructureElementReferenceTests
 
         using (var unsafeDocument = Open(StructurePdf("[5 0 R 5 0 R true]", Element(4))))
         {
-            var result = unsafeDocument.ValidateStructure();
+            var result = unsafeDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
             Assert.Equal(1, result.TotalIssueCount);
             Assert.False(result.IsTruncated);
             Assert.Equal("MalformedStructure", result.Issue?.Code);

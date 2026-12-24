@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached layout and staging facts; not interoperability or performance measurements.</summary>
 public sealed class PdfLinearizationReport

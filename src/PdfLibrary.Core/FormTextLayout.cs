@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct FormTextLinePlacement(int Utf16Start,int Utf16Length,decimal X,decimal Baseline,decimal Advance);
 internal readonly record struct FormTextGlyphPlacement(int GlyphIndex,int LineIndex,decimal X,decimal Baseline);

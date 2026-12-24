@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // One preparation owns its indexes; the immutable pinned source literals are
 // accounted for by a temporary table floor. No mutable global Unicode cache.

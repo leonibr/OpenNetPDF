@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Validation only: no rasterizer, outline allocation, memoized subroutine result,
 // or retained reference to caller storage. All glyphs are executed before return.

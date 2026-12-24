@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Explicit physical save optimization. This does not erase source data.</summary>
 public sealed class PdfLosslessOptimizationOptions

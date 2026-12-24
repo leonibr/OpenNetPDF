@@ -1,5 +1,5 @@
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -21,8 +21,7 @@ public sealed class StructureMultiWidgetButtonReplacementTests
         Assert.Empty(afterReplacement.Appearances);
         Assert.Equal(new[] { "0:0", "1:0" }, afterReplacement.Objects
             .OrderBy(item => item.PageIndex).Select(item => $"{item.PageIndex}:{item.AnnotationIndex}"));
-        Assert.Single(Flatten(builder.GetStructure(TestContext.Current.CancellationToken))
-            .Where(element => element.Role == "Form"));
+        Assert.Single(Flatten(builder.GetStructure(TestContext.Current.CancellationToken)), element => element.Role == "Form");
         Assert.Single(Flatten(builder.GetStructure(TestContext.Current.CancellationToken))
             .Single(element => element.Role == "Annot").Children.OfType<PdfStructureObjectReferenceInfo>());
 

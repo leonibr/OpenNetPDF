@@ -1,0 +1,665 @@
+E public sealed class NPdf.Layout.PdfFlowAnchor : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowAnchor>
+E public NPdf.Layout.PdfFlowAnchor.PdfFlowAnchor(string Key)
+E public override NPdf.Layout.PdfFlowAnchor NPdf.Layout.PdfFlowAnchor.<Clone>$()
+E public void NPdf.Layout.PdfFlowAnchor.Deconstruct(out string Key)
+E public bool NPdf.Layout.PdfFlowAnchor.Equals(NPdf.Layout.PdfFlowAnchor? other)
+E public override bool NPdf.Layout.PdfFlowAnchor.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowAnchor.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowAnchor.GetHashCode()
+E public string NPdf.Layout.PdfFlowAnchor.Key { get; init; }
+E public override string NPdf.Layout.PdfFlowAnchor.ToString()
+E public static bool NPdf.Layout.PdfFlowAnchor.operator ==(NPdf.Layout.PdfFlowAnchor? left, NPdf.Layout.PdfFlowAnchor? right)
+E public static bool NPdf.Layout.PdfFlowAnchor.operator !=(NPdf.Layout.PdfFlowAnchor? left, NPdf.Layout.PdfFlowAnchor? right)
+E public readonly struct NPdf.Layout.PdfFlowAnchorPlacement : System.IEquatable<NPdf.Layout.PdfFlowAnchorPlacement>
+E public NPdf.Layout.PdfFlowAnchorPlacement.PdfFlowAnchorPlacement(string QualifiedKey, NPdf.Layout.PdfFlowSource Source, int PageIndex, string PageLabel, decimal X, decimal Y)
+E public void NPdf.Layout.PdfFlowAnchorPlacement.Deconstruct(out string QualifiedKey, out NPdf.Layout.PdfFlowSource Source, out int PageIndex, out string PageLabel, out decimal X, out decimal Y)
+E public bool NPdf.Layout.PdfFlowAnchorPlacement.Equals(NPdf.Layout.PdfFlowAnchorPlacement other)
+E public override bool NPdf.Layout.PdfFlowAnchorPlacement.Equals(object obj)
+E public override int NPdf.Layout.PdfFlowAnchorPlacement.GetHashCode()
+E public int NPdf.Layout.PdfFlowAnchorPlacement.PageIndex { get; init; }
+E public string NPdf.Layout.PdfFlowAnchorPlacement.PageLabel { get; init; }
+E public string NPdf.Layout.PdfFlowAnchorPlacement.QualifiedKey { get; init; }
+E public NPdf.Layout.PdfFlowSource NPdf.Layout.PdfFlowAnchorPlacement.Source { get; init; }
+E public override string NPdf.Layout.PdfFlowAnchorPlacement.ToString()
+E public decimal NPdf.Layout.PdfFlowAnchorPlacement.X { get; init; }
+E public decimal NPdf.Layout.PdfFlowAnchorPlacement.Y { get; init; }
+E public static bool NPdf.Layout.PdfFlowAnchorPlacement.operator ==(NPdf.Layout.PdfFlowAnchorPlacement left, NPdf.Layout.PdfFlowAnchorPlacement right)
+E public static bool NPdf.Layout.PdfFlowAnchorPlacement.operator !=(NPdf.Layout.PdfFlowAnchorPlacement left, NPdf.Layout.PdfFlowAnchorPlacement right)
+E public abstract class NPdf.Layout.PdfFlowBlock : System.IEquatable<NPdf.Layout.PdfFlowBlock>
+E public abstract NPdf.Layout.PdfFlowBlock NPdf.Layout.PdfFlowBlock.<Clone>$()
+E public override bool NPdf.Layout.PdfFlowBlock.Equals(object? obj)
+E public virtual bool NPdf.Layout.PdfFlowBlock.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowBlock.GetHashCode()
+E public override string NPdf.Layout.PdfFlowBlock.ToString()
+E public static bool NPdf.Layout.PdfFlowBlock.operator ==(NPdf.Layout.PdfFlowBlock? left, NPdf.Layout.PdfFlowBlock? right)
+E public static bool NPdf.Layout.PdfFlowBlock.operator !=(NPdf.Layout.PdfFlowBlock? left, NPdf.Layout.PdfFlowBlock? right)
+E public sealed class NPdf.Layout.PdfFlowColumns : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowColumns>
+E public NPdf.Layout.PdfFlowColumns.PdfFlowColumns()
+E public override NPdf.Layout.PdfFlowColumns NPdf.Layout.PdfFlowColumns.<Clone>$()
+E public required System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> NPdf.Layout.PdfFlowColumns.Blocks { get; init; }
+E public int NPdf.Layout.PdfFlowColumns.Count { get; init; }
+E public bool NPdf.Layout.PdfFlowColumns.Equals(NPdf.Layout.PdfFlowColumns? other)
+E public override bool NPdf.Layout.PdfFlowColumns.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowColumns.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public decimal NPdf.Layout.PdfFlowColumns.Gap { get; init; }
+E public override int NPdf.Layout.PdfFlowColumns.GetHashCode()
+E public override string NPdf.Layout.PdfFlowColumns.ToString()
+E public static bool NPdf.Layout.PdfFlowColumns.operator ==(NPdf.Layout.PdfFlowColumns? left, NPdf.Layout.PdfFlowColumns? right)
+E public static bool NPdf.Layout.PdfFlowColumns.operator !=(NPdf.Layout.PdfFlowColumns? left, NPdf.Layout.PdfFlowColumns? right)
+E public sealed class NPdf.Layout.PdfFlowComponent : System.IEquatable<NPdf.Layout.PdfFlowComponent>
+E public NPdf.Layout.PdfFlowComponent.PdfFlowComponent(string Key, System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> Blocks)
+E public NPdf.Layout.PdfFlowComponent NPdf.Layout.PdfFlowComponent.<Clone>$()
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> NPdf.Layout.PdfFlowComponent.Blocks { get; init; }
+E public void NPdf.Layout.PdfFlowComponent.Deconstruct(out string Key, out System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> Blocks)
+E public bool NPdf.Layout.PdfFlowComponent.Equals(NPdf.Layout.PdfFlowComponent? other)
+E public override bool NPdf.Layout.PdfFlowComponent.Equals(object? obj)
+E public override int NPdf.Layout.PdfFlowComponent.GetHashCode()
+E public string NPdf.Layout.PdfFlowComponent.Key { get; init; }
+E public override string NPdf.Layout.PdfFlowComponent.ToString()
+E public static bool NPdf.Layout.PdfFlowComponent.operator ==(NPdf.Layout.PdfFlowComponent? left, NPdf.Layout.PdfFlowComponent? right)
+E public static bool NPdf.Layout.PdfFlowComponent.operator !=(NPdf.Layout.PdfFlowComponent? left, NPdf.Layout.PdfFlowComponent? right)
+E public sealed class NPdf.Layout.PdfFlowComponentUse : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowComponentUse>
+E public NPdf.Layout.PdfFlowComponentUse.PdfFlowComponentUse(string ComponentKey, string InstanceKey)
+E public override NPdf.Layout.PdfFlowComponentUse NPdf.Layout.PdfFlowComponentUse.<Clone>$()
+E public string NPdf.Layout.PdfFlowComponentUse.ComponentKey { get; init; }
+E public void NPdf.Layout.PdfFlowComponentUse.Deconstruct(out string ComponentKey, out string InstanceKey)
+E public bool NPdf.Layout.PdfFlowComponentUse.Equals(NPdf.Layout.PdfFlowComponentUse? other)
+E public override bool NPdf.Layout.PdfFlowComponentUse.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowComponentUse.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowComponentUse.GetHashCode()
+E public string NPdf.Layout.PdfFlowComponentUse.InstanceKey { get; init; }
+E public override string NPdf.Layout.PdfFlowComponentUse.ToString()
+E public static bool NPdf.Layout.PdfFlowComponentUse.operator ==(NPdf.Layout.PdfFlowComponentUse? left, NPdf.Layout.PdfFlowComponentUse? right)
+E public static bool NPdf.Layout.PdfFlowComponentUse.operator !=(NPdf.Layout.PdfFlowComponentUse? left, NPdf.Layout.PdfFlowComponentUse? right)
+E public readonly struct NPdf.Layout.PdfFlowDiagnostic : System.IEquatable<NPdf.Layout.PdfFlowDiagnostic>
+E public NPdf.Layout.PdfFlowDiagnostic.PdfFlowDiagnostic(string Code, NPdf.Layout.PdfFlowDiagnosticSeverity Severity, NPdf.Layout.PdfFlowSource Source, int? PageIndex, int? ColumnIndex, decimal? AvailableWidth, decimal? AvailableHeight, decimal? RequiredWidth, decimal? RequiredHeight)
+E public decimal? NPdf.Layout.PdfFlowDiagnostic.AvailableHeight { get; init; }
+E public decimal? NPdf.Layout.PdfFlowDiagnostic.AvailableWidth { get; init; }
+E public string NPdf.Layout.PdfFlowDiagnostic.Code { get; init; }
+E public int? NPdf.Layout.PdfFlowDiagnostic.ColumnIndex { get; init; }
+E public void NPdf.Layout.PdfFlowDiagnostic.Deconstruct(out string Code, out NPdf.Layout.PdfFlowDiagnosticSeverity Severity, out NPdf.Layout.PdfFlowSource Source, out int? PageIndex, out int? ColumnIndex, out decimal? AvailableWidth, out decimal? AvailableHeight, out decimal? RequiredWidth, out decimal? RequiredHeight)
+E public bool NPdf.Layout.PdfFlowDiagnostic.Equals(NPdf.Layout.PdfFlowDiagnostic other)
+E public override bool NPdf.Layout.PdfFlowDiagnostic.Equals(object obj)
+E public override int NPdf.Layout.PdfFlowDiagnostic.GetHashCode()
+E public int? NPdf.Layout.PdfFlowDiagnostic.PageIndex { get; init; }
+E public decimal? NPdf.Layout.PdfFlowDiagnostic.RequiredHeight { get; init; }
+E public decimal? NPdf.Layout.PdfFlowDiagnostic.RequiredWidth { get; init; }
+E public NPdf.Layout.PdfFlowDiagnosticSeverity NPdf.Layout.PdfFlowDiagnostic.Severity { get; init; }
+E public NPdf.Layout.PdfFlowSource NPdf.Layout.PdfFlowDiagnostic.Source { get; init; }
+E public override string NPdf.Layout.PdfFlowDiagnostic.ToString()
+E public static bool NPdf.Layout.PdfFlowDiagnostic.operator ==(NPdf.Layout.PdfFlowDiagnostic left, NPdf.Layout.PdfFlowDiagnostic right)
+E public static bool NPdf.Layout.PdfFlowDiagnostic.operator !=(NPdf.Layout.PdfFlowDiagnostic left, NPdf.Layout.PdfFlowDiagnostic right)
+E public enum NPdf.Layout.PdfFlowDiagnosticSeverity : int
+E NPdf.Layout.PdfFlowDiagnosticSeverity.Error = 2
+E NPdf.Layout.PdfFlowDiagnosticSeverity.Information = 0
+E NPdf.Layout.PdfFlowDiagnosticSeverity.Warning = 1
+E public sealed class NPdf.Layout.PdfFlowDocument
+E public NPdf.Layout.PdfFlowDocument.PdfFlowDocument()
+E public required System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> NPdf.Layout.PdfFlowDocument.Blocks { get; init; }
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowComponent> NPdf.Layout.PdfFlowDocument.Components { get; init; }
+E public required System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowFontBinding> NPdf.Layout.PdfFlowDocument.Fonts { get; init; }
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowFootnote> NPdf.Layout.PdfFlowDocument.Footnotes { get; init; }
+E public sealed class NPdf.Layout.PdfFlowFontBinding
+E public NPdf.Layout.PdfFlowFontBinding.PdfFlowFontBinding()
+E public System.Collections.Generic.IReadOnlyList<NPdf.PdfFont> NPdf.Layout.PdfFlowFontBinding.FallbackFonts { get; init; }
+E public required NPdf.PdfFont NPdf.Layout.PdfFlowFontBinding.Font { get; init; }
+E public required string NPdf.Layout.PdfFlowFontBinding.Key { get; init; }
+E public required NPdf.PdfParagraphTextProfile NPdf.Layout.PdfFlowFontBinding.Profile { get; init; }
+E public sealed class NPdf.Layout.PdfFlowFootnote : System.IEquatable<NPdf.Layout.PdfFlowFootnote>
+E public NPdf.Layout.PdfFlowFootnote.PdfFlowFootnote(string Key, NPdf.Layout.PdfFlowText Content)
+E public NPdf.Layout.PdfFlowFootnote NPdf.Layout.PdfFlowFootnote.<Clone>$()
+E public NPdf.Layout.PdfFlowText NPdf.Layout.PdfFlowFootnote.Content { get; init; }
+E public void NPdf.Layout.PdfFlowFootnote.Deconstruct(out string Key, out NPdf.Layout.PdfFlowText Content)
+E public bool NPdf.Layout.PdfFlowFootnote.Equals(NPdf.Layout.PdfFlowFootnote? other)
+E public override bool NPdf.Layout.PdfFlowFootnote.Equals(object? obj)
+E public override int NPdf.Layout.PdfFlowFootnote.GetHashCode()
+E public string NPdf.Layout.PdfFlowFootnote.Key { get; init; }
+E public override string NPdf.Layout.PdfFlowFootnote.ToString()
+E public static bool NPdf.Layout.PdfFlowFootnote.operator ==(NPdf.Layout.PdfFlowFootnote? left, NPdf.Layout.PdfFlowFootnote? right)
+E public static bool NPdf.Layout.PdfFlowFootnote.operator !=(NPdf.Layout.PdfFlowFootnote? left, NPdf.Layout.PdfFlowFootnote? right)
+E public readonly struct NPdf.Layout.PdfFlowFootnotePlacement : System.IEquatable<NPdf.Layout.PdfFlowFootnotePlacement>
+E public NPdf.Layout.PdfFlowFootnotePlacement.PdfFlowFootnotePlacement(string Key, int Number, NPdf.Layout.PdfFlowSource Source, int PageIndex, decimal X, decimal TopY, decimal Width, decimal Height)
+E public void NPdf.Layout.PdfFlowFootnotePlacement.Deconstruct(out string Key, out int Number, out NPdf.Layout.PdfFlowSource Source, out int PageIndex, out decimal X, out decimal TopY, out decimal Width, out decimal Height)
+E public bool NPdf.Layout.PdfFlowFootnotePlacement.Equals(NPdf.Layout.PdfFlowFootnotePlacement other)
+E public override bool NPdf.Layout.PdfFlowFootnotePlacement.Equals(object obj)
+E public override int NPdf.Layout.PdfFlowFootnotePlacement.GetHashCode()
+E public decimal NPdf.Layout.PdfFlowFootnotePlacement.Height { get; init; }
+E public string NPdf.Layout.PdfFlowFootnotePlacement.Key { get; init; }
+E public int NPdf.Layout.PdfFlowFootnotePlacement.Number { get; init; }
+E public int NPdf.Layout.PdfFlowFootnotePlacement.PageIndex { get; init; }
+E public NPdf.Layout.PdfFlowSource NPdf.Layout.PdfFlowFootnotePlacement.Source { get; init; }
+E public override string NPdf.Layout.PdfFlowFootnotePlacement.ToString()
+E public decimal NPdf.Layout.PdfFlowFootnotePlacement.TopY { get; init; }
+E public decimal NPdf.Layout.PdfFlowFootnotePlacement.Width { get; init; }
+E public decimal NPdf.Layout.PdfFlowFootnotePlacement.X { get; init; }
+E public static bool NPdf.Layout.PdfFlowFootnotePlacement.operator ==(NPdf.Layout.PdfFlowFootnotePlacement left, NPdf.Layout.PdfFlowFootnotePlacement right)
+E public static bool NPdf.Layout.PdfFlowFootnotePlacement.operator !=(NPdf.Layout.PdfFlowFootnotePlacement left, NPdf.Layout.PdfFlowFootnotePlacement right)
+E public sealed class NPdf.Layout.PdfFlowFootnoteReference : NPdf.Layout.PdfFlowInline, System.IEquatable<NPdf.Layout.PdfFlowFootnoteReference>
+E public NPdf.Layout.PdfFlowFootnoteReference.PdfFlowFootnoteReference(string FootnoteKey, string FontKey)
+E public override NPdf.Layout.PdfFlowFootnoteReference NPdf.Layout.PdfFlowFootnoteReference.<Clone>$()
+E public void NPdf.Layout.PdfFlowFootnoteReference.Deconstruct(out string FootnoteKey, out string FontKey)
+E public bool NPdf.Layout.PdfFlowFootnoteReference.Equals(NPdf.Layout.PdfFlowFootnoteReference? other)
+E public override bool NPdf.Layout.PdfFlowFootnoteReference.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowFootnoteReference.Equals(NPdf.Layout.PdfFlowInline? other)
+E public string NPdf.Layout.PdfFlowFootnoteReference.FontKey { get; init; }
+E public string NPdf.Layout.PdfFlowFootnoteReference.FootnoteKey { get; init; }
+E public override int NPdf.Layout.PdfFlowFootnoteReference.GetHashCode()
+E public override string NPdf.Layout.PdfFlowFootnoteReference.ToString()
+E public static bool NPdf.Layout.PdfFlowFootnoteReference.operator ==(NPdf.Layout.PdfFlowFootnoteReference? left, NPdf.Layout.PdfFlowFootnoteReference? right)
+E public static bool NPdf.Layout.PdfFlowFootnoteReference.operator !=(NPdf.Layout.PdfFlowFootnoteReference? left, NPdf.Layout.PdfFlowFootnoteReference? right)
+E public sealed class NPdf.Layout.PdfFlowHeading : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowHeading>
+E public NPdf.Layout.PdfFlowHeading.PdfFlowHeading(string AnchorKey, string Title, int Level, NPdf.Layout.PdfFlowText Content)
+E public override NPdf.Layout.PdfFlowHeading NPdf.Layout.PdfFlowHeading.<Clone>$()
+E public string NPdf.Layout.PdfFlowHeading.AnchorKey { get; init; }
+E public NPdf.Layout.PdfFlowText NPdf.Layout.PdfFlowHeading.Content { get; init; }
+E public void NPdf.Layout.PdfFlowHeading.Deconstruct(out string AnchorKey, out string Title, out int Level, out NPdf.Layout.PdfFlowText Content)
+E public bool NPdf.Layout.PdfFlowHeading.Equals(NPdf.Layout.PdfFlowHeading? other)
+E public override bool NPdf.Layout.PdfFlowHeading.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowHeading.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowHeading.GetHashCode()
+E public int NPdf.Layout.PdfFlowHeading.Level { get; init; }
+E public string NPdf.Layout.PdfFlowHeading.Title { get; init; }
+E public override string NPdf.Layout.PdfFlowHeading.ToString()
+E public static bool NPdf.Layout.PdfFlowHeading.operator ==(NPdf.Layout.PdfFlowHeading? left, NPdf.Layout.PdfFlowHeading? right)
+E public static bool NPdf.Layout.PdfFlowHeading.operator !=(NPdf.Layout.PdfFlowHeading? left, NPdf.Layout.PdfFlowHeading? right)
+E public sealed class NPdf.Layout.PdfFlowImage : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowImage>
+E public NPdf.Layout.PdfFlowImage.PdfFlowImage(NPdf.PdfImage Image, decimal Width, decimal Height, bool PreserveAspectRatio = true)
+E public override NPdf.Layout.PdfFlowImage NPdf.Layout.PdfFlowImage.<Clone>$()
+E public void NPdf.Layout.PdfFlowImage.Deconstruct(out NPdf.PdfImage Image, out decimal Width, out decimal Height, out bool PreserveAspectRatio)
+E public bool NPdf.Layout.PdfFlowImage.Equals(NPdf.Layout.PdfFlowImage? other)
+E public override bool NPdf.Layout.PdfFlowImage.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowImage.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowImage.GetHashCode()
+E public decimal NPdf.Layout.PdfFlowImage.Height { get; init; }
+E public NPdf.PdfImage NPdf.Layout.PdfFlowImage.Image { get; init; }
+E public bool NPdf.Layout.PdfFlowImage.PreserveAspectRatio { get; init; }
+E public override string NPdf.Layout.PdfFlowImage.ToString()
+E public decimal NPdf.Layout.PdfFlowImage.Width { get; init; }
+E public static bool NPdf.Layout.PdfFlowImage.operator ==(NPdf.Layout.PdfFlowImage? left, NPdf.Layout.PdfFlowImage? right)
+E public static bool NPdf.Layout.PdfFlowImage.operator !=(NPdf.Layout.PdfFlowImage? left, NPdf.Layout.PdfFlowImage? right)
+E public readonly struct NPdf.Layout.PdfFlowImagePlacement : System.IEquatable<NPdf.Layout.PdfFlowImagePlacement>
+E public NPdf.Layout.PdfFlowImagePlacement.PdfFlowImagePlacement(NPdf.Layout.PdfFlowSource Source, int PageIndex, int ColumnIndex, decimal X, decimal Y, decimal Width, decimal Height, NPdf.PdfImage Image)
+E public int NPdf.Layout.PdfFlowImagePlacement.ColumnIndex { get; init; }
+E public void NPdf.Layout.PdfFlowImagePlacement.Deconstruct(out NPdf.Layout.PdfFlowSource Source, out int PageIndex, out int ColumnIndex, out decimal X, out decimal Y, out decimal Width, out decimal Height, out NPdf.PdfImage Image)
+E public bool NPdf.Layout.PdfFlowImagePlacement.Equals(NPdf.Layout.PdfFlowImagePlacement other)
+E public override bool NPdf.Layout.PdfFlowImagePlacement.Equals(object obj)
+E public override int NPdf.Layout.PdfFlowImagePlacement.GetHashCode()
+E public decimal NPdf.Layout.PdfFlowImagePlacement.Height { get; init; }
+E public NPdf.PdfImage NPdf.Layout.PdfFlowImagePlacement.Image { get; init; }
+E public int NPdf.Layout.PdfFlowImagePlacement.PageIndex { get; init; }
+E public NPdf.Layout.PdfFlowSource NPdf.Layout.PdfFlowImagePlacement.Source { get; init; }
+E public override string NPdf.Layout.PdfFlowImagePlacement.ToString()
+E public decimal NPdf.Layout.PdfFlowImagePlacement.Width { get; init; }
+E public decimal NPdf.Layout.PdfFlowImagePlacement.X { get; init; }
+E public decimal NPdf.Layout.PdfFlowImagePlacement.Y { get; init; }
+E public static bool NPdf.Layout.PdfFlowImagePlacement.operator ==(NPdf.Layout.PdfFlowImagePlacement left, NPdf.Layout.PdfFlowImagePlacement right)
+E public static bool NPdf.Layout.PdfFlowImagePlacement.operator !=(NPdf.Layout.PdfFlowImagePlacement left, NPdf.Layout.PdfFlowImagePlacement right)
+E public abstract class NPdf.Layout.PdfFlowInline : System.IEquatable<NPdf.Layout.PdfFlowInline>
+E public abstract NPdf.Layout.PdfFlowInline NPdf.Layout.PdfFlowInline.<Clone>$()
+E public override bool NPdf.Layout.PdfFlowInline.Equals(object? obj)
+E public virtual bool NPdf.Layout.PdfFlowInline.Equals(NPdf.Layout.PdfFlowInline? other)
+E public override int NPdf.Layout.PdfFlowInline.GetHashCode()
+E public override string NPdf.Layout.PdfFlowInline.ToString()
+E public static bool NPdf.Layout.PdfFlowInline.operator ==(NPdf.Layout.PdfFlowInline? left, NPdf.Layout.PdfFlowInline? right)
+E public static bool NPdf.Layout.PdfFlowInline.operator !=(NPdf.Layout.PdfFlowInline? left, NPdf.Layout.PdfFlowInline? right)
+E public static class NPdf.Layout.PdfFlowLayout
+E public static void NPdf.Layout.PdfFlowLayout.Emit(NPdf.Layout.PdfFlowPlan plan, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public static NPdf.Layout.PdfFlowPlan NPdf.Layout.PdfFlowLayout.Plan(NPdf.PdfDocumentBuilder destination, NPdf.Layout.PdfFlowDocument document, NPdf.Layout.PdfFlowLayoutOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public sealed class NPdf.Layout.PdfFlowLayoutException : System.Exception
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowDiagnostic> NPdf.Layout.PdfFlowLayoutException.Diagnostics { get; }
+E public string NPdf.Layout.PdfFlowLayoutException.Reason { get; }
+E public NPdf.Layout.PdfFlowSource NPdf.Layout.PdfFlowLayoutException.Source { get; }
+E public sealed class NPdf.Layout.PdfFlowLayoutOptions
+E public NPdf.Layout.PdfFlowLayoutOptions.PdfFlowLayoutOptions()
+E public System.TimeSpan NPdf.Layout.PdfFlowLayoutOptions.Deadline { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.FirstPageNumber { get; init; }
+E public decimal NPdf.Layout.PdfFlowLayoutOptions.FootnoteGap { get; init; }
+E public decimal NPdf.Layout.PdfFlowLayoutOptions.FootnoteSeparatorThickness { get; init; }
+E public decimal NPdf.Layout.PdfFlowLayoutOptions.FootnoteSeparatorWidth { get; init; }
+E public decimal NPdf.Layout.PdfFlowLayoutOptions.MarginBottom { get; init; }
+E public decimal NPdf.Layout.PdfFlowLayoutOptions.MarginLeft { get; init; }
+E public decimal NPdf.Layout.PdfFlowLayoutOptions.MarginRight { get; init; }
+E public decimal NPdf.Layout.PdfFlowLayoutOptions.MarginTop { get; init; }
+E public long NPdf.Layout.PdfFlowLayoutOptions.MaxAccountedStorageBytes { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxAnchors { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxBlocks { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxColumns { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxComponentDepth { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxComponentExpansions { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxComponents { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxDiagnostics { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxFonts { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxFootnotes { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxImages { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxInlines { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxInputCodeUnits { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxLayoutAttempts { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxLayoutPasses { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxLines { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxListDepth { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxPages { get; init; }
+E public int NPdf.Layout.PdfFlowLayoutOptions.MaxReferences { get; init; }
+E public long NPdf.Layout.PdfFlowLayoutOptions.MaxWork { get; init; }
+E public NPdf.PdfPageSize NPdf.Layout.PdfFlowLayoutOptions.PageSize { get; init; }
+E public sealed class NPdf.Layout.PdfFlowList : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowList>
+E public NPdf.Layout.PdfFlowList.PdfFlowList()
+E public override NPdf.Layout.PdfFlowList NPdf.Layout.PdfFlowList.<Clone>$()
+E public string NPdf.Layout.PdfFlowList.Bullet { get; init; }
+E public bool NPdf.Layout.PdfFlowList.Equals(NPdf.Layout.PdfFlowList? other)
+E public override bool NPdf.Layout.PdfFlowList.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowList.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowList.GetHashCode()
+E public decimal NPdf.Layout.PdfFlowList.Indent { get; init; }
+E public required System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowListItem> NPdf.Layout.PdfFlowList.Items { get; init; }
+E public NPdf.Layout.PdfFlowListMarker NPdf.Layout.PdfFlowList.Marker { get; init; }
+E public required string NPdf.Layout.PdfFlowList.MarkerFontKey { get; init; }
+E public decimal NPdf.Layout.PdfFlowList.MarkerFontSize { get; init; }
+E public decimal NPdf.Layout.PdfFlowList.MarkerGap { get; init; }
+E public decimal NPdf.Layout.PdfFlowList.SpaceBetweenItems { get; init; }
+E public int NPdf.Layout.PdfFlowList.Start { get; init; }
+E public override string NPdf.Layout.PdfFlowList.ToString()
+E public static bool NPdf.Layout.PdfFlowList.operator ==(NPdf.Layout.PdfFlowList? left, NPdf.Layout.PdfFlowList? right)
+E public static bool NPdf.Layout.PdfFlowList.operator !=(NPdf.Layout.PdfFlowList? left, NPdf.Layout.PdfFlowList? right)
+E public sealed class NPdf.Layout.PdfFlowListItem : System.IEquatable<NPdf.Layout.PdfFlowListItem>
+E public NPdf.Layout.PdfFlowListItem.PdfFlowListItem(System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> Blocks)
+E public NPdf.Layout.PdfFlowListItem NPdf.Layout.PdfFlowListItem.<Clone>$()
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> NPdf.Layout.PdfFlowListItem.Blocks { get; init; }
+E public void NPdf.Layout.PdfFlowListItem.Deconstruct(out System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowBlock> Blocks)
+E public bool NPdf.Layout.PdfFlowListItem.Equals(NPdf.Layout.PdfFlowListItem? other)
+E public override bool NPdf.Layout.PdfFlowListItem.Equals(object? obj)
+E public override int NPdf.Layout.PdfFlowListItem.GetHashCode()
+E public override string NPdf.Layout.PdfFlowListItem.ToString()
+E public static bool NPdf.Layout.PdfFlowListItem.operator ==(NPdf.Layout.PdfFlowListItem? left, NPdf.Layout.PdfFlowListItem? right)
+E public static bool NPdf.Layout.PdfFlowListItem.operator !=(NPdf.Layout.PdfFlowListItem? left, NPdf.Layout.PdfFlowListItem? right)
+E public enum NPdf.Layout.PdfFlowListMarker : int
+E NPdf.Layout.PdfFlowListMarker.Bullet = 3
+E NPdf.Layout.PdfFlowListMarker.Decimal = 0
+E NPdf.Layout.PdfFlowListMarker.LowerLatin = 1
+E NPdf.Layout.PdfFlowListMarker.UpperRoman = 2
+E public sealed class NPdf.Layout.PdfFlowLiteral : NPdf.Layout.PdfFlowInline, System.IEquatable<NPdf.Layout.PdfFlowLiteral>
+E public NPdf.Layout.PdfFlowLiteral.PdfFlowLiteral(string Text, string FontKey)
+E public override NPdf.Layout.PdfFlowLiteral NPdf.Layout.PdfFlowLiteral.<Clone>$()
+E public void NPdf.Layout.PdfFlowLiteral.Deconstruct(out string Text, out string FontKey)
+E public bool NPdf.Layout.PdfFlowLiteral.Equals(NPdf.Layout.PdfFlowLiteral? other)
+E public override bool NPdf.Layout.PdfFlowLiteral.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowLiteral.Equals(NPdf.Layout.PdfFlowInline? other)
+E public string NPdf.Layout.PdfFlowLiteral.FontKey { get; init; }
+E public override int NPdf.Layout.PdfFlowLiteral.GetHashCode()
+E public string NPdf.Layout.PdfFlowLiteral.Text { get; init; }
+E public override string NPdf.Layout.PdfFlowLiteral.ToString()
+E public static bool NPdf.Layout.PdfFlowLiteral.operator ==(NPdf.Layout.PdfFlowLiteral? left, NPdf.Layout.PdfFlowLiteral? right)
+E public static bool NPdf.Layout.PdfFlowLiteral.operator !=(NPdf.Layout.PdfFlowLiteral? left, NPdf.Layout.PdfFlowLiteral? right)
+E public sealed class NPdf.Layout.PdfFlowPageBreak : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowPageBreak>
+E public NPdf.Layout.PdfFlowPageBreak.PdfFlowPageBreak()
+E public override NPdf.Layout.PdfFlowPageBreak NPdf.Layout.PdfFlowPageBreak.<Clone>$()
+E public bool NPdf.Layout.PdfFlowPageBreak.Equals(NPdf.Layout.PdfFlowPageBreak? other)
+E public override bool NPdf.Layout.PdfFlowPageBreak.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowPageBreak.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowPageBreak.GetHashCode()
+E public override string NPdf.Layout.PdfFlowPageBreak.ToString()
+E public static bool NPdf.Layout.PdfFlowPageBreak.operator ==(NPdf.Layout.PdfFlowPageBreak? left, NPdf.Layout.PdfFlowPageBreak? right)
+E public static bool NPdf.Layout.PdfFlowPageBreak.operator !=(NPdf.Layout.PdfFlowPageBreak? left, NPdf.Layout.PdfFlowPageBreak? right)
+E public readonly struct NPdf.Layout.PdfFlowPagePlacement : System.IEquatable<NPdf.Layout.PdfFlowPagePlacement>
+E public NPdf.Layout.PdfFlowPagePlacement.PdfFlowPagePlacement(int PageIndex, string Label, decimal BodyX, decimal BodyTopY, decimal BodyWidth, decimal BodyHeight, decimal FootnoteHeight)
+E public decimal NPdf.Layout.PdfFlowPagePlacement.BodyHeight { get; init; }
+E public decimal NPdf.Layout.PdfFlowPagePlacement.BodyTopY { get; init; }
+E public decimal NPdf.Layout.PdfFlowPagePlacement.BodyWidth { get; init; }
+E public decimal NPdf.Layout.PdfFlowPagePlacement.BodyX { get; init; }
+E public void NPdf.Layout.PdfFlowPagePlacement.Deconstruct(out int PageIndex, out string Label, out decimal BodyX, out decimal BodyTopY, out decimal BodyWidth, out decimal BodyHeight, out decimal FootnoteHeight)
+E public bool NPdf.Layout.PdfFlowPagePlacement.Equals(NPdf.Layout.PdfFlowPagePlacement other)
+E public override bool NPdf.Layout.PdfFlowPagePlacement.Equals(object obj)
+E public decimal NPdf.Layout.PdfFlowPagePlacement.FootnoteHeight { get; init; }
+E public override int NPdf.Layout.PdfFlowPagePlacement.GetHashCode()
+E public string NPdf.Layout.PdfFlowPagePlacement.Label { get; init; }
+E public int NPdf.Layout.PdfFlowPagePlacement.PageIndex { get; init; }
+E public override string NPdf.Layout.PdfFlowPagePlacement.ToString()
+E public static bool NPdf.Layout.PdfFlowPagePlacement.operator ==(NPdf.Layout.PdfFlowPagePlacement left, NPdf.Layout.PdfFlowPagePlacement right)
+E public static bool NPdf.Layout.PdfFlowPagePlacement.operator !=(NPdf.Layout.PdfFlowPagePlacement left, NPdf.Layout.PdfFlowPagePlacement right)
+E public sealed class NPdf.Layout.PdfFlowPageReference : NPdf.Layout.PdfFlowInline, System.IEquatable<NPdf.Layout.PdfFlowPageReference>
+E public NPdf.Layout.PdfFlowPageReference.PdfFlowPageReference(string AnchorKey, string FontKey)
+E public override NPdf.Layout.PdfFlowPageReference NPdf.Layout.PdfFlowPageReference.<Clone>$()
+E public string NPdf.Layout.PdfFlowPageReference.AnchorKey { get; init; }
+E public void NPdf.Layout.PdfFlowPageReference.Deconstruct(out string AnchorKey, out string FontKey)
+E public bool NPdf.Layout.PdfFlowPageReference.Equals(NPdf.Layout.PdfFlowPageReference? other)
+E public override bool NPdf.Layout.PdfFlowPageReference.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowPageReference.Equals(NPdf.Layout.PdfFlowInline? other)
+E public string NPdf.Layout.PdfFlowPageReference.FontKey { get; init; }
+E public override int NPdf.Layout.PdfFlowPageReference.GetHashCode()
+E public override string NPdf.Layout.PdfFlowPageReference.ToString()
+E public static bool NPdf.Layout.PdfFlowPageReference.operator ==(NPdf.Layout.PdfFlowPageReference? left, NPdf.Layout.PdfFlowPageReference? right)
+E public static bool NPdf.Layout.PdfFlowPageReference.operator !=(NPdf.Layout.PdfFlowPageReference? left, NPdf.Layout.PdfFlowPageReference? right)
+E public sealed class NPdf.Layout.PdfFlowParagraph : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowParagraph>
+E public NPdf.Layout.PdfFlowParagraph.PdfFlowParagraph(NPdf.Layout.PdfFlowText Content)
+E public override NPdf.Layout.PdfFlowParagraph NPdf.Layout.PdfFlowParagraph.<Clone>$()
+E public NPdf.Layout.PdfFlowText NPdf.Layout.PdfFlowParagraph.Content { get; init; }
+E public void NPdf.Layout.PdfFlowParagraph.Deconstruct(out NPdf.Layout.PdfFlowText Content)
+E public bool NPdf.Layout.PdfFlowParagraph.Equals(NPdf.Layout.PdfFlowParagraph? other)
+E public override bool NPdf.Layout.PdfFlowParagraph.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowParagraph.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public override int NPdf.Layout.PdfFlowParagraph.GetHashCode()
+E public override string NPdf.Layout.PdfFlowParagraph.ToString()
+E public static bool NPdf.Layout.PdfFlowParagraph.operator ==(NPdf.Layout.PdfFlowParagraph? left, NPdf.Layout.PdfFlowParagraph? right)
+E public static bool NPdf.Layout.PdfFlowParagraph.operator !=(NPdf.Layout.PdfFlowParagraph? left, NPdf.Layout.PdfFlowParagraph? right)
+E public sealed class NPdf.Layout.PdfFlowPlan : System.IDisposable
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowAnchorPlacement> NPdf.Layout.PdfFlowPlan.Anchors { get; }
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowDiagnostic> NPdf.Layout.PdfFlowPlan.Diagnostics { get; }
+E public void NPdf.Layout.PdfFlowPlan.Dispose()
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowFootnotePlacement> NPdf.Layout.PdfFlowPlan.Footnotes { get; }
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowImagePlacement> NPdf.Layout.PdfFlowPlan.Images { get; }
+E public int NPdf.Layout.PdfFlowPlan.LayoutPassCount { get; }
+E public int NPdf.Layout.PdfFlowPlan.PageCount { get; }
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowPagePlacement> NPdf.Layout.PdfFlowPlan.Pages { get; }
+E public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowTextPlacement> NPdf.Layout.PdfFlowPlan.Text { get; }
+E public readonly struct NPdf.Layout.PdfFlowSource : System.IEquatable<NPdf.Layout.PdfFlowSource>
+E public NPdf.Layout.PdfFlowSource.PdfFlowSource(string BlockPath, int? InlineIndex, int? Utf16Start, int? Utf16Length, string? GeneratedKind)
+E public string NPdf.Layout.PdfFlowSource.BlockPath { get; init; }
+E public void NPdf.Layout.PdfFlowSource.Deconstruct(out string BlockPath, out int? InlineIndex, out int? Utf16Start, out int? Utf16Length, out string? GeneratedKind)
+E public bool NPdf.Layout.PdfFlowSource.Equals(NPdf.Layout.PdfFlowSource other)
+E public override bool NPdf.Layout.PdfFlowSource.Equals(object obj)
+E public string? NPdf.Layout.PdfFlowSource.GeneratedKind { get; init; }
+E public override int NPdf.Layout.PdfFlowSource.GetHashCode()
+E public int? NPdf.Layout.PdfFlowSource.InlineIndex { get; init; }
+E public override string NPdf.Layout.PdfFlowSource.ToString()
+E public int? NPdf.Layout.PdfFlowSource.Utf16Length { get; init; }
+E public int? NPdf.Layout.PdfFlowSource.Utf16Start { get; init; }
+E public static bool NPdf.Layout.PdfFlowSource.operator ==(NPdf.Layout.PdfFlowSource left, NPdf.Layout.PdfFlowSource right)
+E public static bool NPdf.Layout.PdfFlowSource.operator !=(NPdf.Layout.PdfFlowSource left, NPdf.Layout.PdfFlowSource right)
+E public sealed class NPdf.Layout.PdfFlowTableOfContents : NPdf.Layout.PdfFlowBlock, System.IEquatable<NPdf.Layout.PdfFlowTableOfContents>
+E public NPdf.Layout.PdfFlowTableOfContents.PdfFlowTableOfContents()
+E public override NPdf.Layout.PdfFlowTableOfContents NPdf.Layout.PdfFlowTableOfContents.<Clone>$()
+E public bool NPdf.Layout.PdfFlowTableOfContents.Equals(NPdf.Layout.PdfFlowTableOfContents? other)
+E public override bool NPdf.Layout.PdfFlowTableOfContents.Equals(object? obj)
+E public override sealed bool NPdf.Layout.PdfFlowTableOfContents.Equals(NPdf.Layout.PdfFlowBlock? other)
+E public required string NPdf.Layout.PdfFlowTableOfContents.FontKey { get; init; }
+E public decimal NPdf.Layout.PdfFlowTableOfContents.FontSize { get; init; }
+E public override int NPdf.Layout.PdfFlowTableOfContents.GetHashCode()
+E public decimal NPdf.Layout.PdfFlowTableOfContents.LabelGap { get; init; }
+E public decimal NPdf.Layout.PdfFlowTableOfContents.LabelWidth { get; init; }
+E public decimal NPdf.Layout.PdfFlowTableOfContents.LevelIndent { get; init; }
+E public decimal NPdf.Layout.PdfFlowTableOfContents.LineHeight { get; init; }
+E public int NPdf.Layout.PdfFlowTableOfContents.MaximumLevel { get; init; }
+E public override string NPdf.Layout.PdfFlowTableOfContents.ToString()
+E public static bool NPdf.Layout.PdfFlowTableOfContents.operator ==(NPdf.Layout.PdfFlowTableOfContents? left, NPdf.Layout.PdfFlowTableOfContents? right)
+E public static bool NPdf.Layout.PdfFlowTableOfContents.operator !=(NPdf.Layout.PdfFlowTableOfContents? left, NPdf.Layout.PdfFlowTableOfContents? right)
+E public sealed class NPdf.Layout.PdfFlowText
+E public NPdf.Layout.PdfFlowText.PdfFlowText()
+E public NPdf.PdfParagraphBaseDirection NPdf.Layout.PdfFlowText.BaseDirection { get; init; }
+E public decimal NPdf.Layout.PdfFlowText.FontSize { get; init; }
+E public required System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfFlowInline> NPdf.Layout.PdfFlowText.Inlines { get; init; }
+E public bool NPdf.Layout.PdfFlowText.Kerning { get; init; }
+E public decimal NPdf.Layout.PdfFlowText.LineHeight { get; init; }
+E public decimal NPdf.Layout.PdfFlowText.SpaceAfter { get; init; }
+E public decimal NPdf.Layout.PdfFlowText.SpaceBefore { get; init; }
+E public bool NPdf.Layout.PdfFlowText.StandardLigatures { get; init; }
+E public readonly struct NPdf.Layout.PdfFlowTextPlacement : System.IEquatable<NPdf.Layout.PdfFlowTextPlacement>
+E public NPdf.Layout.PdfFlowTextPlacement.PdfFlowTextPlacement(NPdf.Layout.PdfFlowSource Source, int PageIndex, int ColumnIndex, int Utf16Start, int Utf16Length, string Text, decimal X, decimal BaselineY, decimal Advance, decimal LineHeight, string Kind)
+E public decimal NPdf.Layout.PdfFlowTextPlacement.Advance { get; init; }
+E public decimal NPdf.Layout.PdfFlowTextPlacement.BaselineY { get; init; }
+E public int NPdf.Layout.PdfFlowTextPlacement.ColumnIndex { get; init; }
+E public void NPdf.Layout.PdfFlowTextPlacement.Deconstruct(out NPdf.Layout.PdfFlowSource Source, out int PageIndex, out int ColumnIndex, out int Utf16Start, out int Utf16Length, out string Text, out decimal X, out decimal BaselineY, out decimal Advance, out decimal LineHeight, out string Kind)
+E public bool NPdf.Layout.PdfFlowTextPlacement.Equals(NPdf.Layout.PdfFlowTextPlacement other)
+E public override bool NPdf.Layout.PdfFlowTextPlacement.Equals(object obj)
+E public override int NPdf.Layout.PdfFlowTextPlacement.GetHashCode()
+E public string NPdf.Layout.PdfFlowTextPlacement.Kind { get; init; }
+E public decimal NPdf.Layout.PdfFlowTextPlacement.LineHeight { get; init; }
+E public int NPdf.Layout.PdfFlowTextPlacement.PageIndex { get; init; }
+E public NPdf.Layout.PdfFlowSource NPdf.Layout.PdfFlowTextPlacement.Source { get; init; }
+E public string NPdf.Layout.PdfFlowTextPlacement.Text { get; init; }
+E public override string NPdf.Layout.PdfFlowTextPlacement.ToString()
+E public int NPdf.Layout.PdfFlowTextPlacement.Utf16Length { get; init; }
+E public int NPdf.Layout.PdfFlowTextPlacement.Utf16Start { get; init; }
+E public decimal NPdf.Layout.PdfFlowTextPlacement.X { get; init; }
+E public static bool NPdf.Layout.PdfFlowTextPlacement.operator ==(NPdf.Layout.PdfFlowTextPlacement left, NPdf.Layout.PdfFlowTextPlacement right)
+E public static bool NPdf.Layout.PdfFlowTextPlacement.operator !=(NPdf.Layout.PdfFlowTextPlacement left, NPdf.Layout.PdfFlowTextPlacement right)
+S public sealed class NPdf.Layout.PdfParagraph : System.IEquatable<NPdf.Layout.PdfParagraph>
+S public NPdf.Layout.PdfParagraph.PdfParagraph(string Text, NPdf.Layout.PdfParagraphStyle Style)
+S public NPdf.Layout.PdfParagraph NPdf.Layout.PdfParagraph.<Clone>$()
+S public void NPdf.Layout.PdfParagraph.Deconstruct(out string Text, out NPdf.Layout.PdfParagraphStyle Style)
+S public bool NPdf.Layout.PdfParagraph.Equals(NPdf.Layout.PdfParagraph? other)
+S public override bool NPdf.Layout.PdfParagraph.Equals(object? obj)
+S public override int NPdf.Layout.PdfParagraph.GetHashCode()
+S public NPdf.Layout.PdfParagraphStyle NPdf.Layout.PdfParagraph.Style { get; init; }
+S public string NPdf.Layout.PdfParagraph.Text { get; init; }
+S public override string NPdf.Layout.PdfParagraph.ToString()
+S public static bool NPdf.Layout.PdfParagraph.operator ==(NPdf.Layout.PdfParagraph? left, NPdf.Layout.PdfParagraph? right)
+S public static bool NPdf.Layout.PdfParagraph.operator !=(NPdf.Layout.PdfParagraph? left, NPdf.Layout.PdfParagraph? right)
+S public static class NPdf.Layout.PdfParagraphLayout
+S public static void NPdf.Layout.PdfParagraphLayout.Emit(NPdf.Layout.PdfParagraphPlan plan, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public static NPdf.Layout.PdfParagraphPlan NPdf.Layout.PdfParagraphLayout.Plan(NPdf.PdfDocumentBuilder destination, System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfParagraph> paragraphs, NPdf.Layout.PdfParagraphLayoutOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public sealed class NPdf.Layout.PdfParagraphLayoutException : System.Exception
+S public NPdf.Layout.PdfParagraphLayoutException.PdfParagraphLayoutException(string reason, int? paragraphIndex = null, int? inputOffset = null, int? wordIndex = null)
+S public int? NPdf.Layout.PdfParagraphLayoutException.InputOffset { get; }
+S public int? NPdf.Layout.PdfParagraphLayoutException.ParagraphIndex { get; }
+S public string NPdf.Layout.PdfParagraphLayoutException.Reason { get; }
+S public int? NPdf.Layout.PdfParagraphLayoutException.WordIndex { get; }
+S public sealed class NPdf.Layout.PdfParagraphLayoutOptions
+S public NPdf.Layout.PdfParagraphLayoutOptions.PdfParagraphLayoutOptions()
+S public System.TimeSpan NPdf.Layout.PdfParagraphLayoutOptions.Deadline { get; init; }
+S public decimal NPdf.Layout.PdfParagraphLayoutOptions.MarginBottom { get; init; }
+S public decimal NPdf.Layout.PdfParagraphLayoutOptions.MarginLeft { get; init; }
+S public decimal NPdf.Layout.PdfParagraphLayoutOptions.MarginRight { get; init; }
+S public decimal NPdf.Layout.PdfParagraphLayoutOptions.MarginTop { get; init; }
+S public long NPdf.Layout.PdfParagraphLayoutOptions.MaxAccountedStorageBytes { get; init; }
+S public int NPdf.Layout.PdfParagraphLayoutOptions.MaxInputCodeUnits { get; init; }
+S public int NPdf.Layout.PdfParagraphLayoutOptions.MaxLayoutAttempts { get; init; }
+S public int NPdf.Layout.PdfParagraphLayoutOptions.MaxLines { get; init; }
+S public int NPdf.Layout.PdfParagraphLayoutOptions.MaxPages { get; init; }
+S public int NPdf.Layout.PdfParagraphLayoutOptions.MaxParagraphs { get; init; }
+S public long NPdf.Layout.PdfParagraphLayoutOptions.MaxWork { get; init; }
+S public NPdf.PdfPageSize NPdf.Layout.PdfParagraphLayoutOptions.PageSize { get; init; }
+S public sealed class NPdf.Layout.PdfParagraphLine : System.IEquatable<NPdf.Layout.PdfParagraphLine>
+S public NPdf.Layout.PdfParagraphLine.PdfParagraphLine(int ParagraphIndex, int HardLineIndex, int PageIndex, int InputOffset, int InputLength, string Text, decimal X, decimal BaselineY, decimal Advance, decimal LineHeight, NPdf.Layout.PdfParagraphStyle Style)
+S public NPdf.Layout.PdfParagraphLine NPdf.Layout.PdfParagraphLine.<Clone>$()
+S public decimal NPdf.Layout.PdfParagraphLine.Advance { get; init; }
+S public decimal NPdf.Layout.PdfParagraphLine.BaselineY { get; init; }
+S public void NPdf.Layout.PdfParagraphLine.Deconstruct(out int ParagraphIndex, out int HardLineIndex, out int PageIndex, out int InputOffset, out int InputLength, out string Text, out decimal X, out decimal BaselineY, out decimal Advance, out decimal LineHeight, out NPdf.Layout.PdfParagraphStyle Style)
+S public bool NPdf.Layout.PdfParagraphLine.Equals(NPdf.Layout.PdfParagraphLine? other)
+S public override bool NPdf.Layout.PdfParagraphLine.Equals(object? obj)
+S public override int NPdf.Layout.PdfParagraphLine.GetHashCode()
+S public int NPdf.Layout.PdfParagraphLine.HardLineIndex { get; init; }
+S public int NPdf.Layout.PdfParagraphLine.InputLength { get; init; }
+S public int NPdf.Layout.PdfParagraphLine.InputOffset { get; init; }
+S public decimal NPdf.Layout.PdfParagraphLine.LineHeight { get; init; }
+S public int NPdf.Layout.PdfParagraphLine.PageIndex { get; init; }
+S public int NPdf.Layout.PdfParagraphLine.ParagraphIndex { get; init; }
+S public NPdf.Layout.PdfParagraphStyle NPdf.Layout.PdfParagraphLine.Style { get; init; }
+S public string NPdf.Layout.PdfParagraphLine.Text { get; init; }
+S public override string NPdf.Layout.PdfParagraphLine.ToString()
+S public decimal NPdf.Layout.PdfParagraphLine.X { get; init; }
+S public static bool NPdf.Layout.PdfParagraphLine.operator ==(NPdf.Layout.PdfParagraphLine? left, NPdf.Layout.PdfParagraphLine? right)
+S public static bool NPdf.Layout.PdfParagraphLine.operator !=(NPdf.Layout.PdfParagraphLine? left, NPdf.Layout.PdfParagraphLine? right)
+S public sealed class NPdf.Layout.PdfParagraphPlan : System.IDisposable
+S public void NPdf.Layout.PdfParagraphPlan.Dispose()
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfParagraphLine> NPdf.Layout.PdfParagraphPlan.Lines { get; }
+S public System.Collections.Generic.IReadOnlyList<string> NPdf.Layout.PdfParagraphPlan.NormalizedParagraphs { get; }
+S public int NPdf.Layout.PdfParagraphPlan.PageCount { get; }
+S public sealed class NPdf.Layout.PdfParagraphStyle
+S public NPdf.Layout.PdfParagraphStyle.PdfParagraphStyle()
+S public required NPdf.PdfFont NPdf.Layout.PdfParagraphStyle.Font { get; init; }
+S public decimal NPdf.Layout.PdfParagraphStyle.FontSize { get; init; }
+S public decimal NPdf.Layout.PdfParagraphStyle.LineHeight { get; init; }
+S public decimal NPdf.Layout.PdfParagraphStyle.SpaceAfter { get; init; }
+S public decimal NPdf.Layout.PdfParagraphStyle.SpaceBefore { get; init; }
+S public sealed class NPdf.Layout.PdfReportBandPlacement : System.IEquatable<NPdf.Layout.PdfReportBandPlacement>
+S public NPdf.Layout.PdfReportBandPlacement.PdfReportBandPlacement(int PageIndex, string BlockKind, decimal X, decimal TopY, decimal Width, decimal Height)
+S public NPdf.Layout.PdfReportBandPlacement NPdf.Layout.PdfReportBandPlacement.<Clone>$()
+S public string NPdf.Layout.PdfReportBandPlacement.BlockKind { get; init; }
+S public void NPdf.Layout.PdfReportBandPlacement.Deconstruct(out int PageIndex, out string BlockKind, out decimal X, out decimal TopY, out decimal Width, out decimal Height)
+S public bool NPdf.Layout.PdfReportBandPlacement.Equals(NPdf.Layout.PdfReportBandPlacement? other)
+S public override bool NPdf.Layout.PdfReportBandPlacement.Equals(object? obj)
+S public override int NPdf.Layout.PdfReportBandPlacement.GetHashCode()
+S public decimal NPdf.Layout.PdfReportBandPlacement.Height { get; init; }
+S public int NPdf.Layout.PdfReportBandPlacement.PageIndex { get; init; }
+S public override string NPdf.Layout.PdfReportBandPlacement.ToString()
+S public decimal NPdf.Layout.PdfReportBandPlacement.TopY { get; init; }
+S public decimal NPdf.Layout.PdfReportBandPlacement.Width { get; init; }
+S public decimal NPdf.Layout.PdfReportBandPlacement.X { get; init; }
+S public static bool NPdf.Layout.PdfReportBandPlacement.operator ==(NPdf.Layout.PdfReportBandPlacement? left, NPdf.Layout.PdfReportBandPlacement? right)
+S public static bool NPdf.Layout.PdfReportBandPlacement.operator !=(NPdf.Layout.PdfReportBandPlacement? left, NPdf.Layout.PdfReportBandPlacement? right)
+S public sealed class NPdf.Layout.PdfReportBlock
+S public NPdf.Layout.PdfReportBlock.PdfReportBlock()
+S public required decimal NPdf.Layout.PdfReportBlock.Height { get; init; }
+S public NPdf.PdfImage? NPdf.Layout.PdfReportBlock.Image { get; init; }
+S public decimal NPdf.Layout.PdfReportBlock.ImageHeight { get; init; }
+S public decimal NPdf.Layout.PdfReportBlock.ImageWidth { get; init; }
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfParagraph> NPdf.Layout.PdfReportBlock.Paragraphs { get; init; }
+S public bool NPdf.Layout.PdfReportBlock.PreserveImageAspectRatio { get; init; }
+S public sealed class NPdf.Layout.PdfReportPageNumberPlacement : System.IEquatable<NPdf.Layout.PdfReportPageNumberPlacement>
+S public NPdf.Layout.PdfReportPageNumberPlacement.PdfReportPageNumberPlacement(int PageIndex, string Text, decimal X, decimal BaselineY, decimal Advance, NPdf.Layout.PdfParagraphStyle Style)
+S public NPdf.Layout.PdfReportPageNumberPlacement NPdf.Layout.PdfReportPageNumberPlacement.<Clone>$()
+S public decimal NPdf.Layout.PdfReportPageNumberPlacement.Advance { get; init; }
+S public decimal NPdf.Layout.PdfReportPageNumberPlacement.BaselineY { get; init; }
+S public void NPdf.Layout.PdfReportPageNumberPlacement.Deconstruct(out int PageIndex, out string Text, out decimal X, out decimal BaselineY, out decimal Advance, out NPdf.Layout.PdfParagraphStyle Style)
+S public bool NPdf.Layout.PdfReportPageNumberPlacement.Equals(NPdf.Layout.PdfReportPageNumberPlacement? other)
+S public override bool NPdf.Layout.PdfReportPageNumberPlacement.Equals(object? obj)
+S public override int NPdf.Layout.PdfReportPageNumberPlacement.GetHashCode()
+S public int NPdf.Layout.PdfReportPageNumberPlacement.PageIndex { get; init; }
+S public NPdf.Layout.PdfParagraphStyle NPdf.Layout.PdfReportPageNumberPlacement.Style { get; init; }
+S public string NPdf.Layout.PdfReportPageNumberPlacement.Text { get; init; }
+S public override string NPdf.Layout.PdfReportPageNumberPlacement.ToString()
+S public decimal NPdf.Layout.PdfReportPageNumberPlacement.X { get; init; }
+S public static bool NPdf.Layout.PdfReportPageNumberPlacement.operator ==(NPdf.Layout.PdfReportPageNumberPlacement? left, NPdf.Layout.PdfReportPageNumberPlacement? right)
+S public static bool NPdf.Layout.PdfReportPageNumberPlacement.operator !=(NPdf.Layout.PdfReportPageNumberPlacement? left, NPdf.Layout.PdfReportPageNumberPlacement? right)
+S public sealed class NPdf.Layout.PdfTableCell
+S public NPdf.Layout.PdfTableCell.PdfTableCell()
+S public NPdf.PdfImage? NPdf.Layout.PdfTableCell.Image { get; init; }
+S public decimal NPdf.Layout.PdfTableCell.ImageHeight { get; init; }
+S public decimal NPdf.Layout.PdfTableCell.ImageWidth { get; init; }
+S public bool NPdf.Layout.PdfTableCell.PreserveImageAspectRatio { get; init; }
+S public string? NPdf.Layout.PdfTableCell.Text { get; init; }
+S public NPdf.Layout.PdfParagraphStyle? NPdf.Layout.PdfTableCell.TextStyle { get; init; }
+S public sealed class NPdf.Layout.PdfTableCellPlacement : System.IEquatable<NPdf.Layout.PdfTableCellPlacement>
+S public NPdf.Layout.PdfTableCellPlacement.PdfTableCellPlacement(int PageIndex, int RowIndex, int CellIndex, decimal X, decimal TopY, decimal Width, decimal Height)
+S public NPdf.Layout.PdfTableCellPlacement NPdf.Layout.PdfTableCellPlacement.<Clone>$()
+S public int NPdf.Layout.PdfTableCellPlacement.CellIndex { get; init; }
+S public void NPdf.Layout.PdfTableCellPlacement.Deconstruct(out int PageIndex, out int RowIndex, out int CellIndex, out decimal X, out decimal TopY, out decimal Width, out decimal Height)
+S public bool NPdf.Layout.PdfTableCellPlacement.Equals(NPdf.Layout.PdfTableCellPlacement? other)
+S public override bool NPdf.Layout.PdfTableCellPlacement.Equals(object? obj)
+S public override int NPdf.Layout.PdfTableCellPlacement.GetHashCode()
+S public decimal NPdf.Layout.PdfTableCellPlacement.Height { get; init; }
+S public int NPdf.Layout.PdfTableCellPlacement.PageIndex { get; init; }
+S public int NPdf.Layout.PdfTableCellPlacement.RowIndex { get; init; }
+S public override string NPdf.Layout.PdfTableCellPlacement.ToString()
+S public decimal NPdf.Layout.PdfTableCellPlacement.TopY { get; init; }
+S public decimal NPdf.Layout.PdfTableCellPlacement.Width { get; init; }
+S public decimal NPdf.Layout.PdfTableCellPlacement.X { get; init; }
+S public static bool NPdf.Layout.PdfTableCellPlacement.operator ==(NPdf.Layout.PdfTableCellPlacement? left, NPdf.Layout.PdfTableCellPlacement? right)
+S public static bool NPdf.Layout.PdfTableCellPlacement.operator !=(NPdf.Layout.PdfTableCellPlacement? left, NPdf.Layout.PdfTableCellPlacement? right)
+S public sealed class NPdf.Layout.PdfTableImagePlacement : System.IEquatable<NPdf.Layout.PdfTableImagePlacement>
+S public NPdf.Layout.PdfTableImagePlacement.PdfTableImagePlacement(int PageIndex, int? RowIndex, int? CellIndex, string? BlockKind, NPdf.PdfImage Image, decimal X, decimal Y, decimal Width, decimal Height)
+S public NPdf.Layout.PdfTableImagePlacement NPdf.Layout.PdfTableImagePlacement.<Clone>$()
+S public string? NPdf.Layout.PdfTableImagePlacement.BlockKind { get; init; }
+S public int? NPdf.Layout.PdfTableImagePlacement.CellIndex { get; init; }
+S public void NPdf.Layout.PdfTableImagePlacement.Deconstruct(out int PageIndex, out int? RowIndex, out int? CellIndex, out string? BlockKind, out NPdf.PdfImage Image, out decimal X, out decimal Y, out decimal Width, out decimal Height)
+S public bool NPdf.Layout.PdfTableImagePlacement.Equals(NPdf.Layout.PdfTableImagePlacement? other)
+S public override bool NPdf.Layout.PdfTableImagePlacement.Equals(object? obj)
+S public override int NPdf.Layout.PdfTableImagePlacement.GetHashCode()
+S public decimal NPdf.Layout.PdfTableImagePlacement.Height { get; init; }
+S public NPdf.PdfImage NPdf.Layout.PdfTableImagePlacement.Image { get; init; }
+S public int NPdf.Layout.PdfTableImagePlacement.PageIndex { get; init; }
+S public int? NPdf.Layout.PdfTableImagePlacement.RowIndex { get; init; }
+S public override string NPdf.Layout.PdfTableImagePlacement.ToString()
+S public decimal NPdf.Layout.PdfTableImagePlacement.Width { get; init; }
+S public decimal NPdf.Layout.PdfTableImagePlacement.X { get; init; }
+S public decimal NPdf.Layout.PdfTableImagePlacement.Y { get; init; }
+S public static bool NPdf.Layout.PdfTableImagePlacement.operator ==(NPdf.Layout.PdfTableImagePlacement? left, NPdf.Layout.PdfTableImagePlacement? right)
+S public static bool NPdf.Layout.PdfTableImagePlacement.operator !=(NPdf.Layout.PdfTableImagePlacement? left, NPdf.Layout.PdfTableImagePlacement? right)
+S public sealed class NPdf.Layout.PdfTableLayoutException : System.Exception
+S public NPdf.Layout.PdfTableLayoutException.PdfTableLayoutException(string reason, int? rowIndex = null, int? cellIndex = null, int? inputOffset = null, string? blockKind = null)
+S public string? NPdf.Layout.PdfTableLayoutException.BlockKind { get; }
+S public int? NPdf.Layout.PdfTableLayoutException.CellIndex { get; }
+S public int? NPdf.Layout.PdfTableLayoutException.InputOffset { get; }
+S public string NPdf.Layout.PdfTableLayoutException.Reason { get; }
+S public int? NPdf.Layout.PdfTableLayoutException.RowIndex { get; }
+S public sealed class NPdf.Layout.PdfTableLinePlacement : System.IEquatable<NPdf.Layout.PdfTableLinePlacement>
+S public NPdf.Layout.PdfTableLinePlacement.PdfTableLinePlacement(int PageIndex, int? RowIndex, int? CellIndex, string? BlockKind, int ParagraphIndex, int HardLineIndex, int InputOffset, int InputLength, string Text, decimal X, decimal BaselineY, decimal Advance, decimal LineHeight, NPdf.Layout.PdfParagraphStyle Style)
+S public NPdf.Layout.PdfTableLinePlacement NPdf.Layout.PdfTableLinePlacement.<Clone>$()
+S public decimal NPdf.Layout.PdfTableLinePlacement.Advance { get; init; }
+S public decimal NPdf.Layout.PdfTableLinePlacement.BaselineY { get; init; }
+S public string? NPdf.Layout.PdfTableLinePlacement.BlockKind { get; init; }
+S public int? NPdf.Layout.PdfTableLinePlacement.CellIndex { get; init; }
+S public void NPdf.Layout.PdfTableLinePlacement.Deconstruct(out int PageIndex, out int? RowIndex, out int? CellIndex, out string? BlockKind, out int ParagraphIndex, out int HardLineIndex, out int InputOffset, out int InputLength, out string Text, out decimal X, out decimal BaselineY, out decimal Advance, out decimal LineHeight, out NPdf.Layout.PdfParagraphStyle Style)
+S public bool NPdf.Layout.PdfTableLinePlacement.Equals(NPdf.Layout.PdfTableLinePlacement? other)
+S public override bool NPdf.Layout.PdfTableLinePlacement.Equals(object? obj)
+S public override int NPdf.Layout.PdfTableLinePlacement.GetHashCode()
+S public int NPdf.Layout.PdfTableLinePlacement.HardLineIndex { get; init; }
+S public int NPdf.Layout.PdfTableLinePlacement.InputLength { get; init; }
+S public int NPdf.Layout.PdfTableLinePlacement.InputOffset { get; init; }
+S public decimal NPdf.Layout.PdfTableLinePlacement.LineHeight { get; init; }
+S public int NPdf.Layout.PdfTableLinePlacement.PageIndex { get; init; }
+S public int NPdf.Layout.PdfTableLinePlacement.ParagraphIndex { get; init; }
+S public int? NPdf.Layout.PdfTableLinePlacement.RowIndex { get; init; }
+S public NPdf.Layout.PdfParagraphStyle NPdf.Layout.PdfTableLinePlacement.Style { get; init; }
+S public string NPdf.Layout.PdfTableLinePlacement.Text { get; init; }
+S public override string NPdf.Layout.PdfTableLinePlacement.ToString()
+S public decimal NPdf.Layout.PdfTableLinePlacement.X { get; init; }
+S public static bool NPdf.Layout.PdfTableLinePlacement.operator ==(NPdf.Layout.PdfTableLinePlacement? left, NPdf.Layout.PdfTableLinePlacement? right)
+S public static bool NPdf.Layout.PdfTableLinePlacement.operator !=(NPdf.Layout.PdfTableLinePlacement? left, NPdf.Layout.PdfTableLinePlacement? right)
+S public sealed class NPdf.Layout.PdfTableReport
+S public NPdf.Layout.PdfTableReport.PdfTableReport()
+S public NPdf.Layout.PdfReportBlock? NPdf.Layout.PdfTableReport.ClosingBlock { get; init; }
+S public required System.Collections.Generic.IReadOnlyList<decimal> NPdf.Layout.PdfTableReport.ColumnWidths { get; init; }
+S public required NPdf.Layout.PdfParagraphStyle NPdf.Layout.PdfTableReport.DefaultTextStyle { get; init; }
+S public NPdf.Layout.PdfReportBlock? NPdf.Layout.PdfTableReport.FirstPageBlock { get; init; }
+S public NPdf.Layout.PdfReportBlock? NPdf.Layout.PdfTableReport.Footer { get; init; }
+S public required NPdf.Layout.PdfTableRow NPdf.Layout.PdfTableReport.Header { get; init; }
+S public required NPdf.Layout.PdfParagraphStyle NPdf.Layout.PdfTableReport.PageNumberStyle { get; init; }
+S public required System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfTableRow> NPdf.Layout.PdfTableReport.Rows { get; init; }
+S public NPdf.Layout.PdfReportBlock? NPdf.Layout.PdfTableReport.RunningHeader { get; init; }
+S public static class NPdf.Layout.PdfTableReportLayout
+S public static void NPdf.Layout.PdfTableReportLayout.Emit(NPdf.Layout.PdfTableReportPlan plan, System.Threading.CancellationToken token = default(System.Threading.CancellationToken))
+S public static NPdf.Layout.PdfTableReportPlan NPdf.Layout.PdfTableReportLayout.Plan(NPdf.PdfDocumentBuilder destination, NPdf.Layout.PdfTableReport report, NPdf.Layout.PdfTableReportOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public sealed class NPdf.Layout.PdfTableReportOptions
+S public NPdf.Layout.PdfTableReportOptions.PdfTableReportOptions()
+S public decimal NPdf.Layout.PdfTableReportOptions.BorderWidth { get; init; }
+S public System.TimeSpan NPdf.Layout.PdfTableReportOptions.Deadline { get; init; }
+S public bool NPdf.Layout.PdfTableReportOptions.DrawBorders { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.MarginBottom { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.MarginLeft { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.MarginRight { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.MarginTop { get; init; }
+S public long NPdf.Layout.PdfTableReportOptions.MaxAccountedStorageBytes { get; init; }
+S public int NPdf.Layout.PdfTableReportOptions.MaxCells { get; init; }
+S public int NPdf.Layout.PdfTableReportOptions.MaxColumns { get; init; }
+S public int NPdf.Layout.PdfTableReportOptions.MaxInputCodeUnits { get; init; }
+S public int NPdf.Layout.PdfTableReportOptions.MaxLayoutAttempts { get; init; }
+S public int NPdf.Layout.PdfTableReportOptions.MaxLines { get; init; }
+S public int NPdf.Layout.PdfTableReportOptions.MaxPages { get; init; }
+S public int NPdf.Layout.PdfTableReportOptions.MaxRows { get; init; }
+S public long NPdf.Layout.PdfTableReportOptions.MaxWork { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.PaddingBottom { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.PaddingLeft { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.PaddingRight { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.PaddingTop { get; init; }
+S public decimal NPdf.Layout.PdfTableReportOptions.PageNumberBandHeight { get; init; }
+S public NPdf.PdfPageSize NPdf.Layout.PdfTableReportOptions.PageSize { get; init; }
+S public sealed class NPdf.Layout.PdfTableReportPlan : System.IDisposable
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfReportBandPlacement> NPdf.Layout.PdfTableReportPlan.Bands { get; }
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfTableCellPlacement> NPdf.Layout.PdfTableReportPlan.Cells { get; }
+S public void NPdf.Layout.PdfTableReportPlan.Dispose()
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfTableImagePlacement> NPdf.Layout.PdfTableReportPlan.Images { get; }
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfTableLinePlacement> NPdf.Layout.PdfTableReportPlan.Lines { get; }
+S public int NPdf.Layout.PdfTableReportPlan.PageCount { get; }
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfReportPageNumberPlacement> NPdf.Layout.PdfTableReportPlan.PageNumbers { get; }
+S public System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfTableRowPlacement> NPdf.Layout.PdfTableReportPlan.Rows { get; }
+S public sealed class NPdf.Layout.PdfTableRow
+S public NPdf.Layout.PdfTableRow.PdfTableRow()
+S public required System.Collections.Generic.IReadOnlyList<NPdf.Layout.PdfTableCell> NPdf.Layout.PdfTableRow.Cells { get; init; }
+S public decimal NPdf.Layout.PdfTableRow.MinimumHeight { get; init; }
+S public sealed class NPdf.Layout.PdfTableRowPlacement : System.IEquatable<NPdf.Layout.PdfTableRowPlacement>
+S public NPdf.Layout.PdfTableRowPlacement.PdfTableRowPlacement(int PageIndex, int RowIndex, bool IsHeader, decimal X, decimal TopY, decimal Width, decimal Height)
+S public NPdf.Layout.PdfTableRowPlacement NPdf.Layout.PdfTableRowPlacement.<Clone>$()
+S public void NPdf.Layout.PdfTableRowPlacement.Deconstruct(out int PageIndex, out int RowIndex, out bool IsHeader, out decimal X, out decimal TopY, out decimal Width, out decimal Height)
+S public bool NPdf.Layout.PdfTableRowPlacement.Equals(NPdf.Layout.PdfTableRowPlacement? other)
+S public override bool NPdf.Layout.PdfTableRowPlacement.Equals(object? obj)
+S public override int NPdf.Layout.PdfTableRowPlacement.GetHashCode()
+S public decimal NPdf.Layout.PdfTableRowPlacement.Height { get; init; }
+S public bool NPdf.Layout.PdfTableRowPlacement.IsHeader { get; init; }
+S public int NPdf.Layout.PdfTableRowPlacement.PageIndex { get; init; }
+S public int NPdf.Layout.PdfTableRowPlacement.RowIndex { get; init; }
+S public override string NPdf.Layout.PdfTableRowPlacement.ToString()
+S public decimal NPdf.Layout.PdfTableRowPlacement.TopY { get; init; }
+S public decimal NPdf.Layout.PdfTableRowPlacement.Width { get; init; }
+S public decimal NPdf.Layout.PdfTableRowPlacement.X { get; init; }
+S public static bool NPdf.Layout.PdfTableRowPlacement.operator ==(NPdf.Layout.PdfTableRowPlacement? left, NPdf.Layout.PdfTableRowPlacement? right)
+S public static bool NPdf.Layout.PdfTableRowPlacement.operator !=(NPdf.Layout.PdfTableRowPlacement? left, NPdf.Layout.PdfTableRowPlacement? right)

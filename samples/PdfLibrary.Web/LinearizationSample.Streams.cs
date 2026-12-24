@@ -34,7 +34,7 @@ internal static partial class LinearizationSample
             Closed = true; base.Dispose(disposing);
         }
         public override ValueTask DisposeAsync() { Closed = true; AsyncDisposed = true; GC.SuppressFinalize(this); return ValueTask.CompletedTask; }
-        internal async ValueTask Close() { if (!Closed) { if (asynchronous) await DisposeAsync().ConfigureAwait(false); else Dispose(); } }
+        internal new async ValueTask Close() { if (!Closed) { if (asynchronous) await DisposeAsync().ConfigureAwait(false); else Dispose(); } }
         public override long Seek(long offset, SeekOrigin origin) {
             Position = checked(offset + (origin switch { SeekOrigin.Begin => 0L, SeekOrigin.Current => position,
                 SeekOrigin.End => bytes.Length, _ => throw new ArgumentOutOfRangeException(nameof(origin)) })); return position;
@@ -85,7 +85,7 @@ internal static partial class LinearizationSample
             Closed = true; AsyncDisposed = true; GC.SuppressFinalize(this);
             return failingDispose ? ValueTask.FromException(Failure) : ValueTask.CompletedTask;
         }
-        internal async ValueTask Close() { if (!Closed) { if (asynchronous) await DisposeAsync().ConfigureAwait(false); else Dispose(); } }
+        internal new async ValueTask Close() { if (!Closed) { if (asynchronous) await DisposeAsync().ConfigureAwait(false); else Dispose(); } }
         internal byte[] Take() { var result = Buffer; owned = null; return result; }
         internal void Clear() { if (owned is { } bytes) { Array.Clear(bytes); owned = null; } }
         public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Numeric, typed importer facts. The optional package supplies no PDF source or
 // executable calculator text. Core snapshots everything before publication.

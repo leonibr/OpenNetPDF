@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Only an owned byte array is exposed to XmlReader. A large XML token still
 // crosses budget/cancellation checkpoints every <=1024 source bytes.

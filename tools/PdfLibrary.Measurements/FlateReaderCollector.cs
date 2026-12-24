@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime;
 using System.Security.Cryptography;
-using PdfLibrary;
+using NPdf;
 
 // Fixed input is loaded once per child, outside every measured operation.
 internal static class FlateReaderCollector

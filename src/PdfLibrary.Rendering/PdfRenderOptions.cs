@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfRenderPageBox { Crop=0,Media=1,Bleed=2,Trim=3,Art=4 }
 public readonly record struct PdfRgba32(byte R,byte G,byte B,byte A);

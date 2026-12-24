@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // CPU-only admission for the Unicode static-glyf profile. The caller owns and
 // accounts source[0..length] and must not mutate it during admission. Collection

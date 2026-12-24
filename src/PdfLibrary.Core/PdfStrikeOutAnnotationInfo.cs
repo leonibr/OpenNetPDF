@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached stored StrikeOut metadata. Quad order is retained without inferring a baseline from native producer layouts.</summary>
 public sealed class PdfStrikeOutAnnotationInfo : PdfAnnotationInfo

@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class PdfSecurityPreparedPassword(byte[] owned,long storage,PdfSecurityWork work):IDisposable
 {

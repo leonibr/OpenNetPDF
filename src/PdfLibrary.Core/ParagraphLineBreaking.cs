@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using L = PdfLibrary.ParagraphLineClass;
-using C = PdfLibrary.ParagraphUnicodeCategory;
+using L = NPdf.ParagraphLineClass;
+using C = NPdf.ParagraphUnicodeCategory;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct ParagraphBreakOpportunity(int Utf16Offset, bool Mandatory);
 

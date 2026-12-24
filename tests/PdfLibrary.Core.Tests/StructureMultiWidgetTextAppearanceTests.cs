@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -104,16 +104,16 @@ public sealed class StructureMultiWidgetTextAppearanceTests
         builder.FillForm([new PdfFormTextUpdate("multi.text", "Before")], appearance,
             TestContext.Current.CancellationToken);
         var first = Assert.Single(builder.GetAnnotations(0, TestContext.Current.CancellationToken)
-            .Items.OfType<PdfWidgetAnnotationInfo>().Where(item => item.Rectangle.Left == 40));
+            .Items.OfType<PdfWidgetAnnotationInfo>(), item => item.Rectangle.Left == 40);
         var second = Assert.Single(builder.GetAnnotations(1, TestContext.Current.CancellationToken)
-            .Items.OfType<PdfWidgetAnnotationInfo>().Where(item => item.Rectangle.Left == 40));
+            .Items.OfType<PdfWidgetAnnotationInfo>(), item => item.Rectangle.Left == 40);
         if (includeSecondField)
         {
             builder.RegenerateFormAppearances(cancellationToken: TestContext.Current.CancellationToken);
             var otherFirst = Assert.Single(builder.GetAnnotations(0, TestContext.Current.CancellationToken)
-                .Items.OfType<PdfWidgetAnnotationInfo>().Where(item => item.Rectangle.Left == 350));
+                .Items.OfType<PdfWidgetAnnotationInfo>(), item => item.Rectangle.Left == 350);
             var otherSecond = Assert.Single(builder.GetAnnotations(1, TestContext.Current.CancellationToken)
-                .Items.OfType<PdfWidgetAnnotationInfo>().Where(item => item.Rectangle.Left == 350));
+                .Items.OfType<PdfWidgetAnnotationInfo>(), item => item.Rectangle.Left == 350);
             widgets = [first, second, otherFirst, otherSecond];
         }
         else widgets = [first, second];

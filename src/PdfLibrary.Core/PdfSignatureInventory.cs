@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfSignatureCoverage { UnsignedPlaceholder, InvalidByteRange, PartialCoverage, WholeRevisionExceptContents }
 public enum PdfSignatureIntegrityStatus { NotEvaluated }

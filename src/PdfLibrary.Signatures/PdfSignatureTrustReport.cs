@@ -1,6 +1,6 @@
 using System.Security.Cryptography.X509Certificates;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfSignaturePathStatus
 {

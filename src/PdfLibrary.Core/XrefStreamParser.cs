@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -186,7 +186,7 @@ internal sealed partial class BlankPageParser
             }
             if (kind == 0 && generationWidth == 0) throw budget.Unsupported(origin);
             var target = Field(offsetWidth, kind == 0 ? size - 1 : tail - 1, 0);
-            var entryGeneration = Field(generationWidth, 65535, 0);
+            var entryGeneration = XrefStreamGeneration(number, kind, generationWidth, Field(generationWidth, 65535, 0));
             if (kind == 1 && target <= 0) throw budget.Malformed(origin);
             if (number == objectNumber && (kind != 1 || target != origin || entryGeneration != generation))
                 throw budget.Malformed(origin);
@@ -202,7 +202,6 @@ internal sealed partial class BlankPageParser
         if (hexCursor is not null) hexCursor.RequireExactEnd();
         if (ascii85Cursor is not null) ascii85Cursor.RequireExactEnd();
         if (chainCursor is not null) chainCursor.RequireExactEnd();
-        if (!flate && !hex && !ascii85 && !chained) lifetimeContentBytes += decoded;
         }
         catch (Exception error) { primary = error; throw; }
         finally
@@ -286,8 +285,11 @@ internal sealed partial class BlankPageParser
             else
             {
                 if (position >= dataEnd) throw budget.Malformed(origin);
+                next = lexer.At(position);
+                if (next < 0) throw budget.Malformed(position);
                 budget.AcceptDecoded(1, position);
-                next = lexer.At(position++);
+                lifetimeContentBytes++;
+                position++;
             }
             if (next < 0) throw budget.Malformed(origin);
             return next;
@@ -300,6 +302,10 @@ internal sealed partial class BlankPageParser
                 ? number.Integer.Value : throw budget.Malformed(origin);
         }
     }
+
+    private static long XrefStreamGeneration(long number, int kind, long width, long generation)
+        // MuPDF writes the free object-zero sentinel as 0xFF when the field is one byte wide.
+        => number == 0 && kind == 0 && width == 1 && generation == byte.MaxValue ? ushort.MaxValue : generation;
 
     private void AllowedXrefSection(Dictionary dictionary, out Value? previous, params string[] keys)
     {

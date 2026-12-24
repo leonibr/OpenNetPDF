@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Execution views over one Core-validated, guard-owned ICC payload. Table
 // samples remain encoded; no expanded floating point CLUT is manufactured.

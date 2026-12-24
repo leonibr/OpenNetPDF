@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Authors solid strikeouts on the oriented quad center lines of canonical counterclockwise quads.</summary>
 public sealed class PdfStrikeOutAnnotationDefinition : PdfMarkupAnnotationDefinition

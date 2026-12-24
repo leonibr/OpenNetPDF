@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal delegate void PdfRenderPolygonSink(ReadOnlySpan<PdfRenderPoint> points,PdfRenderMatrix transform);
 internal delegate void PdfRenderCoverageSink(int pixel,ushort samples,bool fullPixel);

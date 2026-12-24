@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfDeviceColorSpace { Gray = 0, Rgb = 1, Cmyk = 2 }
 

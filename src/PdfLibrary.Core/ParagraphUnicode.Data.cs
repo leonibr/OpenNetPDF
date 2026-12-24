@@ -1,7 +1,7 @@
 // Numeric Unicode17 data adapted from the sources in ParagraphUnicode.LICENSE.txt.
 // Effective Bidi_Class includes ordered @missing defaults before explicit records.
 // Other tables omit zero/default rows; sorted adjacent equal ranges are merged.
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static partial class ParagraphUnicode
 {

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed record PdfPageBox(double Left, double Bottom, double Right, double Top);
 

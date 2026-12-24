@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.ExceptionServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfRenderedPage
 {

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>A detached optional-content graph and its inert presentation configuration.</summary>
 /// <remarks>Constructors snapshot caller collections. Document and builder boundaries

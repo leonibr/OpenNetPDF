@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -100,7 +100,7 @@ internal sealed partial class BlankPageParser
                 _ = TryReadManagedFilterParameters(filter, parameters, origin, out _, out _);
                 return;
             }
-            items = new(parameters.Items.Comparer);
+            items = new(parameters.Comparer);
             foreach (var pair in parameters.Items)
             {
                 budget.Work(1, origin);

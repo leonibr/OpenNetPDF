@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Borrowed only while both owners are guarded; never retained by a copied graph.
 internal sealed class ImportOperationBudget(string operation, CancellationToken token, long started, TimeSpan deadline,

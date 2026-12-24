@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // All content is generated from fixed vocabulary and formatted numeric scalars.
 // No source text is accepted by this ASCII-only, valid UTF-8 output builder.

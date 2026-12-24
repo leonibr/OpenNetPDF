@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -95,7 +95,7 @@ internal sealed partial class BlankPageParser
         }
         // Reuse the ordinary annotation visual dictionary validation. AP was
         // independently admitted above, including native absent-AS fallback.
-        var styleItems=new SortedDictionary<byte[],Value>(d.Items.Comparer);
+        var styleItems=new SortedDictionary<byte[],Value>(d.Comparer);
         c.Reserve(128L+128L*d.Items.Count);
         foreach(var pair in d.Items){c.Work();if(!Matches(pair.Key,"AP")&&!Matches(pair.Key,"H"))styleItems.Add(pair.Key,pair.Value);}
         await SourceNavigationLinkStyle(pages,new Dictionary(styleItems),pages.Pages[widget.Page].Resources,widget.Page).ConfigureAwait(false);

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // CoreCLR x64 instance fields/header <=96 admitted bytes; fixed scalar tuple/output.
 internal sealed class Ascii85ContentCursor : DecodedVectorTokenCursor, IDisposable

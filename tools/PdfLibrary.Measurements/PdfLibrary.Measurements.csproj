@@ -8,4 +8,7 @@
     <EmbeddedResource Include="*.cs" LogicalName="measurement-source/%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="PdfLibrary.Core.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <Using Include="NPdf" />
+  </ItemGroup>
 </Project>

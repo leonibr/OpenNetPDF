@@ -33,4 +33,7 @@
     <None Include="../../samples/PdfLibrary.Web/Fixtures/I15/gray-paeth.png" Link="Fixtures/R1Png/gray-paeth.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/PdfLibrary.Web/Fixtures/I15/bad-crc.png" Link="Fixtures/R1Png/bad-crc.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <Using Include="NPdf" />
+  </ItemGroup>
 </Project>

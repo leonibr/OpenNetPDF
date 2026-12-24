@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Owned transport data only. Target type/domain checks, password guards, rich
 // consistency, source cleanup and a single I43 candidate commit remain mandatory.

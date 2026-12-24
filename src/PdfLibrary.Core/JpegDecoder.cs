@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Original managed implementation of ITU T.81 Annexes B, C, F and G.
 // Caller owns encoded input and its storage charge for the complete cursor lifetime.
@@ -407,7 +407,7 @@ internal sealed partial class JpegDecoder : IImageRowDecoder
         var xt = Byte(); var yt = Byte();
         if (units > 2 || xd == 0 || yd == 0 || end - at != 3 * xt * yt || jfif || markerCount != 2)
             throw budget.Malformed(origin);
-        if (major != 1 || minor != 2) throw budget.Unsupported(origin);
+        if (major != 1 || minor is not (1 or 2)) throw budget.Unsupported(origin);
         jfif = true; Skip(end);
     }
     private void Application14(int end, int origin)

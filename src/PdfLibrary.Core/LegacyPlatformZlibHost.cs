@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Eligibility only for the unconverted later-train platform-codec paths.
 internal static class LegacyPlatformZlibHost

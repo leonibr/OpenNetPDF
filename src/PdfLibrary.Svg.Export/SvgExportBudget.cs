@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class SvgExportBudget(PdfSvgExportLimits limits, CancellationToken token, string operation) : IPdfRenderBudget,IPdfRenderImageAcquisitionBudget
 {
@@ -10,42 +10,42 @@ internal sealed class SvgExportBudget(PdfSvgExportLimits limits, CancellationTok
     internal PdfSvgExportLimits Limits { get; } = limits;
     internal CancellationToken Token => token;
     internal string Operation => operation;
-    public int MaxResourceDepth => limits.MaxResourceDepth;
-    public int MaxGroupDepth => limits.MaxGroupDepth;
-    public long RemainingFontProgramBytes => limits.MaxFontProgramBytes - fonts;
+    public int MaxResourceDepth => Limits.MaxResourceDepth;
+    public int MaxGroupDepth => Limits.MaxGroupDepth;
+    public long RemainingFontProgramBytes => Limits.MaxFontProgramBytes - fonts;
     public void Check()
     {
         token.ThrowIfCancellationRequested();
-        if (Stopwatch.GetElapsedTime(started) >= limits.Deadline) throw Limit("Deadline");
+        if (Stopwatch.GetElapsedTime(started) >= Limits.Deadline) throw Limit("Deadline");
     }
     public void Work(long count)
     {
         if (count < 0) throw new InvalidOperationException("Invalid SVG work charge.");
         while (count != 0)
-        { Check(); long step = Math.Min(count, 1024); Admit(ref work, step, limits.MaxWork, "MaxWork"); count -= step; }
+        { Check(); long step = Math.Min(count, 1024); Admit(ref work, step, Limits.MaxWork, "MaxWork"); count -= step; }
     }
-    public void Reserve(long bytes) { Check(); Admit(ref storage, bytes, limits.MaxAccountedStorageBytes, "MaxAccountedStorageBytes"); }
+    public void Reserve(long bytes) { Check(); Admit(ref storage, bytes, Limits.MaxAccountedStorageBytes, "MaxAccountedStorageBytes"); }
     public void Release(long bytes)
     { if (bytes < 0 || bytes > storage) throw new InvalidOperationException("Invalid SVG storage release."); storage -= bytes; }
-    public void Decoded(long count) { Check(); Admit(ref decoded, count, limits.MaxDecodedBytes, "MaxDecodedBytes"); }
-    public void Command() { Check(); Admit(ref commands, 1, limits.MaxCommands, "MaxCommands"); }
-    public void PathSegments(long count) { Check(); Admit(ref segments, count, limits.MaxPathSegments, "MaxPathSegments"); }
-    public void Glyphs(long count) { Check(); Admit(ref glyphs, count, limits.MaxGlyphs, "MaxGlyphs"); }
-    public void GlyphPoints(long count) { Check(); Admit(ref points, count, limits.MaxGlyphPoints, "MaxGlyphPoints"); }
-    public void FontProgram(long count) { Check(); Admit(ref fonts, count, limits.MaxFontProgramBytes, "MaxFontProgramBytes"); }
-    public void FunctionEvaluation() { Check(); Admit(ref functions, 1, limits.MaxFunctionEvaluations, "MaxFunctionEvaluations"); }
+    public void Decoded(long count) { Check(); Admit(ref decoded, count, Limits.MaxDecodedBytes, "MaxDecodedBytes"); }
+    public void Command() { Check(); Admit(ref commands, 1, Limits.MaxCommands, "MaxCommands"); }
+    public void PathSegments(long count) { Check(); Admit(ref segments, count, Limits.MaxPathSegments, "MaxPathSegments"); }
+    public void Glyphs(long count) { Check(); Admit(ref glyphs, count, Limits.MaxGlyphs, "MaxGlyphs"); }
+    public void GlyphPoints(long count) { Check(); Admit(ref points, count, Limits.MaxGlyphPoints, "MaxGlyphPoints"); }
+    public void FontProgram(long count) { Check(); Admit(ref fonts, count, Limits.MaxFontProgramBytes, "MaxFontProgramBytes"); }
+    public void FunctionEvaluation() { Check(); Admit(ref functions, 1, Limits.MaxFunctionEvaluations, "MaxFunctionEvaluations"); }
     public void ResourceInvocation(int depth)
-    { Check(); if (depth < 0 || depth > MaxResourceDepth) throw Limit("MaxResourceDepth"); Admit(ref invocations, 1, limits.MaxResourceInvocations, "MaxResourceInvocations"); }
-    internal void Element() { Check(); Admit(ref elements, 1, limits.MaxXmlElements, "MaxXmlElements"); }
+    { Check(); if (depth < 0 || depth > MaxResourceDepth) throw Limit("MaxResourceDepth"); Admit(ref invocations, 1, Limits.MaxResourceInvocations, "MaxResourceInvocations"); }
+    internal void Element() { Check(); Admit(ref elements, 1, Limits.MaxXmlElements, "MaxXmlElements"); }
     void IPdfRenderImageAcquisitionBudget.ImagePixels(long width,long height,PdfRenderSource source)
     {
         Check();
         if(width<=0||height<=0)throw Unsupported("I47-image-sample-profile",source);
-        if(width>limits.MaxImagePixels/height)throw Limit("MaxImagePixels");
-        Admit(ref imagePixels,width*height,limits.MaxImagePixels,"MaxImagePixels");
+        if(width>Limits.MaxImagePixels/height)throw Limit("MaxImagePixels");
+        Admit(ref imagePixels,width*height,Limits.MaxImagePixels,"MaxImagePixels");
     }
     internal int Resource()
-    { Check(); if (resources >= limits.MaxResources) throw Limit("MaxResources"); return ++resources; }
+    { Check(); if (resources >= Limits.MaxResources) throw Limit("MaxResources"); return ++resources; }
     public PdfException Limit(string name) => new("ResourceLimitExceeded", operation, name, "PDF-080");
     public PdfException Unsupported(string reason, PdfRenderSource source = default)
     {

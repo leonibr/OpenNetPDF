@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // A*x+B*y<=C, in the inner-box frame. The owner supplies a conservative
 // preimage of every native clip, including its serialization uncertainty.

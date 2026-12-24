@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -102,7 +102,7 @@ public sealed class StructureWidgetAlternateAppearanceAuthoringTests
         builder.SetForm(null,TestContext.Current.CancellationToken);
 
         var formElement=Assert.Single(Assert.Single(builder.GetStructure(TestContext.Current.CancellationToken)!
-            .RootElements).Children.OfType<PdfStructureElementInfo>().Where(item=>item.ResolvedStandardRole=="Form"));
+            .RootElements).Children.OfType<PdfStructureElementInfo>(), item=>item.ResolvedStandardRole=="Form");
         Assert.Equal("Span",Assert.Single(formElement.Children.OfType<PdfStructureElementInfo>()).ResolvedStandardRole);
         Assert.Empty(Marked(builder.GetStructure(TestContext.Current.CancellationToken)));
         Assert.Empty(builder.GetAnnotations(0,TestContext.Current.CancellationToken).Items);
@@ -110,7 +110,7 @@ public sealed class StructureWidgetAlternateAppearanceAuthoringTests
         output.Position=0;using var reopened=PdfDocument.Open(output,
             new PdfOpenOptions{LeaveOpen=true},TestContext.Current.CancellationToken);
         var reopenedForm=Assert.Single(Assert.Single(reopened.GetStructure(TestContext.Current.CancellationToken)!
-            .RootElements).Children.OfType<PdfStructureElementInfo>().Where(item=>item.ResolvedStandardRole=="Form"));
+            .RootElements).Children.OfType<PdfStructureElementInfo>(), item=>item.ResolvedStandardRole=="Form");
         Assert.Equal("Span",Assert.Single(reopenedForm.Children.OfType<PdfStructureElementInfo>()).ResolvedStandardRole);
         Assert.Empty(Marked(reopened.GetStructure(TestContext.Current.CancellationToken)));
         Assert.Empty(reopened.GetAnnotations(0,TestContext.Current.CancellationToken).Items);

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Borrowed native planes and converter stay inside the guarded caller operation.
 // This value owns no pixel canvas, source descriptor or program resource.

@@ -1,6 +1,6 @@
 using System.Formats.Asn1;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record SignatureOcspSingle(CmsAlgorithm Digest, ReadOnlyMemory<byte> NameHash,
     ReadOnlyMemory<byte> KeyHash, ReadOnlyMemory<byte> Serial, PdfRevocationEvidenceSignedStatus Status,

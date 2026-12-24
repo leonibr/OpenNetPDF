@@ -1,4 +1,6 @@
-namespace PdfLibrary;
+using System.Buffers;
+
+namespace NPdf;
 
 // RFC 1950 framing and RFC 1951 decoding. No input or output span survives Process.
 internal sealed class PortableZlibInflater : IDisposable
@@ -19,12 +21,30 @@ internal sealed class PortableZlibInflater : IDisposable
         internal void Clear() { Array.Clear(Counts); Array.Clear(Symbols); Empty = true; }
     }
 
-    private readonly byte[] history = new byte[32768];
-    private readonly byte[] lengths = new byte[320];
-    private readonly ushort[] offsets = new ushort[16];
-    private readonly Alphabet literals = new(288);
-    private readonly Alphabet distances = new(32);
-    private readonly Alphabet codes = new(19);
+    private sealed class DecoderTables
+    {
+        internal readonly byte[] Lengths = new byte[320];
+        internal readonly ushort[] Offsets = new ushort[16];
+        internal readonly Alphabet Literals = new(288), Distances = new(32), Codes = new(19);
+
+        internal void Clear()
+        {
+            Array.Clear(Lengths);
+            Array.Clear(Offsets);
+            Literals.Clear(); Distances.Clear(); Codes.Clear();
+        }
+    }
+
+    // An inflater is returned only when its stream has detached it. Process
+    // may dispose its scratch early on failure while the stream still owns it.
+    private static readonly PortableZlibInflater?[] available = new PortableZlibInflater?[8];
+    private byte[] history = [];
+    private readonly DecoderTables tables = new();
+    private byte[] lengths => tables.Lengths;
+    private ushort[] offsets => tables.Offsets;
+    private Alphabet literals => tables.Literals;
+    private Alphabet distances => tables.Distances;
+    private Alphabet codes => tables.Codes;
     private Action? checkpoint;
     private State state;
     private uint bits, adlerLow = 1, adlerHigh, trailer;
@@ -34,8 +54,34 @@ internal sealed class PortableZlibInflater : IDisposable
     private int repeatSymbol, repeatValue, pendingLiteral, matchLength, matchDistance, extra;
     private int symbolCode, symbolFirst, symbolIndex, symbolLength = 1, trailerBytes;
 
-    internal PortableZlibInflater(Action checkpoint)
-        => this.checkpoint = checkpoint ?? throw new ArgumentNullException(nameof(checkpoint));
+    private PortableZlibInflater() { }
+
+    internal PortableZlibInflater(Action checkpoint) => Initialize(checkpoint);
+
+    internal static PortableZlibInflater Rent(Action checkpoint)
+    {
+        PortableZlibInflater? inflater = null;
+        for (var i = 0; i < available.Length && inflater is null; i++)
+            inflater = Interlocked.Exchange(ref available[i], null);
+        inflater ??= new PortableZlibInflater();
+        inflater.Initialize(checkpoint);
+        return inflater;
+    }
+
+    private void Initialize(Action checkpoint)
+    {
+        ArgumentNullException.ThrowIfNull(checkpoint);
+        history = ArrayPool<byte>.Shared.Rent(32768);
+        this.checkpoint = checkpoint;
+        disposed = false;
+    }
+
+    internal void Return()
+    {
+        Dispose();
+        for (var i = 0; i < available.Length; i++)
+            if (Interlocked.CompareExchange(ref available[i], this, null) is null) break;
+    }
 
     internal PortableZlibStatus Process(ReadOnlySpan<byte> input, Span<byte> output,
         out int consumed, out int written)
@@ -346,12 +392,18 @@ internal sealed class PortableZlibInflater : IDisposable
     {
         if (disposed) return;
         disposed = true;
-        Array.Clear(history);
-        Array.Clear(lengths);
-        Array.Clear(offsets);
-        literals.Clear(); distances.Clear(); codes.Clear();
+        ArrayPool<byte>.Shared.Return(history, clearArray: true);
+        history = [];
+        tables.Clear();
         checkpoint = null;
-        bits = adlerLow = adlerHigh = trailer = 0;
-        pendingLiteral = repeatValue = symbolCode = 0;
+        state = State.Header;
+        bits = adlerHigh = trailer = 0;
+        adlerLow = 1;
+        bitCount = iterations = cmf = window = historyPosition = historyCount = 0;
+        finalBlock = false;
+        stored = literalCount = distanceCount = codeCount = lengthPosition = 0;
+        repeatSymbol = repeatValue = pendingLiteral = matchLength = matchDistance = extra = 0;
+        symbolCode = symbolFirst = symbolIndex = trailerBytes = 0;
+        symbolLength = 1;
     }
 }

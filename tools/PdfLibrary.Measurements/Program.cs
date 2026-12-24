@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Runtime;
 using System.Security.Cryptography;
 using System.Text.Json;
-using PdfLibrary;
+using NPdf;
 if (args.Length == 2 && args[0] == "--extract-preflight")
 {
     try { return await ExtractionPreflightBatch.Run(args[1]); }

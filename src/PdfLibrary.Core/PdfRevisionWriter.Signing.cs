@@ -1,7 +1,7 @@
 using System.Runtime.ExceptionServices;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public static partial class PdfRevisionWriter
 {

@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -36,7 +36,7 @@ internal sealed partial class BlankPageParser
             if (TryGet(dictionary, "Type", out var type) && type is Name name && Matches(name.Bytes, "XRef")) return value;
             var signature = type is Name signatureType && Matches(signatureType.Bytes, "Sig");
             budget.Storage(checked(128L + 96L * dictionary.Items.Count), origin);
-            var items = new SortedDictionary<byte[], Value>(dictionary.Items.Comparer);
+            var items = new SortedDictionary<byte[], Value>(dictionary.Comparer);
             foreach (var pair in dictionary.Items)
             {
                 budget.Work(1, origin);
@@ -186,7 +186,7 @@ internal sealed partial class BlankPageParser
             ? eff as Name ?? throw PdfSecurityCrypto.Malformed(budget, origin) : stream;
         Dictionary filters;
         if(!TryGet(dictionary,"CF",out var rawFilters)||rawFilters is Null)
-        {budget.Storage(128,origin);filters=new(new SortedDictionary<byte[],Value>(dictionary.Items.Comparer));}
+        {budget.Storage(128,origin);filters=new(new SortedDictionary<byte[],Value>(dictionary.Comparer));}
         else filters=rawFilters as Dictionary??throw PdfSecurityCrypto.Malformed(budget,origin);
         if (filters.Items.Count > budget.Limits.MaxCryptFilters) throw budget.Limit("MaxCryptFilters", origin);
         ValidateSelection(stream);ValidateSelection(str);ValidateSelection(embedded);

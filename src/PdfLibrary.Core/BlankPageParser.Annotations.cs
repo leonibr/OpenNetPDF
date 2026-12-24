@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Sanitizer-only marker. It is never produced by ordinary Open/GetAnnotations.
 internal sealed class PdfFileAttachmentAnnotationInfo(PdfAnnotationCommonInfo common) : PdfAnnotationInfo(common) { }
@@ -935,7 +935,7 @@ internal sealed partial class BlankPageParser
                     if (removeAnnotationXmp)
                     {
                         c.Reserve(checked(64L + 32L * d.Items.Count));
-                        var stampItems = new SortedDictionary<byte[], Value>(d.Items.Comparer);
+                        var stampItems = new SortedDictionary<byte[], Value>(d.Comparer);
                         foreach (var entry in d.Items)
                         {
                             Node();
@@ -951,7 +951,7 @@ internal sealed partial class BlankPageParser
                     if ((subtype is "Polygon" or "PolyLine") && removeAnnotationXmp)
                     {
                         c.Reserve(checked(64L + 32L * d.Items.Count));
-                        var pathItems = new SortedDictionary<byte[], Value>(d.Items.Comparer);
+                        var pathItems = new SortedDictionary<byte[], Value>(d.Comparer);
                         foreach (var entry in d.Items)
                         {
                             Node();
@@ -972,7 +972,7 @@ internal sealed partial class BlankPageParser
                     if (removeAnnotationXmp)
                     {
                         c.Reserve(checked(64L + 32L * d.Items.Count));
-                        var lineItems = new SortedDictionary<byte[], Value>(d.Items.Comparer);
+                        var lineItems = new SortedDictionary<byte[], Value>(d.Comparer);
                         foreach (var entry in d.Items)
                         {
                             Node();

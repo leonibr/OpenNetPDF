@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfDeviceNSubtype { DeviceN = 0, NChannel = 1 }
 public sealed record PdfColorantDefinition(string Name, PdfColorSpace Separation);

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -15,7 +15,7 @@ internal sealed partial class BlankPageParser
                 if(value is Boolean flag)stencil=flag.IsTrue;
                 else if(value is not Null)throw budget.Malformed(origin);
             }
-            var items=new SortedDictionary<byte[],Value>(dictionary.Items.Comparer);
+            var items=new SortedDictionary<byte[],Value>(dictionary.Comparer);
             foreach(var field in dictionary.Items)
             {
                 budget.Work(1,origin);

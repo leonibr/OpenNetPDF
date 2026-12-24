@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // PDF numbers have no exponent syntax. Preserve the invariant roundtrip digits
 // of a finite double, expanding only the decimal position, without rounding.

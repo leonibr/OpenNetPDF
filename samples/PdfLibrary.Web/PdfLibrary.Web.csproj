@@ -66,4 +66,7 @@
     <EmbeddedResource Include="Fixtures/I41/*.pdf" LogicalName="sample-assets/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Fixtures/I33/Jbig2/*.bin" LogicalName="sample-jbig2/%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup>
+    <Using Include="NPdf" />
+  </ItemGroup>
 </Project>

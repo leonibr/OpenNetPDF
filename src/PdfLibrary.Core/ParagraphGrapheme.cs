@@ -1,7 +1,7 @@
-using G = PdfLibrary.ParagraphGraphemeClass;
-using C = PdfLibrary.ParagraphConjunctClass;
+using G = NPdf.ParagraphGraphemeClass;
+using C = NPdf.ParagraphConjunctClass;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Unicode17 extended grapheme rules, UAX29 revision47, GB1..GB999:
 // https://www.unicode.org/reports/tr29/tr29-47.html#Grapheme_Cluster_Boundary_Rules

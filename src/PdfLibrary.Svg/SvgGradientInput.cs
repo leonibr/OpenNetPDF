@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // All inherited source attributes and computed stop styles are resolved by the
 // XML owner before numeric gradient geometry is lowered by the bounded helper.

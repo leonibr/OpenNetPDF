@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("PdfLibrary.Svg")]
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Typed optional-package input. No PDF source/operator strings cross this seam.
 internal enum SvgNativeVerb { Move,Line,Cubic,Close,Fill,Stroke,Save,Restore,Transform,Clip,End,

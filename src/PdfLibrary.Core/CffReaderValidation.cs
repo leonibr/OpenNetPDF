@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -58,18 +58,18 @@ internal sealed partial class BlankPageParser
         }
     }
 
-    private void ValidateReadCffFont(Dictionary font, Dictionary descriptor, Array widths, SortedDictionary<int, byte[]> map)
+    private void ValidateReadCffFont(Dictionary font, Dictionary descriptor, Array widths, FontCodeMap<byte[]> map)
     {
         var pending = ValidateReadCffFontCore(font, descriptor, widths, map, false);
         if (!pending.IsCompleted) throw new InvalidOperationException("Synchronous font read suspended.");
         pending.GetAwaiter().GetResult();
     }
 
-    private ValueTask ValidateReadCffFontAsync(Dictionary font, Dictionary descriptor, Array widths, SortedDictionary<int, byte[]> map)
+    private ValueTask ValidateReadCffFontAsync(Dictionary font, Dictionary descriptor, Array widths, FontCodeMap<byte[]> map)
         => ValidateReadCffFontCore(font, descriptor, widths, map, true);
 
     private async ValueTask ValidateReadCffFontCore(Dictionary font, Dictionary descriptor, Array widths,
-        SortedDictionary<int, byte[]> map, bool asynchronous)
+        FontCodeMap<byte[]> map, bool asynchronous)
     {
         RequireEdition(6);
         const long temporary = 8192;

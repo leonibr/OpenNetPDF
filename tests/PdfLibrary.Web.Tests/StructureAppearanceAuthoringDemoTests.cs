@@ -25,7 +25,7 @@ public sealed class StructureAppearanceAuthoringDemoTests
         foreach (string key in new[] { "before", "afterSameCount", "afterGrowth", "afterTrailingShrink", "reopened", "repeatedReopened", "imported", "reopenedImport" })
         {
             var marked = FindMcrs(root.GetProperty(key).GetProperty("structure")).ToArray();
-            Assert.Single(marked.Where(item => item.GetProperty("scope").GetString() == "FormXObject"));
+            Assert.Single(marked, item => item.GetProperty("scope").GetString() == "FormXObject");
             Assert.Equal(2, marked.Count(item => item.GetProperty("scope").GetString() == "AnnotationAppearance"));
         }
         Assert.Equal("UnsupportedFeature", root.GetProperty("refusals").GetProperty("droppingAssociatedLink").GetString());
@@ -52,8 +52,8 @@ public sealed class StructureAppearanceAuthoringDemoTests
         foreach (string key in new[] { "before", "afterRegeneration", "reopened", "repeatedReopened" })
         {
             var structure = root.GetProperty(key).GetProperty("structure");
-            var mcr = Assert.Single(FindMcrs(structure).Where(item =>
-                item.GetProperty("scope").GetString() == "AnnotationAppearance"));
+            var mcr = Assert.Single(FindMcrs(structure), item =>
+                item.GetProperty("scope").GetString() == "AnnotationAppearance");
             Assert.Equal(0, mcr.GetProperty("markedContentId").GetInt32());
             Assert.Equal("Normal", mcr.GetProperty("appearanceKind").GetString());
             Assert.Equal(0, mcr.GetProperty("pageIndex").GetInt32());

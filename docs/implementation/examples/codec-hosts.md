@@ -3,7 +3,7 @@
 R1 Flate readers, PNG registration and PDF/PNG encoders use a managed RFC 1950/1951
 codec. These paths impose no operating-system, architecture, RID or exact-runtime-
 patch check on .NET 10. Consumers install the same `net10.0` packages on their
-runtime-supported platform; they do not select a platform-specific NPDF package.
+runtime-supported platform; they do not select a platform-specific NPdf package.
 
 Source portability does not certify every OS/architecture or trimming/NativeAOT.
 The previous Windows/Linux native-codec qualification remains historical evidence.

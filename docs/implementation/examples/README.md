@@ -1,4 +1,4 @@
-# NPDF examples
+# NPdf examples
 
 Start with the [preview guide](r1-guide.md) for supported operations and resource limits. Use the [Web sample](../../../samples/PdfLibrary.Web/README.md) to explore fixed examples. This catalog also includes experimental features outside the preview.
 
@@ -7,7 +7,7 @@ Start with the [preview guide](r1-guide.md) for supported operations and resourc
 | Portable managed Flate/PNG, resource limits and actual execution coverage | [Codec portability](codec-hosts.md) | `/features/PDF-002`; `/features/PDF-014/png#codec-hosts` |
 | Initial `0.1.0-alpha.1` package scope and known limits | [Prerelease notes](release-notes-0.1.0-alpha.1.md) | `/release/distribution` |
 | R1 quickstart, capability/refusal matrix, ownership and unmeasured default limits | [R1 consumer guide](r1-guide.md) | `/release/distribution?handler=Guide` |
-| NPDF package identity, redistribution notices and dependency inventory | [Distribution](distribution.md) | `/release/distribution` |
+| NPdf package identity, redistribution notices and dependency inventory | [Distribution](distribution.md) | `/release/distribution` |
 | Managed Gray/RGB paths, clips and simple embedded TrueType glyph rendering | [Rendering](rendering.md) | `/render/paths` |
 | Gray/RGB images, Decode, masks, native Matte, interpolation and transforms | [Image rendering](rendering.md#selected-image-rendering) | `/render/images` |
 | CalGray/CalRGB/Lab, non-ICC defaults and Indexed color on paths/images/stencils | [Calibrated rendering](rendering.md#selected-calibrated-color) | `/render/color` |

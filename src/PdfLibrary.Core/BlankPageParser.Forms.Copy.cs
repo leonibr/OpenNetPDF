@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -96,7 +96,7 @@ internal sealed partial class BlankPageParser
                         var effective=await owner.FormEffective(c,n,form,key,key is "DA" or "Q").ConfigureAwait(false);
                         if(effective is null)continue;
                         // Materialized terminal inheritance makes canonical ancestor merging lossless.
-                        c.Reserve(512);var one=new SortedDictionary<byte[],Value>(n.Dictionary.Items.Comparer){{System.Text.Encoding.ASCII.GetBytes(key),effective}};
+                        c.Reserve(512);var one=new SortedDictionary<byte[],Value>(n.Dictionary.Comparer){{System.Text.Encoding.ASCII.GetBytes(key),effective}};
                         var materialized=await Body(new Dictionary(one),null,true).ConfigureAwait(false);entries.Add(materialized.Entries[0]);
                     }
                 }

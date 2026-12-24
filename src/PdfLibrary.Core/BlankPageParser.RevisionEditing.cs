@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -521,7 +521,7 @@ internal sealed partial class BlankPageParser
         void Set(Dictionary dictionary, string name, Value value)
         {
             budget.Work(name.Length + 1); budget.Storage(96 + name.Length);
-            dictionary.Items[System.Text.Encoding.ASCII.GetBytes(name)] = value;
+            dictionary.MutableItems[System.Text.Encoding.ASCII.GetBytes(name)] = value;
         }
         async ValueTask<int> EditNode(Reference reference, int depth)
         {

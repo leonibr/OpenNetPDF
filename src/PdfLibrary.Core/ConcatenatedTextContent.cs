@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -63,7 +63,12 @@ internal sealed partial class BlankPageParser
                     var filtered = new SortedDictionary<byte[], Value>(new ByteComparer(budget));
                     Admit(512);
                     foreach (var pair in dictionary.Items)
-                    { budget.Work(1); if (patternResource ? owner.Matches(pair.Key, "Length") || owner.Matches(pair.Key, "Filter") || owner.Matches(pair.Key, "DecodeParms") : !owner.Matches(pair.Key, "Length1") && !owner.Matches(pair.Key, "Subtype")) filtered.Add(pair.Key, pair.Value); }
+                    {
+                        budget.Work(1);
+                        if (imageCodecGlobals && owner.IsEmptyUnfilteredImageParameterEntry(dictionary, pair)) continue;
+                        if (patternResource ? owner.Matches(pair.Key, "Length") || owner.Matches(pair.Key, "Filter") || owner.Matches(pair.Key, "DecodeParms") : !owner.Matches(pair.Key, "Length1") && !owner.Matches(pair.Key, "Subtype"))
+                            filtered.Add(pair.Key, pair.Value);
+                    }
                     dictionary = new Dictionary(filtered);
                     dictionary = ResolveSetupReferences(dictionary);
                     if (terminalImagePayload || imageCodecGlobals) dictionary = owner.ResolveImageCodecPayloadHeader(dictionary, Admit);
@@ -194,7 +199,7 @@ internal sealed partial class BlankPageParser
         private Dictionary ResolveSetupReferences(Dictionary dictionary)
         {
             Admit(checked(128 + 96L * dictionary.Items.Count));
-            var values = new SortedDictionary<byte[], Value>(dictionary.Items.Comparer);
+            var values = new SortedDictionary<byte[], Value>(dictionary.Comparer);
             foreach (var pair in dictionary.Items)
             {
                 owner.budget.Work(1);

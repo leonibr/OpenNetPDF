@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 public static partial class PdfTableReportLayout
 {

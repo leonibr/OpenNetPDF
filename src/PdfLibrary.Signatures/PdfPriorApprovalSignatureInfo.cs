@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Cryptographic preservation facts; never acceptance of subsequent changes.</summary>
 public sealed class PdfPriorApprovalSignatureInfo

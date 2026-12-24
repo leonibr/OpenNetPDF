@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Offsets are absolute in the independently owned font program. The container
 // parser owns and accounts the descriptor arrays before invoking this engine.

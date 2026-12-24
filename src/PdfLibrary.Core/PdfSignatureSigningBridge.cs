@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record PdfSignatureSigningRequest(long SourceBytes, long OutputBytes, long ScratchBytes,
     int RevisionObjects, long References, int Depth, long Storage, long Work, TimeSpan Deadline,

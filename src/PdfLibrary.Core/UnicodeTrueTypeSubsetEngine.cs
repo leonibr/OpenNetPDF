@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Caller retains and accounts the validated source throughout construction. These
 // callbacks share the actual operation/lifetime budget, deadline and cancellation.

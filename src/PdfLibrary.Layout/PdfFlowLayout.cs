@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 /// <summary>Plans literal Unicode flow before appending pages. Emit has an explicit partial-failure contract.</summary>
 public static partial class PdfFlowLayout

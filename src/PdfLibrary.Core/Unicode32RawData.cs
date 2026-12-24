@@ -4,7 +4,7 @@
 // Unicode data terms: https://www.unicode.org/license.txt
 // SASLprep ranges: https://www.rfc-editor.org/rfc/rfc3454.txt Appendix A/B/C/D.
 // Tables are parsed under the invoking owner's bounded work/storage budget.
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static class Unicode32RawData
 {

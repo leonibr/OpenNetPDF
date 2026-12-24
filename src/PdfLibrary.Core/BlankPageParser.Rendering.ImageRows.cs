@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -74,7 +74,7 @@ internal sealed partial class BlankPageParser
                 void Produced(long offset)
                 {if(offset>=packed)throw budget.Malformed(origin);if(pixels)DebitSampledImageByte(facts,offset,origin);}
             }
-            if(decoder.Width!=data.Width||decoder.Height!=data.Height||decoder.Components!=data.Components
+            if(decoder is null||decoder.Width!=data.Width||decoder.Height!=data.Height||decoder.Components!=data.Components
                 ||decoder.Precision!=data.Precision||decoder.HasAlpha&&spec?.Kind!=PdfImageKind.Jpeg2000)throw budget.Malformed(origin);
             if(pixels)
             {

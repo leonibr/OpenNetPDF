@@ -1,5 +1,5 @@
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -113,8 +113,8 @@ public sealed class StructureMultiWidgetButtonRemovalTests
         PdfPageAnnotations pageOne, int objects, int appearances)
     {
         var elements = Flatten(structure).ToArray();
-        var form = Assert.Single(elements.Where(element => element.Role == "Form"));
-        var note = Assert.Single(elements.Where(element => element.Role == "Annot"));
+        var form = Assert.Single(elements, element => element.Role == "Form");
+        var note = Assert.Single(elements, element => element.Role == "Annot");
         Assert.Equal(objects, form.Children.OfType<PdfStructureObjectReferenceInfo>().Count());
         Assert.Equal(appearances, form.Children.OfType<PdfStructureMarkedContentInfo>()
             .Count(item => item.Scope == PdfStructureStreamScope.AnnotationAppearance

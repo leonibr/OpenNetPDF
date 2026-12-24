@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>A detached page inventory. Source-dependent handles require their original live document.</summary>
 public sealed class PdfPageAssets

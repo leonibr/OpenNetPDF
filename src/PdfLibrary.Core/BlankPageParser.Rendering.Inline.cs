@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -36,7 +36,7 @@ internal sealed partial class BlankPageParser
             budget.Storage(512,origin);
             items.Add("Subtype"u8.ToArray(),new Name("Image"u8.ToArray()));
             items.Add("Length"u8.ToArray(),new Number(0,0));
-            var dictionary=new Dictionary(items);var reference=identity??new Reference(0,0);
+            var dictionary=new Dictionary(items);
             if(asynchronous){await dispatcher!.SuspendAsync(tokens!).ConfigureAwait(false);suspended=true;}
             sourceImageColorResources=resources;
             await RenderingOperator("BI",System.Array.Empty<Value?>(),0,ctm,transparency,resources,identity,origin,asynchronous).ConfigureAwait(false);
@@ -48,7 +48,7 @@ internal sealed partial class BlankPageParser
                 items["ColorSpace"u8.ToArray()]=resolved;
             }
             data=new RenderingImageData(this);data.Reserve(256);
-            await ReadRenderingImageProperties(data,dictionary,reference,origin,asynchronous,0,0,null,inline:true).ConfigureAwait(false);
+            await ReadRenderingImageProperties(data,dictionary,identity,origin,asynchronous,0,0,null,inline:true).ConfigureAwait(false);
             if(redactionOperation is not null)
             {
                 RequireImageRedactionSource(identity,redactionDepth);
@@ -59,13 +59,13 @@ internal sealed partial class BlankPageParser
             }
             bool visible=RenderingObserving&&RenderingLayerVisible(origin);
             if(visible&&renderingBudget is IPdfRenderImageAcquisitionBudget imagePixels)
-                imagePixels.ImagePixels(data.Width,data.Height,new(identity?.Object,identity?.Generation,origin));
+                imagePixels.ImagePixels(data.Width,data.Height,new(identity.Object,identity.Generation,origin));
             if(state.UncoloredMask)throw UnsupportedTransparency(origin);
             if(state.UncoloredPattern&&!data.Stencil)throw budget.Malformed(origin);
             var filters=InlineFilters(dictionary,identity,origin,out var predictions,out int terminal);
             if(terminal==0&&filters.Length!=0&&filters[^1]==3&&data.Precision!=8)throw budget.Malformed(origin);
             SourceImageCodecHeader? spec=terminal==0?null:
-                await ReadRenderingImageCodecHeader(dictionary,reference,origin,asynchronous).ConfigureAwait(false);
+                await ReadRenderingImageCodecHeader(dictionary,identity,origin,asynchronous).ConfigureAwait(false);
             if(terminal!=0&&(spec is null||spec.Kind is not(PdfImageKind.Jpeg or PdfImageKind.Ccitt)))throw budget.Malformed(origin);
             if(asynchronous){await dispatcher!.ResumeAsync().ConfigureAwait(false);suspended=false;}
             var input=new InlineImageInput(this,tokens,asynchronous,origin);
@@ -124,7 +124,7 @@ internal sealed partial class BlankPageParser
             {
                 var paint=transparency;
                 if(data.Stencil)paint=paint with{MaskGroup=null,RenderMask=null};
-                var source=new PdfRenderSource(identity?.Object,identity?.Generation,origin);
+                var source=new PdfRenderSource(identity.Object,identity.Generation,origin);
                 if(asynchronous){await dispatcher!.SuspendAsync(tokens!).ConfigureAwait(false);suspended=true;}
                 await MaterializeRenderingPaint(paint,source,asynchronous,data.Stencil,false).ConfigureAwait(false);
                 if(asynchronous){await dispatcher!.ResumeAsync().ConfigureAwait(false);suspended=false;}

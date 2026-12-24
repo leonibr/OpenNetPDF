@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Per-save credentials and permissions for the Standard AESV3/R6 profile.</summary>
 /// <remarks>

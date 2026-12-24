@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -113,7 +113,8 @@ internal sealed partial class BlankPageParser
             {
                 if (resources is null || !TryGet(resources, "Properties", out var rawList)) throw OptionalMalformed(origin);
                 var list = asynchronous ? await ResolveOptionalValueAsync(rawList, origin).ConfigureAwait(false) : ResolveOptionalValue(rawList, origin);
-                if (list is not Dictionary dictionary || !dictionary.Items.TryGetValue(name.Bytes, out raw)) throw OptionalMalformed(origin);
+                if (list is not Dictionary dictionary || !dictionary.Items.TryGetValue(name.Bytes, out var property)) throw OptionalMalformed(origin);
+                raw = property;
             }
             else if (raw is not Dictionary) throw OptionalMalformed(origin);
             var value = asynchronous ? await ResolveOptionalValueAsync(raw, origin).ConfigureAwait(false) : ResolveOptionalValue(raw, origin);

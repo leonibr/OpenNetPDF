@@ -1,7 +1,7 @@
 using System.Runtime.ExceptionServices;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class SanitizationScratch : Stream
 {
@@ -152,16 +152,17 @@ internal sealed class SanitizationScratch : Stream
     {
         long remaining = Length;
         Position = 0;
+        var copyBuffer = buffer!;
         while (remaining != 0)
         {
             int take = (int)Math.Min(BufferSize, remaining);
             int count = asynchronous
-                ? await ReadAsync(buffer!.AsMemory(0, take), budget.Token).ConfigureAwait(false)
-                : Read(buffer!, 0, take);
+                ? await ReadAsync(copyBuffer.AsMemory(0, take), budget.Token).ConfigureAwait(false)
+                : Read(copyBuffer, 0, take);
             if (count <= 0 || count > take) throw new IOException("Candidate scratch ended before its frozen extent.");
             budget.Work(count);
-            if (asynchronous) await destination.WriteAsync(buffer.AsMemory(0, count), budget.Token).ConfigureAwait(false);
-            else destination.Write(buffer, 0, count);
+            if (asynchronous) await destination.WriteAsync(copyBuffer.AsMemory(0, count), budget.Token).ConfigureAwait(false);
+            else destination.Write(copyBuffer, 0, count);
             budget.Check(); remaining -= count;
         }
         if (asynchronous) await destination.FlushAsync(budget.Token).ConfigureAwait(false);

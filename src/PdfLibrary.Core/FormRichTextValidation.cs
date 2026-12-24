@@ -1,7 +1,7 @@
 using System.Xml;
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Shared inert XHTML/CSS admission; callers own text copying, version and quotas.
 internal static class FormRichTextValidation

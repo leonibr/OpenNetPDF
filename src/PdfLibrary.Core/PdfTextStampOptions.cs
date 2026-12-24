@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfStampLayer { Overlay = 0, Underlay = 1 }
 

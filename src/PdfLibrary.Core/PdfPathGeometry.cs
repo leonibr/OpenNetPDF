@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Replacement segments in local user space immediately before the selected paint operator.</summary>
 /// <remarks>

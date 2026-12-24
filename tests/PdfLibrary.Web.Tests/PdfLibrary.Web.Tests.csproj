@@ -15,4 +15,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" PrivateAssets="all" />
     <ProjectReference Include="../../samples/PdfLibrary.Web/PdfLibrary.Web.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Using Include="NPdf" />
+  </ItemGroup>
 </Project>

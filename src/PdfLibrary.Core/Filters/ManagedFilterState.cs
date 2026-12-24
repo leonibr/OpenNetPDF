@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Bounded driver state. The codec owns CPU storage; this owner reserves its
 // one-byte quarantine/input buffers and optional overlapping predictor rows.

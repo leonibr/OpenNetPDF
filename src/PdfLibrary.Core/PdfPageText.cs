@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public readonly record struct PdfTextPoint(double X, double Y);
 

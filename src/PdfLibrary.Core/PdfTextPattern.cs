@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Bounds the selected Unicode-scalar regular-expression profile.</summary>
 public sealed class PdfTextPatternOptions

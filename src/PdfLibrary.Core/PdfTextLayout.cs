@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public readonly record struct PdfTextSourceSpan(int Utf16Start, int Utf16Length);
 

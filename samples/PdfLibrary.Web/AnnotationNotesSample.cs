@@ -72,7 +72,7 @@ internal static class AnnotationNotesSample
             note = item is PdfTextAnnotationInfo text ? new { text.Author, text.Subject, text.CreationDate, text.RichTextXml, text.DefaultStyle,
                 text.Opacity, text.Color, text.IconName, text.Open, text.PopupIndex, text.ReplyToIndex, text.ReplyType, text.State, text.StateModel, text.Intent } : null,
             popup = item is PdfPopupAnnotationInfo popup ? new { popup.ParentIndex, popup.Open } : null,
-            link = item is PdfLinkAnnotationInfo link ? new { link.Link.Rectangle, Target = (object)link.Link.Target,
+            link = item is PdfLinkAnnotationInfo link ? new { link.Link.Rectangle, Target = (object?)link.Link.Target,
                 link.Link.Contents, link.Link.Print, link.Color, link.Border, link.HighlightMode, link.Quads } : null
         }).ToArray()
     };

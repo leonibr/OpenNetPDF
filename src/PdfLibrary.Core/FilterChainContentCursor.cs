@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Flat ASCII/Flate/managed descriptors and <=1024-byte edges. No stage callback
 // invokes another stage; managed kind3 is RunLength, kind4/5 LZW EarlyChange1/0.

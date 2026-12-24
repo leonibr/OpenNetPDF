@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Runtime.InteropServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static class PdfSecurityPassword
 {

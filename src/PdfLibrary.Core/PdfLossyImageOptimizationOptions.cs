@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Explicit consent to integer-partition sample-space box downsampling.</summary>
 public sealed class PdfLossyImageOptimizationOptions

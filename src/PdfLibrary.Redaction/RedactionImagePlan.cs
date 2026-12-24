@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>A whole removed image invocation; bounds may conservatively overselect.</summary>
 public sealed record PdfRedactionImageUnit(int PageIndex, long ProgramIdentity, int Generation, long SourceOffset,
@@ -236,15 +236,16 @@ internal sealed class RedactionImagePlan : IDisposable
         foreach (var unit in units)
         {
             budget.Work(1);
+            var imageIdentity = unit.Command.Image!.Identity;
             unit.Selected = removed.Contains(Identity(unit.Command))
-                || unit.Command.Image!.Identity is { } image && removedImages.Contains(image);
-            unit.SampleSelected=(unit.Command.Image.Identity is { } sampleIdentity&&selectedCellCounts.ContainsKey(sampleIdentity)
-                &&!removedImages.Contains(sampleIdentity)||unit.Command.Image.Identity is null
+                || imageIdentity is { } image && removedImages.Contains(image);
+            unit.SampleSelected=(imageIdentity is { } sampleIdentity&&selectedCellCounts.ContainsKey(sampleIdentity)
+                &&!removedImages.Contains(sampleIdentity)||imageIdentity is null
                 &&selectedInlineCellCounts.ContainsKey(Identity(unit.Command)))&&!unit.Selected;
-            unit.StencilSelected=(unit.Command.Image.Identity is { } stencilIdentity&&selectedStencilCellCounts.ContainsKey(stencilIdentity)
-                &&!removedImages.Contains(stencilIdentity)||unit.Command.Image.Identity is null
+            unit.StencilSelected=(imageIdentity is { } stencilIdentity&&selectedStencilCellCounts.ContainsKey(stencilIdentity)
+                &&!removedImages.Contains(stencilIdentity)||imageIdentity is null
                 &&selectedInlineStencilCellCounts.ContainsKey(Identity(unit.Command)))&&!unit.Selected;
-            unit.CropSelected=unit.Command.Image.Identity is { } cropIdentity
+            unit.CropSelected=imageIdentity is { } cropIdentity
                 ? selectedResourceCrops.ContainsKey(cropIdentity)&&!removedImages.Contains(cropIdentity)&&!unit.Selected
                 : selectedInlineCrops.ContainsKey(Identity(unit.Command))&&!unit.Selected;
             if (unit.Selected)

@@ -16,7 +16,7 @@ public sealed class DistributionDemoTests
         using var client = factory.CreateClient();
         var html = await client.GetStringAsync("/release/distribution", TestContext.Current.CancellationToken);
         Assert.Contains("NPdf.Layout", html);
-        Assert.Contains("PdfLibrary", html);
+        Assert.Contains("Consumer namespaces are <code>NPdf</code> and <code>NPdf.Layout</code>", html);
         Assert.Contains("verification deferred", html);
         Assert.Contains("?handler=License", html);
         Assert.Contains("?handler=Notices", html);
@@ -33,7 +33,7 @@ public sealed class DistributionDemoTests
     [Theory]
     [InlineData("License", "LICENSE", "Copyright (c) 2026 Ashley Marques")]
     [InlineData("Notices", "THIRD-PARTY-NOTICES", "NPDF THIRD-PARTY NOTICES")]
-    [InlineData("Guide", "r1-guide.md", "# NPDF R1 consumer guide")]
+    [InlineData("Guide", "r1-guide.md", "# NPdf R1 consumer guide")]
     public async Task FixedNoticeDownloadReturnsFullBoundedTextDespiteUnrelatedFileQuery(
         string handler, string filename, string marker)
     {

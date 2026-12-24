@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Operation-local output secrets. No source-reader key or caller backing memory
 // is retained. Prepare caller credentials before acquiring destination ownership;

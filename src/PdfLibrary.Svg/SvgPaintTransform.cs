@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct SvgPaintTransform(double A,double B,double C,double D,double E,double F)
 {

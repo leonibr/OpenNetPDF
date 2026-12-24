@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The annotation owner supplies the bounded Form and clipping; targets, hit
 // regions and viewer highlight metadata are independent of this border painter.

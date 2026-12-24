@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached, inert metadata for an EmbeddedFiles tree entry.</summary>
 /// <remarks>SuggestedFileName is a convenience basename, not an extraction path.

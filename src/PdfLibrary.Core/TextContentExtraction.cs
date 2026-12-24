@@ -1,4 +1,6 @@
-namespace PdfLibrary;
+using System.Buffers;
+
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -17,12 +19,13 @@ internal sealed partial class BlankPageParser
         double CharacterSpacing, double WordSpacing, double HorizontalScale, double Rise,
         double Leading, int RenderingMode, TextMatrix CTM, SourceTransparency Transparency = default, SourcePatternPaint PatternPaint = default);
 
-    private sealed class TextProgram(int capacity)
+    private sealed class TextProgram(int capacity, bool pooledOperands = false)
     {
-        internal readonly Value?[] Operands = new Value?[capacity];
-        internal readonly Reference?[] Sources = new Reference?[capacity];
-        internal readonly long?[] SourceAnchors = new long?[capacity];
-        internal readonly PdfLexer.Token[] OperandTokens = new PdfLexer.Token[capacity];
+        internal Value?[] Operands { get; private set; } = MakeOperandBuffer<Value?>(capacity, pooledOperands);
+        internal Reference?[] Sources { get; private set; } = MakeOperandBuffer<Reference?>(capacity, pooledOperands);
+        internal long?[] SourceAnchors { get; private set; } = MakeOperandBuffer<long?>(capacity, pooledOperands);
+        internal PdfLexer.Token[] OperandTokens { get; private set; } = MakeOperandBuffer<PdfLexer.Token>(capacity, pooledOperands);
+        internal int OperandCapacity { get; } = capacity;
         internal int OperandCount, Operators, RenderingMode;
         internal bool Inside;
         internal CompatibilityTracking Compatibility = null!;
@@ -50,6 +53,27 @@ internal sealed partial class BlankPageParser
         internal Reference? StructureStream;
         internal bool StructureExecution;
         internal bool StructureAppearanceExecution;
+
+        private static T[] MakeOperandBuffer<T>(int capacity, bool pooled)
+        {
+            if (!pooled) return new T[capacity];
+            var buffer = ArrayPool<T>.Shared.Rent(capacity);
+            System.Array.Clear(buffer);
+            return buffer;
+        }
+
+        internal void ReleaseOperandBuffers()
+        {
+            if (!pooledOperands || OperandTokens.Length == 0) return;
+            ArrayPool<Value?>.Shared.Return(Operands, clearArray: true);
+            ArrayPool<Reference?>.Shared.Return(Sources, clearArray: true);
+            ArrayPool<long?>.Shared.Return(SourceAnchors, clearArray: true);
+            ArrayPool<PdfLexer.Token>.Shared.Return(OperandTokens, clearArray: true);
+            Operands = [];
+            Sources = [];
+            SourceAnchors = [];
+            OperandTokens = [];
+        }
     }
     private TextProgram? textProgram;
 
@@ -128,7 +152,7 @@ internal sealed partial class BlankPageParser
             if (token.Text.StartsWith('/') || token.Text is "(" or "<" or "[" or "<<" or "true" or "false" or "null" || token.Text[0] is >= '0' and <= '9' or '+' or '-' or '.')
             {
                 if (count >= budget.Limits.MaxCompatibilityOperands && state.Compatibility.Depth > 0) throw budget.Limit("MaxCompatibilityOperands", token.Offset);
-                if (count == operands.Length) throw budget.Malformed(token.Offset);
+                if (count == state.OperandCapacity) throw budget.Malformed(token.Offset);
                 state.Sources[count] = token.SourceObject is { } sourceObject ? new Reference(sourceObject, token.SourceGeneration!.Value) : reference;
                 state.SourceAnchors[count] = token.Offset;
                 state.OperandTokens[count] = token;
@@ -657,22 +681,14 @@ internal sealed partial class BlankPageParser
         var units = replacement is null ? unicode.Length / 2 : 0;
         if (glyphCount >= extractionLimits.MaxGlyphs) throw budget.Limit("MaxGlyphs", anchor);
         if (units > extractionLimits.MaxTextCodeUnits - characterCount) throw budget.Limit("MaxTextCodeUnits", anchor);
-        if (glyphCount == textGlyphs.Length)
+        if (glyphCount == glyphCapacity)
         {
-            var capacity = (int)Math.Min(extractionLimits.MaxGlyphs, Math.Max(4L, 2L * textGlyphs.Length));
+            var capacity = (int)Math.Min(extractionLimits.MaxGlyphs, Math.Max(4L, 2L * glyphCapacity));
             budget.Storage(64L + 256L * capacity, anchor);
-            var next = new PdfTextGlyph[capacity];
-            for (var i = 0; i < glyphCount; i++) { budget.Work(1, anchor); next[i] = textGlyphs[i]; }
-            textGlyphs = next;
+            GrowTextBuffer(ref textGlyphs, capacity, glyphCount, anchor);
+            glyphCapacity = capacity;
         }
-        if (units > textCharacters.Length - characterCount)
-        {
-            var capacity = (int)Math.Min(extractionLimits.MaxTextCodeUnits, Math.Max(characterCount + (long)units, Math.Max(16L, 2L * textCharacters.Length)));
-            budget.Storage((64L + 2L * capacity + 7) & ~7L, anchor);
-            var next = new char[capacity];
-            for (var i = 0; i < characterCount; i++) { budget.Work(1, anchor); next[i] = textCharacters[i]; }
-            textCharacters = next;
-        }
+        EnsureTextCapacity(units, anchor);
         textGlyphs[glyphCount++] = new(code, characterCount, replacement is null ? units : (replacement.Length - 2) / 2, baseline, advance, quad, renderingMode, reference?.Object, reference?.Generation, sourceAnchor);
         if (replacement is null)
             for (var i = 0; i < unicode.Length; i += 2) { budget.Work(1, anchor); textCharacters[characterCount++] = (char)((unicode[i] << 8) | unicode[i + 1]); }

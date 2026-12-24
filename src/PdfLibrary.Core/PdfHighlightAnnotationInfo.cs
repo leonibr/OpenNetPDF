@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached highlight metadata and raw stored quad order; native ordering is not normalized.</summary>
 public sealed class PdfHighlightAnnotationInfo : PdfAnnotationInfo

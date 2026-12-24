@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached cooperative authorization retained by a builder, not encryption of its output.</summary>
 public sealed class PdfBuilderAuthorizationInfo

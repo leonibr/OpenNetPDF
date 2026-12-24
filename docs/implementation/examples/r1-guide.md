@@ -1,16 +1,16 @@
-# NPDF R1 consumer guide
+# NPdf R1 consumer guide
 
 This guide defines the supported preview profiles and their limits. Performance verification deferred. Compatibility is limited to the profiles below.
 
 ## Start with a bounded document
 
-Install NPdf from the [local feed](../../../README.md). NPdf.Layout is optional. Public namespaces are PdfLibrary and PdfLibrary.Layout.
+Install NPdf from the [local feed](../../../README.md). NPdf.Layout is optional. Public namespaces are `NPdf` and `NPdf.Layout`.
 
 This example creates one Letter page, saves into a nonexpanding caller-owned
 buffer, reopens it and returns detached page information and completed bytes:
 
 ```csharp
-using PdfLibrary;
+using NPdf;
 
 static (byte[] Pdf, PdfPageInfo Page) CreateAndInspect(CancellationToken cancellationToken)
 {
@@ -61,7 +61,7 @@ uploads are safe.
 
 | R1 row | Selected public behavior / obligation | Shared Web journey and details | Principal boundary |
 | --- | --- | --- | --- |
-| 1 | `PdfDocument.Open`/`OpenAsync`, page count/info, inherited page boxes/resources, disposal and limits | `/features/PDF-001`; [Core contracts](../../../src/PdfLibrary.Core/README.md) | Strict admission; malformed or unsupported structures refuse. Stable input ownership is required. |
+| 1 | `PdfDocument.Open`/`OpenAsync`, page count/info, inherited page boxes/resources, disposal and limits | `/features/PDF-001`; [Core contracts](../../../src/PdfLibrary.Core/README.md) | Selected PDF 1.4 through 1.7 profiles. Keep the input stable until disposal. |
 | 2 | `PdfDocumentBuilder.Create`, blank/multipage classic-xref Save/SaveAsync to a separate stream | `/features/PDF-003`; [Core contracts](../../../src/PdfLibrary.Core/README.md) | Full output, not an in-place source rewrite; output publication belongs to the caller. |
 | 3 | Raw/Flate, bounded ordered ASCIIHex/ASCII85/Flate chains and selected TIFF/PNG predictors | `/features/PDF-002`, `/features/PDF-006/stream-features`; [filters](additional-filters.md) | Unsupported chains/predictor parameters refuse; R1 uses managed RFC 1950/1951 without a library-imposed host/patch gate. |
 | 4 | Xref streams, object streams and latest-revision inspection | `/features/PDF-006/stream-features`, `/features/PDF-004/revisions`; [Core reader](../../../src/PdfLibrary.Core/README.md) | Selected strict classic/stream/hybrid revision structures; incremental saving is a later-train surface. |
@@ -72,7 +72,7 @@ uploads are safe.
 | 9 | `ImportPages`/`ImportPagesAsync`, ordered merge and separate-document split | `/features/PDF-020`; [page import](page-import.md) | Atomic supported closure import; not arbitrary document-relationship preservation. |
 | 10 | Reorder, remove, rotate, crop and resize pages | `/features/PDF-020/edits`; [page editing](page-editing.md) | Reorder is an exact permutation; crop retains hidden content; resize does not resample image pixels. |
 | 11 | Text stamps, overlays and underlays | `/features/PDF-021`; [text stamps](text-stamps.md) | Opaque text layers, underlays then original content then overlays; occluded text can remain extractable. |
-| 12 | Read/write Document Info metadata | `/features/PDF-022`; [Core contracts](../../../src/PdfLibrary.Core/README.md) | Bounded Info fields, not arbitrary metadata preservation or XMP support under this row. |
+| 12 | Read/write Document Info metadata | `/features/PDF-022`; [Core contracts](../../../src/PdfLibrary.Core/README.md) | Six trailer Info text fields with UTF-16BE and a byte-order mark. The page reader tolerates a producer-only inline catalog `/Info` marker. |
 | 13 | Measured paragraph and table pagination, fixed invoice report | `/features/PDF-011`, `/features/PDF-011/invoices`; [paragraphs](paragraph-layout.md), [tables](table-reports.md) | Optional Layout; finite planning/overflow limits and selected font repertoire. Invoice amounts are illustrative, not billing logic. |
 | 14 | Delivered sync/async stream workflows and caller-selected spooling | `/features/PDF-081/workflows`; [stream workflows](stream-workflows.md), [explicit scratch](async-explicit-scratch.md) | Real awaited I/O for delivered paths; no claim of every API variant's async parity or default scratch provider. |
 | 15 | Composed invoice â†’ import/merge/split â†’ stamp â†’ save/reopen | `/features/PDF-003/product-workflow`; [composed workflow](product-workflow.md) | Fixed selected pages/resources and bounded recipes; observations are not independent rendering/interoperability evidence. |

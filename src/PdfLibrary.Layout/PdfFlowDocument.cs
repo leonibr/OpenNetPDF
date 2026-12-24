@@ -1,4 +1,4 @@
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 public sealed class PdfFlowDocument
 {

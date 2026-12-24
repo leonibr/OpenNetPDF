@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached logical structure metadata; its presence is not a conformance result.</summary>
 public sealed partial class PdfStructure

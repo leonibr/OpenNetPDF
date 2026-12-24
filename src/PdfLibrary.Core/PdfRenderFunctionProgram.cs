@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record PdfRenderFunctionProgram(int Type,int Inputs,int Outputs,
     ReadOnlyMemory<double> Domain,ReadOnlyMemory<double> Range,

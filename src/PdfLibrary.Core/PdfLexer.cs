@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
 {
@@ -43,18 +43,24 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
         if (offset < bufferStart || offset >= bufferStart + bufferCount)
         {
             budget.Check(offset);
-            bufferStart = offset / buffer.Length * buffer.Length;
+            var start = offset / buffer.Length * buffer.Length;
             bufferCount = 0;
-            budget.Source.Seek(bufferStart, SeekOrigin.Begin);
-            var desired = (int)Math.Min(buffer.Length, budget.Length - bufferStart);
-            while (bufferCount < desired)
+            budget.Source.Seek(start, SeekOrigin.Begin);
+            var desired = (int)Math.Min(buffer.Length, budget.Length - start);
+            var filled = 0;
+            while (filled < desired)
             {
-                budget.Check(bufferStart + bufferCount);
-                var count = budget.Source.Read(buffer, bufferCount, desired - bufferCount);
-                if (count <= 0) throw budget.Malformed(bufferStart + bufferCount);
-                bufferCount += count;
+                var readOffset = start + filled;
+                budget.Check(readOffset);
+                var count = budget.Source.Read(buffer, filled, desired - filled);
+                budget.Check(readOffset);
+                if (count < 0 || count > desired - filled) throw new IOException("Source returned an invalid read count.");
+                if (count == 0) throw budget.Malformed(readOffset);
+                filled += count;
             }
             budget.Check(offset);
+            bufferStart = start;
+            bufferCount = filled;
         }
         return buffer[(int)(offset - bufferStart)];
     }

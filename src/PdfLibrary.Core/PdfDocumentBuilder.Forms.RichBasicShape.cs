@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {

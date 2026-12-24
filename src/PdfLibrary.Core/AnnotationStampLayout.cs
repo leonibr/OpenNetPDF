@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct AnnotationStampGlyph(PdfFont Font,ushort GlyphId,int Utf16Start,int Utf16Length,decimal X,decimal Y);
 internal sealed record AnnotationStampTextPlan(string LogicalText,AnnotationStampGlyph[] Glyphs,decimal FontSize);

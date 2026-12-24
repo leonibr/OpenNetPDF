@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -18,7 +18,7 @@ public sealed partial class PdfDocumentBuilder
         internal readonly CopiedPdfValue Identity = identity;
         internal readonly ContentEditFontData Data = data;
         public void Dispose()
-        { try { coverage.Dispose(); } finally { data.Dispose(); context.Storage(-256); } }
+        { try { coverage.Dispose(); } finally { Data.Dispose(); context.Storage(-256); } }
     }
 
     private RootTextRewrite? RewriteCopiedRootText(ContentInventoryContext context, CopiedPdfPage copied,

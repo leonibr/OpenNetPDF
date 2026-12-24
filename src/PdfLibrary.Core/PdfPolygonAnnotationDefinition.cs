@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Ordered closed nonzero-fill polygon vertices; complete painted bounds must fit Rectangle.</summary>
 public sealed class PdfPolygonAnnotationDefinition : PdfMarkupAnnotationDefinition

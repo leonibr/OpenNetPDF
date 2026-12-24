@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // ISO 32000-1:2008 Annex D.3/Table D.2. This byte mapping does not
 // interpret PDF string syntax, Unicode BOMs, language escapes or source editions.

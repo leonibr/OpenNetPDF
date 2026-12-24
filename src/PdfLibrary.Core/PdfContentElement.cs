@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>The ordinary paint operation represented by a content selection.</summary>
 public enum PdfContentElementKind

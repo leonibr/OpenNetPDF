@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Read-only DSS/VRI opt-in; never selects anchors, evaluation time, revocation policy or PAdES acceptance.</summary>
 public sealed class PdfEmbeddedValidationEvidenceOptions

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public readonly record struct PdfVersion(int Major, int Minor);
 

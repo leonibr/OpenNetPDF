@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -23,7 +23,7 @@ internal sealed partial class BlankPageParser
         TryGet(header, "DecodeParms", out var parameters);
         if (filter is Array && parameters is not null and not Null && (parameters is not Array aligned || aligned.Items.Count != count)) throw budget.Malformed();
         reserve(checked(512L + 32L * count)); budget.Work(count);
-        var items = new SortedDictionary<byte[], Value>(header.Items.Comparer);
+        var items = new SortedDictionary<byte[], Value>(header.Comparer);
         foreach (var pair in header.Items)
         {
             budget.Work(1);
@@ -47,7 +47,7 @@ internal sealed partial class BlankPageParser
     private Dictionary ResolveImageCodecPayloadHeader(Dictionary header, Action<long> reserve)
     {
         reserve(checked(128L + 96L * header.Items.Count));
-        var fields = new SortedDictionary<byte[], Value>(header.Items.Comparer);
+        var fields = new SortedDictionary<byte[], Value>(header.Comparer);
         foreach (var field in header.Items)
         {
             budget.Work(1); var value = field.Value;
@@ -66,7 +66,7 @@ internal sealed partial class BlankPageParser
         {
             if (value is not Dictionary dictionary) return value;
             reserve(checked(128L + 96L * dictionary.Items.Count));
-            var entries = new SortedDictionary<byte[], Value>(dictionary.Items.Comparer);
+            var entries = new SortedDictionary<byte[], Value>(dictionary.Comparer);
             foreach (var entry in dictionary.Items) { budget.Work(1); entries.Add(entry.Key, ResolveTextValue(entry.Value)); }
             return new Dictionary(entries);
         }
@@ -77,7 +77,7 @@ internal sealed partial class BlankPageParser
         try
         {
             reserve(checked(128L + 96L * header.Items.Count));
-            var fields = new SortedDictionary<byte[], Value>(header.Items.Comparer);
+            var fields = new SortedDictionary<byte[], Value>(header.Comparer);
             foreach (var field in header.Items)
             {
                 budget.Work(1); var value = field.Value;
@@ -102,7 +102,7 @@ internal sealed partial class BlankPageParser
             {
                 if (value is not Dictionary dictionary) return value;
                 reserve(checked(128L + 96L * dictionary.Items.Count));
-                var entries = new SortedDictionary<byte[], Value>(dictionary.Items.Comparer);
+                var entries = new SortedDictionary<byte[], Value>(dictionary.Comparer);
                 foreach (var entry in dictionary.Items)
                 { budget.Work(1); entries.Add(entry.Key, await ResolveAsyncResourceValue(entry.Value).ConfigureAwait(false)); }
                 return new Dictionary(entries);
@@ -112,31 +112,39 @@ internal sealed partial class BlankPageParser
     }
 
     private byte[] GrowImageCodecPayload(byte[] previous, int length, long origin, long limit, string limitName)
+        => ResizeImageCodecPayload(previous, length, NextImageCodecCapacity(previous.Length, length, origin, limit, limitName), origin, retain: true)!;
+
+    private int NextImageCodecCapacity(int capacity, int length, long origin, long limit, string limitName)
     {
-        var capacity = (int)Math.Min(Math.Min(System.Array.MaxLength, limit), Math.Max(1024L, 2L * previous.Length));
-        if (capacity <= length) throw budget.Limit(limitName, origin);
-        budget.Storage(ImageCodecArrayStorage(capacity), origin); byte[]? next = null;
-        try
-        {
-            budget.Work(budget.Security is null ? capacity : 2L * capacity, origin); next = new byte[capacity];
-            for (var at = 0; at < length; at += 1024)
-            { var n = Math.Min(1024, length - at); budget.Work(n, origin); previous.AsSpan(at, n).CopyTo(next.AsSpan(at, n)); }
-            return next;
-        }
-        catch { ClearOwnedPlaintext(next); next = null; budget.ReleaseStorage(ImageCodecArrayStorage(capacity)); throw; }
+        var next = (int)Math.Min(Math.Min(System.Array.MaxLength, limit), Math.Max(1024L, 2L * capacity));
+        if (next <= length) throw budget.Limit(limitName, origin);
+        return next;
     }
     private byte[] ExactImageCodecPayload(byte[] previous, int length, long origin)
     {
         if (previous.Length == length && length != 0) return previous;
-        budget.Storage(ImageCodecArrayStorage(length), origin); byte[]? exact = null;
+        return ResizeImageCodecPayload(previous, length, length, origin, retain: true)!;
+    }
+
+    private byte[]? ResizeImageCodecPayload(byte[]? previous, int length, int capacity, long origin, bool retain)
+    {
+        budget.Storage(ImageCodecArrayStorage(capacity), origin);
+        byte[]? next = null;
         try
         {
-            budget.Work(budget.Security is null ? length : 2L * length, origin); exact = new byte[length];
+            // Validation-only callers consume all bytes and use the same work
+            // and storage charges as payload consumers.
+            budget.Work(budget.Security is null ? capacity : 2L * capacity, origin);
+            if (retain) next = new byte[capacity];
             for (var at = 0; at < length; at += 1024)
-            { var n = Math.Min(1024, length - at); budget.Work(n, origin); previous.AsSpan(at, n).CopyTo(exact.AsSpan(at, n)); }
-            return exact;
+            {
+                var count = Math.Min(1024, length - at);
+                budget.Work(count, origin);
+                if (retain) previous.AsSpan(at, count).CopyTo(next.AsSpan(at, count));
+            }
+            return next;
         }
-        catch { ClearOwnedPlaintext(exact); exact = null; budget.ReleaseStorage(ImageCodecArrayStorage(length)); throw; }
+        catch { ClearOwnedPlaintext(next); budget.ReleaseStorage(ImageCodecArrayStorage(capacity)); throw; }
     }
     private byte[] ReadImageCodecPayload(Reference reference, long origin, bool terminal = true, long? maximumBytes = null, bool useImageLimit = true, string limitName = "MaxImageEncodedBytes", Action<long>? decodedByte = null)
     {
@@ -170,8 +178,17 @@ internal sealed partial class BlankPageParser
     }
     private async ValueTask<byte[]> ReadImageCodecPayloadAsync(Reference reference, long origin, bool terminal = true, long? maximumBytes = null, bool useImageLimit = true, string limitName = "MaxImageEncodedBytes", Action<long>? decodedByte = null)
     {
+        var (payload, _) = await ReadImageCodecPayloadCoreAsync(reference, origin, terminal,
+            maximumBytes, useImageLimit, limitName, decodedByte, retain: true).ConfigureAwait(false);
+        return payload!;
+    }
+
+    private async ValueTask<(byte[]? Payload, int Length)> ReadImageCodecPayloadCoreAsync(Reference reference, long origin,
+        bool terminal, long? maximumBytes, bool useImageLimit, string limitName, Action<long>? decodedByte, bool retain)
+    {
         budget.Storage(1024, origin);
-        AsyncRawVectorLease? lease = null; Exception? primary = null; byte[] bytes = []; long held = 0; var length = 0;
+        AsyncRawVectorLease? lease = null; Exception? primary = null; byte[]? bytes = null;
+        long held = 0; var length = 0; var capacity = 0;
         try
         {
             lease = await OpenAsyncVectorLease(reference, allowAsciiHex: true, allowAscii85: true, allowFlate: true,
@@ -184,17 +201,28 @@ internal sealed partial class BlankPageParser
                 var next = await Byte().ConfigureAwait(false); if (next < 0) break;
                 decodedByte?.Invoke(length);
                 if (length >= Math.Min(useImageLimit ? ImageCodecEncodedLimit : long.MaxValue, maximumBytes ?? long.MaxValue)) throw budget.Limit(limitName, origin);
-                if (length == bytes.Length)
+                if (length == capacity)
                 {
-                    var grown = GrowImageCodecPayload(bytes, length, origin, Math.Min(useImageLimit ? ImageCodecEncodedLimit : long.MaxValue, maximumBytes ?? long.MaxValue), limitName); var old = held;
-                    ClearOwnedPlaintext(bytes); bytes = grown; held = ImageCodecArrayStorage(bytes.Length); budget.ReleaseStorage(old);
+                    var size = NextImageCodecCapacity(capacity, length, origin,
+                        Math.Min(useImageLimit ? ImageCodecEncodedLimit : long.MaxValue, maximumBytes ?? long.MaxValue), limitName);
+                    var grown = ResizeImageCodecPayload(bytes, length, size, origin, retain);
+                    ClearOwnedPlaintext(bytes);
+                    budget.ReleaseStorage(held);
+                    bytes = grown; capacity = size; held = ImageCodecArrayStorage(capacity);
                 }
-                budget.Work(1, origin); bytes[length++] = (byte)next;
+                budget.Work(1, origin);
+                if (retain) bytes![length] = (byte)next;
+                length++;
             }
             await lease.SealAsync().ConfigureAwait(false); lease = null;
-            var exact = ExactImageCodecPayload(bytes, length, origin);
-            if (!ReferenceEquals(exact, bytes)) { ClearOwnedPlaintext(bytes); bytes = []; budget.ReleaseStorage(held); }
-            held = 0; return exact;
+            if (capacity != length || length == 0)
+            {
+                var exact = ResizeImageCodecPayload(bytes, length, length, origin, retain);
+                ClearOwnedPlaintext(bytes);
+                bytes = exact;
+                budget.ReleaseStorage(held);
+            }
+            held = 0; return (bytes, length);
         }
         catch (Exception error) { primary = error; throw; }
         finally

@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -14,10 +14,10 @@ public sealed class IdTreeNonElementTargetTests
     {
         byte[] pdf = IdTreePdf(firstTreeValue: "9 0 R", firstTarget: target);
         using var source = new MemoryStream(pdf, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("IdTreeValueNotElement", result.Issue?.Code);
@@ -32,14 +32,14 @@ public sealed class IdTreeNonElementTargetTests
         Assert.Null(asyncResult.Issue?.ActualElementIndex);
 
         using var strictSource = new MemoryStream(pdf, writable: false);
-        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictError = Assert.Throws<PdfException>(() => strictDocument.GetStructure());
+        using var strictDocument = PdfDocument.Open(strictSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictError = Assert.Throws<PdfException>(() => strictDocument.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictError.Code);
         Assert.Equal("PDF-055", strictError.FeatureId);
 
         using var strictAsyncSource = new MemoryStream(pdf, writable: false);
-        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true });
-        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync());
+        using var strictAsyncDocument = PdfDocument.Open(strictAsyncSource, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var strictAsyncError = await Assert.ThrowsAsync<PdfException>(() => strictAsyncDocument.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("MalformedInput", strictAsyncError.Code);
         Assert.Equal("PDF-055", strictAsyncError.FeatureId);
     }
@@ -52,9 +52,9 @@ public sealed class IdTreeNonElementTargetTests
             writable: false);
         using var document = PdfDocument.Open(source, new PdfOpenOptions {
             LeaveOpen = true, MaxStructureInspectionIssues = 1
-        });
+        }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal(2, result.TotalIssueCount);
@@ -79,9 +79,9 @@ public sealed class IdTreeNonElementTargetTests
             firstTarget: target,
             omitSecondEntry: omitSecondEntry,
             firstTreeKey: useUnmatchedKey ? "aardvark" : "alpha"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Equal("MalformedStructure", result.Issue?.Code);
@@ -94,9 +94,9 @@ public sealed class IdTreeNonElementTargetTests
     {
         using var source = new MemoryStream(IdTreePdf(
             firstTreeValue: "9 0 R", secondTreeValue: "99 0 R", firstTarget: "null"), writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.Single(result.Issues);

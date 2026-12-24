@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class RenderBudget(PdfRenderLimits limits,string operation,CancellationToken token):IPdfRenderBudget
 {

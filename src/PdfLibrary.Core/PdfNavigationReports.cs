@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed record PdfNavigationPageMapping(int SourcePageIndex, int Occurrence, int DestinationPageIndex);
 public sealed record PdfNavigationNameMapping(string SourceName, string DestinationName);

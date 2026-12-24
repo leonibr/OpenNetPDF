@@ -180,8 +180,8 @@ public sealed class R2FormDataDemoTests
         using var reader = PdfDocument.Open(source, new PdfOpenOptions { MaxInputBytes = 4_194_304, MaxPages = 2,
             MaxIndirectObjects = 2048, MaxFormFields = 64, MaxFormWidgets = 64, MaxFormNodes = 32768,
             MaxFormTextBytes = 262144, MaxFormAppearanceBytes = 524288, MaxContentBytesPerStream = 524288,
-            MaxWorkPerOperation = 300_000_000, MaxLifetimeWork = 2_000_000_000, MaxAccountedStorageBytes = 268_435_456 });
-        var form = reader.GetForm(); Assert.NotNull(form);
+            MaxWorkPerOperation = 300_000_000, MaxLifetimeWork = 2_000_000_000, MaxAccountedStorageBytes = 268_435_456 }, cancellationToken: TestContext.Current.CancellationToken);
+        var form = reader.GetForm(cancellationToken: TestContext.Current.CancellationToken); Assert.NotNull(form);
         string name = recipe is "nested-names" or "flat-names" ? "profile.name" : "text";
         var text = Assert.IsType<PdfTextFieldInfo>(Assert.Single(form.Fields, f => f.FullName == name));
         Assert.Equal(ExpectedText(recipe, before: false), text.Value); Assert.Equal("Reset", text.DefaultValue);

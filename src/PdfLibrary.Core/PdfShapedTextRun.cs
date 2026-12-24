@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfShapingScript { Latin = 0, Arabic = 1 }
 public enum PdfShapingDirection { LeftToRight = 0, RightToLeft = 1 }

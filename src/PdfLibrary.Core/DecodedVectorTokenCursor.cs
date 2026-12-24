@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Shared controlled token assembly over private forward decoded bytes; no extra instance.
 internal abstract class DecodedVectorTokenCursor : IVectorTokenCursor

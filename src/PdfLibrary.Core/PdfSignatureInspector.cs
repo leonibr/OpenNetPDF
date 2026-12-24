@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Read-only referenced-signature inventory and original physical byte coverage. Does not verify CMS.</summary>
 public static class PdfSignatureInspector

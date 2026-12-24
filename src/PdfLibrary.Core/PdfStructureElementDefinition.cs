@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Caller-supplied semantics for one logical structure element.</summary>
 public sealed class PdfStructureElementDefinition

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Bounded facts about compatibility sections, not complete content interpretation.</summary>
 public sealed class PdfCompatibilityReport

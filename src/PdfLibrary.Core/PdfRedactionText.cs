@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Owned operation-only text records. No parser, source or font callbacks escape.
 internal sealed class PdfRedactionText

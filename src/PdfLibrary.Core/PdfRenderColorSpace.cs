@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Core admits and expands these facts. Arrays are borrowed, immutable, and
 // owned by the guarded source execution, including saved graphics states.

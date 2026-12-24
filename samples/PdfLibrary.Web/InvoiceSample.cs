@@ -1,4 +1,4 @@
-using PdfLibrary.Layout;
+using NPdf.Layout;
 
 namespace PdfLibrary.Web;
 
@@ -83,7 +83,7 @@ internal static class InvoiceSample
 
     private static PdfTableRow TextRow(params string[] values) => new()
     {
-        Cells = Array.ConvertAll(values, text => new PdfLibrary.Layout.PdfTableCell { Text = text }), MinimumHeight = 24
+        Cells = Array.ConvertAll(values, text => new NPdf.Layout.PdfTableCell { Text = text }), MinimumHeight = 24
     };
 
     private static PdfTableReport Report(string preset, PdfFont font, PdfFont headingFont,
@@ -120,11 +120,11 @@ internal static class InvoiceSample
             rows[i] = new PdfTableRow
             {
                 MinimumHeight = preset == "oversized" ? 1000 : 24,
-                Cells = [icon ? new PdfLibrary.Layout.PdfTableCell { Image = image, ImageWidth = 24, ImageHeight = 12 }
-                        : new PdfLibrary.Layout.PdfTableCell { Text = "CARD" },
-                    new PdfLibrary.Layout.PdfTableCell { Text = preset == "numbers" ? "Original card sample"
+                Cells = [icon ? new NPdf.Layout.PdfTableCell { Image = image, ImageWidth = 24, ImageHeight = 12 }
+                        : new NPdf.Layout.PdfTableCell { Text = "CARD" },
+                    new NPdf.Layout.PdfTableCell { Text = preset == "numbers" ? "Original card sample"
                         : "Original card sample. Fixed illustrative item with extractable text and whole-word wrapping." },
-                    new PdfLibrary.Layout.PdfTableCell { Text = "1" }, new PdfLibrary.Layout.PdfTableCell { Text = "$9.00" }]
+                    new NPdf.Layout.PdfTableCell { Text = "1" }, new NPdf.Layout.PdfTableCell { Text = "$9.00" }]
             };
         }
         var total = preset switch { "empty" => "$0.00", "multipage" => "$432.00", "reuse" => "$108.00",

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct SvgTextFontSpan(int Start,int Length,PdfFont Font,PdfParagraphTextProfile Profile,bool Kerning=true,ReadOnlyMemory<PdfFont> Fallbacks=default);
 internal readonly record struct SvgTextFontMetrics(PdfFont Font,int UnitsPerEm,decimal Ascent,decimal Descent,

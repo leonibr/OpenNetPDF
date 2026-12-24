@@ -1,6 +1,6 @@
 using System.Threading.Tasks.Sources;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {

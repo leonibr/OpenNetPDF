@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>PdfLibrary</RootNamespace>
+    <RootNamespace>NPdf</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../PdfLibrary.Core/PdfLibrary.Core.csproj" />

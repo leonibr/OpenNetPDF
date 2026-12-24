@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -64,7 +64,7 @@ public sealed partial class PdfDocumentBuilder
         RequireCapacity(limits.MaxStructureNodes, nextNodes, "MaxStructureNodes", operation.Name);
 
         PdfStructureAttributeAttachmentsInfo? updatedAttachments;
-        if (remove)
+        if (name is null)
             updatedAttachments = RemoveDirectListAttributes(operation, attachments, list);
         else
         {

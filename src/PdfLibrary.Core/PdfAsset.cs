@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 [Flags]
 public enum PdfAssetKinds { Image = 1, Font = 2, Path = 4, All = 7 }

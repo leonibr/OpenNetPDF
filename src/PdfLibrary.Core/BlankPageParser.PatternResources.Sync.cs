@@ -1,5 +1,5 @@
 // The sync driver uses synchronous resolver and payload I/O; no async bridge.
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {

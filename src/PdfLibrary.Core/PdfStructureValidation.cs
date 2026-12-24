@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Finite limits for advisories over an already admitted structure snapshot.</summary>
 public sealed class PdfStructureValidationOptions

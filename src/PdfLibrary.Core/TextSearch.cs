@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static class TextSearch
 {

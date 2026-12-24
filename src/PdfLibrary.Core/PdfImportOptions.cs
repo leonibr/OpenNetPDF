@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Limits for one atomic page import operation.</summary>
 public sealed class PdfImportOptions

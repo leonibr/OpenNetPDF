@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -128,7 +128,7 @@ public sealed partial class PdfDocumentBuilder
             { Operation.Charge(1); if (c < 32 || c == 127 || c is >= '\u0080' and <= '\u009f') throw new ArgumentException("Destination names must be displayable Unicode text.", parameter); }
             return result;
         }
-        internal NavigationTarget Target(PdfNavigationTarget value, string parameter)
+        internal NavigationTarget Target(PdfNavigationTarget? value, string parameter)
         {
             ArgumentNullException.ThrowIfNull(value, parameter); Node(); Reserve(96);
             switch (value)

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Private facts are independently owned; no reader values or borrowed payload
 // memory survives the actual interpreter's image acquisition callback.

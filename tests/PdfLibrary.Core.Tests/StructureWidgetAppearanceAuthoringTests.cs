@@ -1,5 +1,5 @@
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -12,7 +12,7 @@ public sealed class StructureWidgetAppearanceAuthoringTests
         using var builder = PdfDocumentBuilder.Create();
         builder.AddPage(new(612, 792));
         using var fontStream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ABeeZee-Regular.ttf"));
-        var font = builder.EmbedTrueTypeFont(fontStream, new PdfFontOptions { LeaveOpen = true });
+        var font = builder.EmbedTrueTypeFont(fontStream, new PdfFontOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         const string name = "structure.direct";
         var textStyle = new PdfFormTextStyle(font, 12);
         builder.SetForm(new([new PdfTextFieldDefinition(name, textStyle)
@@ -71,8 +71,7 @@ public sealed class StructureWidgetAppearanceAuthoringTests
             Assert.Equal("ResourceLimitExceeded", error.Code);
             Assert.Equal("PDF-080", error.FeatureId);
             Assert.Equal("MaxStructureContentItems", error.LimitName);
-            Assert.Empty(Marked(builder.GetStructure(TestContext.Current.CancellationToken))
-                .Where(item => item.Scope == PdfStructureStreamScope.AnnotationAppearance));
+            Assert.DoesNotContain(Marked(builder.GetStructure(TestContext.Current.CancellationToken)), item => item.Scope == PdfStructureStreamScope.AnnotationAppearance);
         }
     }
 
@@ -84,14 +83,12 @@ public sealed class StructureWidgetAppearanceAuthoringTests
         {
             Assert.Throws<ArgumentException>(() => builder.AssociateStructureWidgetNormalAppearance(
                 form, 0, widgetIndex + 1, TestContext.Current.CancellationToken));
-            Assert.Empty(Marked(builder.GetStructure(TestContext.Current.CancellationToken))
-                .Where(item => item.Scope == PdfStructureStreamScope.AnnotationAppearance));
+            Assert.DoesNotContain(Marked(builder.GetStructure(TestContext.Current.CancellationToken)), item => item.Scope == PdfStructureStreamScope.AnnotationAppearance);
             using var cancelled = new CancellationTokenSource();
             cancelled.Cancel();
             Assert.Throws<OperationCanceledException>(() => builder.AssociateStructureWidgetNormalAppearance(
                 form, 0, widgetIndex, cancelled.Token));
-            Assert.Empty(Marked(builder.GetStructure(TestContext.Current.CancellationToken))
-                .Where(item => item.Scope == PdfStructureStreamScope.AnnotationAppearance));
+            Assert.DoesNotContain(Marked(builder.GetStructure(TestContext.Current.CancellationToken)), item => item.Scope == PdfStructureStreamScope.AnnotationAppearance);
 
             builder.AssociateStructureWidgetNormalAppearance(form, 0, widgetIndex, TestContext.Current.CancellationToken);
             Assert.Throws<InvalidOperationException>(() => builder.AssociateStructureWidgetNormalAppearance(
@@ -125,7 +122,7 @@ public sealed class StructureWidgetAppearanceAuthoringTests
 
     private static void AssertMcr(PdfStructure? structure, PdfStructureAppearanceKind kind)
     {
-        var item = Assert.Single(Marked(structure).Where(mcr => mcr.Scope == PdfStructureStreamScope.AnnotationAppearance));
+        var item = Assert.Single(Marked(structure), mcr => mcr.Scope == PdfStructureStreamScope.AnnotationAppearance);
         Assert.Equal(0, item.MarkedContentId);
         Assert.Equal(kind, item.AppearanceKind);
         Assert.Null(item.AppearanceStateName);

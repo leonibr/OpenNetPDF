@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // No I/O, callbacks, recursion or retained caller buffers. This one state machine
 // serves both drivers; the driver alone accounts acceptance of produced bytes.

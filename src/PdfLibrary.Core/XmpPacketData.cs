@@ -1,7 +1,7 @@
 using System.Text;
 using System.Xml;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Syntax/envelope admission only. Never interprets an RDF property, follows a URI,
 // normalizes bytes, or retains the borrowed packet after Validate returns.

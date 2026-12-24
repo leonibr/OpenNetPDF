@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Closed CMS integrity limits. Source acquisition and CMS work share the smaller aggregate allowances.</summary>
 public sealed class PdfSignatureVerificationOptions

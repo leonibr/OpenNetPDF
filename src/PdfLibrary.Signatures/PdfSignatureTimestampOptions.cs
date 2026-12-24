@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Consumes a borrowed DER request and returns caller-owned DER response memory, which is promptly copied.</summary>
 public delegate ReadOnlyMemory<byte> PdfTimestampProvider(ReadOnlySpan<byte> request, CancellationToken cancellationToken);

@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Friend-package acquisition only. No public COS, stream or decryption-context accessor.
 internal interface IPdfSignatureIntegrityConsumer

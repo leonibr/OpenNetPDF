@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 internal sealed class TableBudget(PdfTableReportOptions options, CancellationToken token, string operation)
 {

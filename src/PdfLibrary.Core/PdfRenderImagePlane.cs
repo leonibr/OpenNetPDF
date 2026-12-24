@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Borrowed only during the guarded synchronous Image callback. Canonical rows
 // are top-to-bottom, interleaved unsigned native samples: one byte per sample

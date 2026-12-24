@@ -6,7 +6,7 @@ operative contract.
 consumers, Core line-fragment/error seams and usage documentation are integrated.
 This does not establish successful execution, correctness or acceptance.
 
-The optional `PdfLibrary.Layout` package extends the same Web sample with lists,
+The optional `NPdf.Layout` package extends the same Web sample with lists,
 columns, reusable components, contents/page references, footnotes and source-linked
 diagnostics. Existing ASCII paragraph/table APIs keep their established behavior.
 The new flow model preserves literal Unicode text and uses the Core paragraph

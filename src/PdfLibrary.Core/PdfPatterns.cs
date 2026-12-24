@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfPatternColorSpace { DeviceGray, DeviceRgb, DeviceCmyk }
 public enum PdfTilingPaintType { Colored = 1, Uncolored = 2 }

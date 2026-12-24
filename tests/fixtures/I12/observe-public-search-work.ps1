@@ -5,11 +5,11 @@ $assembly = Join-Path $repo 'src/PdfLibrary.Core/bin/Release/net10.0/PdfLibrary.
 $inputPath = Join-Path $PSScriptRoot 'simple-overlapping-search.pdf'
 $source = [IO.File]::OpenRead($inputPath)
 $document = $null
-try { $document = [PdfLibrary.PdfDocument]::Open($source); $text = $document.GetPageText(0) }
+try { $document = [NPdf.PdfDocument]::Open($source); $text = $document.GetPageText(0) }
 finally { if ($null -ne $document) { $document.Dispose() }; $source.Dispose() }
 $probes = @()
 function Probe([long]$limit) {
-    $options = [PdfLibrary.PdfTextSearchOptions]::new()
+    $options = [NPdf.PdfTextSearchOptions]::new()
     $options.MaxWork = $limit; $options.MaxQueryCodeUnits = 3; $options.MaxMatches = 2
     $options.MaxAccountedStorageBytes = 744
     try {
@@ -17,7 +17,7 @@ function Probe([long]$limit) {
         if ($matches.Count -ne 2 -or $matches[1].Utf16Start -ne 2) { throw 'Independent overlap differs.' }
         return [ordered]@{ limit=$limit; admitted=$true; count=2 }
     }
-    catch [PdfLibrary.PdfException] {
+    catch [NPdf.PdfException] {
         if ($_.Exception.Code -ne 'ResourceLimitExceeded' -or $_.Exception.FeatureId -ne 'PDF-080' -or $_.Exception.Operation -ne 'FindText' -or $_.Exception.LimitName -ne 'MaxWork') { throw }
         return [ordered]@{ limit=$limit; admitted=$false; code=$_.Exception.Code; featureId=$_.Exception.FeatureId; operation=$_.Exception.Operation; limitName=$_.Exception.LimitName }
     }

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Private raw/forward text consumption, separate from value and vector grammar.
 internal interface IObjectTextInput
@@ -93,41 +93,58 @@ internal static class PdfTextReader
     // Chunk payload never exceeds1024; final selected text is retained separately.
     internal sealed class ForwardBytes(ReaderBudget budget, long origin)
     {
-        private sealed class Chunk(int capacity)
+        private sealed class Chunk
         {
-            internal readonly byte[] Bytes = new byte[capacity];
+            internal byte[] Bytes = [];
+            internal int Capacity;
             internal int Count;
             internal Chunk? Next;
         }
+        private long origin = origin;
+        private Chunk? firstChunk;
         private Chunk? head;
         private Chunk? tail;
         private long admitted;
         private int count;
+        internal void SetOrigin(long value) => origin = value;
         internal void Add(byte value)
         {
             budget.AdmitInfoEncodedBytes(1, origin);
-            if (tail is null || tail.Count == tail.Bytes.Length)
+            if (tail is null || tail.Count == tail.Capacity)
             {
                 var capacity = (int)Math.Min(Math.Min(1024, budget.Limits.MaxTokenBytes - count), budget.InfoEncodedRemaining is { } remaining ? remaining + 1 : 1024);
                 budget.Work(1, origin); budget.Storage(64L + capacity, origin); admitted += 64L + capacity;
-                var chunk = new Chunk(capacity);
+                var chunk = tail is null ? firstChunk ??= new Chunk() : new Chunk();
+                chunk.Bytes = System.Buffers.ArrayPool<byte>.Shared.Rent(capacity);
+                chunk.Capacity = capacity;
                 if (tail is null) head = chunk; else tail.Next = chunk;
                 tail = chunk;
             }
             budget.Work(1, origin); tail.Bytes[tail.Count++] = value; count++;
         }
-        internal byte[] Finish()
+        internal byte[] Finish() => Finish(codeOnly: false).Bytes!;
+
+        internal (byte[]? Bytes, int Length, int Code) Finish(bool codeOnly)
         {
             budget.Storage(32L + count, origin);
             byte[]? bytes = null; var transferred = false;
             try
             {
-                bytes = new byte[count]; var written = 0;
+                if (!codeOnly) bytes = new byte[count];
+                var written = 0;
+                var code = 0;
                 for (var part = head; part is not null; part = part.Next)
                 {
-                    budget.Work(part.Count, origin); part.Bytes.AsSpan(0, part.Count).CopyTo(bytes.AsSpan(written)); written += part.Count;
+                    budget.Work(part.Count, origin);
+                    if (codeOnly)
+                    {
+                        for (var i = 0; i < part.Count && written + i < 2; i++)
+                            code = (code << 8) | part.Bytes[i];
+                    }
+                    else part.Bytes.AsSpan(0, part.Count).CopyTo(bytes.AsSpan(written));
+                    written += part.Count;
                 }
-                transferred = true; return bytes;
+                transferred = true; return (bytes, count, code);
             }
             finally
             {
@@ -141,9 +158,15 @@ internal static class PdfTextReader
         }
         internal void Release()
         {
-            if (budget.SecurityPlaintextCleanup)
-                for (var part = head; part is not null; part = part.Next)
-                    System.Security.Cryptography.CryptographicOperations.ZeroMemory(part.Bytes);
+            for (var part = head; part is not null;)
+            {
+                var next = part.Next;
+                System.Buffers.ArrayPool<byte>.Shared.Return(part.Bytes, clearArray: true);
+                part.Bytes = [];
+                part.Count = part.Capacity = 0;
+                part.Next = null;
+                part = next;
+            }
             head = null; tail = null; count = 0;
             var storage = admitted; admitted = 0; budget.ReleaseStorage(storage);
         }

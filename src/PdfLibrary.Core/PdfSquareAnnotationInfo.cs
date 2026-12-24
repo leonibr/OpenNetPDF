@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached stored square metadata. Missing colors, border effects and RD remain absent.</summary>
 public sealed class PdfSquareAnnotationInfo : PdfAnnotationInfo

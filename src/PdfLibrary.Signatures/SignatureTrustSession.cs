@@ -2,7 +2,7 @@ using System.Formats.Asn1;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Operation-owned policy snapshot; native path processing never supplies new trusted material.</summary>
 internal sealed partial class SignatureTrustSession(SignatureTrustSettings settings, SignatureBudget budget) : IDisposable

@@ -260,7 +260,7 @@ current scoped recipes and the ledger for
 delivery state; historical evidence is not a claim that new paths were checked.
 
 ```csharp
-using PdfLibrary;
+using NPdf;
 
 using var builder = PdfDocumentBuilder.Create(new PdfBuildOptions
 {
@@ -330,6 +330,9 @@ omitted; empty strings remain explicitly empty. No fields are supplied automatic
 The writer emits uppercase UTF-16BE hex with a BOM; the reader also accepts PDF literal
 string escapes and hexadecimal whitespace/padding. Other text encodings, language
 escapes, dates, custom fields and XMP are refused rather than silently discarded.
+The page reader tolerates a direct catalog `/Info` dictionary containing just a
+`/Producer` string, as emitted by MuPDF. The trailer `/Info` entry supplies the
+metadata returned by `GetDocumentInfo`.
 
 MaxDocumentInfoBytes counts the two-byte BOM plus two bytes per UTF-16 code unit for
 each present field. Title AΩ😀 therefore costs10 bytes (four code units), including

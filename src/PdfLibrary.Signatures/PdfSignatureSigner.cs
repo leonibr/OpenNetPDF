@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public static class PdfSignatureSigner
 {

@@ -1,13 +1,13 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source, long length,
     CancellationToken token, long started, bool preparingScratch = false, string operationName = "Open")
 {
-    internal bool SanitizationSource => limits.SanitizationSource;
-    internal bool SanitizationActions => limits.SanitizationActions;
-    internal bool SanitizationMetadata => limits.SanitizationMetadata;
+    internal bool SanitizationSource => Limits.SanitizationSource;
+    internal bool SanitizationActions => Limits.SanitizationActions;
+    internal bool SanitizationMetadata => Limits.SanitizationMetadata;
     internal PdfOpenOptions Limits { get; } = limits;
     internal PdfVersionInfo? SourceVersionInfo { get; set; }
     internal long? InfoEncodedRemaining { get; set; }

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>A link annotation with explicit border artwork and interaction metadata.</summary>
 /// <remarks>The supplied link initializes comment, Print and optional-content

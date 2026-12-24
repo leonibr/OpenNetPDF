@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static class SvgGradientGeometry
 {

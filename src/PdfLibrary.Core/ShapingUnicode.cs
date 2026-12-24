@@ -2,7 +2,7 @@
 // Sources: https://www.unicode.org/Public/17.0.0/ucd/extracted/DerivedJoiningType.txt
 //          https://www.unicode.org/Public/17.0.0/ucd/extracted/DerivedCombiningClass.txt
 // Zero/default rows omitted; adjacent equal-valued ranges merged. No runtime IO.
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum ShapingJoiningType : byte
 {

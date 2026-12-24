@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum VectorOperator { Move, Line, Close, Fill, Curve, Stroke, SaveState, RestoreState, Transform, Clip, End, Text, Image, Transparency, FillGray, StrokeGray, FillRgb, StrokeRgb, Group, Paragraph, FillPattern, StrokePattern, Shading, FillCmyk, StrokeCmyk, FillColor, StrokeColor, RenderingIntent, OptionalBegin, OptionalEnd, ImageState, StructureBegin, StructureEnd, ArtifactBegin, ArtifactEnd, SvgWidth, SvgCap, SvgJoin, SvgMiter, SvgDash }
 

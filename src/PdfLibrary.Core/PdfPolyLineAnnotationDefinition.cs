@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Ordered open polyline vertices; complete painted bounds must fit Rectangle.</summary>
 public sealed class PdfPolyLineAnnotationDefinition : PdfMarkupAnnotationDefinition

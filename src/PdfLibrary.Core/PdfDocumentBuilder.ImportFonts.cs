@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -77,7 +77,8 @@ public sealed partial class PdfDocumentBuilder
                 ? "Type Subtype BaseFont Encoding DescendantFonts ToUnicode"
                 : "Type Subtype BaseFont FirstChar LastChar Widths FontDescriptor Encoding ToUnicode Name");
             var baseName = Name(Required(font, "BaseFont"));
-            ValidateName(baseName);
+            var programName = baseName;
+            byte[]? fullName = null;
             if (TryGet(font, "Name", out var resourceName)) Name(resourceName);
             RequireStream(Required(font, "ToUnicode"), CopiedPdfStreamKind.UnicodeMap);
             CopiedPdfValue descendant = font;
@@ -90,7 +91,17 @@ public sealed partial class PdfDocumentBuilder
                 Keys(descendant, "Type Subtype BaseFont CIDSystemInfo FontDescriptor DW W CIDToGIDMap");
                 RequireName(descendant, "Type", "Font");
                 RequireName(descendant, "Subtype", "CIDFontType2");
-                if (!SameName(baseName, Name(Required(descendant, "BaseFont")))) throw Malformed();
+                programName = Name(Required(descendant, "BaseFont"));
+                ValidateName(programName);
+                if (!SameName(baseName, programName))
+                {
+                    // MuPDF can use the full name on Type0 and the PostScript name on its descendant.
+                    if (TryGet(descendant, "CIDToGIDMap", out var aliasMap) && !IsName(aliasMap, "Identity")) throw Malformed();
+                    ValidateName(baseName, allowSpace: true);
+                    Tick(baseName.Length + (long)programName.Length);
+                    if (baseName.AsSpan().Contains((byte)'+') || programName.AsSpan().Contains((byte)'+')) throw Malformed();
+                    fullName = baseName;
+                }
                 var info = Dictionary(Required(descendant, "CIDSystemInfo"));
                 Keys(info, "Registry Ordering Supplement");
                 String(Required(info, "Registry")); String(Required(info, "Ordering"));
@@ -98,7 +109,11 @@ public sealed partial class PdfDocumentBuilder
                 if (TryGet(descendant, "DW", out var dw)) Number(dw);
                 if (TryGet(descendant, "W", out var widths)) CidWidths(widths);
             }
-            else SimpleWidths(font);
+            else
+            {
+                ValidateName(baseName);
+                SimpleWidths(font);
+            }
 
             var descriptor = Dictionary(Required(descendant, "FontDescriptor"));
             Keys(descriptor, "Type FontName Flags FontBBox ItalicAngle Ascent Descent Leading CapHeight XHeight StemV StemH AvgWidth MaxWidth MissingWidth FontFile FontFile2 FontFile3 CharSet");
@@ -116,8 +131,13 @@ public sealed partial class PdfDocumentBuilder
             var ascent = Number(Required(descriptor, "Ascent"));
             var descent = Number(Required(descriptor, "Descent"));
             if (ascent < descent) throw Malformed();
-            if (Number(Required(descriptor, "CapHeight")) < 0 || Number(Required(descriptor, "StemV")) < 0)
-                throw Malformed();
+            if (TryGet(descriptor, "CapHeight", out var capHeight))
+            {
+                if (Number(capHeight) < 0) throw Malformed();
+            }
+            // This embedded Identity-H profile keeps its outlines, widths and glyph mapping.
+            else if (fullName is null) throw Malformed();
+            if (Number(Required(descriptor, "StemV")) < 0) throw Malformed();
             foreach (var entry in descriptor.Entries)
             {
                 Tick();
@@ -150,7 +170,8 @@ public sealed partial class PdfDocumentBuilder
             {
                 Program.Directory();
                 if (cff != Program.IsCff) throw Unsupported();
-                Program.ValidateImportedIdentity(baseName);
+                Program.ValidateImportedIdentity(programName);
+                if (fullName is not null && !Program.MatchesImportedFullName(fullName)) throw Unsupported();
                 if (composite) ValidateCidMap(descendant);
                 else if (cff) ValidateCffEncoding(font, descriptor);
                 else ValidateSimpleEncoding(font, flags);
@@ -362,13 +383,13 @@ public sealed partial class PdfDocumentBuilder
             for (var i = 0; i < left.Length; i++) { Tick(); if (left[i] != right[i]) return false; }
             return true;
         }
-        private void ValidateName(byte[] name)
+        private void ValidateName(byte[] name, bool allowSpace = false)
         {
             if (name.Length is < 1 or > 127) throw Unsupported();
             foreach (var character in name)
             {
                 Tick();
-                if (character < 33 || character > 126 || character is 91 or 93 or 40 or 41 or 123 or 125 or 60 or 62 or 47 or 37)
+                if (character < (allowSpace ? 32 : 33) || character > 126 || character is 91 or 93 or 40 or 41 or 123 or 125 or 60 or 62 or 47 or 37)
                     throw Malformed();
             }
         }
@@ -413,6 +434,29 @@ public sealed partial class PdfDocumentBuilder
         }
         internal int ImportUnicodeGlyph(int scalar) => IsCff
             ? scalar is >= 32 and <= 126 ? cffMapped[scalar - 32] : 0 : MappedGlyph(unicodeMap, scalar);
+
+        internal bool MatchesImportedFullName(ReadOnlySpan<byte> pdfName)
+        {
+            // Directory() already validated name record offsets and lengths.
+            var begin = Table(tableCount, 0x6e616d65).Begin;
+            var records = UInt16(begin + 2);
+            var strings = begin + UInt16(begin + 4);
+            for (var i = 0; i < records; i++)
+            {
+                ImportWork(1);
+                var entry = begin + 6 + 12 * i;
+                var platform = UInt16(entry);
+                var encoding = UInt16(entry + 2);
+                if (UInt16(entry + 6) != 4 || (platform != 0 && !(platform == 3 && (encoding is 1 or 10)))
+                    || UInt16(entry + 8) != 2 * pdfName.Length) continue;
+                var start = strings + UInt16(entry + 10);
+                ImportWork(pdfName.Length);
+                var index = 0;
+                while (index < pdfName.Length && UInt16(start + index * 2) == pdfName[index]) index++;
+                if (index == pdfName.Length) return true;
+            }
+            return false;
+        }
 
         internal void ValidateImportedIdentity(byte[] pdfName)
         {

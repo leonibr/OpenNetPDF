@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfEmbeddedEvidenceKind { Certificate, Crl, Ocsp, Timestamp }
 public enum PdfEmbeddedIdentifierStatus { NotEvaluated, Computed, ProviderUnavailable }

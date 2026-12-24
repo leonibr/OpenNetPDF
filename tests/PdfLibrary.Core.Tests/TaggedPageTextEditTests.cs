@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -13,8 +13,8 @@ public sealed class TaggedPageTextEditTests
         using var builder = TaggedPageBuilder();
         var before = builder.GetStructure(TestContext.Current.CancellationToken)!;
         var page = builder.GetPageContent(0, TestContext.Current.CancellationToken);
-        var selection = Assert.Single(page.Elements.Where(element => element.Kind == PdfContentElementKind.Text
-            && element.Text == "Loose"));
+        var selection = Assert.Single(page.Elements, element => element.Kind == PdfContentElementKind.Text
+            && element.Text == "Loose");
 
         if (remove) builder.RemoveText(selection, TestContext.Current.CancellationToken);
         else builder.ReplaceText(selection, "Free", TestContext.Current.CancellationToken);
@@ -27,7 +27,7 @@ public sealed class TaggedPageTextEditTests
         using var output = new MemoryStream();
         builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(StructureRelationships(before), StructureRelationships(reopened.GetStructure(TestContext.Current.CancellationToken)!));
     }
 
@@ -39,8 +39,8 @@ public sealed class TaggedPageTextEditTests
         using var builder = TaggedPageBuilder();
         var before = builder.GetStructure(TestContext.Current.CancellationToken)!;
         var page = builder.GetPageContent(0, TestContext.Current.CancellationToken);
-        var selection = Assert.Single(page.Elements.Where(element => element.Kind == PdfContentElementKind.Text
-            && element.Text == "Tagged"));
+        var selection = Assert.Single(page.Elements, element => element.Kind == PdfContentElementKind.Text
+            && element.Text == "Tagged");
 
         if (remove) builder.RemoveText(selection, TestContext.Current.CancellationToken);
         else builder.ReplaceText(selection, "Changed", TestContext.Current.CancellationToken);
@@ -51,7 +51,7 @@ public sealed class TaggedPageTextEditTests
         using var output = new MemoryStream();
         builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(StructureRelationships(before), StructureRelationships(reopened.GetStructure(TestContext.Current.CancellationToken)!));
         Assert.Contains(remove ? "Loose" : "Changed",
             reopened.GetPageText(0, cancellationToken: TestContext.Current.CancellationToken).Text, StringComparison.Ordinal);
@@ -61,8 +61,7 @@ public sealed class TaggedPageTextEditTests
     public void TextInsideActualTextScopeRemainsRefused()
     {
         using var builder = TaggedPageBuilder(actualText: true);
-        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements
-            .Where(element => element.Kind == PdfContentElementKind.Text && element.Text == "A"));
+        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements, element => element.Kind == PdfContentElementKind.Text && element.Text == "A");
 
         var error = Assert.Throws<PdfException>(() => builder.ReplaceText(selection, "B",
             TestContext.Current.CancellationToken));
@@ -76,8 +75,7 @@ public sealed class TaggedPageTextEditTests
     public void NestedTextOnStructurePageRemainsRefused()
     {
         using var builder = TaggedPageWithNestedText();
-        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements
-            .Where(element => element.Kind == PdfContentElementKind.Text && element.Text == "Nested"));
+        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements, element => element.Kind == PdfContentElementKind.Text && element.Text == "Nested");
 
         var error = Assert.Throws<PdfException>(() => builder.ReplaceText(selection, "Changed",
             TestContext.Current.CancellationToken));
@@ -95,8 +93,8 @@ public sealed class TaggedPageTextEditTests
         using var builder = CopiedTaggedPageBuilder();
         var before = builder.GetStructure(TestContext.Current.CancellationToken)!;
         var page = builder.GetPageContent(0, TestContext.Current.CancellationToken);
-        var selection = Assert.Single(page.Elements.Where(element => element.Kind == PdfContentElementKind.Text
-            && element.Text == "Loose"));
+        var selection = Assert.Single(page.Elements, element => element.Kind == PdfContentElementKind.Text
+            && element.Text == "Loose");
 
         if (remove) builder.RemoveText(selection, TestContext.Current.CancellationToken);
         else builder.ReplaceText(selection, "Free", TestContext.Current.CancellationToken);
@@ -104,7 +102,7 @@ public sealed class TaggedPageTextEditTests
         using var output = new MemoryStream();
         builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(StructureRelationships(before), StructureRelationships(reopened.GetStructure(TestContext.Current.CancellationToken)!));
     }
 
@@ -115,8 +113,7 @@ public sealed class TaggedPageTextEditTests
     {
         using var builder = CopiedTaggedPageBuilder();
         var before = builder.GetStructure(TestContext.Current.CancellationToken)!;
-        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements
-            .Where(element => element.Kind == PdfContentElementKind.Text && element.Text == "Tagged"));
+        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements, element => element.Kind == PdfContentElementKind.Text && element.Text == "Tagged");
 
         if (remove) builder.RemoveText(selection, TestContext.Current.CancellationToken);
         else builder.ReplaceText(selection, "Changed", TestContext.Current.CancellationToken);
@@ -124,7 +121,7 @@ public sealed class TaggedPageTextEditTests
         using var output = new MemoryStream();
         builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(StructureRelationships(before), StructureRelationships(reopened.GetStructure(TestContext.Current.CancellationToken)!));
         var text = reopened.GetPageText(0, cancellationToken: TestContext.Current.CancellationToken).Text;
         Assert.Contains(remove ? "Loose" : "Changed", text, StringComparison.Ordinal);

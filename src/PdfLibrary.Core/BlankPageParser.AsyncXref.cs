@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -11,7 +11,7 @@ internal sealed partial class BlankPageParser
         internal Array? Filters, GeneralParameters;
         internal Array? ObjectParameterFilters, ObjectParameterSlots;
         internal int Natives, PredictionIndex = -1;
-        internal bool ParameterChain, TwoParameterChain;
+        internal bool ParameterChain;
     }
     private AsyncXrefBody? activeXrefBody;
 
@@ -32,7 +32,11 @@ internal sealed partial class BlankPageParser
                 finally { body = null!; }
             }
         }
-        finally { ClearAsyncParsing(); }
+        finally
+        {
+            try { ClearAsyncParsing(); }
+            finally { ReturnSyntaxRentals(); }
+        }
     }
 
     private byte ReadAsyncXrefKind(Name name, long origin, bool objectStream = false)
@@ -330,7 +334,8 @@ internal sealed partial class BlankPageParser
                     {
                         if (kind == 0 && generationWidth == 0) throw budget.Unsupported(origin);
                         target = await FieldAsync(offsetWidth, kind == 0 ? size - 1 : (ordinaryTargetBound ?? tail) - 1).ConfigureAwait(false);
-                        entryGeneration = await FieldAsync(generationWidth, 65535).ConfigureAwait(false);
+                        entryGeneration = XrefStreamGeneration(number, kind, generationWidth,
+                            await FieldAsync(generationWidth, 65535).ConfigureAwait(false));
                         if (kind == 1 && target <= 0) throw budget.Malformed(origin);
                         if (number == objectNumber && (kind != 1 || target != origin || entryGeneration != generation))
                             throw budget.Malformed(origin);

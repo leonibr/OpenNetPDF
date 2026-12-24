@@ -6,18 +6,18 @@ $inputPath = Join-Path $PSScriptRoot 'literal-rollback-two-pages.pdf'
 $bytes = [IO.File]::ReadAllBytes($inputPath)
 $probes = @()
 function Probe([long]$limit, [string]$kind) {
-    $options = [PdfLibrary.PdfOpenOptions]::new()
+    $options = [NPdf.PdfOpenOptions]::new()
     if ($kind -eq 'storage') { $options.MaxAccountedStorageBytes = $limit }
     else { $options.MaxLifetimeWork = $limit }
     $source = [IO.MemoryStream]::new($bytes, $false)
     $document = $null
     try {
-        $document = [PdfLibrary.PdfDocument]::Open($source, $options)
+        $document = [NPdf.PdfDocument]::Open($source, $options)
         if ($kind -eq 'work') {
-            $textOptions = [PdfLibrary.PdfTextExtractionOptions]::new()
+            $textOptions = [NPdf.PdfTextExtractionOptions]::new()
             $textOptions.MaxTextCodeUnits = 299; $textOptions.MaxGlyphs = 300
             try { $null = $document.GetPageText(1, $textOptions); throw 'Expected controlled output refusal.' }
-            catch [PdfLibrary.PdfException] {
+            catch [NPdf.PdfException] {
                 if ($_.Exception.LimitName -ne 'MaxTextCodeUnits') { throw }
             }
         }
@@ -25,7 +25,7 @@ function Probe([long]$limit, [string]$kind) {
         if ($text.Text -cne 'H A!') { throw 'Literal result differs.' }
         return [ordered]@{ kind = $kind; limit = $limit; admitted = $true; code = $null; featureId = $null; operation = $null; limitName = $null }
     }
-    catch [PdfLibrary.PdfException] {
+    catch [NPdf.PdfException] {
         if ($_.Exception.Code -ne 'ResourceLimitExceeded') { throw }
         return [ordered]@{ kind = $kind; limit = $limit; admitted = $false; code = $_.Exception.Code; featureId = $_.Exception.FeatureId; operation = $_.Exception.Operation; limitName = $_.Exception.LimitName }
     }

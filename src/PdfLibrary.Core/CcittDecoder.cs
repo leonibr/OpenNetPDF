@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Rows is the finite expected image/block height, including when the PDF Rows
 // entry was zero. Container-specific options are never inferred from PDF flags.

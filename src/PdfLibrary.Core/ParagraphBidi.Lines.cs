@@ -1,6 +1,6 @@
-using B = PdfLibrary.ParagraphBidiClass;
+using B = NPdf.ParagraphBidiClass;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct ParagraphBidiLine(int ScalarStart, int ScalarEnd,
     int Utf16Start, int Utf16End, byte BaseLevel, int FirstVisualScalar, int VisualScalarCount);

@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public static partial class PdfRevisionWriter
 {
@@ -181,7 +181,7 @@ public static partial class PdfRevisionWriter
             else impact = await parser.InspectRevisionSignatures(asynchronous).ConfigureAwait(false);
             if (changes is not null)
             {
-                if (impact.Impact != PdfRevisionSignatureImpact.NoSignatureDetected)
+                if (impact!.Impact != PdfRevisionSignatureImpact.NoSignatureDetected)
                     throw new PdfException("SignatureImpactRequiresPolicy", operation, featureId: "PDF-004");
                 var plan = await parser.PlanRevision(changes, saveOptions!, asynchronous).ConfigureAwait(false);
                 // Admit a finite upper bound for both byte passes and even one-byte short reads.
@@ -242,7 +242,7 @@ public static partial class PdfRevisionWriter
                 try { if (asynchronous) await input.DisposeAsync().ConfigureAwait(false); else input.Dispose(); }
                 catch (Exception error) { AddFailure(error); }
             }
-            if (destinationOwned && !saveOptions!.LeaveOpen)
+            if (destinationOwned && destination is not null && !saveOptions!.LeaveOpen)
             {
                 try { if (asynchronous) await destination.DisposeAsync().ConfigureAwait(false); else destination.Dispose(); }
                 catch (Exception error)

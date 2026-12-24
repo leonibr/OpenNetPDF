@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The owner supplies the original-coordinate BBox, polygon clip, /ANgs with
 // normal blending/opacity, resources and budgets for emitted bytes/operators.

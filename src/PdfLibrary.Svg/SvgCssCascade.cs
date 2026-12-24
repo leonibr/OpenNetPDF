@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // This object belongs to one bounded import. It computes specified winners;
 // inheritance, initial values and instance-tree paint application belong to XML.

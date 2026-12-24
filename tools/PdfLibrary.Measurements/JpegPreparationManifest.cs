@@ -25,7 +25,7 @@ internal static class JpegPreparationManifest
 
     internal static Result Validate(Manifest manifest)
     {
-        void Require(bool condition) { if (!condition) throw new InvalidDataException("Inconsistent JPEG preparation manifest."); }
+        void Require([System.Diagnostics.CodeAnalysis.DoesNotReturnIf(false)] bool condition) { if (!condition) throw new InvalidDataException("Inconsistent JPEG preparation manifest."); }
         Require(manifest.Stage is Stage.PreparationOnly or Stage.EvidenceComplete);
         Require(manifest.Fixtures.Count == 4 && manifest.Recipes.Count == 12 && manifest.Artifacts.Count <= 256);
         var artifacts = new Dictionary<string, Artifact>(StringComparer.Ordinal);

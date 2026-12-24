@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Private, save/command-preparation state. The enclosing operation serializes access,
 // keeps the validated font alive, and supplies its existing work/storage guards.

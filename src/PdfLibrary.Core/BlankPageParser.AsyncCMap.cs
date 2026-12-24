@@ -1,14 +1,14 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
-    private async ValueTask<SortedDictionary<int, byte[]>> ReadAsyncUnicodeMap(Reference reference, int codeBytes,
+    private async ValueTask<FontCodeMap<byte[]>> ReadAsyncUnicodeMap(Reference reference, int codeBytes,
         AsyncReplayDispatcher dispatcher, Dictionary? font = null, Dictionary? scope = null)
     {
         if (FindUnicodeTextMap(reference, codeBytes, font, scope) is { } cached) return cached;
         budget.Storage(512);
-        SortedDictionary<int, byte[]>? map = null;
-        SortedDictionary<int, int>? spaces = null;
+        FontCodeMap<byte[]>? map = null;
+        FontCodeMap<int>? spaces = null;
         AsyncObjectTokens? tokens = null;
         AsyncReplayDispatcher.AsyncReplayBody? body = null;
         var adapterReserved = false;
@@ -17,8 +17,8 @@ internal sealed partial class BlankPageParser
         {
             if (codeBytes is not (1 or 2)) throw budget.Malformed();
             budget.Storage(512);
-            map = new SortedDictionary<int, byte[]>(TextCodeComparer());
-            spaces = new SortedDictionary<int, int>(TextCodeComparer());
+            map = CreateCompactFontCodeMap<byte[]>();
+            spaces = CreateCompactFontCodeMap<int>();
             body = dispatcher.Open(reference);
             var origin = await body.PrepareSingleAsync().ConfigureAwait(false);
             budget.Storage(4096, origin); adapterReserved = true;
@@ -116,16 +116,28 @@ internal sealed partial class BlankPageParser
                         {
                             var high = block.Text == "beginbfrange" ? (await ReadAsyncCode(token.Offset).ConfigureAwait(false)) : source;
                             if (high < source) throw budget.Malformed(token.Offset);
-                            var destination = (await ReadValueAsync(0, tokens).ConfigureAwait(false));
+                            Value? destination;
+                            byte[]? decoded;
+                            if (CanReadCMapScalars(tokens))
+                            {
+                                (destination, decoded, _, _) = await ReadCMapOperandAsync(tokens, codeOnly: false).ConfigureAwait(false);
+                            }
+                            else
+                            {
+                                destination = await ReadValueAsync(0, tokens).ConfigureAwait(false);
+                                decoded = null;
+                            }
                             if (destination is Array array && (block.Text != "beginbfrange" || array.Items.Count != high - source + 1)) throw budget.Malformed(token.Offset);
-                            if (destination is not Text and not Array) throw budget.Malformed(token.Offset);
-                            if (destination is Text scalar && block.Text == "beginbfrange"
-                                && (scalar.Bytes.Length == 0 || high - source > 255 - scalar.Bytes[^1])) throw budget.Malformed(token.Offset);
+                            if (decoded is null && destination is not Text and not Array) throw budget.Malformed(token.Offset);
+                            if (block.Text == "beginbfrange" && (decoded ?? (destination as Text)?.Bytes) is { } scalar
+                                && (scalar.Length == 0 || high - source > 255 - scalar[^1])) throw budget.Malformed(token.Offset);
                             for (var code = source; code <= high; code++)
                             {
                                 budget.Work(1, token.Offset);
-                                var bytes = destination is Array listed ? listed.Items[code - source] is Text text ? text.Bytes : throw budget.Malformed(token.Offset) : ((Text)destination).Bytes;
-                                if (block.Text == "beginbfrange" && destination is Text)
+                                var bytes = decoded ?? (destination is Array listed
+                                    ? listed.Items[code - source] is Text text ? text.Bytes : throw budget.Malformed(token.Offset)
+                                    : ((Text)destination!).Bytes);
+                                if (block.Text == "beginbfrange" && destination is not Array)
                                 {
                                     budget.Storage(32L + bytes.Length, token.Offset);
                                     var next = new byte[bytes.Length];
@@ -168,6 +180,13 @@ internal sealed partial class BlankPageParser
             Text? value = null;
             try
             {
+                if (tokens is { } codeTokens && CanReadCMapScalars(codeTokens))
+                {
+                    var (_, _, length, code) = await ReadCMapOperandAsync(codeTokens, codeOnly: true).ConfigureAwait(false);
+                    if (length != codeBytes) throw budget.Malformed(offset);
+                    budget.Work(codeBytes, offset);
+                    return code;
+                }
                 value = await ReadValueAsync(0, tokens).ConfigureAwait(false) as Text ?? throw budget.Malformed(offset);
                 if (value.Bytes.Length != codeBytes) throw budget.Malformed(offset);
                 budget.Work(codeBytes, offset);
@@ -175,5 +194,37 @@ internal sealed partial class BlankPageParser
             }
             finally { value = null; budget.ReleaseStorage(512); }
         }
+    }
+
+    private bool CanReadCMapScalars(AsyncObjectTokens tokens)
+        => !tokens.HasContentProvenance && budget.Security is null
+            && budget.SecurityDictionaryStart is null && signatureContentsOwners is null;
+
+    private async ValueTask<(Value? Other, byte[]? Bytes, int Length, int Code)> ReadCMapOperandAsync(
+        AsyncObjectTokens tokens, bool codeOnly)
+    {
+        budget.Storage(512);
+        securityObjectPending = false;
+        try
+        {
+            budget.Storage(512);
+            try
+            {
+                var token = await tokens.NextAsync().ConfigureAwait(false);
+                if (token.Text is not ("<" or "("))
+                {
+                    // Preserve the general parser for destination arrays and
+                    // for diagnostics and limits on any invalid nested syntax.
+                    var other = await ReadValueAsyncCore(0, tokens, token).ConfigureAwait(false);
+                    return (other, null, -1, 0);
+                }
+
+                budget.Storage(64, token.Offset);
+                var (bytes, length, code) = await tokens.ReadTextCoreAsync(token.Text == "<", codeOnly).ConfigureAwait(false);
+                return (null, bytes, length, code);
+            }
+            finally { budget.ReleaseStorage(512); }
+        }
+        finally { budget.ReleaseStorage(512); }
     }
 }

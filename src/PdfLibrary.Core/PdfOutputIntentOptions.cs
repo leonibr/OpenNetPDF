@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfOutputIntentSubtype { PdfX = 0, PdfA1 = 1, PdfE1 = 2 }
 public enum PdfOutputIntentImportMode { PreserveCompatible = 0, Ignore = 1 }

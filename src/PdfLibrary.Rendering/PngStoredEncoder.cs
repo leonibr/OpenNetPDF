@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // One zlib stream split across bounded IDAT chunks. Stored blocks avoid an
 // opaque compressor workspace, at the deliberate cost of larger PNG files.

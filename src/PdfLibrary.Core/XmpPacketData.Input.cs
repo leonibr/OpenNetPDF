@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static partial class XmpPacketData
 {

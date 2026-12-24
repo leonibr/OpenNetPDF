@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached ordered stored vertices and appearance-independent markup facts.</summary>
 public sealed class PdfPolygonAnnotationInfo : PdfAnnotationInfo

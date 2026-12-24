@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The shared owner supplies the bounded original-Rect clip and Normal /ANgs
 // opacity resources. This writer neither allocates resources nor publishes state.

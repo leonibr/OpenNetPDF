@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -32,7 +32,7 @@ internal sealed partial class BlankPageParser
             if(value is not Number number||!double.IsFinite(number.Real))throw budget.Malformed(origin);
             owned.Add(value);
         }
-        return new TextFont(1,(int)first.Integer!.Value,new Array(owned),0,null,ascent,descent,new SortedDictionary<int,byte[]>());
+        return new TextFont(1,(int)first.Integer!.Value,new Array(owned),0,null,ascent,descent,new FontCodeMap<byte[]>(budget));
         ValueTask<Value> Resolve(Value value)=>asynchronous?ResolveAsyncResourceValue(value):ValueTask.FromResult(ResolveTextValue(value));
         async ValueTask<Value?> Get(string key)
         {if(!TryGet(selected,key,out var value))return null;var actual=await Resolve(value).ConfigureAwait(false);return actual is Null?null:actual;}

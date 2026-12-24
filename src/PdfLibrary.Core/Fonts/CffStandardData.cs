@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // CFF1 normative name/charset/encoding identities, transcribed as data from
 // FontTools 4.60.1, Lib/fontTools/cffLib/__init__.py and encodings/StandardEncoding.py.

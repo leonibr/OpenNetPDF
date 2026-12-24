@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal static class StreamFeatureInspector
 {

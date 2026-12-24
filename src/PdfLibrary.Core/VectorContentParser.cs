@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -231,7 +231,10 @@ internal sealed partial class BlankPageParser
             flate = kind == 1; asciiHex = kind == 0; ascii85 = kind == 2;
             if (kind >= 3) managedScalar = name;
         }
-        else if (Matches(pair.Key, "DecodeParms")) parameters = pair.Value;
+        else if (Matches(pair.Key, "DecodeParms"))
+        {
+            if (!image || !HasEmptyUnfilteredImageParameters(dictionary, pair.Value)) parameters = pair.Value;
+        }
         else throw form ? UnsupportedText(origin) : UnsupportedContent(origin);
     }
     if (managedScalar is not null)

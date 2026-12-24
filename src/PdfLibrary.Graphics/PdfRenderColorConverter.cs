@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Only invoked for painted colors. Descriptors and palette bytes remain owned
 // by Core's guarded execution; no borrowed memory is retained here.
@@ -45,6 +45,7 @@ internal sealed partial class PdfRenderColorConverter : IDisposable
             throw budget.Unsupported("I47-color-component-profile", source);
         ReadOnlySpan<double> current = components;
         Span<double> expanded = stackalloc double[16];
+        Span<double> tints = stackalloc double[16];
         var depth = 0;
         while (space.Kind is PdfRenderColorSpaceKind.Indexed or PdfRenderColorSpaceKind.Separation or PdfRenderColorSpaceKind.DeviceN)
         {
@@ -64,7 +65,6 @@ internal sealed partial class PdfRenderColorConverter : IDisposable
                 {double gray=1-Clamp(current[0],0,1,source);Report(PdfRenderColorNotice.AllColorantsScreenGray,source);return new(gray,gray,gray);}
                 if(space.NoneColorants==(1u<<space.Components)-1)return new(0,0,0,0,NoPaint:true);
                 var function=space.Tint??throw budget.Unsupported("I47-tint-converter-required",source);
-                Span<double> tints=stackalloc double[16];
                 for(int i=0;i<space.Components;i++)tints[i]=Clamp(current[i],0,1,source);
                 EvaluateFunction(function,tints[..space.Components],expanded,source);
                 Report(PdfRenderColorNotice.AlternateSpotColor,source);

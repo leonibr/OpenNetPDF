@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Concrete consumer seam for the optional managed renderer. Programs and
 // descriptors are borrowed only during the guarded source execution call.

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record PdfPageTransparencyGroup(bool? Isolated, bool? Knockout, PdfBlendingColorSpace? ColorSpace,
     int? Components = null, string? ColorModel = null);

@@ -1,34 +1,34 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
     private PdfAsyncLexer? asyncLexer;
-    // Replaces only async syntax maps; the key aliases an already-admitted entry.
-    private sealed class AsyncValueMap(IComparer<byte[]> comparer) : SortedDictionary<byte[], Value>(comparer)
-    {
-        internal byte[]? FilterKey;
-    }
+    private ByteComparer? asyncSyntaxComparer;
+    private const int CompactDictionaryLimit = 16;
     internal void ClearAsyncParsing()
     {
         try
         {
-            ClearSecurityPlainValues();
-            ResetSourceOptionalContent();
-            ClearImportCopy();
-        }
-        finally
-        {
-            try { ClearAsyncTextState(); }
+            try
+            {
+                ClearSecurityPlainValues();
+                ResetSourceOptionalContent();
+                ClearImportCopy();
+            }
             finally
             {
-                try { ClearUnicodeFontMetadata(); }
-                finally { ClearUnicodeTextMaps(); }
+                try { ClearAsyncTextState(); }
+                finally
+                {
+                    try { ClearUnicodeFontMetadata(); }
+                    finally { ClearUnicodeTextMaps(); }
+                }
             }
+            ClearAsyncRevisionState();
+            ClearRevisionEditingState();
+            index?.Clear(); resolving.Clear(); resolved.Clear();
         }
-        ClearAsyncRevisionState();
-        ClearRevisionEditingState();
-        asyncLexer?.Clear(); asyncLexer = null;
-        index?.Clear(); resolving.Clear(); resolved.Clear();
+        finally { asyncLexer?.Clear(); asyncLexer = null; }
     }
     private void ResetAsyncTextProgram(bool terminal = false)
     {
@@ -56,8 +56,13 @@ internal sealed partial class BlankPageParser
     }
     private void ClearAsyncTextState()
     {
-        ResetAsyncTextProgram(terminal: true); textProgram = null;
-        textGlyphs = []; textCharacters = []; glyphCount = characterCount = 0;
+        try { ResetAsyncTextProgram(terminal: true); }
+        finally
+        {
+            textProgram?.ReleaseOperandBuffers();
+            textProgram = null;
+            ClearTextOutputScratch();
+        }
         textResources = rootTextResources = null; mappingConsumer = null; liveTextDecoder = null;
         ResetColorResources(); ResetPatternResources(); patternDecodedDataBytes = 0;
         admittedTransparency = null; transparencyResourceScopes = null; transparencyResourceNodes = currentTransparencyResource = null;
@@ -79,6 +84,7 @@ internal sealed partial class BlankPageParser
     private async ValueTask<(PdfPageGeometry[] Pages, PdfDocumentInfo? Info, long InfoStorage)> ParseCoreAsync(bool revisionEnvelope)
     {
         if (lexer is not null) throw new InvalidOperationException("Async parser requires an async cursor.");
+        asyncLexer?.Clear();
         asyncLexer = new PdfAsyncLexer(budget);
         var input = asyncLexer;
         try
@@ -159,7 +165,7 @@ internal sealed partial class BlankPageParser
                 CaptureSanitizationCatalogPieceInfo(catalog, AttachmentOwnerOrigin(root, xref, true));
                 Allowed(catalog, "Type", "Pages", "Version", "Extensions", "OutputIntents", "Metadata", "Dests", "Names", "Outlines", "PageLabels", "OpenAction", "AA", "URI", "Collection", "AF", "AFRelationship", "OCProperties", "AcroForm", "Perms", "StructTreeRoot", "MarkInfo", "Lang", "PieceInfo");
             }
-            else Allowed(catalog, "Type", "Pages", "Version", "Extensions", "OutputIntents", "Metadata", "Dests", "Names", "Outlines", "PageLabels", "OpenAction", "AA", "URI", "Collection", "AF", "AFRelationship", "OCProperties", "AcroForm", "Perms", "StructTreeRoot", "MarkInfo", "Lang");
+            else AllowPageReaderCatalog(catalog);
             RequireName(catalog, "Type", "Catalog");
             var intentOrigin = TryAsyncEntry(root.Object, out var intentRoot) ? intentRoot.Offset : 0;
             await ReadSourceOptionalContentCatalogAsync(catalog, AttachmentOwnerOrigin(root, xref, true)).ConfigureAwait(false);
@@ -326,41 +332,69 @@ internal sealed partial class BlankPageParser
         finally { if (decrypt) securityOrdinaryValueDepth--; budget.ReleaseStorage(512); }
     }
 
-    private async ValueTask<Value> ReadValueAsyncCore(int depth, IAsyncValueTokens? tokens = null)
+    // A caller supplying the first token already holds the core's reservation.
+    private async ValueTask<Value> ReadValueAsyncCore(int depth, IAsyncValueTokens? tokens = null, PdfLexer.Token? firstToken = null)
     {
-        budget.Storage(512);
+        if (firstToken is null) budget.Storage(512);
         try
         {
-            var input = tokens ?? asyncLexer!; var token = await input.NextAsync().ConfigureAwait(false);
+            var input = tokens ?? asyncLexer!;
+            var token = firstToken ?? await input.NextAsync().ConfigureAwait(false);
             if (token.Text == "<<")
             {
                 if (depth >= budget.Limits.MaxDirectNesting) throw budget.Limit("MaxDirectNesting", token.Offset);
                 budget.Storage(128, token.Offset);
                 budget.Storage(8, token.Offset); // Retained key reference, before map allocation.
-                var dictionary = new AsyncValueMap(new ByteComparer(budget));
+                var comparer = asyncSyntaxComparer ??= new ByteComparer(budget);
+                var compact = RecycleAsyncSyntax ? CompactSyntaxMap.Rent(comparer) : new CompactSyntaxMap(comparer, pooled: false);
+                if (RecycleAsyncSyntax) TrackSyntaxRental(compact);
+                SortedDictionary<byte[], Value>? tree = null;
                 HashSet<byte[]>? escapedKeys = null;
+                byte[]? filterKey = null;
                 while ((await input.PeekAsync().ConfigureAwait(false)).Text != ">>")
                 {
-                    if (dictionary.Count >= budget.Limits.MaxCollectionEntries) throw budget.Limit("MaxCollectionEntries", (tokens?.Origin ?? input.Position));
-                    var key = ReadName(await input.NextAsync().ConfigureAwait(false), tokens?.Origin);
-                    if (dictionary.ContainsKey(key.Bytes)) throw budget.Malformed((tokens?.Origin ?? input.Position));
+                    if ((tree?.Count ?? compact.Count) >= budget.Limits.MaxCollectionEntries)
+                        throw budget.Limit("MaxCollectionEntries", tokens?.Origin ?? input.Position);
+                    var key = ReadNameBytes(await input.NextAsync().ConfigureAwait(false), tokens?.Origin, reuseKnownName: true);
+                    int index = tree is null ? compact.Find(key.Bytes) : -1;
+                    if (index >= 0 || tree?.ContainsKey(key.Bytes) == true) throw budget.Malformed(tokens?.Origin ?? input.Position);
                     if (key.Escaped)
                     {
                         if (escapedKeys is null) { budget.Storage(256, (tokens?.Origin ?? input.Position)); escapedKeys = new(); }
                         budget.Storage(128, (tokens?.Origin ?? input.Position)); budget.Work(1, (tokens?.Origin ?? input.Position)); escapedKeys.Add(key.Bytes);
                     }
                     budget.Storage(96, (tokens?.Origin ?? input.Position));
-                    dictionary.Add(key.Bytes,securitySyntaxOnly&&tokens is null&&budget.SecurityDictionaryStart is null&&Matches(key.Bytes,"Encrypt")
-                        ?await ReadDirectSecurityValueAsync(depth+1).ConfigureAwait(false):await ReadValueAsync(depth+1,tokens).ConfigureAwait(false));
+                    if (tree is null && compact.Count == CompactDictionaryLimit)
+                    {
+                        var origin = tokens?.Origin ?? input.Position;
+                        // Keep unbounded insertion on the tree. Its initial
+                        // nodes and the small field buffer coexist briefly.
+                        const int temporaryStorage = 512;
+                        budget.Storage(temporaryStorage, origin);
+                        try
+                        {
+                            tree = new SortedDictionary<byte[], Value>(comparer);
+                            foreach (var field in compact.Entries) { budget.Work(1, origin); tree.Add(field.Key, field.Value); }
+                            compact.Retire();
+                        }
+                        finally { budget.ReleaseStorage(temporaryStorage); }
+                    }
+                    var child = securitySyntaxOnly && tokens is null && budget.SecurityDictionaryStart is null && Matches(key.Bytes, "Encrypt")
+                        ? await ReadDirectSecurityValueAsync(depth + 1).ConfigureAwait(false)
+                        : await ReadValueAsync(depth + 1, tokens).ConfigureAwait(false);
+                    if (tree is null) compact.Insert(~index, key.Bytes, child, budget, tokens?.Origin ?? input.Position);
+                    else tree.Add(key.Bytes, child);
                     budget.Work(1, (tokens?.Origin ?? input.Position));
-                    if (Matches(key.Bytes, "Filter")) dictionary.FilterKey = key.Bytes;
+                    if (Matches(key.Bytes, "Filter")) filterKey = key.Bytes;
                 }
-                await ExpectAsync(">>", tokens).ConfigureAwait(false); return new Dictionary(dictionary) { EscapedKeys = escapedKeys };
+                await ExpectAsync(">>", tokens).ConfigureAwait(false);
+                return new Dictionary((IReadOnlyDictionary<byte[], Value>?)tree ?? compact)
+                    { EscapedKeys = escapedKeys, AsyncFilterKey = filterKey };
             }
             if (token.Text == "[")
             {
                 if (depth >= budget.Limits.MaxDirectNesting) throw budget.Limit("MaxDirectNesting", token.Offset);
-                budget.Storage(128, token.Offset); var values = new List<Value>();
+                budget.Storage(128, token.Offset); var values = RentSyntaxList(0);
                 while ((await input.PeekAsync().ConfigureAwait(false)).Text != "]")
                 {
                     if (values.Count >= budget.Limits.MaxCollectionEntries) throw budget.Limit("MaxCollectionEntries", (tokens?.Origin ?? input.Position));
@@ -368,7 +402,7 @@ internal sealed partial class BlankPageParser
                     {
                         var capacity = values.Capacity == 0 ? 4 : (int)Math.Min((long)values.Capacity * 2, budget.Limits.MaxCollectionEntries);
                         budget.Storage((capacity - values.Capacity) * 32L, (tokens?.Origin ?? input.Position));
-                        var grown = new List<Value>(capacity);
+                        var grown = RentSyntaxList(capacity);
                         for (var i = 0; i < values.Count; i++) { budget.Work(1, (tokens?.Origin ?? input.Position)); grown.Add(values[i]); }
                         values = grown;
                     }
@@ -376,7 +410,7 @@ internal sealed partial class BlankPageParser
                 }
                 await ExpectAsync("]", tokens).ConfigureAwait(false); return new Array(values);
             }
-            if (token.Text.StartsWith('/')) return ReadName(token, tokens?.Origin);
+            if (token.Text.StartsWith('/')) return ReadName(token, tokens?.Origin, reuseKnownName: true);
             if (token.Text == "null") { budget.Storage(32); return new Null(); }
             if (token.Text is "<" or "(")
             {
@@ -413,6 +447,6 @@ internal sealed partial class BlankPageParser
             }
             return numeric;
         }
-        finally { budget.ReleaseStorage(512); }
+        finally { if (firstToken is null) budget.ReleaseStorage(512); }
     }
 }

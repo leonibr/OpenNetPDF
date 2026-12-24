@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class RedactionPatternPlan(RedactionBudget budget, PdfRedactionRegion[] regions,
     PdfRedactionSharedContentPolicy sharing) : IDisposable
@@ -29,7 +29,6 @@ internal sealed class RedactionPatternPlan(RedactionBudget budget, PdfRedactionR
     private readonly HashSet<Key> pageCommands = [];
     private readonly List<byte[]> failedBodies = [];
     private PendingRectangle? pending;
-    private PdfRedactionImagePatternUseReport? report;
     private bool prepared, disposed;
 
     internal void Observe(PdfRedactionOperator command)

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfTextRegionSelection { Intersects = 0, Contained = 1 }
 

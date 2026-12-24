@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // A codec-scoped byte role. Original physical framing stays with the caller;
 // this window substitutes only the already-framed payload bytes, never source

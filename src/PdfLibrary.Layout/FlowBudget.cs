@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 internal sealed class FlowBudget(PdfFlowLayoutOptions options, CancellationToken token, string operation)
 {

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct AnnotationSquigglyPoint(double X, double Y);
 internal sealed class AnnotationSquigglyPath(AnnotationSquigglyPoint[] owned)

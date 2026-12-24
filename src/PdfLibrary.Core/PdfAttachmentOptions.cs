@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Metadata and input ownership for a newly owned attachment.</summary>
 public sealed class PdfAttachmentOptions

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Authors triangular zigzags under the oriented P1-to-P2 baselines of canonical counterclockwise quads.</summary>
 public sealed class PdfSquigglyAnnotationDefinition : PdfMarkupAnnotationDefinition

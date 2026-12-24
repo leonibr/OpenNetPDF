@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Inert collection presentation hints; the library does not launch a viewer.</summary>
 public enum PdfPortfolioView { Details = 0, Tiles = 1, Hidden = 2 }

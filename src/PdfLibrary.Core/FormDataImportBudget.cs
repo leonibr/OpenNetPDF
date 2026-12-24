@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // One outer owner operation supplies its work/storage/check callbacks. The
 // importer must additionally snapshot/admit appearance options through I43; a

@@ -1,25 +1,25 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
     private int mappingEntries;
     private long mappingCodeUnits;
     private sealed class UnicodeTextMapCache(Reference reference, int codeBytes, int entryCount,
-        long codeUnits, SortedDictionary<int, byte[]> map, Dictionary font, Dictionary scope,
+        long codeUnits, FontCodeMap<byte[]> map, Dictionary font, Dictionary scope,
         UnicodeTextMapCache? next)
     {
         internal Reference? Reference = reference;
         internal readonly int CodeBytes = codeBytes, EntryCount = entryCount;
         internal readonly long CodeUnits = codeUnits;
-        internal SortedDictionary<int, byte[]>? Map = map;
+        internal FontCodeMap<byte[]>? Map = map;
         internal Dictionary? Font = font, Scope = scope;
         internal UnicodeTextMapCache? Next = next;
     }
     private UnicodeTextMapCache? unicodeTextMaps;
 
-    private SortedDictionary<int, byte[]>? FindUnicodeTextMap(Reference reference, int codeBytes,
+    private FontCodeMap<byte[]>? FindUnicodeTextMap(Reference reference, int codeBytes,
         Dictionary? font, Dictionary? scope,
-        SortedDictionary<int, byte[]>? expectedMap = null)
+        FontCodeMap<byte[]>? expectedMap = null)
     {
         if (codeBytes != 2 || font is null || !CanReuseUnicodeFontMetadata(scope)) return null;
         budget.Check();
@@ -44,7 +44,7 @@ internal sealed partial class BlankPageParser
     }
 
     private void CacheUnicodeTextMap(Reference reference, int codeBytes, int entryCount,
-        long codeUnits, SortedDictionary<int, byte[]> map, Dictionary font, Dictionary? scope)
+        long codeUnits, FontCodeMap<byte[]> map, Dictionary font, Dictionary? scope)
     {
         if (codeBytes != 2 || !CanReuseUnicodeFontMetadata(scope)) return;
         budget.Check();
@@ -85,7 +85,7 @@ internal sealed partial class BlankPageParser
     }
 
     private sealed record TextFont(int CodeBytes, int First, Array? Widths, double DefaultWidth,
-        SortedDictionary<int, double>? CidWidths, double Ascent, double Descent, SortedDictionary<int, byte[]> Map,
+        FontCodeMap<double>? CidWidths, double Ascent, double Descent, FontCodeMap<byte[]> Map,
         UnicodeCidFont? Unicode = null);
 
     private TextFont ReadSimpleTextFont(Dictionary font, Dictionary? scope = null)
@@ -129,7 +129,7 @@ internal sealed partial class BlankPageParser
         var ascent = TextMetric(descriptor, "Ascent"); var descent = TextMetric(descriptor, "Descent");
         var defaultWidth = TryGet(descendant, "DW", out var defaultValue) ? ResolveTextValue(defaultValue) is Number width ? width.Real : throw budget.Malformed() : 1000;
         budget.Storage(256);
-        var widths = new SortedDictionary<int, double>(TextCodeComparer());
+        var widths = new FontCodeMap<double>(budget);
         if (TryGet(descendant, "W", out var widthValue))
         {
             if (ResolveTextValue(widthValue) is not Array values) throw budget.Malformed();
@@ -176,13 +176,13 @@ internal sealed partial class BlankPageParser
         return number.Real;
     }
 
-    private SortedDictionary<int, byte[]> ReadSimpleUnicodeMap(Reference reference, int codeBytes,
+    private FontCodeMap<byte[]> ReadSimpleUnicodeMap(Reference reference, int codeBytes,
         Dictionary? font = null, Dictionary? scope = null)
     {
         if (FindUnicodeTextMap(reference, codeBytes, font, scope) is { } cached) return cached;
         budget.Storage(512);
-        var map = new SortedDictionary<int, byte[]>(TextCodeComparer());
-        var spaces = new SortedDictionary<int, int>(TextCodeComparer());
+        var map = new FontCodeMap<byte[]>(budget);
+        var spaces = new FontCodeMap<int>(budget);
         var begun = false;
         var ended = false;
         ReadRawMappingStream(reference, () =>
@@ -320,7 +320,7 @@ internal sealed partial class BlankPageParser
             => AddTextMapping(map, spaces, codeBytes, code, bytes, offset);
     }
 
-    private void AddTextMapping(SortedDictionary<int, byte[]> map, SortedDictionary<int, int> spaces,
+    private void AddTextMapping(FontCodeMap<byte[]> map, FontCodeMap<int> spaces,
         int codeBytes, int code, byte[] bytes, long offset)
     {
             var inside = false;
@@ -352,8 +352,5 @@ internal sealed partial class BlankPageParser
             }
             budget.Storage(128, offset); map[code] = bytes;
     }
-
-    private IComparer<int> TextCodeComparer()
-        => Comparer<int>.Create((left, right) => { budget.Work(1); return left.CompareTo(right); });
 
 }

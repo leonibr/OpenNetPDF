@@ -1,7 +1,6 @@
 using System.Globalization;
-using System.Text;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -28,15 +27,46 @@ internal sealed partial class BlankPageParser
         // asks for a floating fact. Never expose a fabricated finite value.
         internal double Real => ProfileError is null ? Value : throw ProfileError;
     }
+    private static class SmallIntegers
+    {
+        private static readonly Number?[] values = new Number?[PdfSyntaxAtoms.SmallIntegerLimit];
+
+        internal static Number Get(int integer, string canonical)
+        {
+            ref var slot = ref values[integer];
+            if (Volatile.Read(ref slot) is { } known) return known;
+            var number = new Number(integer, integer, canonical);
+            return Interlocked.CompareExchange(ref slot, number, null) ?? number;
+        }
+    }
     private sealed record Name(byte[] Bytes) : Value
     {
         internal bool Escaped { get; init; }
     }
+    private static class BuiltInNames
+    {
+        internal static readonly Dictionary<string, Name> Values = CreateValues();
+
+        private static Dictionary<string, Name> CreateValues()
+        {
+            var names = new Dictionary<string, Name>(PdfSyntaxAtoms.NameTokens.Length, StringComparer.Ordinal);
+            // Parsed names and dictionary keys are immutable. Each fixed name
+            // owns its bytes, and escaped spellings take the normal decoding path.
+            foreach (var token in PdfSyntaxAtoms.NameTokens)
+                names.Add(token, new Name(System.Text.Encoding.ASCII.GetBytes(token[1..])));
+            return names;
+        }
+    }
     private sealed record Reference(long Object, int Generation) : Value;
     private sealed record Array(List<Value> Items) : Value;
-    internal sealed record Dictionary(SortedDictionary<byte[], Value> Items) : Value
+    internal sealed record Dictionary(IReadOnlyDictionary<byte[], Value> Items) : Value
     {
+        internal Dictionary(SortedDictionary<byte[], Value> items) : this((IReadOnlyDictionary<byte[], Value>)items) { }
+
+        internal SortedDictionary<byte[], Value> MutableItems => (SortedDictionary<byte[], Value>)Items;
+        internal IComparer<byte[]> Comparer => Items is CompactSyntaxMap fields ? fields.Comparer : MutableItems.Comparer;
         internal HashSet<byte[]>? EscapedKeys { get; init; }
+        internal byte[]? AsyncFilterKey { get; init; }
     }
     private sealed record Null : Value;
     private sealed record Boolean(bool IsTrue) : Value;
@@ -173,7 +203,7 @@ internal sealed partial class BlankPageParser
             CaptureSanitizationCatalogPieceInfo(catalog, AttachmentOwnerOrigin(rootRef, xref, false));
             Allowed(catalog, "Type", "Pages", "Version", "Extensions", "OutputIntents", "Metadata", "Dests", "Names", "Outlines", "PageLabels", "OpenAction", "AA", "URI", "Collection", "AF", "AFRelationship", "OCProperties", "AcroForm", "Perms", "StructTreeRoot", "MarkInfo", "Lang", "PieceInfo");
         }
-        else Allowed(catalog, "Type", "Pages", "Version", "Extensions", "OutputIntents", "Metadata", "Dests", "Names", "Outlines", "PageLabels", "OpenAction", "AA", "URI", "Collection", "AF", "AFRelationship", "OCProperties", "AcroForm", "Perms", "StructTreeRoot", "MarkInfo", "Lang");
+        else AllowPageReaderCatalog(catalog);
         RequireName(catalog, "Type", "Catalog");
         ReadSourceOptionalContentCatalog(catalog, AttachmentOwnerOrigin(rootRef, xref, false));
         if (extractionPage >= 0 && extractionLimits.OptionalContentMode == PdfOptionalContentMode.VisibleOnly)
@@ -659,8 +689,16 @@ internal sealed partial class BlankPageParser
         return numeric;
     }
 
-    private Name ReadName(PdfLexer.Token token, long? decodedAnchor = null)
+    private Name ReadName(PdfLexer.Token token, long? decodedAnchor = null, bool reuseKnownName = false)
     {
+        if (reuseKnownName && FindBuiltInName(token, decodedAnchor) is { } known) return known;
+        var (bytes, escaped) = ReadNameBytes(token, decodedAnchor);
+        return new Name(bytes) { Escaped = escaped };
+    }
+
+    private (byte[] Bytes, bool Escaped) ReadNameBytes(PdfLexer.Token token, long? decodedAnchor = null, bool reuseKnownName = false)
+    {
+        if (reuseKnownName && FindBuiltInName(token, decodedAnchor) is { } known) return (known.Bytes, false);
         if (!token.Text.StartsWith('/')) throw budget.Malformed(token.Offset);
         budget.Storage(64 + token.Text.Length, token.Offset);
         var bytes = new byte[token.Text.Length - 1];
@@ -694,7 +732,16 @@ internal sealed partial class BlankPageParser
             }
             bytes = decoded;
         }
-        return new Name(bytes) { Escaped = escaped };
+        return (bytes, escaped);
+    }
+
+    private Name? FindBuiltInName(PdfLexer.Token token, long? decodedAnchor)
+    {
+        if (token.Text.Length > 32 || !BuiltInNames.Values.TryGetValue(token.Text, out var known)) return null;
+        budget.Storage(64 + token.Text.Length, token.Offset);
+        for (var i = 1; i < token.Text.Length; i++)
+            budget.Work(1, decodedAnchor ?? ObjectOffset(token.Offset, i));
+        return known;
     }
 
     private Number ReadNumber(PdfLexer.Token token, long? decodedAnchor = null)
@@ -713,7 +760,15 @@ internal sealed partial class BlankPageParser
         budget.Storage(48, token.Offset);
         if (dots == 0)
         {
-            if (TryInteger(token, out var integer, decodedAnchor)) return new(integer, integer, text);
+            if (TryInteger(token, out var integer, decodedAnchor))
+            {
+                if (integer is >= 0 and < PdfSyntaxAtoms.SmallIntegerLimit)
+                {
+                    var canonical = PdfSyntaxAtoms.GetSmallInteger((int)integer);
+                    if (text == canonical) return SmallIntegers.Get((int)integer, canonical);
+                }
+                return new(integer, integer, text);
+            }
             budget.Storage(512, token.Offset); // A retained deferred numeric-profile failure, if needed.
             try
             {
@@ -736,7 +791,9 @@ internal sealed partial class BlankPageParser
         var negative = text[0] == '-';
         var first = text[0] is '+' or '-' ? 1 : 0;
         budget.Storage(64 + 768 * 2, token.Offset);
-        var prefix = new StringBuilder(768);
+        Span<char> normalized = stackalloc char[776];
+        var signLength = negative ? 1 : 0;
+        var prefixLength = 0;
         var integralDigits = 0;
         var digitIndex = 0;
         var firstSignificant = -1;
@@ -751,7 +808,7 @@ internal sealed partial class BlankPageParser
             if (firstSignificant < 0 && character != '0') firstSignificant = digitIndex;
             if (firstSignificant >= 0)
             {
-                if (prefix.Length < 768) prefix.Append(character);
+                if (prefixLength < 768) normalized[signLength + prefixLength++] = character;
                 else if (character != '0') sticky = true;
             }
             digitIndex = checked(digitIndex + 1);
@@ -763,28 +820,24 @@ internal sealed partial class BlankPageParser
         if (scale >= 310) throw budget.Malformed(token.Offset);
 
         budget.Storage(64 + 776 * 2, token.Offset);
-        var normalized = new StringBuilder(776);
-        if (negative) { budget.Work(1, token.Offset); normalized.Append('-'); }
-        for (var i = 0; i < prefix.Length; i++)
-        {
-            budget.Work(1, token.Offset);
-            normalized.Append(prefix[i]);
-        }
-        if (sticky) normalized.Append('1');
-        normalized.Append('E');
-        var exponent = scale - prefix.Length - (sticky ? 1 : 0);
+        if (negative) { budget.Work(1, token.Offset); normalized[0] = '-'; }
+        for (var i = 0; i < prefixLength; i++) budget.Work(1, token.Offset);
+        var length = signLength + prefixLength;
+        if (sticky) normalized[length++] = '1';
+        normalized[length++] = 'E';
+        var exponent = scale - prefixLength - (sticky ? 1 : 0);
         // Fixed bounded exponent formatting; source exponent syntax is never accepted.
         budget.Work(5, token.Offset);
-        var exponentText = exponent.ToString(CultureInfo.InvariantCulture);
+        if (!exponent.TryFormat(normalized[length..], out var exponentLength, provider: CultureInfo.InvariantCulture))
+            throw new InvalidOperationException("The bounded real-number exponent exceeded its format buffer.");
         budget.Check(token.Offset);
-        budget.Work(exponentText.Length, token.Offset);
-        normalized.Append(exponentText);
-        budget.Storage(24 + normalized.Length * 2L, token.Offset);
-        budget.Work(normalized.Length, token.Offset);
-        var submitted = normalized.ToString();
+        budget.Work(exponentLength, token.Offset);
+        length += exponentLength;
+        budget.Storage(24 + length * 2L, token.Offset);
+        budget.Work(length, token.Offset);
         budget.Check(token.Offset);
-        budget.Work(submitted.Length, token.Offset);
-        var parsed = double.TryParse(submitted, NumberStyles.AllowLeadingSign | NumberStyles.AllowExponent,
+        budget.Work(length, token.Offset);
+        var parsed = double.TryParse(normalized[..length], NumberStyles.AllowLeadingSign | NumberStyles.AllowExponent,
             CultureInfo.InvariantCulture, out var result);
         budget.Check(token.Offset);
         if (!parsed || !double.IsFinite(result)) throw budget.Malformed(token.Offset);
@@ -844,8 +897,16 @@ internal sealed partial class BlankPageParser
     private bool TryGet(Dictionary dictionary, string key, out Value value)
     {
         // Small fixed ASCII contract keys; no source-controlled allocation in lookup.
-        foreach (var pair in dictionary.Items)
-            if (Matches(pair.Key, key)) { value = pair.Value; return true; }
+        if (dictionary.Items is CompactSyntaxMap compact)
+        {
+            foreach (var pair in compact.Entries)
+                if (Matches(pair.Key, key)) { value = pair.Value; return true; }
+        }
+        else
+        {
+            foreach (var pair in (SortedDictionary<byte[], Value>)dictionary.Items)
+                if (Matches(pair.Key, key)) { value = pair.Value; return true; }
+        }
         value = null!; return false;
     }
     private long RequiredInteger(Dictionary dictionary, string key)
@@ -857,19 +918,36 @@ internal sealed partial class BlankPageParser
         if (Required(dictionary, key) is not Name name || !Matches(name.Bytes, expected))
             throw budget.Malformed();
     }
+    private void AllowPageReaderCatalog(Dictionary catalog)
+        => Allowed(catalog, true, "Type", "Pages", "Version", "Extensions", "OutputIntents", "Metadata",
+            "Dests", "Names", "Outlines", "PageLabels", "OpenAction", "AA", "URI", "Collection", "AF",
+            "AFRelationship", "OCProperties", "AcroForm", "Perms", "StructTreeRoot", "MarkInfo", "Lang");
+
     private void Allowed(Dictionary dictionary, params string[] keys)
+        => Allowed(dictionary, false, keys);
+
+    private void Allowed(Dictionary dictionary, bool allowCatalogProducerInfo, params string[] keys)
     {
         foreach (var pair in dictionary.Items)
         {
             budget.Work(1);
             if (pair.Value is Null) continue;
             var name = pair.Key;
-            if (!keys.Any(key => Matches(name, key)))
+            var allowed = false;
+            foreach (var key in keys)
             {
-                if (Matches(name, "Metadata"))
-                    throw new PdfException("UnsupportedFeature", metadataOperation, featureId: "PDF-022");
-                throw budget.Unsupported();
+                if (!Matches(name, key)) continue;
+                allowed = true;
+                break;
             }
+            if (allowed) continue;
+
+            // MuPDF can put its producer marker in the catalog. Document Info comes from the trailer.
+            if (allowCatalogProducerInfo && Matches(name, "Info") && pair.Value is Dictionary { Items.Count: 1 } info
+                && TryGet(info, "Producer", out var producer) && producer is Text) continue;
+            if (Matches(name, "Metadata"))
+                throw new PdfException("UnsupportedFeature", metadataOperation, featureId: "PDF-022");
+            throw budget.Unsupported();
         }
     }
     private bool Matches(byte[] bytes, string expected)

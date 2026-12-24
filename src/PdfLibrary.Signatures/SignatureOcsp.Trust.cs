@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal delegate PdfSignatureRevocationReason SignatureOcspPathAuthorization(CmsCertificate responder,
     CmsCertificate[] path, int issuerIndex, DateTimeOffset producedAt);

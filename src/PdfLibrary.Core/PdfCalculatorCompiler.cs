@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // The braces below are syntax, never PostScript procedure values. Both arms are
 // validated while compiling; evaluation receives only bounded forward branches.

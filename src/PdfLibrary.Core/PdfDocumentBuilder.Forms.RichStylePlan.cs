@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Xml;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {

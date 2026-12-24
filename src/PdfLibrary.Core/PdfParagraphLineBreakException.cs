@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfParagraphLineBreakFailure { ClusterBoundary = 0, JoiningContext = 1 }
 

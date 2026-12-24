@@ -1,7 +1,7 @@
 using System.Text;
 using System.Xml;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class XfdfFormDataReader
 {

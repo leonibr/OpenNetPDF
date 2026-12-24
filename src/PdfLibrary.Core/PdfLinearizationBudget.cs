@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Subordinate accounting, never a replacement/reset of the enclosing Save allowance.
 internal sealed class PdfLinearizationBudget(PdfLinearizationSettings settings, string operation,

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct JpegStructureLimits(int MaxDimension, long MaxPixels, int MaxMarkers);
 
@@ -205,7 +205,7 @@ internal static class JpegStructure
             var xDensity = Word(); var yDensity = Word();
             var xThumb = Byte(); var yThumb = Byte();
             if (units > 2 || xDensity == 0 || yDensity == 0 || end - at != 3 * xThumb * yThumb) throw Malformed(origin);
-            if (major != 1 || minor != 2) throw Unsupported(origin);
+            if (major != 1 || minor is not (1 or 2)) throw Unsupported(origin);
             charge(2);
             if (jfif || markers != 2) throw Malformed(origin);
             jfif = true;

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public delegate ReadOnlyMemory<byte> PdfSignHash(ReadOnlySpan<byte> hash, CancellationToken cancellationToken);
 public delegate ValueTask<ReadOnlyMemory<byte>> PdfSignHashAsync(ReadOnlyMemory<byte> hash, CancellationToken cancellationToken);

@@ -1,4 +1,4 @@
-# NPDF 0.1.0-alpha.1
+# NPdf 0.1.0-alpha.1
 
 This unpublished .NET 10 preview includes Core and optional Layout. See [installation](../../../README.md) and the [consumer guide](r1-guide.md).
 
@@ -7,8 +7,8 @@ This unpublished .NET 10 preview includes Core and optional Layout. See [install
 - `NPdf`: the bounded reader/writer and selected document operations.
 - `NPdf.Layout`: optional paragraph/table pagination, depending only on NPdf.
 
-Both packages target portable `net10.0`. Public namespaces remain `PdfLibrary`
-and `PdfLibrary.Layout`; package identity does not rename the APIs. Core has no
+Both packages target portable `net10.0`. Public namespaces are `NPdf` and
+`NPdf.Layout`. Recompile earlier project consumers after updating imports. Core has no
 NuGet package dependencies. First-party code is MIT, with the complete applicable
 third-party notices included in both packages. Sample/test font binaries are not
 included.
@@ -26,7 +26,62 @@ latest-revision inspection, vectors, explicit Full/Subset TrueType embedding,
 text extraction/literal search, JPEG/PNG images and alpha, page import/merge/split,
 structural page edits, text stamps, Document Info, paragraph/table/invoice layout,
 and the delivered async/scratch workflows. The guide's matrix defines exact
-supported inputs, resource limits, ownership and diagnosed refusals.
+supported inputs, resource limits, ownership and diagnosed refusals. Strict Open
+admits selected PDF 1.4 through 1.7 inputs. If Document Info is present, its
+supported text fields use UTF-16BE with a byte-order mark.
+
+## Independent checks on Linux x64
+
+pypdf 7.4.2 opened all four PDFs produced by the package examples in strict
+mode. MuPDF 1.28.7 rendered all four and extracted the expected paragraph and
+table text. Both readers confirmed US Letter geometry. NPdf opened a two-page
+PDF 1.4 classic-xref file from pypdf, read its title, and imported pages in the
+order `[1, 0, 1]`. Both readers verified the output page order by geometry.
+
+NPdf opened MuPDF-generated PDF 1.7 files from both a default save and a save
+with xref and object streams. Both files kept MuPDF's original catalog, which
+contains a direct `/Info` dictionary with a single `/Producer` string. NPdf
+tolerates that marker during page reading and import. `GetDocumentInfo` reads
+metadata from the trailer. For the streamed file, NPdf normalizes object zero's
+one-byte free sentinel from 255 to 65535. Both inputs passed sync and async
+import and save, and MuPDF rendered all four outputs in the expected page order.
+
+A second check used three-page PDF 1.7 inputs with embedded ABeeZee TrueType
+text, 8-bit RGB images and grayscale soft masks. PyMuPDF 2.3 generated the pages
+with MuPDF 1.28.7. The inputs covered classic xref, xref and object streams,
+and baseline JPEG with a JFIF 1.2 marker. pypdf 7.4.2 also serialized a separate
+classic-xref copy of the Flate image input. The passing inputs used Flate for
+sampled image streams and matching PostScript font names and `CapHeight` in
+the font dictionaries.
+
+The local NPdf package opened all four inputs through both sync and async APIs,
+extracted the expected text, found the literal query on each page, and imported
+pages in order `[2, 0, 1, 2]`. pypdf in strict mode recovered the expected text
+from all eight outputs. In MuPDF, all 32 output pages matched the corresponding
+source page's geometry, image count and rendered RGB pixel bytes at the default
+render scale.
+
+The image compatibility fixes let NPdf open the four original MuPDF text and
+image files and extract their text through both sync and async APIs. A separate
+two-page PDF saved with MuPDF's default options contained a baseline JPEG with
+a JFIF 1.1 marker and an unfiltered RGB image with a grayscale soft mask. Both
+unfiltered streams carry empty `/DecodeParms` dictionaries. NPdf imported the
+pages in order `[1, 0, 1]` and saved through both APIs. MuPDF rendered all six
+output pages pixel-identically to the corresponding source pages. Direct sync
+and async JPEG registration also rendered pixel-identically.
+
+The reader now imports the four original MuPDF text-and-image PDFs through
+both sync and async APIs. For the embedded Identity-H TrueType font, it matches
+the Type0 and descriptor full name and the descendant PostScript name to the
+embedded font's name table. This profile accepts an omitted `CapHeight`.
+pypdf recovered the expected text in the new page order from all eight outputs.
+MuPDF verified the embedded font program and `ToUnicode` bytes and rendered
+all 32 pages pixel-identically to the corresponding source pages.
+
+NuGet Audit reported no known vulnerable direct or transitive packages across
+the 14 solution projects using NuGet.org advisory data. This checks published
+dependency advisories. An independent review of NPdf's parser and resource
+limits remains open.
 
 The portability increment replaces the R1 platform-codec dependency with bounded
 managed RFC 1950/1951 decoding and deterministic encoding. 
@@ -36,7 +91,9 @@ No new PDF grammar or filter variant is added.
 
 This prerelease does not accept every API shipped in Core. Later-train rendering,
 signing, sanitization, tagged-structure and other APIs retain their separate
-implementation/verification status. Measurement and tagged structure tests include known skips.
+implementation/verification status. The local suites reported 209 skips. These
+cover 142 measurement or source-evidence tests, 66 paused tagged-structure tests,
+and one Arabic annotation stamp test outside the preview scope.
 
 Paused ListNumbering/text-flow Layout authoring has known serialization and
 same-builder storage-accounting defects. Discard any builder used through those
@@ -45,7 +102,6 @@ editing also has a known refusal. See the [attribute limitations](structure-attr
 and [tagged-Form limitations](tagged-form-content-edits.md). These APIs remain
 callable; the exclusions are not runtime isolation or a correctness claim.
 
-There is no measured CPU, allocation, peak-memory or low-memory claim. Fuzz/corpus,
-independent rendering/oracles, browser execution, trimming and NativeAOT retain
-their stated residual/deferred status. A portable assembly is not evidence that
-every operating system/architecture has been exercised.
+CPU, allocation, peak-memory and low-memory measurements are pending. Broader
+PDF interoperability, fuzz and corpus coverage, browser execution, trimming and
+NativeAOT verification remain open.

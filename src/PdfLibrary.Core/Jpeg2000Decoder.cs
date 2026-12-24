@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Managed Part-1 decoder. The input is owned by the invoking image operation;
 // all decoder-owned capacities are charged to that same operation's budget.

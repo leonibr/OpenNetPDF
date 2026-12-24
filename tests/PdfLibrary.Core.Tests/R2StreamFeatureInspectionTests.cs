@@ -229,8 +229,12 @@ public sealed class R2StreamFeatureInspectionTests
 
     private static void Text(Stream output, string value) => output.Write(Encoding.ASCII.GetBytes(value));
 
-    private sealed class AsyncInput(byte[] data) : MemoryStream(data, false)
+    private sealed class AsyncInput : MemoryStream
     {
+        private readonly byte[] data;
+
+        internal AsyncInput(byte[] data) : base(data, writable: false) => this.data = data;
+
         internal int Reads;
         public override int Read(Span<byte> buffer) => throw new InvalidOperationException("Sync read is forbidden.");
         public override int Read(byte[] buffer, int offset, int count) => throw new InvalidOperationException("Sync read is forbidden.");

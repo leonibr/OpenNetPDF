@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct RecoveryReadResult(PdfPageGeometry[] Pages, PdfDocumentInfo? Info,
     long InfoStorage, RecoveryInterpretation Interpretation);

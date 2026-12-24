@@ -41,7 +41,8 @@ specific AddJpeg/PDF-080/MaxPixels refusal as 422.
 Each `DrawImage` placement admits four content commands. The fixed two-placement
 page therefore selects an eight-command builder cap; the library default is unchanged.
 
-The selected baseline grayscale/RGB profile is bounded structural admission.
+The selected baseline grayscale/RGB profile accepts both JFIF 1.1 and 1.2
+markers and checks the APP0 fields and baseline image profile.
 Progressive/unsupported color profiles, EXIF/ICC, uploads, remote input and native
 pixel rendering are outside these examples. No entropy sanitization, universal
 JPEG safety, accepted output compatibility or performance benefit is claimed.

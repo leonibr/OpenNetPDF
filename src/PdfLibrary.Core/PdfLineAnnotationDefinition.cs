@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Authors a basic line and vector endings; comment Contents is not a painted caption.</summary>
 public sealed class PdfLineAnnotationDefinition : PdfMarkupAnnotationDefinition

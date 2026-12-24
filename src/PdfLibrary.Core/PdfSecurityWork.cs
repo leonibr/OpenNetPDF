@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Authentication/preparation workspace joins the invoking owner's finite
 // counters. The pre-source credential stage uses the same ceilings and hands

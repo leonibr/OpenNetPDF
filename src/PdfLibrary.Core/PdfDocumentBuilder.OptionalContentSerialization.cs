@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -178,7 +178,7 @@ public sealed partial class PdfDocumentBuilder
                 for (int n = NextOptionalOutput(buffer, charge, operation); n != 0; n = NextOptionalOutput(buffer, charge, operation))
                 { if (n < 0) bytes = checked(bytes + CountSaveString(TakeSaveString(ref optionalOutputString), charge));
                   else { charge(n); bytes = checked(bytes + n); } }
-                optionalOutputBytes[i] = bytes;
+                optionalOutputBytes![i] = bytes;
             }
             PreflightNativeOptionalBodies(charge, operation);
             optionalOutputPrepared = true;
@@ -200,7 +200,7 @@ public sealed partial class PdfDocumentBuilder
                 StartOptionalOutput(i, charge, "Save");
                 for (int n = NextOptionalOutput(buffer, charge, "Save"); n != 0; n = NextOptionalOutput(buffer, charge, "Save"))
                 { EmitSaveFragment(n, buffer, TakeSaveString(ref optionalOutputString), emit, charge); }
-                if (position() - offsets[number] != optionalOutputBytes[i]) throw new InvalidOperationException("Optional-content output inventory mismatch.");
+                if (position() - offsets[number] != optionalOutputBytes![i]) throw new InvalidOperationException("Optional-content output inventory mismatch.");
             }
         }
         finally { ClearOptionalOutputFrames(); liveStorage -= PatternWriterScratch; }
@@ -223,7 +223,7 @@ public sealed partial class PdfDocumentBuilder
                 {
                     await WriteSaveFragmentAsync(n, TakeSaveString(ref optionalOutputString), writer).ConfigureAwait(false);
                 }
-                if (writer.BytesWritten - offsets[number] != optionalOutputBytes[i]) throw new InvalidOperationException("Optional-content output inventory mismatch.");
+                if (writer.BytesWritten - offsets[number] != optionalOutputBytes![i]) throw new InvalidOperationException("Optional-content output inventory mismatch.");
             }
         }
         finally

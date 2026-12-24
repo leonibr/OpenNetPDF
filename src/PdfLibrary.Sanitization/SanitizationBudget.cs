@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class SanitizationBudget(PdfSanitizationLimits limits, TimeSpan deadline,
     bool asynchronous, CancellationToken token, PdfSanitizationPolicy policies) : IPdfSanitizationOperation, IDisposable

@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -12,10 +12,10 @@ public sealed class StructureDanglingChildReferenceTests
     {
         var bytes = DanglingChildrenPdf();
         using var source = new MemoryStream(bytes, writable: false);
-        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 4 });
+        using var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 4 }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var result = document.ValidateStructure();
-        var asyncResult = await document.ValidateStructureAsync();
+        var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
+        var asyncResult = await document.ValidateStructureAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Null(result.Structure);
         Assert.True(result.TotalIssueCount == 3, $"Expected three dangling-child findings; got {result.TotalIssueCount}: "
@@ -29,8 +29,8 @@ public sealed class StructureDanglingChildReferenceTests
             asyncResult.Issues.Select(issue => (issue.Code, issue.StructureParentElementIndex, issue.StructureChildIndex)));
 
         using var cappedSource = new MemoryStream(bytes, writable: false);
-        using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 });
-        var capped = cappedDocument.ValidateStructure();
+        using var cappedDocument = PdfDocument.Open(cappedSource, new PdfOpenOptions { LeaveOpen = true, MaxStructureInspectionIssues = 2 }, cancellationToken: TestContext.Current.CancellationToken);
+        var capped = cappedDocument.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(3, capped.TotalIssueCount);
         Assert.True(capped.IsTruncated);
         Assert.Equal(new int?[] { 0, 0 }, capped.Issues.Select(issue => issue.StructureChildIndex));
@@ -40,25 +40,25 @@ public sealed class StructureDanglingChildReferenceTests
     public async Task StrictAcquisitionRejectsFirstDanglingChildAndUnsafeLaterSiblingDiscardsFindings()
     {
         using (var source = new MemoryStream(DanglingChildrenPdf(), writable: false))
-        using (var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }))
+        using (var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken))
         {
-            var error = Assert.Throws<PdfException>(() => document.GetStructure());
+            var error = Assert.Throws<PdfException>(() => document.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
             Assert.Equal("MalformedInput", error.Code);
             Assert.Equal("PDF-055", error.FeatureId);
         }
 
         using (var source = new MemoryStream(DanglingChildrenPdf(), writable: false))
-        using (var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }))
+        using (var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken))
         {
-            var error = await Assert.ThrowsAsync<PdfException>(() => document.GetStructureAsync());
+            var error = await Assert.ThrowsAsync<PdfException>(() => document.GetStructureAsync(cancellationToken: TestContext.Current.CancellationToken));
             Assert.Equal("MalformedInput", error.Code);
             Assert.Equal("PDF-055", error.FeatureId);
         }
 
         using (var source = new MemoryStream(DanglingChildrenPdf(malformedLaterSibling: true), writable: false))
-        using (var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }))
+        using (var document = PdfDocument.Open(source, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken))
         {
-            var result = document.ValidateStructure();
+            var result = document.ValidateStructure(cancellationToken: TestContext.Current.CancellationToken);
             Assert.Null(result.Structure);
             Assert.Equal(1, result.TotalIssueCount);
             Assert.False(result.IsTruncated);

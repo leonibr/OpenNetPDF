@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record SignatureRevocationProviderBinding(ReadOnlyMemory<byte> Target, ReadOnlyMemory<byte> Issuer,
     ReadOnlyMemory<byte> ExpectedNonce);

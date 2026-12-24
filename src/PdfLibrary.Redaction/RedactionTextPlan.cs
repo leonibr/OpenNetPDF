@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class RedactionTextPlan(RedactionBudget budget,string[] matches) : IDisposable
 {

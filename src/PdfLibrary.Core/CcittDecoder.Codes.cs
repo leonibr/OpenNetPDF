@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // ITU T.4 Tables 1, 3a, 3b / T.6 Tables 2, 3. Keys combine
 // bit length and MSB-first code word. Constants allocate no mutable tables.

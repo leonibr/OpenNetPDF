@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct FormChoiceRowPlacement(int OptionIndex, decimal Top, decimal Bottom,
     decimal Baseline, bool Selected, bool Partial);

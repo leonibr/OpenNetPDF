@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -193,9 +193,9 @@ internal sealed partial class BlankPageParser
         return new(values);
     }
     private void SetSigning(Dictionary target, string key, Value value)
-    { budget.Work(key.Length + 1L); budget.Storage(96 + key.Length); target.Items[System.Text.Encoding.ASCII.GetBytes(key)] = value; }
+    { budget.Work(key.Length + 1L); budget.Storage(96 + key.Length); target.MutableItems[System.Text.Encoding.ASCII.GetBytes(key)] = value; }
     private void RemoveSigning(Dictionary target, string key)
-    { budget.Work(key.Length + 1L); budget.Storage(64 + key.Length); target.Items.Remove(System.Text.Encoding.ASCII.GetBytes(key)); }
+    { budget.Work(key.Length + 1L); budget.Storage(64 + key.Length); target.MutableItems.Remove(System.Text.Encoding.ASCII.GetBytes(key)); }
     private int SigningFlags(Value value)
     {
         if (value is not Number { Integer: { } integer } || integer is < 0 or > int.MaxValue) throw SignatureMalformed();

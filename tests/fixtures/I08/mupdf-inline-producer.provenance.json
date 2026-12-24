@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic two-page PDF generated with PyMuPDF 2.3 and MuPDF 1.28.7",
+  "sha256": "c0f0780ccd117f1db0868fabe29e57f26ce1659f54424dcee039781bbedd336e",
+  "recipe": [
+    "doc = pymupdf.open()",
+    "doc.new_page(width=200, height=300)",
+    "doc.new_page(width=300, height=400)",
+    "doc.save('mupdf-inline-producer.pdf', use_objstms=1, deflate=True)"
+  ],
+  "catalogInfo": "Inline dictionary containing only a Producer string",
+  "trailerInfo": "absent"
+}

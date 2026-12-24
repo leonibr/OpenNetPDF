@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -44,7 +44,7 @@ internal sealed partial class BlankPageParser
             finally { if(budget.Security is not null)System.Array.Clear(result); }
             int Scalar(ref int at)
             {
-                c.Work();int scalar;
+                c.Work();
                 if(!unicode)
                 {
                     if(!PdfDocEncodingData.TryDecode(bytes[at++],out char ch))throw FormUnsupported(c.Origin);

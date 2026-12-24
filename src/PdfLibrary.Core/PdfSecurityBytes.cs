@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // A plaintext window is never a replacement source file. The caller owns its
 // exact lexical/codec role and must retire the window with that consumer.

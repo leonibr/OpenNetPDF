@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>
 /// Opt-in, explicit-input certificate path policy. Revocation requires separate explicit evidence options;

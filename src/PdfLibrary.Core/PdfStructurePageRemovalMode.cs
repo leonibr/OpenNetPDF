@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Controls logical structure associations when removing an ordinary builder page.</summary>
 public enum PdfStructurePageRemovalMode

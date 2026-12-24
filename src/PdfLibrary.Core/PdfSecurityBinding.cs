@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // A private descriptor-consistency binding, not authentication of PDF contents.
 // Inputs are the validated selected semantic values, with defaults made explicit.

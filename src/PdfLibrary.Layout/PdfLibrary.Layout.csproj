@@ -1,17 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>PdfLibrary.Layout</RootNamespace>
+    <RootNamespace>NPdf.Layout</RootNamespace>
     <PackageId>NPdf.Layout</PackageId>
-    <Title>NPDF Layout</Title>
+    <Title>NPdf Layout</Title>
     <VersionPrefix>0.1.0</VersionPrefix>
     <VersionSuffix>alpha.1</VersionSuffix>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReadmeFile>Package.md</PackageReadmeFile>
     <Authors>Ashley Marques</Authors>
-    <Description>Optional bounded paragraph and table layout for NPDF on .NET 10. Preview with documented input and resource limits.</Description>
+    <Description>Optional bounded paragraph and table layout for NPdf on .NET 10. Preview with documented input and resource limits.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="../../README.md" Pack="true" PackagePath="" Link="README.md" />
+    <None Update="Package.md" Pack="true" PackagePath="" />
+    <None Update="$(AssemblyName).xml" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="lib/$(TargetFramework)" />
     <None Include="../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
     <None Include="../../THIRD-PARTY-NOTICES" Pack="true" PackagePath="" Link="THIRD-PARTY-NOTICES" />
   </ItemGroup>

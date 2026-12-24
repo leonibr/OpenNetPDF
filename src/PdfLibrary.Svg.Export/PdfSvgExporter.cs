@@ -1,6 +1,6 @@
 using System.Runtime.ExceptionServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public static class PdfSvgExporter
 {

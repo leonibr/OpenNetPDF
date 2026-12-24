@@ -1,4 +1,6 @@
-namespace PdfLibrary;
+using System.Buffers;
+
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -9,6 +11,7 @@ internal sealed partial class BlankPageParser
     private PdfTextExtractionOptions extractionLimits = new();
     private PdfTextGlyph[] textGlyphs = [];
     private char[] textCharacters = [];
+    private int glyphCapacity, characterCapacity;
     private int glyphCount, characterCount;
     private Action? mappingConsumer;
     private sealed record LiveTextDecoder(DecodedVectorTokenCursor Cursor, long Origin, LiveTextDecoder? Parent);
@@ -49,6 +52,43 @@ internal sealed partial class BlankPageParser
         });
         if (extractedCompatibility is not null) budget.Storage(128);
         return new PdfPageText(text, glyphs).WithCompatibility(extractedCompatibility);
+    }
+
+    private void GrowTextBuffer<T>(ref T[] buffer, int capacity, int count, long origin)
+    {
+        var next = RecycleAsyncSyntax ? ArrayPool<T>.Shared.Rent(capacity) : new T[capacity];
+        try
+        {
+            for (var i = 0; i < count; i++) { budget.Work(1, origin); next[i] = buffer[i]; }
+        }
+        catch
+        {
+            if (RecycleAsyncSyntax) ArrayPool<T>.Shared.Return(next, clearArray: true);
+            throw;
+        }
+        if (RecycleAsyncSyntax && buffer.Length != 0) ArrayPool<T>.Shared.Return(buffer, clearArray: true);
+        buffer = next;
+    }
+
+    private void ClearTextOutputScratch()
+    {
+        if (RecycleAsyncSyntax)
+        {
+            if (textGlyphs.Length != 0) ArrayPool<PdfTextGlyph>.Shared.Return(textGlyphs, clearArray: true);
+            if (textCharacters.Length != 0) ArrayPool<char>.Shared.Return(textCharacters, clearArray: true);
+        }
+        textGlyphs = []; textCharacters = [];
+        glyphCount = characterCount = glyphCapacity = characterCapacity = 0;
+    }
+
+    private void EnsureTextCapacity(int units, long origin)
+    {
+        if (units <= characterCapacity - characterCount) return;
+        var capacity = (int)Math.Min(extractionLimits.MaxTextCodeUnits,
+            Math.Max(characterCount + (long)units, Math.Max(16L, 2L * characterCapacity)));
+        budget.Storage((64L + 2L * capacity + 7) & ~7L, origin);
+        GrowTextBuffer(ref textCharacters, capacity, characterCount, origin);
+        characterCapacity = capacity;
     }
 
     private PdfException UnsupportedText(long? offset = null)

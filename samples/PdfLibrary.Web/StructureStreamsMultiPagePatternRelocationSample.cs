@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using PdfLibrary;
+using NPdf;
 
 namespace PdfLibrary.Web;
 
@@ -14,10 +14,10 @@ internal static class StructureStreamsMultiPagePatternRelocationSample
     {
         using var output = ContentInventorySample.Slab();
         using var repeated = ContentInventorySample.Slab();
-        object before;
-        object after;
-        object reopened;
-        object repeatedReopened;
+        object? before;
+        object? after;
+        object? reopened;
+        object? repeatedReopened;
         int[] formParentTreeKeys;
         using (var builder = ContentInventorySample.Builder())
         {

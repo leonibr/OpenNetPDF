@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -135,8 +135,8 @@ public sealed class StructureMultiWidgetTextRemovalTests
     private static void AssertRelationships(PdfStructure? structure, bool expectWidgets)
     {
         var elements = Flatten(structure).ToArray();
-        var form = Assert.Single(elements.Where(element => element.Role == "Form"));
-        var note = Assert.Single(elements.Where(element => element.Role == "Annot"));
+        var form = Assert.Single(elements, element => element.Role == "Form");
+        var note = Assert.Single(elements, element => element.Role == "Annot");
         Assert.Equal(expectWidgets ? 2 : 0,
             form.Children.OfType<PdfStructureObjectReferenceInfo>().Count());
         Assert.Equal(expectWidgets ? 2 : 0,

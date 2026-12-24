@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -63,24 +63,31 @@ internal sealed partial class BlankPageParser
 
     private async ValueTask ReadGeneralSampledPixels(PngImageHeader spec, Reference identity, long origin, bool asynchronous)
     {
-        budget.Storage(1024, origin); byte[]? bytes = null;
+        budget.Storage(1024, origin); byte[]? bytes = null; long held = 0;
         try
         {
             budget.AdmitPixels(checked(spec.Width * spec.Height), origin);
-            bytes = asynchronous
-                ? await ReadImageCodecPayloadAsync(identity, origin, terminal: false,
+            int length;
+            if (asynchronous)
+            {
+                (_, length) = await ReadImageCodecPayloadCoreAsync(identity, origin, terminal: false,
                     maximumBytes: GeneralSampledDecodedLimit, useImageLimit: false,
-                    limitName: "MaxImageDecodedBytes", decodedByte: Produced).ConfigureAwait(false)
-                : ReadImageCodecPayload(identity, origin, terminal: false,
+                    limitName: "MaxImageDecodedBytes", decodedByte: Produced, retain: false).ConfigureAwait(false);
+            }
+            else
+            {
+                bytes = ReadImageCodecPayload(identity, origin, terminal: false,
                     maximumBytes: GeneralSampledDecodedLimit, useImageLimit: false,
                     limitName: "MaxImageDecodedBytes", decodedByte: Produced);
-            if (bytes.LongLength != spec.Decoded) throw MalformedColor(origin);
+                length = bytes.Length;
+            }
+            held = ImageCodecArrayStorage(length);
+            if (length != spec.Decoded) throw MalformedColor(origin);
             // Unused final row bits are padding, with no zero-bit requirement on
             // source data. No decoded sample or transformed color is retained here.
         }
         finally
         {
-            var held = bytes is null ? 0 : ImageCodecArrayStorage(bytes.Length);
             RetireSecurityPayload(bytes); bytes = null; identity = null!; budget.ReleaseStorage(held + 1024);
         }
         void Produced(long offset)

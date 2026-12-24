@@ -66,6 +66,22 @@ public sealed class ReaderOwnershipTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void SyncReaderRejectsAnOversizedReadCount()
+    {
+        using var source = new OwnershipSource { OverrideReadCount = requested => requested + 1 };
+        Assert.Throws<IOException>(() => PdfDocument.Open(source, cancellationToken: TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
+    public void SyncReaderObservesCancellationImmediatelyAfterARead()
+    {
+        using var cancellation = new CancellationTokenSource();
+        using var source = new OwnershipSource { OverrideReadCount = _ => { cancellation.Cancel(); return 0; } };
+        var error = Assert.Throws<OperationCanceledException>(() => PdfDocument.Open(source, cancellationToken: cancellation.Token));
+        Assert.Equal(cancellation.Token, error.CancellationToken);
+    }
+
+    [Fact]
     public void CleanupFailurePreservesReadPrimaryWithOnlySafeMarker()
     {
         var primary = new IOException("synthetic primary read");
@@ -159,6 +175,7 @@ public sealed class ReaderOwnershipTests(ITestOutputHelper output)
             => inner = new MemoryStream(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", fixture + ".pdf")), writable: false);
         internal List<string> Events { get; } = [];
         internal IOException? ReadFailure { get; init; }
+        internal Func<int, int>? OverrideReadCount { get; init; }
         internal IOException? DisposeFailure { get; set; }
         internal byte[] Snapshot() => inner.ToArray();
         public override bool CanRead { get { Events.Add("CanRead"); return inner.CanRead; } }
@@ -175,6 +192,7 @@ public sealed class ReaderOwnershipTests(ITestOutputHelper output)
         {
             Events.Add("Read");
             if (ReadFailure is not null) throw ReadFailure;
+            if (OverrideReadCount is not null) return OverrideReadCount(buffer.Length);
             return inner.Read(buffer);
         }
         public override long Seek(long offset, SeekOrigin origin)

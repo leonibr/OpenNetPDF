@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -28,8 +28,8 @@ internal sealed partial class BlankPageParser
                 else _=ReadSimpleTextFont(font);
                 if(importCopier is not null)
                 {
-                    c.Reserve(512);var one=new SortedDictionary<byte[],Value>(fonts.Items.Comparer){{entry.Key,entry.Value}};
-                    var full=new SortedDictionary<byte[],Value>(resources.Items.Comparer){{"Font"u8.ToArray(),new Dictionary(one)}};
+                    c.Reserve(512);var one=new SortedDictionary<byte[],Value>(fonts.Comparer){{entry.Key,entry.Value}};
+                    var full=new SortedDictionary<byte[],Value>(resources.Comparer){{"Font"u8.ToArray(),new Dictionary(one)}};
                     if(c.Asynchronous)await importCopier.AdmitFontsAsync(new Dictionary(full)).ConfigureAwait(false);else importCopier.AdmitFonts(new Dictionary(full));
                 }
             }

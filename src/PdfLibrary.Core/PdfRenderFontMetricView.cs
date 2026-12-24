@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum PdfRenderVerticalMetricOrigin { Vmtx, Os2Typographic, Hhea }
 

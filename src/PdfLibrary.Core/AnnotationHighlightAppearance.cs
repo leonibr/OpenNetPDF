@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The owning candidate provides a local Form BBox matching the geometry frame
 // and an ExtGState with BM=Multiply, CA=ca=the requested opacity. No native AP is

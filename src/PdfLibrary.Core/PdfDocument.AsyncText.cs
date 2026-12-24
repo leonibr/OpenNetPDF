@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocument
 {
@@ -31,7 +31,13 @@ public sealed partial class PdfDocument
             {
                 budget.Storage(16_384);
                 budget.Storage(2048);
-                parser = new BlankPageParser(budget, asynchronous: true, asyncOperation: "GetPageTextAsync", fixedHeadersReserved: true) { Recovery = recovery is { Records.Length: > 0 } ? recovery : null, ReuseUnicodeFontMetadata = true };
+                parser = new BlankPageParser(budget, asynchronous: true, asyncOperation: "GetPageTextAsync", fixedHeadersReserved: true)
+                {
+                    Recovery = recovery is { Records.Length: > 0 } ? recovery : null,
+                    ReuseUnicodeFontMetadata = true,
+                    RecycleAsyncSyntax = recovery is null && budget.Security is null && !budget.SanitizationSource
+                        && !budget.SanitizationActions && !budget.SanitizationMetadata
+                };
                 parser.SelectTextPage(pageIndex, limits, optionalContentIdentity);
                 parsed = await parser.ParseAsync().ConfigureAwait(false);
                 if (parsed.Pages.Length != pages.Length || !SamePageGeometry(parsed.Pages[pageIndex], pages[pageIndex])) throw budget.Malformed();

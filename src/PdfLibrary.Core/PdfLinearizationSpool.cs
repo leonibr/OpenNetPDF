@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Private staging only. Never takes ownership of the eventual output stream.
 internal sealed class PdfLinearizationSpool : Stream

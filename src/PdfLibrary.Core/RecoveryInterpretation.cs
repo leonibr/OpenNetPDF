@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // No source bytes or source-sized copy is retained. Records also serve as exact physical descriptors.
 internal sealed class RecoveryInterpretation(PdfRecoveryOptions options)

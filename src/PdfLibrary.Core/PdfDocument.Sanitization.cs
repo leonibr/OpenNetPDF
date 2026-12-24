@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record PdfSanitizationSourceSnapshot(
     PdfRedactionSourceIdentity[] Identities, long MetadataBytesAccounted, long Storage,

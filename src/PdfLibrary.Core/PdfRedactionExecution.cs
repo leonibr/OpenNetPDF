@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Private, operation-borrowed path observation. No COS/source handles or callbacks
 // enter a public result, and the reader remains the sole PDF interpreter.

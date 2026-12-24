@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Checks selected detached CMS integrity; certificate trust and permitted changes are not evaluated.</summary>
 public static class PdfSignatureVerifier

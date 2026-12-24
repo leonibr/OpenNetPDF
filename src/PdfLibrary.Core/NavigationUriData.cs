@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // RFC 3986 sections 2/3 and RFC 6068 section 2, narrowed by the navigation
 // contract's scheme, credential and injection restrictions. Never resolves or

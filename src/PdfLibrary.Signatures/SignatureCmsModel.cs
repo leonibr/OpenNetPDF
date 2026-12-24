@@ -1,7 +1,7 @@
 using System.Formats.Asn1;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record CmsAlgorithm(string Oid, bool SelectedParameters);
 internal sealed class CmsSigner

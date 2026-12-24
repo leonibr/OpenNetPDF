@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 [Flags]
 public enum PdfAnnotationFlags : uint

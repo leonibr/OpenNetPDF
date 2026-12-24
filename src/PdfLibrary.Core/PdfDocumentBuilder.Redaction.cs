@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record PdfRedactionWidgetStateAppearanceOwner(int PageIndex,int AnnotationIndex,
     PdfRedactionSourceIdentity Annotation,PdfPageBox Rectangle,PdfRedactionSourceIdentity Form,
@@ -2511,8 +2511,10 @@ public sealed partial class PdfDocumentBuilder
             foreach(var entry in parent.Value.Entries)
             {
                 b.Work(1);var name=entry.Name.AsSpan();
-                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)parentWidth=checked((int)entry.Value.Integer);
-                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)parentHeight=checked((int)entry.Value.Integer);
+                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    parentWidth=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
+                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    parentHeight=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
                 if(name.SequenceEqual("SMaskInData"u8)||name.SequenceEqual("Filter"u8)
                     ||name.SequenceEqual("DecodeParms"u8)||name.SequenceEqual("Decode"u8))
                     throw b.Unsupported("I64-image-closure");
@@ -2522,8 +2524,10 @@ public sealed partial class PdfDocumentBuilder
             foreach(var entry in mask.Value.Entries)
             {
                 b.Work(1);var name=entry.Name.AsSpan();
-                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)maskWidth=checked((int)entry.Value.Integer);
-                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)maskHeight=checked((int)entry.Value.Integer);
+                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    maskWidth=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
+                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    maskHeight=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
             }
             if(maskEdges!=1||parentWidth<=0||parentHeight<=0||maskWidth!=parentWidth||maskHeight!=parentHeight)
                 throw b.Unsupported("I64-image-closure");
@@ -2541,9 +2545,12 @@ public sealed partial class PdfDocumentBuilder
             foreach(var entry in parent.Value.Entries)
             {
                 b.Work(1);var name=entry.Name.AsSpan();
-                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)parentWidth=checked((int)entry.Value.Integer);
-                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)parentHeight=checked((int)entry.Value.Integer);
-                if(name.SequenceEqual("BitsPerComponent"u8)&&entry.Value.Kind==CopiedPdfKind.Number)parentBits=checked((int)entry.Value.Integer);
+                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    parentWidth=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
+                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    parentHeight=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
+                if(name.SequenceEqual("BitsPerComponent"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    parentBits=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
                 if(name.SequenceEqual("ColorSpace"u8)&&entry.Value.Kind==CopiedPdfKind.Name
                     &&entry.Value.Bytes.AsSpan().SequenceEqual(expectedColorSpace))colorSpaceMatches=true;
                 if(name.SequenceEqual("Filter"u8)||name.SequenceEqual("DecodeParms"u8)||name.SequenceEqual("Decode"u8))
@@ -2554,9 +2561,12 @@ public sealed partial class PdfDocumentBuilder
             foreach(var entry in mask.Value.Entries)
             {
                 b.Work(1);var name=entry.Name.AsSpan();
-                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)maskWidth=checked((int)entry.Value.Integer);
-                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)maskHeight=checked((int)entry.Value.Integer);
-                if(name.SequenceEqual("BitsPerComponent"u8)&&entry.Value.Kind==CopiedPdfKind.Number)maskBits=checked((int)entry.Value.Integer);
+                if(name.SequenceEqual("Width"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    maskWidth=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
+                if(name.SequenceEqual("Height"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    maskHeight=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
+                if(name.SequenceEqual("BitsPerComponent"u8)&&entry.Value.Kind==CopiedPdfKind.Number)
+                    maskBits=checked((int)(entry.Value.Integer??throw b.Unsupported("I64-image-closure")));
                 if(name.SequenceEqual("ImageMask"u8)&&entry.Value.Kind==CopiedPdfKind.Boolean&&entry.Value.Integer==1)imageMask=true;
                 if(name.SequenceEqual("Decode"u8)&&entry.Value.Kind==CopiedPdfKind.Array&&entry.Value.Items.Length==2
                     &&entry.Value.Items[0].Real==decodePairs[0]&&entry.Value.Items[1].Real==decodePairs[1])maskDecode=true;

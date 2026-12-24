@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfParagraphBaseDirection { LeftToRight = 0, RightToLeft = 1, FirstStrong = 2 }
 public enum PdfParagraphTextProfile

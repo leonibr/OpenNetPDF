@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -100,7 +100,7 @@ internal sealed partial class BlankPageParser
     {
         if (FindCompleteUnicodeTextFont(font, scope) is { } cached) return cached;
         budget.Storage(512);
-        Array? widths = null; Dictionary? descriptor = null; SortedDictionary<int, byte[]>? map = null;
+        Array? widths = null; Dictionary? descriptor = null; FontCodeMap<byte[]>? map = null;
         try
         {
             if (!TryGet(font, "Subtype", out var subtype) || subtype is not Name name) throw budget.Malformed();
@@ -133,7 +133,7 @@ internal sealed partial class BlankPageParser
     {
         budget.Storage(512);
         Dictionary? descendant = null, descriptor = null;
-        SortedDictionary<int, double>? widths = null; SortedDictionary<int, byte[]>? map = null;
+        FontCodeMap<double>? widths = null; FontCodeMap<byte[]>? map = null;
         try
         {
             if (!TryGet(font, "Encoding", out var encoding)) throw UnsupportedAsyncText();
@@ -151,7 +151,7 @@ internal sealed partial class BlankPageParser
             var defaultWidth = 1000d;
             if (TryGet(descendant, "DW", out var defaultValue))
                 defaultWidth = await ResolveAsyncResourceValue(defaultValue).ConfigureAwait(false) is Number width ? width.Real : throw budget.Malformed();
-            budget.Storage(256); widths = new SortedDictionary<int, double>(TextCodeComparer());
+            budget.Storage(256); widths = CreateCompactFontCodeMap<double>();
             if (TryGet(descendant, "W", out var widthValue))
             {
                 if (await ResolveAsyncResourceValue(widthValue).ConfigureAwait(false) is not Array values) throw budget.Malformed();

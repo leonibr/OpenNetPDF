@@ -55,11 +55,11 @@ internal static class VectorExperiment
             MultipageExperiment.ArchiveSources(directory, files);
             ArchiveFixtures(directory, files);
             using (var preflight = new MemoryStream(262144))
-            using (var builder = PdfLibrary.PdfDocumentBuilder.Create())
+            using (var builder = NPdf.PdfDocumentBuilder.Create())
             {
                 builder.SetDocumentInfo(MultipageCollector.FixedInfo(), cancellation.Token);
-                VectorCollector.Draw(builder.AddPage(new PdfLibrary.PdfPageSize(100, 100)), profile, cancellation.Token);
-                builder.Save(preflight, new PdfLibrary.PdfSaveOptions { MaxOutputBytes = 262144 }, cancellation.Token);
+                VectorCollector.Draw(builder.AddPage(new NPdf.PdfPageSize(100, 100)), profile, cancellation.Token);
+                builder.Save(preflight, new NPdf.PdfSaveOptions { MaxOutputBytes = 262144 }, cancellation.Token);
                 VectorCollector.ValidatePayload(preflight, profile);
                 MultipageEvidence.Require(preflight.Length <= 262144 && preflight.GetBuffer().Length == 262144);
                 using var fixture = new FileStream(Path.Combine(directory, "preflight.pdf"), FileMode.CreateNew, FileAccess.Write, FileShare.Read);

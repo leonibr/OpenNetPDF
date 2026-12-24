@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -9,22 +9,22 @@ public sealed class StructureElementHandleResolutionTests
     public void ResolvesEveryExactCurrentElementAndRejectsStaleAndForeignIdentities()
     {
         using var builder = CreateTaggedBuilder();
-        var snapshot = builder.GetStructure()!;
+        var snapshot = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var elements = Elements(snapshot);
 
         Assert.Equal(new[] { 0, 1, 2 }, elements.Select(element => element.Index));
         foreach (var element in elements)
-            Assert.NotNull(builder.GetStructureElementHandle(snapshot, element));
+            Assert.NotNull(builder.GetStructureElementHandle(snapshot, element, cancellationToken: TestContext.Current.CancellationToken));
 
         var figure = elements.Single(element => element.Role == "Figure");
-        var figureHandle = builder.GetStructureElementHandle(snapshot, figure);
-        builder.SetStructureElementAlternateDescription(figureHandle, "A fixed triangular marker.");
-        Assert.Throws<ArgumentException>(() => builder.GetStructureElementHandle(snapshot, figure));
+        var figureHandle = builder.GetStructureElementHandle(snapshot, figure, cancellationToken: TestContext.Current.CancellationToken);
+        builder.SetStructureElementAlternateDescription(figureHandle, "A fixed triangular marker.", cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Throws<ArgumentException>(() => builder.GetStructureElementHandle(snapshot, figure, cancellationToken: TestContext.Current.CancellationToken));
 
-        var current = builder.GetStructure()!;
+        var current = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var currentFigure = Elements(current).Single(element => element.Role == "Figure");
         Assert.Equal("A fixed triangular marker.", currentFigure.AlternateDescription);
-        Assert.Same(current, builder.GetStructure());
+        Assert.Same(current, builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -32,27 +32,27 @@ public sealed class StructureElementHandleResolutionTests
     {
         using var builder = CreateTaggedBuilder();
         using var foreignBuilder = CreateTaggedBuilder();
-        var current = builder.GetStructure()!;
-        var foreign = foreignBuilder.GetStructure()!;
+        var current = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
+        var foreign = foreignBuilder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var currentFigure = Elements(current).Single(element => element.Role == "Figure");
         var foreignFigure = Elements(foreign).Single(element => element.Role == "Figure");
 
         var foreignSnapshot = Assert.Throws<ArgumentException>(
-            () => builder.GetStructureElementHandle(foreign, foreignFigure));
+            () => builder.GetStructureElementHandle(foreign, foreignFigure, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("snapshot", foreignSnapshot.ParamName);
         var foreignElement = Assert.Throws<ArgumentException>(
-            () => builder.GetStructureElementHandle(current, foreignFigure));
+            () => builder.GetStructureElementHandle(current, foreignFigure, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("element", foreignElement.ParamName);
 
         using var emptyBuilder = PdfDocumentBuilder.Create();
         var unownedSnapshot = Assert.Throws<ArgumentException>(
-            () => emptyBuilder.GetStructureElementHandle(current, currentFigure));
+            () => emptyBuilder.GetStructureElementHandle(current, currentFigure, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("snapshot", unownedSnapshot.ParamName);
 
-        Assert.Same(current, builder.GetStructure());
-        Assert.Throws<ArgumentNullException>(() => builder.GetStructureElementHandle(null!, currentFigure));
-        Assert.Throws<ArgumentNullException>(() => builder.GetStructureElementHandle(current, null!));
-        Assert.Same(current, builder.GetStructure());
+        Assert.Same(current, builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
+        Assert.Throws<ArgumentNullException>(() => builder.GetStructureElementHandle(null!, currentFigure, cancellationToken: TestContext.Current.CancellationToken));
+        Assert.Throws<ArgumentNullException>(() => builder.GetStructureElementHandle(current, null!, cancellationToken: TestContext.Current.CancellationToken));
+        Assert.Same(current, builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
     }
 
     [Theory]
@@ -61,72 +61,72 @@ public sealed class StructureElementHandleResolutionTests
     public void ImportedElementsCanBeEditedAndReacquiredAfterEveryMutation(PdfStructureImportMode importMode)
     {
         using var sourceBytes = CreateTaggedSource();
-        using var source = PdfDocument.Open(sourceBytes, new PdfOpenOptions { LeaveOpen = true });
-        var sourceSnapshot = source.GetStructure()!;
+        using var source = PdfDocument.Open(sourceBytes, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
+        var sourceSnapshot = source.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var sourceFigure = Elements(sourceSnapshot).Single(element => element.Role == "Figure");
         using var builder = PdfDocumentBuilder.Create();
         builder.ImportPages(source, [0], new PdfImportOptions {
             Structure = importMode,
             MaxPagesPerImport = 1
-        });
+        }, cancellationToken: TestContext.Current.CancellationToken);
 
-        var before = builder.GetStructure()!;
+        var before = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var importedElements = Elements(before);
         Assert.Equal(3, importedElements.Length);
-        Assert.All(importedElements, element => Assert.NotNull(builder.GetStructureElementHandle(before, element)));
+        Assert.All(importedElements, element => Assert.NotNull(builder.GetStructureElementHandle(before, element, cancellationToken: TestContext.Current.CancellationToken)));
         var sourceSnapshotError = Assert.Throws<ArgumentException>(
-            () => builder.GetStructureElementHandle(sourceSnapshot, sourceFigure));
+            () => builder.GetStructureElementHandle(sourceSnapshot, sourceFigure, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("snapshot", sourceSnapshotError.ParamName);
         var sourceElementError = Assert.Throws<ArgumentException>(
-            () => builder.GetStructureElementHandle(before, sourceFigure));
+            () => builder.GetStructureElementHandle(before, sourceFigure, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("element", sourceElementError.ParamName);
-        Assert.NotEmpty(before.ValidateSemantics().Issues);
+        Assert.NotEmpty(before.ValidateSemantics(cancellationToken: TestContext.Current.CancellationToken).Issues);
 
-        builder.SetStructureDocumentLanguage("en-GB");
-        var current = builder.GetStructure()!;
+        builder.SetStructureDocumentLanguage("en-GB", cancellationToken: TestContext.Current.CancellationToken);
+        var current = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var document = Elements(current).Single(element => element.Role == "Document");
-        builder.SetStructureElementLanguage(builder.GetStructureElementHandle(current, document), "en-GB");
+        builder.SetStructureElementLanguage(builder.GetStructureElementHandle(current, document, cancellationToken: TestContext.Current.CancellationToken), "en-GB", cancellationToken: TestContext.Current.CancellationToken);
 
-        current = builder.GetStructure()!;
+        current = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var figure = Elements(current).Single(element => element.Role == "Figure");
         builder.SetStructureElementAlternateDescription(
-            builder.GetStructureElementHandle(current, figure), "A fixed triangular marker.");
+            builder.GetStructureElementHandle(current, figure, cancellationToken: TestContext.Current.CancellationToken), "A fixed triangular marker.", cancellationToken: TestContext.Current.CancellationToken);
 
-        current = builder.GetStructure()!;
+        current = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var formula = Elements(current).Single(element => element.Role == "Formula");
-        builder.SetStructureElementActualText(builder.GetStructureElementHandle(current, formula), "+");
+        builder.SetStructureElementActualText(builder.GetStructureElementHandle(current, formula, cancellationToken: TestContext.Current.CancellationToken), "+", cancellationToken: TestContext.Current.CancellationToken);
 
-        var after = builder.GetStructure()!;
+        var after = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         Assert.Equal("en-GB", after.DocumentLanguage);
         Assert.Equal("en-GB", Elements(after).Single(element => element.Role == "Document").Language);
         Assert.Equal("A fixed triangular marker.", Elements(after).Single(element => element.Role == "Figure").AlternateDescription);
         Assert.Equal("+", Elements(after).Single(element => element.Role == "Formula").ActualText);
-        Assert.Empty(after.ValidateSemantics().Issues);
+        Assert.Empty(after.ValidateSemantics(cancellationToken: TestContext.Current.CancellationToken).Issues);
     }
 
     [Fact]
     public void RejectsOldElementAgainstCurrentSnapshotAndPreservesSnapshotOnLookupFailure()
     {
         using var builder = CreateTaggedBuilder();
-        var oldSnapshot = builder.GetStructure()!;
+        var oldSnapshot = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var oldFigure = Elements(oldSnapshot).Single(element => element.Role == "Figure");
-        builder.SetStructureDocumentLanguage("en-GB");
-        var current = builder.GetStructure()!;
+        builder.SetStructureDocumentLanguage("en-GB", cancellationToken: TestContext.Current.CancellationToken);
+        var current = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
 
         var staleSnapshot = Assert.Throws<ArgumentException>(
-            () => builder.GetStructureElementHandle(oldSnapshot, oldFigure));
+            () => builder.GetStructureElementHandle(oldSnapshot, oldFigure, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("snapshot", staleSnapshot.ParamName);
         var staleElement = Assert.Throws<ArgumentException>(
-            () => builder.GetStructureElementHandle(current, oldFigure));
+            () => builder.GetStructureElementHandle(current, oldFigure, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("element", staleElement.ParamName);
-        Assert.Same(current, builder.GetStructure());
+        Assert.Same(current, builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
     }
 
     [Fact]
     public void HonorsCancellationAndLifetimeBudgetBeforePublishingAHandle()
     {
         using var builder = CreateSingleElementBuilder(new PdfBuildOptions { MaxLifetimeWork = 1024 });
-        var snapshot = builder.GetStructure()!;
+        var snapshot = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken)!;
         var element = snapshot.RootElements.Single();
 
         using var cancellation = new CancellationTokenSource();
@@ -134,17 +134,17 @@ public sealed class StructureElementHandleResolutionTests
         var cancelled = Assert.Throws<OperationCanceledException>(() =>
             builder.GetStructureElementHandle(snapshot, element, cancellation.Token));
         Assert.Equal(cancellation.Token, cancelled.CancellationToken);
-        Assert.Same(snapshot, builder.GetStructure());
+        Assert.Same(snapshot, builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken));
 
         bool lifetimeExhausted = false;
         while (!lifetimeExhausted)
         {
-            try { _ = builder.GetStructure(); }
+            try { _ = builder.GetStructure(cancellationToken: TestContext.Current.CancellationToken); }
             catch (PdfException error) when (error.Code == "ResourceLimitExceeded" && error.LimitName == "MaxLifetimeWork")
             { lifetimeExhausted = true; }
         }
 
-        var exhausted = Assert.Throws<PdfException>(() => builder.GetStructureElementHandle(snapshot, element));
+        var exhausted = Assert.Throws<PdfException>(() => builder.GetStructureElementHandle(snapshot, element, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal("ResourceLimitExceeded", exhausted.Code);
         Assert.Equal("MaxLifetimeWork", exhausted.LimitName);
     }

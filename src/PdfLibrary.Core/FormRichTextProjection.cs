@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Visits admitted body text without retaining a second whole projection. Callers
 // fund any accumulated output and apply their own typed value consistency rule.

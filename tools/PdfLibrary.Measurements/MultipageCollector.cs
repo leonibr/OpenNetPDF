@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime;
 using System.Security.Cryptography;
-using PdfLibrary;
+using NPdf;
 
 internal static class MultipageCollector
 {

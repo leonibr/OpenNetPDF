@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfFaxEncoding { Group3OneDimensional, Group3Mixed, Group4 }
 public enum PdfDecodedImageColor { Gray, Rgb }

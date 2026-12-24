@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Private growable storage; replacement capacity is reserved while the old
 // allocation is still live. Sizes include conservative array/object headers.

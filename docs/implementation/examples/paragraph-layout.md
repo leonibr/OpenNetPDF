@@ -1,13 +1,14 @@
 # Paragraph layout
 
-**Implemented — verification deferred.** Reference the optional
+Reference the optional
 `NPdf.Layout` package (or the `PdfLibrary.Layout` project) alongside Core; Core has no Layout dependency
 or added package references. The shared demo is `/features/PDF-011`.
 
 ```csharp
-using PdfLibrary;
-using PdfLibrary.Layout;
+using NPdf;
+using NPdf.Layout;
 
+var token = CancellationToken.None;
 using var builder = PdfDocumentBuilder.Create();
 using var fontInput = File.OpenRead("licensed-font.ttf");
 var font = builder.EmbedTrueTypeFont(fontInput,

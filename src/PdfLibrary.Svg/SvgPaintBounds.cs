@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct SvgRect(double Left,double Bottom,double Right,double Top)
 {

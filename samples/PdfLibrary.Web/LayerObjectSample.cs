@@ -61,7 +61,7 @@ internal static class LayerObjectSample
     private static object Navigation(PdfNavigation navigation) => new
     {
         pageLinks = navigation.PageLinks.Select(page => new { page.PageIndex,
-            links = page.Links.Select(link => new { link.Rectangle, target = (object)link.Target,
+            links = page.Links.Select(link => new { link.Rectangle, target = (object?)link.Target,
                 link.Contents, link.Print, link.OptionalContentMembershipId }).ToArray() }).ToArray()
     };
 

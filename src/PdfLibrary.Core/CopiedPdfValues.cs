@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum CopiedPdfKind { Null, Boolean, Number, Name, String, Array, Dictionary, Reference }
 internal enum CopiedPdfStreamKind { None, Content, ContentRoot, UnicodeMap, FontProgram, GlyphMap, Image, ImageGlobals, IccProfile, IccMetadata, IndexedLookup, Form, Appearance, TilingPattern, MeshShading, SampledFunction, EmbeddedFile, OptionalMetadata }

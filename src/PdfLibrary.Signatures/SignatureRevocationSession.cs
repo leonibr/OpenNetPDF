@@ -2,7 +2,7 @@ using System.Formats.Asn1;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record SignatureRevocationArtifact(int Index, byte[] Der, SignatureCrl? Crl,
     PdfSignatureRevocationReason Failure, PdfSignatureRevocationEvidenceKind Kind, SignatureOcsp? Ocsp,

@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
-using B = PdfLibrary.ParagraphBidiClass;
+using B = NPdf.ParagraphBidiClass;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum ParagraphBidiDirection { LeftToRight, RightToLeft, FirstStrong }
 

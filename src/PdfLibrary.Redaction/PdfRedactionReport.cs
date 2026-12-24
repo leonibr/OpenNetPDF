@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>One whole path unit removed; the envelope is conservative and is not a measured ink outline.</summary>
 public sealed record PdfRedactionUnit(int PageIndex, long ProgramIdentity, int PaintOrdinal,

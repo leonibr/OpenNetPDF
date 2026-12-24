@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -12,8 +12,7 @@ public sealed class TaggedFormTextEditTests
     {
         using var builder = CopiedTaggedFormBuilder(repeated: false);
         string[] before = Relationships(builder.GetStructure(TestContext.Current.CancellationToken)!);
-        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements
-            .Where(element => element.Kind == PdfContentElementKind.Text && element.Text == "Inside Form"));
+        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements, element => element.Kind == PdfContentElementKind.Text && element.Text == "Inside Form");
 
         if (remove) builder.RemoveText(selection, TestContext.Current.CancellationToken);
         else builder.ReplaceText(selection, "Changed", TestContext.Current.CancellationToken);
@@ -22,7 +21,7 @@ public sealed class TaggedFormTextEditTests
         using var output = new MemoryStream();
         builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         var structure = reopened.GetStructure(TestContext.Current.CancellationToken)!;
         Assert.Equal(before, Relationships(structure));
         Assert.Contains("P:0:0:FormXObject", before);
@@ -43,8 +42,7 @@ public sealed class TaggedFormTextEditTests
         string[] before = Relationships(builder.GetStructure(TestContext.Current.CancellationToken)!);
         Assert.Contains("Figure:0:0:FormXObject", before);
         Assert.Contains("Formula:0:1:FormXObject", before);
-        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements
-            .Where(element => element.Kind == PdfContentElementKind.Text && element.Text == selectedText));
+        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements, element => element.Kind == PdfContentElementKind.Text && element.Text == selectedText);
 
         if (remove) builder.RemoveText(selection, TestContext.Current.CancellationToken);
         else builder.ReplaceText(selection, replacement!, TestContext.Current.CancellationToken);
@@ -53,7 +51,7 @@ public sealed class TaggedFormTextEditTests
         using var output = new MemoryStream();
         builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(before, Relationships(reopened.GetStructure(TestContext.Current.CancellationToken)!));
         Assert.Equal(0, reopened.ValidateStructure(TestContext.Current.CancellationToken).TotalIssueCount);
         string extracted = reopened.GetPageText(0, cancellationToken: TestContext.Current.CancellationToken).Text;
@@ -75,8 +73,7 @@ public sealed class TaggedFormTextEditTests
         using var builder = CopiedNestedTaggedFormBuilder();
         string[] before = Relationships(builder.GetStructure(TestContext.Current.CancellationToken)!);
         Assert.Contains("P:0:0:FormXObject", before);
-        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements
-            .Where(element => element.Kind == PdfContentElementKind.Text && element.Text == "Inside Form"));
+        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements, element => element.Kind == PdfContentElementKind.Text && element.Text == "Inside Form");
 
         if (remove) builder.RemoveText(selection, TestContext.Current.CancellationToken);
         else builder.ReplaceText(selection, "Nested changed", TestContext.Current.CancellationToken);
@@ -85,7 +82,7 @@ public sealed class TaggedFormTextEditTests
         using var output = new MemoryStream();
         builder.Save(output, cancellationToken: TestContext.Current.CancellationToken);
         output.Position = 0;
-        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true });
+        using var reopened = PdfDocument.Open(output, new PdfOpenOptions { LeaveOpen = true }, cancellationToken: TestContext.Current.CancellationToken);
         var structure = reopened.GetStructure(TestContext.Current.CancellationToken)!;
         Assert.Equal(before, Relationships(structure));
         Assert.Equal(0, reopened.ValidateStructure(TestContext.Current.CancellationToken).TotalIssueCount);
@@ -103,8 +100,7 @@ public sealed class TaggedFormTextEditTests
     {
         using var builder = CopiedTaggedAncestorFormBuilder();
         string[] before = Relationships(builder.GetStructure(TestContext.Current.CancellationToken)!);
-        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements
-            .Where(element => element.Kind == PdfContentElementKind.Text && element.Text == "Inside Form"));
+        var selection = Assert.Single(builder.GetPageContent(0, TestContext.Current.CancellationToken).Elements, element => element.Kind == PdfContentElementKind.Text && element.Text == "Inside Form");
 
         var error = Assert.Throws<PdfException>(() => builder.ReplaceText(selection, "Changed",
             TestContext.Current.CancellationToken));

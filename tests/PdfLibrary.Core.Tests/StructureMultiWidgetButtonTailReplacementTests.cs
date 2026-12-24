@@ -1,5 +1,5 @@
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -168,7 +168,7 @@ public sealed class StructureMultiWidgetButtonTailReplacementTests
     private static void AssertTailHasNoStructureAssociation(PdfStructure? structure, PdfDocumentBuilder builder)
     {
         var tail = Assert.Single(builder.GetAnnotations(0, TestContext.Current.CancellationToken).Items
-            .OfType<PdfWidgetAnnotationInfo>().Where(widget => widget.Rectangle.Left == 250));
+            .OfType<PdfWidgetAnnotationInfo>(), widget => widget.Rectangle.Left == 250);
         var form = Flatten(structure).Single(element => element.Role == "Form");
         Assert.DoesNotContain(form.Children.OfType<PdfStructureObjectReferenceInfo>(),
             item => item.PageIndex == 0 && item.AnnotationIndex == tail.Index);

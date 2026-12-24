@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -171,7 +171,8 @@ internal sealed partial class BlankPageParser
                 finally
                 {
                     header = null; currentTransparencyResource = previousNode;
-                    ClearSourceMarkerState(textProgram); textProgram = previousProgram;
+                    try { ClearSourceMarkerState(textProgram); }
+                    finally { textProgram?.ReleaseOperandBuffers(); textProgram = previousProgram; }
                     extractCurrentPage = previousExtract; maskTextDepth = previousMask; selected = null;
                     budget.ReleaseStorage(1024);
                 }

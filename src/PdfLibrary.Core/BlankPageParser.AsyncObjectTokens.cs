@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal interface IAsyncValueTokens
 {
@@ -189,6 +189,7 @@ internal sealed partial class BlankPageParser
             internal int Count;
             internal Chunk? Next;
         }
+        private Chunk? shortTokenChunk;
         private Chunk Allocate(int capacity)
         {
             budget.Storage(80L + 2L * capacity, DiagnosticOrigin); return new(capacity);
@@ -217,14 +218,18 @@ internal sealed partial class BlankPageParser
                 var first = await TakeAsync().ConfigureAwait(false);
                 if (provenance is { } source)
                 { source.TokenStart = source.Consumed; source.TokenActive = true; source.TokenMixed = false; }
-                if (first is '[' or ']' or '(' or ')') return Token(((char)first).ToString());
+                if (first is '[' or ']' or '(' or ')') return Token(PdfSyntaxAtoms.Delimiter(first));
                 if (first is '<' or '>')
                 {
                     if (await PeekByteAsync().ConfigureAwait(false) == first)
-                    { await TakeAsync().ConfigureAwait(false); return Token(new string((char)first, 2)); }
-                    return Token(((char)first).ToString());
+                    { await TakeAsync().ConfigureAwait(false); return Token(first == '<' ? "<<" : ">>"); }
+                    return Token(PdfSyntaxAtoms.Delimiter(first));
                 }
-                head = Allocate(Math.Min(32, budget.Limits.MaxTokenBytes)); tail = head;
+                var capacity = Math.Min(32, budget.Limits.MaxTokenBytes);
+                budget.Storage(80L + capacity * 2L, DiagnosticOrigin);
+                head = shortTokenChunk ?? new Chunk(capacity);
+                shortTokenChunk = null;
+                tail = head;
                 tail.Characters[tail.Count++] = (char)first; var length = 1;
                 while (true)
                 {
@@ -241,6 +246,11 @@ internal sealed partial class BlankPageParser
                     if (next >= 0 && !White(next) && !Delimiter(next)) throw budget.Malformed(DiagnosticOrigin);
                 }
                 budget.Storage(24L + 2L * length, DiagnosticOrigin);
+                if (head.Next is null && PdfSyntaxAtoms.TryGet(head.Characters.AsSpan(0, length), out var known))
+                {
+                    budget.Work(length, DiagnosticOrigin);
+                    return Token(known!);
+                }
                 var text = string.Create(length, (Head: head, Budget: budget, Origin: DiagnosticOrigin), static (target, state) =>
                 {
                     var written = 0;
@@ -252,9 +262,29 @@ internal sealed partial class BlankPageParser
                 });
                 return Token(text);
             }
-            finally { if (provenance is { } source) source.TokenActive = false; head = tail = null; budget.ReleaseStorage(512); }
+            finally
+            {
+                if (provenance is { } source) source.TokenActive = false;
+                if (head is not null)
+                {
+                    head.Characters.AsSpan(0, head.Count).Clear();
+                    head.Count = 0;
+                    head.Next = null;
+                    shortTokenChunk = head;
+                }
+                head = tail = null;
+                budget.ReleaseStorage(512);
+            }
         }
+        private PdfTextReader.ForwardBytes? textBuffer;
+
         public async ValueTask<byte[]> ReadTextAsync(long offset, bool hex)
+        {
+            var (bytes, _, _) = await ReadTextCoreAsync(hex, codeOnly: false).ConfigureAwait(false);
+            return bytes!;
+        }
+
+        internal async ValueTask<(byte[]? Bytes, int Length, int Code)> ReadTextCoreAsync(bool hex, bool codeOnly)
         {
             budget.Storage(512, DiagnosticOrigin);
             PdfTextReader.ForwardBytes? output = null;
@@ -262,14 +292,16 @@ internal sealed partial class BlankPageParser
             {
                 if (provenance is { } state)
                 { state.StringStart = state.TokenStart; state.Mixed = false; state.StringActive = true; }
-                output = new PdfTextReader.ForwardBytes(budget, DiagnosticOrigin);
+                output = textBuffer ?? new PdfTextReader.ForwardBytes(budget, DiagnosticOrigin);
+                textBuffer = null;
+                output.SetOrigin(DiagnosticOrigin);
                 var start = Position - 1; var depth = 1; var high = -1;
                 while (true)
                 {
                     var value = await TextTakeAsync(start).ConfigureAwait(false);
                     if (hex)
                     {
-                        if (value == '>') { if (high >= 0) Emit(high << 4); return output.Finish(); }
+                        if (value == '>') { if (high >= 0) Emit(high << 4); return output.Finish(codeOnly); }
                         if (White(value)) continue;
                         var digit = value is >= '0' and <= '9' ? value - '0' : value is >= 'A' and <= 'F' ? value - 'A' + 10
                             : value is >= 'a' and <= 'f' ? value - 'a' + 10 : throw budget.Malformed(DiagnosticOrigin);
@@ -279,7 +311,7 @@ internal sealed partial class BlankPageParser
                     }
                     if (value == '(')
                     { if (depth >= Math.Min(64, budget.Limits.MaxDirectNesting)) throw budget.Limit("MaxDirectNesting", DiagnosticOrigin); depth++; }
-                    else if (value == ')') { if (--depth == 0) return output.Finish(); }
+                    else if (value == ')') { if (--depth == 0) return output.Finish(codeOnly); }
                     else if (value == 92)
                     {
                         value = await TextTakeAsync(start).ConfigureAwait(false);
@@ -313,7 +345,15 @@ internal sealed partial class BlankPageParser
             finally
             {
                 if (provenance is { } state) state.StringActive = false;
-                try { output?.Release(); } finally { output = null; budget.ReleaseStorage(512); }
+                try
+                {
+                    if (output is not null)
+                    {
+                        output.Release();
+                        textBuffer = output;
+                    }
+                }
+                finally { output = null; budget.ReleaseStorage(512); }
             }
         }
         private ValueTask<int> TextPeekAsync(long start)

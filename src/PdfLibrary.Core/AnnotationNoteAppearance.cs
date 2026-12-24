@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Pure syntax for one canonical icon. The owner funds this fixed scratch floor,
 // emitted storage/points/operators and its opacity state/clip/resources separately.

@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 using OracleDocument = UglyToad.PdfPig.PdfDocument;
 

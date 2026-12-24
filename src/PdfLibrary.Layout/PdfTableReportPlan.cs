@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 /// <summary>Immutable owner-bound report. Disposal releases references, never the caller's resources.</summary>
 public sealed class PdfTableReportPlan : IDisposable

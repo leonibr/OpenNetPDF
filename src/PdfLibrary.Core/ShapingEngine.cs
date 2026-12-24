@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // The owner validates/snapshots public enums, text lifetime and font ownership before
 // entering this CPU-only seam. Callbacks are trusted builder budget operations only.

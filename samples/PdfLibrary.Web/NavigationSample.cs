@@ -59,7 +59,7 @@ internal static partial class NavigationSample
         navigation.PageLabels, navigation.PageLabelRanges, navigation.NamedDestinations,
         Bookmarks = navigation.Bookmarks.Select(Bookmark).ToArray(),
         PageLinks = navigation.PageLinks.Select(page => new { page.PageIndex,
-            Links = page.Links.Select(link => new { link.Rectangle, Target = (object)link.Target,
+            Links = page.Links.Select(link => new { link.Rectangle, Target = (object?)link.Target,
                 link.Contents, link.Print }).ToArray() }).ToArray()
     };
     private static async Task<PdfNavigationImportReport> Import(PdfDocumentBuilder builder, PdfDocument source,

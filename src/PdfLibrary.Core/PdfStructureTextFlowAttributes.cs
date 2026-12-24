@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Caller-authored text-flow properties for a structure element's Layout attributes.</summary>
 public sealed record PdfStructureTextFlowAttributes

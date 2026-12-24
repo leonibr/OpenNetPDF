@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Shared scalar rules. Callers own graph admission, identity and diagnostic policy.
 internal static class NavigationValueData

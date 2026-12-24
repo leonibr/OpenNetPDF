@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached stored ellipse metadata. Circle does not imply equal rectangle dimensions.</summary>
 public sealed class PdfCircleAnnotationInfo : PdfAnnotationInfo

@@ -11,10 +11,10 @@ $rows=@()
 foreach($row in $proof.profiles){
     $bytes=[IO.File]::ReadAllBytes((Join-Path $PSScriptRoot $row.file))
     $source=[IO.MemoryStream]::new($bytes,$false)
-    $open=[PdfLibrary.PdfOpenOptions]::new();$open.MaxInputBytes=262144;$open.LeaveOpen=$true
+    $open=[NPdf.PdfOpenOptions]::new();$open.MaxInputBytes=262144;$open.LeaveOpen=$true
     $document=$null
     try{
-        $document=[PdfLibrary.PdfDocument]::Open($source,$open)
+        $document=[NPdf.PdfDocument]::Open($source,$open)
         $text=$document.GetPageText(0)
         $matches=$text.FindText($row.query)
         $glyphLines=[Text.StringBuilder]::new()

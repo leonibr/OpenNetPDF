@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class AnnotationShapeGeometryPlan(PdfPageBox rectangle,bool ellipse,PdfAnnotationBorder border,PdfAnnotationPoint[] owned)
 {

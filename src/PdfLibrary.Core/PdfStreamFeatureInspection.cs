@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Limits for inspecting effective stream headers and Catalog extension declarations.</summary>
 public sealed class PdfStreamFeatureInspectionOptions

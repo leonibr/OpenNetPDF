@@ -1,41 +1,61 @@
+using System.Buffers;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
     // The admitted65536 category includes buffers/native context and async bookkeeping.
     private sealed class AsyncFlate
     {
+        private static readonly AsyncFlate?[] available = new AsyncFlate?[8];
         private ReaderBudget? budget;
-        private readonly long origin, allowance;
-        private readonly long lifetimeRemaining;
-        private readonly TiffPrediction? prediction;
-        private readonly string limit;
-        private AsyncFlateRange? range;
+        private long origin, allowance, lifetimeRemaining;
+        private TiffPrediction? prediction;
+        private string limit = "";
+        private readonly AsyncFlateRange range = new();
+        private readonly Action checkpoint;
         private PortableZlibDecoderStream? codec;
-        private byte[]? decoded = new byte[1024], quarantine = new byte[1];
+        private byte[]? decoded;
+        private readonly byte[] quarantine = new byte[1];
         private int position, count;
         private long accepted, debited;
         private long reconstructed;
         private byte[]? previousRow, currentRow;
         private int rowPosition, rowCount;
         private bool complete, closed;
-        internal AsyncFlate(ReaderBudget budget, PdfAsyncLexer input, long origin, long length, TiffPrediction? prediction = null)
+        private AsyncFlate() => checkpoint = CheckDecoder;
+
+        internal static AsyncFlate Rent(ReaderBudget budget, PdfAsyncLexer input, long origin, long length, TiffPrediction? prediction)
+        {
+            AsyncFlate? decoder = null;
+            for (var i = 0; i < available.Length && decoder is null; i++)
+                decoder = Interlocked.Exchange(ref available[i], null);
+            decoder ??= new AsyncFlate();
+            decoder.Initialize(budget, input, origin, length, prediction);
+            return decoder;
+        }
+
+        private void Initialize(ReaderBudget budget, PdfAsyncLexer input, long origin, long length, TiffPrediction? prediction)
         {
             this.budget = budget; this.origin = origin;
             var remaining = budget.Limits.MaxLifetimeContentBytes - budget.LifetimeContentBytes;
             lifetimeRemaining = remaining; this.prediction = prediction;
             allowance = Math.Min(remaining, budget.Limits.MaxContentBytesPerStream);
             limit = remaining < budget.Limits.MaxContentBytesPerStream ? "MaxLifetimeContentBytes" : "MaxContentBytesPerStream";
-            range = new AsyncFlateRange(budget, input, origin, length);
+            range.Initialize(budget, input, origin, length);
             try
             {
+                decoded = ArrayPool<byte>.Shared.Rent(1024);
                 if (prediction is { } setup) { previousRow = new byte[setup.RowBytes]; currentRow = new byte[setup.RowBytes]; }
-                codec = new PortableZlibDecoderStream(range, leaveOpen: true, checkpoint: () => budget.Check(origin));
+                if (codec is null) codec = new PortableZlibDecoderStream(range, leaveOpen: true, checkpoint);
+                else codec.Reopen(range, checkpoint);
+                closed = complete = false;
             }
-            catch { range.Invalidate(); range = null; this.budget = null; ClearPlaintext(); throw; }
+            catch { range.Invalidate(); this.budget = null; ClearPlaintext(); throw; }
         }
+
+        private void CheckDecoder() => budget!.Check(origin);
         internal static void CheckHost(ReaderBudget budget, long origin)
         {
             budget.Check(origin);
@@ -45,7 +65,7 @@ internal sealed partial class BlankPageParser
         internal async ValueTask<int> ReadByteAsync(bool consume = true, bool completion = false)
         {
             var currentBudget = budget!;
-            var currentRange = range!;
+            var currentRange = range;
             currentBudget.Storage(512);
             try
             {
@@ -60,7 +80,7 @@ internal sealed partial class BlankPageParser
                     int returned;
                     try
                     {
-                        returned = await codec!.ReadAsync(remaining == 0 || completion && prediction is null ? quarantine!.AsMemory() :
+                        returned = await codec!.ReadAsync(remaining == 0 || completion && prediction is null ? quarantine.AsMemory() :
                             decoded!.AsMemory(0, (int)Math.Min(1024, remaining)), currentBudget.Token).ConfigureAwait(false);
                     }
                     catch (AsyncFlateRange.Exhausted) { throw currentBudget.Malformed(origin); }
@@ -192,23 +212,28 @@ internal sealed partial class BlankPageParser
             if (closed) return;
             closed = true;
             var currentBudget = budget!; budget = null;
-            var currentRange = range!; range = null;
+            var currentRange = range;
             if (abandoning) currentRange.Invalidate();
-            var current = codec; codec = null;
-            try { if (current is not null) await current.DisposeAsync().ConfigureAwait(false); }
+            try { await codec!.DisposeAsync().ConfigureAwait(false); }
             finally
             {
-                currentRange.Invalidate(); current = null;
+                currentRange.Invalidate();
                 ClearPlaintext();
-                currentBudget.LifetimeContentBytes += accepted + reconstructed - debited; debited = accepted + reconstructed;
-                currentBudget = null!; currentRange = null!;
+                currentBudget.LifetimeContentBytes += accepted + reconstructed - debited;
+                currentBudget = null!;
+                accepted = reconstructed = debited = 0;
+                prediction = null;
             }
+            // The owning vector lease detaches the decoder before closing it.
+            for (var i = 0; i < available.Length; i++)
+                if (Interlocked.CompareExchange(ref available[i], this, null) is null) break;
         }
         private void ClearPlaintext()
         {
-            CryptographicOperations.ZeroMemory(decoded.AsSpan()); CryptographicOperations.ZeroMemory(quarantine.AsSpan());
+            if (decoded is not null) ArrayPool<byte>.Shared.Return(decoded, clearArray: true);
+            CryptographicOperations.ZeroMemory(quarantine.AsSpan());
             CryptographicOperations.ZeroMemory(previousRow.AsSpan()); CryptographicOperations.ZeroMemory(currentRow.AsSpan());
-            decoded = quarantine = previousRow = currentRow = null;
+            decoded = previousRow = currentRow = null;
             position = count = rowPosition = rowCount = 0; complete = true;
         }
     }
@@ -217,9 +242,16 @@ internal sealed partial class BlankPageParser
     {
         private ReaderBudget? budget;
         private PdfAsyncLexer? input;
-        private readonly long start, length;
+        private long start, length;
+        internal AsyncFlateRange() { invalid = true; }
         internal AsyncFlateRange(ReaderBudget budget, PdfAsyncLexer input, long start, long length)
-        { this.budget = budget; this.input = input; this.start = start; this.length = length; }
+            => Initialize(budget, input, start, length);
+        internal void Initialize(ReaderBudget budget, PdfAsyncLexer input, long start, long length)
+        {
+            this.budget = budget; this.input = input; this.start = start; this.length = length;
+            Consumed = 0;
+            invalid = false;
+        }
         internal sealed class Exhausted : IOException { }
         private bool invalid;
         internal long Consumed { get; private set; }

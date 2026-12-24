@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -213,11 +213,12 @@ public sealed partial class PdfDocumentBuilder
                 Check(); Retain(128); Charge(1);
                 var colorMask = 0; bool inertOptionalContent = false;
                 foreach (var fact in batch.ImportColorDevices) { Charge(1); if (fact.Page == selection[i]) { colorMask = fact.Mask; inertOptionalContent = fact.InertOptionalContent; break; } }
-                staged[i].Copied = new(batch, resources[i], contents[i], graphicsDepths[i], contentCommands[i], patternDepths[i], colorMask, inertOptionalContent);
+                var copied = new CopiedPdfPage(batch, resources[i], contents[i], graphicsDepths[i], contentCommands[i], patternDepths[i], colorMask, inertOptionalContent);
+                staged[i].Copied = copied;
                 if(batch.Structure is { } useSource)
                 {
                     int occurrence=0;for(int j=0;j<i;j++){Observe(1);if(selection[j]==selection[i])occurrence++;}
-                    staged[i].Copied.StructureResourceUses=CaptureImportedStructureResourceUses(useSource,batch,selection[i],occurrence,structureOccurrences,Retain,Observe,operation);
+                    copied.StructureResourceUses=CaptureImportedStructureResourceUses(useSource,batch,selection[i],occurrence,structureOccurrences,Retain,Observe,operation);
                 }
                 if ((HasActiveAuthoredOptionalContent || pendingOptional is not null) && inertOptionalContent)
                     throw new InvalidOperationException("Import would activate retained formerly inert optional content.");

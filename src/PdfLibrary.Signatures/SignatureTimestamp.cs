@@ -2,7 +2,7 @@ using System.Formats.Asn1;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record SignatureTimestampBinding(ReadOnlyMemory<byte> Signature,
     ReadOnlyMemory<byte> Nonce, string? Policy);

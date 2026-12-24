@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>An explicit programmatic group override, addressed in the current graph.</summary>
 public sealed record PdfOptionalContentOverride(string GroupId, bool Enabled);

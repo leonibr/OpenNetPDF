@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record AnnotationResourceLimits(int MaxAnnotationsPerPage, int MaxAnnotationNodes,
     int MaxAnnotationPoints, long MaxAnnotationTextBytes, long MaxAnnotationAppearanceBytes, int MaxAnnotationDepth)

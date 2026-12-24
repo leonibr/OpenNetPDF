@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum ParagraphShapingProfile { Latin, Arabic, Japanese, ChineseSimplified, Korean }
 

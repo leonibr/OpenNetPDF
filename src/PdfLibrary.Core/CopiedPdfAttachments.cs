@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct AttachmentPayloadValidation(CopiedAttachmentNode Payload, PdfAttachmentInfo Info,
     Action<long, bool, long> Production, Action<long> Work, Action<long> Decoded, long Origin);

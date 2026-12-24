@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -135,8 +135,8 @@ public sealed class StructureMultiWidgetTextReplacementTests
         PdfPageAnnotations pageZero, PdfPageAnnotations pageOne, bool expectAppearances)
     {
         var elements = Flatten(structure).ToArray();
-        var form = Assert.Single(elements.Where(element => element.Role == "Form"));
-        var note = Assert.Single(elements.Where(element => element.Role == "Annot"));
+        var form = Assert.Single(elements, element => element.Role == "Form");
+        var note = Assert.Single(elements, element => element.Role == "Annot");
         var widgets = new[] { (Page: 0, Widget: Assert.Single(pageZero.Items.OfType<PdfWidgetAnnotationInfo>())),
             (Page: 1, Widget: Assert.Single(pageOne.Items.OfType<PdfWidgetAnnotationInfo>())) };
         var objects = form.Children.OfType<PdfStructureObjectReferenceInfo>().ToArray();

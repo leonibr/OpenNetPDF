@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -59,15 +59,16 @@ internal sealed partial class BlankPageParser
             && AdmitSanitizationOffPageVectorContent(pageIndex, depth, parent, node);
         var removeHiddenPageText = !removeHiddenImageContent && !removeHiddenVectorContent && !removeOffPageVectorContent
             && AdmitSanitizationHiddenPageText(pageIndex, depth, parent, node);
-        if (!removeHiddenImageContent && !removeHiddenPageText) importCopier!.AdmitFonts(ReadTextResources(resources));
+        var copier = importCopier!;
+        if (!removeHiddenImageContent && !removeHiddenPageText) copier.AdmitFonts(ReadTextResources(resources));
         var copiedResources = removeHiddenImageContent || removeHiddenVectorContent || removeOffPageVectorContent || removeHiddenPageText
             ? new CopiedPdfValue(CopiedPdfKind.Dictionary, entries: [])
-            : importCopier.Clone(resources, 0, CopiedPdfStreamKind.None);
+            : copier.Clone(resources, 0, CopiedPdfStreamKind.None);
         var copiedContents = removeHiddenImageContent || removeHiddenVectorContent || removeOffPageVectorContent
             || removeHiddenPageText
             ? new CopiedPdfValue(CopiedPdfKind.Array, items: [])
-            : importCopier.Clone(contents, 0, CopiedPdfStreamKind.ContentRoot);
-        if (TryGet(node, "Group", out var group)) geometry = geometry with { ImportedTransparencyGroup = importCopier.Clone(group, 0, CopiedPdfStreamKind.None) };
+            : copier.Clone(contents, 0, CopiedPdfStreamKind.ContentRoot);
+        if (TryGet(node, "Group", out var group)) geometry = geometry with { ImportedTransparencyGroup = copier.Clone(group, 0, CopiedPdfStreamKind.None) };
         importStage!(pageIndex, geometry, copiedResources, copiedContents);
     }
 
@@ -130,17 +131,18 @@ internal sealed partial class BlankPageParser
             && await AdmitSanitizationOffPageVectorContentAsync(pageIndex, depth, parent, node).ConfigureAwait(false);
         var removeHiddenPageText = !removeHiddenImageContent && !removeHiddenVectorContent && !removeOffPageVectorContent
             && await AdmitSanitizationHiddenPageTextAsync(pageIndex, depth, parent, node).ConfigureAwait(false);
+        var copier = importCopier!;
         if (!removeHiddenImageContent && !removeHiddenPageText)
-            await importCopier!.AdmitFontsAsync(effective).ConfigureAwait(false);
+            await copier.AdmitFontsAsync(effective).ConfigureAwait(false);
         var copiedResources = removeHiddenImageContent || removeHiddenVectorContent || removeOffPageVectorContent || removeHiddenPageText
             ? new CopiedPdfValue(CopiedPdfKind.Dictionary, entries: [])
-            : importCopier.Clone(resources, 0, CopiedPdfStreamKind.None);
+            : copier.Clone(resources, 0, CopiedPdfStreamKind.None);
         var removePageContents = removeHiddenImageContent || removeHiddenVectorContent || removeOffPageVectorContent
             || removeHiddenPageText;
         var copiedContents = removePageContents
             ? new CopiedPdfValue(CopiedPdfKind.Array, items: [])
-            : importCopier.Clone(contents, 0, CopiedPdfStreamKind.ContentRoot);
-        if (TryGet(node, "Group", out var group)) geometry = geometry with { ImportedTransparencyGroup = importCopier.Clone(group, 0, CopiedPdfStreamKind.None) };
+            : copier.Clone(contents, 0, CopiedPdfStreamKind.ContentRoot);
+        if (TryGet(node, "Group", out var group)) geometry = geometry with { ImportedTransparencyGroup = copier.Clone(group, 0, CopiedPdfStreamKind.None) };
         importStage!(pageIndex, geometry, copiedResources, copiedContents);
         }
         finally

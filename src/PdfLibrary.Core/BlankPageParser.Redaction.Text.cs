@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -11,7 +11,7 @@ internal sealed partial class BlankPageParser
     {
         if(redactionOperation is not {} operation||redactionFontData.Contains(font))return;
         operation.Reserve(128);redactionFontData.Add(font);
-        foreach(var value in font.Map.Values){operation.Work(1);OwnRedactionBytes(value);}
+        foreach(var entry in font.Map){operation.Work(1);OwnRedactionBytes(entry.Value);}
     }
     private void OwnRedactionBytes(byte[] bytes)
     {

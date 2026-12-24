@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -58,8 +58,9 @@ public sealed class StructureLinkListTaggedFormContentTests
         Assert.Equal(beforeRefusal, AssertRelationshipProfile(reopened.GetStructure(token)));
     }
 
-    private static (int FormMcrs, int AppearanceMcrs, int LinkObjects) AssertRelationshipProfile(PdfStructure structure)
+    private static (int FormMcrs, int AppearanceMcrs, int LinkObjects) AssertRelationshipProfile(PdfStructure? structure)
     {
+        Assert.NotNull(structure);
         var marked = structure.RootElements.SelectMany(Marked).ToArray();
         var objects = structure.RootElements.SelectMany(Items).OfType<PdfStructureObjectReferenceInfo>().ToArray();
         var form = marked.Count(item => item.Scope == PdfStructureStreamScope.FormXObject);

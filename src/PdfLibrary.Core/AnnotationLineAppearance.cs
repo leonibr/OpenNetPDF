@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The owner funds the complete stream and supplies clip/BBox, /ANgs Normal
 // opacity resources. No font, callback drawing API or native resource mutation.

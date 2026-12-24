@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // An optional consumer cap, applied to validated source dimensions before any
 // pixel-derived decoder/plane allocation. Independent masks are acquisitions;

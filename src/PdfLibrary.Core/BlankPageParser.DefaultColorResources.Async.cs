@@ -1,4 +1,6 @@
-namespace PdfLibrary;
+using System.Buffers;
+
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -49,11 +51,11 @@ internal sealed partial class BlankPageParser
         using var continuation = new PatternAsyncContinuation(this, origin);
         if (FindDefaultUse(resources, intrinsic, allowDefaults, origin) is { } cached)
         { DefaultDepth(cached.Depth, 0, origin); return; }
-        SourceDefaultFrame[]? frames = DefaultFrames(out long storage, origin);
+        SourceDefaultFrame[]? frames = DefaultFrames(out long storage, out var capacity, origin, pooled: true);
         try
         {
             int count = 0;
-            PushDefaultFrame(frames, ref count, resources, intrinsic, allowDefaults, 0, 0, origin);
+            PushDefaultFrame(frames.AsSpan(0, capacity), ref count, resources, intrinsic, allowDefaults, 0, 0, origin);
             while (count != 0)
             {
                 budget.Work(1, origin);
@@ -65,7 +67,7 @@ internal sealed partial class BlankPageParser
                     var replacement = frames[index].AllowDefaults ? DefaultReplacement(scope, node) : null;
                     if (replacement is not null)
                     {
-                        PushDefaultFrame(frames, ref count, resources, replacement, false,
+                        PushDefaultFrame(frames.AsSpan(0, capacity), ref count, resources, replacement, false,
                             checked(frames[index].Prefix + 1), 1, origin);
                         continue;
                     }
@@ -75,7 +77,7 @@ internal sealed partial class BlankPageParser
                     frames[index].Stage = 2;
                     if (node.Alternate is { } alternate)
                     {
-                        PushDefaultFrame(frames, ref count, resources, alternate, frames[index].AllowDefaults,
+                        PushDefaultFrame(frames.AsSpan(0, capacity), ref count, resources, alternate, frames[index].AllowDefaults,
                             checked(frames[index].Prefix + 1), 1, origin);
                         continue;
                     }
@@ -93,7 +95,7 @@ internal sealed partial class BlankPageParser
                 {
                     var raw = DefaultColorantAt(colorants, frames[index].ColorantIndex++, origin)!;
                     var child = await ReadSourceColorSpaceAsync(raw, origin).ConfigureAwait(false);
-                    PushDefaultFrame(frames, ref count, resources, child, frames[index].AllowDefaults,
+                    PushDefaultFrame(frames.AsSpan(0, capacity), ref count, resources, child, frames[index].AllowDefaults,
                         checked(frames[index].Prefix + 3), 3, origin);
                     continue;
                 }
@@ -103,7 +105,7 @@ internal sealed partial class BlankPageParser
                     if (frames[index].Process is { } process)
                     {
                         var child = await ReadSourceColorSpaceAsync(Required(process, "ColorSpace"), origin).ConfigureAwait(false);
-                        PushDefaultFrame(frames, ref count, resources, child, frames[index].AllowDefaults,
+                        PushDefaultFrame(frames.AsSpan(0, capacity), ref count, resources, child, frames[index].AllowDefaults,
                             checked(frames[index].Prefix + 3), 3, origin);
                         continue;
                     }
@@ -114,7 +116,7 @@ internal sealed partial class BlankPageParser
         finally
         {
             // Drop all source-graph references before refunding traversal storage.
-            System.Array.Clear(frames!);
+            ArrayPool<SourceDefaultFrame>.Shared.Return(frames, clearArray: true);
             frames = null;
             budget.ReleaseStorage(storage);
         }

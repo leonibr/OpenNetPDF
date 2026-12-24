@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -43,10 +43,24 @@ internal sealed partial class BlankPageParser
         catch (Exception) { /* Diagnostics cannot replace the primary. */ }
     }
 
+    private AsyncRawVectorLease RentRawVectorLease(long? position = null, long? end = null)
+    {
+        if (!RecycleAsyncSyntax || asyncLeaseRentals >= MaxRentedVectorLeases)
+            return new AsyncRawVectorLease(this, position, end);
+
+        // Keep closed leases unavailable until this parser has dropped all
+        // aliases, including callers that still observe IsClosed.
+        var lease = AsyncRawVectorLease.Rent(this, position, end);
+        TrackSyntaxRental(lease);
+        asyncLeaseRentals++;
+        return lease;
+    }
+
     private sealed class AsyncRawVectorLease
     {
+        private static readonly AsyncRawVectorLease?[] available = new AsyncRawVectorLease?[MaxRentedVectorLeases];
         private BlankPageParser? owner;
-        private readonly long savedPosition, savedEnd;
+        private long savedPosition, savedEnd;
         internal long Start, Length, Consumed, FrameEnd;
         internal long PhysicalPayloadEnd;
         internal PdfSecurityStreamWindow? SecurityWindow;
@@ -74,10 +88,39 @@ internal sealed partial class BlankPageParser
         private bool closed;
         internal bool IsClosed => closed;
         internal AsyncRawVectorLease(BlankPageParser owner, long? positionOverride = null, long? endOverride = null)
+            => Initialize(owner, positionOverride, endOverride);
+
+        internal static AsyncRawVectorLease Rent(BlankPageParser owner, long? position, long? end)
+        {
+            for (var i = 0; i < available.Length; i++)
+            {
+                if (Interlocked.Exchange(ref available[i], null) is not { } lease) continue;
+                lease.Initialize(owner, position, end);
+                return lease;
+            }
+            return new AsyncRawVectorLease(owner, position, end);
+        }
+
+        private void Initialize(BlankPageParser owner, long? positionOverride, long? endOverride)
         {
             this.owner = owner;
             savedPosition = positionOverride ?? owner.asyncLexer!.Position;
             savedEnd = endOverride ?? owner.asyncLexer!.End;
+            closed = IsImage = false;
+            Start = Length = Consumed = FrameEnd = PhysicalPayloadEnd = HeaderEnd = HeaderOrigin = HeaderBound = 0;
+        }
+
+        internal void Recycle()
+        {
+            if (!closed || owner is not null || SecurityWindow is not null || Flate is not null
+                || Hex is not null || Base85 is not null || Chain is not null || ChainKinds is not null
+                || ReplayHeader is not null || PreparedForm is not null || HeaderReference is not null
+                || PreparedFormReserved || DecoderReserved || ChainStorage != 0 || RowStorage != 0
+                || DemandReserved || SecondDemandReserved || ThirdDemandReserved || DualDriverReserved
+                || FlateReserved || SecondFlateReserved || ThirdFlateReserved)
+                return;
+            for (var i = 0; i < available.Length; i++)
+                if (Interlocked.CompareExchange(ref available[i], this, null) is null) break;
         }
         internal async ValueTask<long> SealAsync(long? framingEnd = null)
         {
@@ -230,7 +273,7 @@ internal sealed partial class BlankPageParser
                     throw budget.Malformed();
                 entryOffset = entry.Offset;
                 budget.Storage(16640, entryOffset); leaseReserved = true;
-                lease = new AsyncRawVectorLease(this);
+                lease = RentRawVectorLease();
                 input.End = AsyncObjectEnd(reference.Object); input.Position = entryOffset;
                 if (Unsigned(await input.NextAsync().ConfigureAwait(false)) != reference.Object
                     || Unsigned(await input.NextAsync().ConfigureAwait(false)) != reference.Generation) throw budget.Malformed(entryOffset);
@@ -252,7 +295,7 @@ internal sealed partial class BlankPageParser
             {
                 entryOffset = xrefOrigin;
                 budget.Storage(16640, entryOffset); leaseReserved = true;
-                if (!rawFullLength) lease = new AsyncRawVectorLease(this);
+                if (!rawFullLength) lease = RentRawVectorLease();
                 dictionary = xrefSetup.Header!;
             }
             AsyncContentStage stage;
@@ -270,10 +313,11 @@ internal sealed partial class BlankPageParser
                     (await ResolveAsyncResourceValue(subtype).ConfigureAwait(false) is not Name name || !Matches(name.Bytes, "OpenType"))) throw UnsupportedAsyncText();
                 var headerPosition = input.Position; var headerEnd = input.End;
                 budget.Storage(checked(128 + 96L * dictionary.Items.Count), entryOffset);
-                var items = new SortedDictionary<byte[], Value>(dictionary.Items.Comparer);
+                var items = new SortedDictionary<byte[], Value>(dictionary.Comparer);
                 foreach (var pair in dictionary.Items)
                 {
                     budget.Work(1, entryOffset);
+                    if (imageCodecGlobals && IsEmptyUnfilteredImageParameterEntry(dictionary, pair)) continue;
                     if (patternResource ? !Matches(pair.Key, "Length") && !Matches(pair.Key, "Filter") && !Matches(pair.Key, "DecodeParms") : Matches(pair.Key, "Length1") || Matches(pair.Key, "Subtype")) continue;
                     items.Add(pair.Key, await ResolveAsyncResourceValue(pair.Value).ConfigureAwait(false));
                 }
@@ -316,7 +360,7 @@ internal sealed partial class BlankPageParser
             {
                 stage = xrefSetup.Stage; prediction = xrefSetup.Prediction; chainFilters = xrefSetup.Filters;
                 actualNativeCount = xrefSetup.Natives; parameterChain = xrefSetup.ParameterChain;
-                twoParameterChain = xrefSetup.TwoParameterChain; predictionIndex = xrefSetup.PredictionIndex;
+                twoParameterChain = false; predictionIndex = xrefSetup.PredictionIndex;
                 generalParameters = xrefSetup.GeneralParameters;
             }
             var length = resolvedBodyLength ?? 0;
@@ -339,7 +383,7 @@ internal sealed partial class BlankPageParser
             else throw budget.Malformed(start);
             var bodyBound = xrefSetup is null ? AsyncObjectEnd(reference!.Object) : xrefTail;
             if (start > bodyBound || length > bodyBound - start) throw budget.Malformed(start);
-            lease ??= new AsyncRawVectorLease(this, objectSavedPosition, objectSavedEnd);
+            lease ??= RentRawVectorLease(objectSavedPosition, objectSavedEnd);
             lease.PhysicalPayloadEnd = checked(start + length);
             if (xrefSetup is null || objectFirst is not null)
             {
@@ -376,7 +420,7 @@ internal sealed partial class BlankPageParser
                 budget.AcceptDecoded(length, start);
                 budget.LifetimeContentBytes += length;
             }
-            lease ??= new AsyncRawVectorLease(this, objectSavedPosition, objectSavedEnd);
+            lease ??= RentRawVectorLease(objectSavedPosition, objectSavedEnd);
             lease.Start = start; lease.Length = length; lease.FrameEnd = bodyBound;
             input.Position = start; input.End = start + length;
             if (stage == AsyncContentStage.Flate)
@@ -394,7 +438,7 @@ internal sealed partial class BlankPageParser
                     var rowStorage = 64L + setup.RowBytes * 2L;
                     budget.Check(start); budget.Storage(rowStorage, start); lease.RowStorage = rowStorage;
                 }
-                lease.Flate = new AsyncFlate(budget, input, start, length, prediction);
+                lease.Flate = AsyncFlate.Rent(budget, input, start, length, prediction);
             }
             else if (stage == AsyncContentStage.AsciiChain)
             {
@@ -613,6 +657,7 @@ internal sealed partial class BlankPageParser
             }
             if (Matches(pair.Key, "DecodeParms"))
             {
+                if (imageContext && HasEmptyUnfilteredImageParameters(dictionary, pair.Value)) continue;
                 if (pair.Value is not Dictionary and not Array) throw budget.Malformed(origin);
                 if (pair.Value is Array parameterArray)
                     foreach (var item in parameterArray.Items)
@@ -733,7 +778,7 @@ internal sealed partial class BlankPageParser
     private bool ProbeAsyncEmptyFilter(Dictionary dictionary, long origin)
     {
         budget.Work(1, origin);
-        if (dictionary.Items is not AsyncValueMap map || map.FilterKey is not { } key) return false;
+        if (dictionary.AsyncFilterKey is not { } key) return false;
         budget.Work(1, origin);
         if (!dictionary.Items.TryGetValue(key, out var value)) return false;
         budget.Work(1, origin);
@@ -743,7 +788,7 @@ internal sealed partial class BlankPageParser
     {
         filters = null;
         budget.Work(1, origin);
-        if (dictionary.Items is not AsyncValueMap map || map.FilterKey is not { } key) return false;
+        if (dictionary.AsyncFilterKey is not { } key) return false;
         budget.Work(1, origin);
         if (!dictionary.Items.TryGetValue(key, out var value)) return false;
         budget.Work(1, origin);
@@ -803,7 +848,7 @@ internal sealed partial class BlankPageParser
     private int ProbeAsyncAsciiHexProfile(Dictionary dictionary, long origin, bool allowAscii85, bool allowFlate)
     {
         budget.Work(1, origin);
-        if (dictionary.Items is not AsyncValueMap map || map.FilterKey is not { } key) return 0;
+        if (dictionary.AsyncFilterKey is not { } key) return 0;
         budget.Work(1, origin);
         if (!dictionary.Items.TryGetValue(key, out var value)) return 0;
         budget.Work(1, origin);

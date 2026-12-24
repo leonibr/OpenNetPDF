@@ -1066,8 +1066,8 @@ internal static class StructureValidationSample
         string? figureParent = "", string? formulaParent = "", bool unsafeLaterElement = false,
         string? documentParent = "4 0 R")
     {
-        string figureValue = valid ? "5 0 R" : figureParent != "" ? figureParent : "7 0 R";
-        string formulaValue = valid ? "5 0 R" : formulaParent != "" ? formulaParent : "6 0 R";
+        string? figureValue = valid ? "5 0 R" : figureParent != "" ? figureParent : "7 0 R";
+        string? formulaValue = valid ? "5 0 R" : formulaParent != "" ? formulaParent : "6 0 R";
         string figureBacklink = figureParent is null ? "" : "/P " + figureValue + " ";
         string formulaBacklink = formulaParent is null ? "" : "/P " + formulaValue + " ";
         string documentBacklink = documentParent is null ? "" : "/P " + documentParent + " ";

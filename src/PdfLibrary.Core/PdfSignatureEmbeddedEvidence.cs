@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum EmbeddedEvidenceKind { Certificate, Crl, Ocsp, Timestamp }
 internal enum EmbeddedEvidenceReason

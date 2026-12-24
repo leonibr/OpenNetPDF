@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Finite aggregate inventory limits, composed with the source reader limits.</summary>
 public sealed class PdfSignatureInspectionOptions

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Filled highlight regions in counterclockwise P1–P4 order, with baseline P1–P2.</summary>
 public sealed class PdfHighlightAnnotationDefinition : PdfMarkupAnnotationDefinition

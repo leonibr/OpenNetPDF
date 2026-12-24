@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 internal sealed class LayoutBudget(PdfParagraphLayoutOptions options, CancellationToken token, string operation)
 {

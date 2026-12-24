@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class PdfGraphicsCanvas
 {

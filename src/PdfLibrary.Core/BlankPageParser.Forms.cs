@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -1735,9 +1735,6 @@ internal sealed partial class BlankPageParser
         }
         bool HasParent(Dictionary dictionary, Reference reference)
             => TryGet(dictionary, "Parent", out var raw) && raw is Reference parent && parent == reference;
-        bool KidsReference(Dictionary dictionary, Reference reference)
-            => TryGet(dictionary, "Kids", out var raw) && raw is Array kids
-                && kids.Items.Count == 1 && kids.Items[0] is Reference child && child == reference;
         bool OnlyKeys(Dictionary dictionary, params string[] allowed)
         {
             for (int i = 0; i < dictionary.Items.Count; i++)
@@ -1758,15 +1755,6 @@ internal sealed partial class BlankPageParser
             }
             return true;
         }
-        bool ExactPage(Dictionary dictionary) => TryGet(dictionary, "Type", out var rawType)
-            && rawType is Name pageType && Matches(pageType.Bytes, "Page")
-            && TryGet(dictionary, "MediaBox", out var rawBox) && rawBox is Array box && box.Items.Count == 4
-            && box.Items[0] is Number { Value: 0 } && box.Items[1] is Number { Value: 0 }
-            && box.Items[2] is Number { Value: 200 } && box.Items[3] is Number { Value: 100 };
-        bool ExactWidgetRect(Dictionary dictionary) => TryGet(dictionary, "Rect", out var rawRect)
-            && rawRect is Array rect && rect.Items.Count == 4
-            && rect.Items[0] is Number { Value: 0 } && rect.Items[1] is Number { Value: 0 }
-            && rect.Items[2] is Number { Value: 200 } && rect.Items[3] is Number { Value: 100 };
         async ValueTask<bool> ExactPageTree(SourceNavigationPage sourcePage)
         {
             if (!TryGet(sourcePage.Dictionary, "Parent", out var rawParent) || rawParent is not Reference
@@ -1909,24 +1897,6 @@ internal sealed partial class BlankPageParser
                 if (!found) return false;
             }
             return true;
-        }
-
-        bool ExactPage(Dictionary dictionary)
-        {
-            if (!TryGet(dictionary, "Type", out var rawType) || rawType is not Name pageType
-                || !Matches(pageType.Bytes, "Page")
-                || !TryGet(dictionary, "MediaBox", out var rawBox) || rawBox is not Array box || box.Items.Count != 4)
-                return false;
-            return box.Items[0] is Number { Value: 0 } && box.Items[1] is Number { Value: 0 }
-                && box.Items[2] is Number { Value: 200 } && box.Items[3] is Number { Value: 100 };
-        }
-
-        bool ExactWidgetRect(Dictionary dictionary)
-        {
-            if (!TryGet(dictionary, "Rect", out var rawRect) || rawRect is not Array rect || rect.Items.Count != 4)
-                return false;
-            return rect.Items[0] is Number { Value: 0 } && rect.Items[1] is Number { Value: 0 }
-                && rect.Items[2] is Number { Value: 200 } && rect.Items[3] is Number { Value: 100 };
         }
 
         async ValueTask<bool> ExactPageTree(SourceNavigationPage sourcePage)
@@ -3234,20 +3204,6 @@ internal sealed partial class BlankPageParser
             return true;
         }
 
-        bool ExactFixedPage(Dictionary dictionary)
-        {
-            if (!TryGet(dictionary, "MediaBox", out var value) || value is not Array box || box.Items.Count != 4) return false;
-            return box.Items[0] is Number { Value: 0 } && box.Items[1] is Number { Value: 0 }
-                && box.Items[2] is Number { Value: 200 } && box.Items[3] is Number { Value: 100 };
-        }
-
-        bool ExactWidgetRect(Dictionary dictionary)
-        {
-            if (!TryGet(dictionary, "Rect", out var value) || value is not Array rect || rect.Items.Count != 4) return false;
-            return rect.Items[0] is Number { Value: 0 } && rect.Items[1] is Number { Value: 0 }
-                && rect.Items[2] is Number { Value: 200 } && rect.Items[3] is Number { Value: 100 };
-        }
-
         async ValueTask<bool> ExactPageTree(SourceNavigationPage sourcePage)
         {
             if (!TryGet(sourcePage.Dictionary, "Parent", out var rawParent) || rawParent is not Reference
@@ -3439,16 +3395,6 @@ internal sealed partial class BlankPageParser
             return true;
         }
 
-        bool ExactPage(Dictionary dictionary)
-        {
-            if (!TryGet(dictionary, "Type", out var rawType) || rawType is not Name pageType
-                || !Matches(pageType.Bytes, "Page")
-                || !TryGet(dictionary, "MediaBox", out var rawBox) || rawBox is not Array box || box.Items.Count != 4)
-                return false;
-            return box.Items[0] is Number { Value: 0 } && box.Items[1] is Number { Value: 0 }
-                && box.Items[2] is Number { Value: 200 } && box.Items[3] is Number { Value: 100 };
-        }
-
         bool ExactWidgetRect(Dictionary dictionary)
         {
             if (!TryGet(dictionary, "Rect", out var rawRect) || rawRect is not Array rect || rect.Items.Count != 4)
@@ -3637,24 +3583,6 @@ internal sealed partial class BlankPageParser
                 if (!found) return false;
             }
             return true;
-        }
-
-        bool ExactPage(Dictionary dictionary)
-        {
-            if (!TryGet(dictionary, "Type", out var rawType) || rawType is not Name pageType
-                || !Matches(pageType.Bytes, "Page")
-                || !TryGet(dictionary, "MediaBox", out var rawBox) || rawBox is not Array box || box.Items.Count != 4)
-                return false;
-            return box.Items[0] is Number { Value: 0 } && box.Items[1] is Number { Value: 0 }
-                && box.Items[2] is Number { Value: 200 } && box.Items[3] is Number { Value: 100 };
-        }
-
-        bool ExactWidgetRect(Dictionary dictionary)
-        {
-            if (!TryGet(dictionary, "Rect", out var rawRect) || rawRect is not Array rect || rect.Items.Count != 4)
-                return false;
-            return rect.Items[0] is Number { Value: 0 } && rect.Items[1] is Number { Value: 0 }
-                && rect.Items[2] is Number { Value: 200 } && rect.Items[3] is Number { Value: 100 };
         }
 
         async ValueTask<bool> ExactPageTree(SourceNavigationPage sourcePage)

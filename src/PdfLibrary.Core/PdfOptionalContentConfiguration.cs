@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfOptionalContentBaseState { On = 0, Off = 1, Unchanged = 2 }
 public enum PdfOptionalContentListMode { AllPages = 0, VisiblePages = 1 }

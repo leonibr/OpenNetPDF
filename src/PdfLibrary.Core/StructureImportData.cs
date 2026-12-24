@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct StructureImportPageFacts(int? OriginalParentTreeKey,int? InverseArrayLength)
 {

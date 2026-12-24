@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Original implementation of TIFF 6.0 sections 2–15,18–19. Only the selected
 // unsigned Gray/RGB/palette profile is admitted; no platform image API is used.

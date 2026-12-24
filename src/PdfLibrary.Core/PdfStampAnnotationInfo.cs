@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached stored stamp facts. Native comments and names do not reconstruct its artwork.</summary>
 public sealed class PdfStampAnnotationInfo : PdfAnnotationInfo

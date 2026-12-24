@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class RedactionBudget(PdfRedactionLimits limits, TimeSpan deadline, bool asynchronous,
     CancellationToken token) : IPdfTextRedactionOperation, IPdfImageRedactionOperation
@@ -14,7 +14,7 @@ internal sealed class RedactionBudget(PdfRedactionLimits limits, TimeSpan deadli
     internal PdfRedactionRegion[] ImageCropRegions = [];
     public int ImageRequestCount { get; internal set; }
     public int ImageRemovalRequestCount { get; internal set; }
-    public long RemainingImageEncodedBytes=>limits.MaxImageEncodedBytes-imageBytes;
+    public long RemainingImageEncodedBytes=>Limits.MaxImageEncodedBytes-imageBytes;
     public bool ImageSampleReplacementTouches(int page,double a,double b,double c,double d,double e,double f)
         =>Touches(ImageSampleRegions,page,a,b,c,d,e,f);
     public bool ImageStencilErasureTouches(int page,double a,double b,double c,double d,double e,double f)
@@ -40,21 +40,21 @@ internal sealed class RedactionBudget(PdfRedactionLimits limits, TimeSpan deadli
         return false;
     }
     public void ImageSampleReplacementBytes(long count)
-    {if(count<0||count>limits.MaxDecodedBytes-decoded)throw Limit("MaxDecodedBytes");Work(count);decoded+=count;}
-    public long RemainingFontBytes=>limits.MaxFontBytes-fontBytes;
+    {if(count<0||count>Limits.MaxDecodedBytes-decoded)throw Limit("MaxDecodedBytes");Work(count);decoded+=count;}
+    public long RemainingFontBytes=>Limits.MaxFontBytes-fontBytes;
     private long storageMaximum = limits.MaxAccountedStorageBytes;
     private Action<long>? sourceWork;
     internal readonly PdfRedactionLimits Limits = limits;
     public string Operation => asynchronous ? "RedactAsync" : "Redact";
     public CancellationToken Token => token;
     public TimeSpan Deadline => deadline;
-    public int MaximumPages => limits.MaxPages;
-    public int MaximumObjects => limits.MaxProgramObjects;
-    public int MaximumDepth => limits.MaxDepth;
-    public long MaximumDecodedBytes => limits.MaxDecodedBytes;
-    public long MaximumRewrittenBytes => limits.MaxRewrittenBytes;
-    public long MaximumOutputBytes => limits.MaxOutputBytes;
-    public long MaximumInvocations => limits.MaxProgramInvocations;
+    public int MaximumPages => Limits.MaxPages;
+    public int MaximumObjects => Limits.MaxProgramObjects;
+    public int MaximumDepth => Limits.MaxDepth;
+    public long MaximumDecodedBytes => Limits.MaxDecodedBytes;
+    public long MaximumRewrittenBytes => Limits.MaxRewrittenBytes;
+    public long MaximumOutputBytes => Limits.MaxOutputBytes;
+    public long MaximumInvocations => Limits.MaxProgramInvocations;
     public long StorageAvailable => storageMaximum - storage;
     public void ConstrainStorage(long maximum)
     { storageMaximum=Math.Min(storageMaximum,maximum); if(storage>storageMaximum)throw Limit("MaxAccountedStorageBytes"); }
@@ -69,7 +69,7 @@ internal sealed class RedactionBudget(PdfRedactionLimits limits, TimeSpan deadli
     {
         if (amount < 0) throw new InvalidOperationException("Invalid redaction work.");
         Check();
-        if (amount > limits.MaxWork - work) throw Limit("MaxWork");
+        if (amount > Limits.MaxWork - work) throw Limit("MaxWork");
         sourceWork?.Invoke(amount);
         work += amount;
         for (long left = amount; left > 0; left -= Math.Min(1024, left)) Check();
@@ -87,41 +87,41 @@ internal sealed class RedactionBudget(PdfRedactionLimits limits, TimeSpan deadli
     }
     public void Decoded(long amount)
     {
-        if (amount < 0 || amount > limits.MaxDecodedBytes - decoded) throw Limit("MaxDecodedBytes");
+        if (amount < 0 || amount > Limits.MaxDecodedBytes - decoded) throw Limit("MaxDecodedBytes");
         Work(amount); decoded += amount;
     }
     public void Edge(long amount)
     {
-        if (amount < 0 || amount > limits.MaxGraphEdges - edges) throw Limit("MaxGraphEdges");
+        if (amount < 0 || amount > Limits.MaxGraphEdges - edges) throw Limit("MaxGraphEdges");
         Work(amount); edges += amount;
     }
     public void TextCodeUnits(long count)
-    { if(count<0||count>limits.MaxTextCodeUnits-textUnits)throw Limit("MaxTextCodeUnits");Work(count);textUnits+=count; }
+    { if(count<0||count>Limits.MaxTextCodeUnits-textUnits)throw Limit("MaxTextCodeUnits");Work(count);textUnits+=count; }
     public void Glyph()
-    { if(glyphs==limits.MaxGlyphs)throw Limit("MaxGlyphs");Work(1);glyphs++; }
+    { if(glyphs==Limits.MaxGlyphs)throw Limit("MaxGlyphs");Work(1);glyphs++; }
     internal void PaintUnit()
-    {if(paintUnits==limits.MaxPaintUnits)throw Limit("MaxPaintUnits");Work(1);paintUnits++;}
+    {if(paintUnits==Limits.MaxPaintUnits)throw Limit("MaxPaintUnits");Work(1);paintUnits++;}
     public void FontBytes(long count)
-    { if(count<0||count>limits.MaxFontBytes-fontBytes)throw Limit("MaxFontBytes");Work(count);fontBytes+=count; }
+    { if(count<0||count>Limits.MaxFontBytes-fontBytes)throw Limit("MaxFontBytes");Work(count);fontBytes+=count; }
     public void AdmitImage(int width,int height,int components,int precision,long encodedBytes)
     {
         AdmitImageGrid(width,height,components,precision);ImageEncodedBytes(encodedBytes);
     }
     public void AdmitImageGrid(int width,int height,int components,int precision)
     {
-        if(images==limits.MaxImages)throw Limit("MaxImages");
-        if(width<=0||height<=0||width>limits.MaxImageDimension||height>limits.MaxImageDimension)throw Limit("MaxImageDimension");
+        if(images==Limits.MaxImages)throw Limit("MaxImages");
+        if(width<=0||height<=0||width>Limits.MaxImageDimension||height>Limits.MaxImageDimension)throw Limit("MaxImageDimension");
         long pixels=checked((long)width*height);
-        if(pixels>limits.MaxImagePixels-imagePixels)throw Limit("MaxImagePixels");
-        if(components<=0||pixels>(limits.MaxImageSamples-imageSamples)/components)throw Limit("MaxImageSamples");
+        if(pixels>Limits.MaxImagePixels-imagePixels)throw Limit("MaxImagePixels");
+        if(components<=0||pixels>(Limits.MaxImageSamples-imageSamples)/components)throw Limit("MaxImageSamples");
         long samples=pixels*components;
         if(precision<=0||(long)width*components>(long.MaxValue-7)/precision)throw Limit("MaxImageRowBytes");
         long row=((long)width*components*precision+7)/8;
-        if(row>limits.MaxImageRowBytes)throw Limit("MaxImageRowBytes");
+        if(row>Limits.MaxImageRowBytes)throw Limit("MaxImageRowBytes");
         Work(1);images++;imagePixels+=pixels;imageSamples+=samples;
     }
     public void ImageEncodedBytes(long count)
-    {if(count<0||count>limits.MaxImageEncodedBytes-imageBytes)throw Limit("MaxImageEncodedBytes");Work(1);imageBytes+=count;}
+    {if(count<0||count>Limits.MaxImageEncodedBytes-imageBytes)throw Limit("MaxImageEncodedBytes");Work(1);imageBytes+=count;}
     public PdfException Limit(string name) => new("ResourceLimitExceeded", Operation, name, "PDF-080");
     public PdfException Unsupported(string reason)
     {

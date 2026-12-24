@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Authors independent polylines with round caps and joins, without smoothing or recognition.</summary>
 public sealed class PdfInkAnnotationDefinition : PdfMarkupAnnotationDefinition

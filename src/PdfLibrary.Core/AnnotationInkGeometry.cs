@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class AnnotationInkGeometryPlan(PdfPageBox rectangle,
     IReadOnlyList<PdfAnnotationPoint>[] owned, PdfAnnotationBorder border, long pointCount)

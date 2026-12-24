@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Authors supplied text/image artwork. The stamp name makes no approval or authenticity claim.</summary>
 public sealed class PdfStampAnnotationDefinition : PdfMarkupAnnotationDefinition

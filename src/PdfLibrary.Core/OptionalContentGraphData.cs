@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Copies admitted declarative data. Semantic policy stays in the owner validator;
 // this boundary owns storage, finite traversal and caller-independent snapshots.

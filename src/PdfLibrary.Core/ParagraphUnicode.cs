@@ -1,5 +1,5 @@
 // Pinned Unicode 17.0.0 property data; see ParagraphUnicode.LICENSE.txt.
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum ParagraphBidiClass : byte
 {

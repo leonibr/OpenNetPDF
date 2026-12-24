@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Xml;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record SvgParsedDrawing(decimal Width,decimal Height,int Elements,List<SvgNativeCommand> Commands)
 {

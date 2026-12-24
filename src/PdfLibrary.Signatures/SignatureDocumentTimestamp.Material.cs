@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Borrowed only for the same guarded operation. No source/COS/DER is detached into reports.
 internal sealed record SignatureEmbeddedDocumentMaterial(PdfEmbeddedEvidenceAcquisition Acquisition,

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class AnnotationLinkGeometryPlan(AnnotationShapeGeometryPlan shape,
     PdfAnnotationBorder border, PdfAnnotationPoint[] outer, PdfAnnotationPoint[] inner)

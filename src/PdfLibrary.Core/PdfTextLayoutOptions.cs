@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfTextLayoutStage { Fragments = 0, Words = 1, Lines = 2, ReadingOrder = 3 }
 public enum PdfTextLayoutCoordinateSpace { DefaultUserSpace = 0, DisplaySpace = 1 }

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocumentBuilder
 {
@@ -168,7 +168,7 @@ public sealed partial class PdfDocumentBuilder
         {
             operation.Work(1);
             if (pages[pageIndex].AnnotationOrder.Length != 0
-                || pages[pageIndex].Geometry.MediaBox != new PdfPageBox(0, 0, 200, 100)
+                || pages[pageIndex].Geometry?.MediaBox != new PdfPageBox(0, 0, 200, 100)
                 || pages[pageIndex].Copied is not { } copied
                 || copied.Resources is not { Kind: CopiedPdfKind.Dictionary, Entries.Length: 0 }
                 || copied.Contents is not { Kind: CopiedPdfKind.Array, Items.Length: 0 })
@@ -388,7 +388,7 @@ public sealed partial class PdfDocumentBuilder
                     || childIdentity is { } childField && (widgetIdentity is null || fieldRootIdentities is not null
                         || childField == fieldIdentity || childField == widgetIdentity))
             || pages.Length != 1 || pages[0].AnnotationOrder.Length != 0
-            || pages[0].Geometry.MediaBox != new PdfPageBox(0, 0, 200, 100)
+            || pages[0].Geometry?.MediaBox != new PdfPageBox(0, 0, 200, 100)
             || pages[0].Copied is not { } copied
             || copied.Resources is not { Kind: CopiedPdfKind.Dictionary, Entries.Length: 0 }
             || copied.Contents is not { Kind: CopiedPdfKind.Array, Items.Length: 0 })
@@ -504,7 +504,7 @@ public sealed partial class PdfDocumentBuilder
                 ? fieldIdentity is not null || widgetIdentity is not null || fieldRootIdentities is not null
                 : fieldIdentity is null && (widgetIdentity is not null || fieldRootIdentities is not { Length: > 0 }))
             || pages.Length != 1 || pages[0].AnnotationOrder.Length != 0
-            || pages[0].Geometry.MediaBox != new PdfPageBox(0, 0, 200, 100)
+            || pages[0].Geometry?.MediaBox != new PdfPageBox(0, 0, 200, 100)
             || pages[0].Copied is not { } copied
             || copied.Resources is not { Kind: CopiedPdfKind.Dictionary, Entries.Length: 0 }
             || copied.Contents is not { Kind: CopiedPdfKind.Array, Items.Length: 0 })
@@ -651,7 +651,7 @@ public sealed partial class PdfDocumentBuilder
             ?? throw new InvalidOperationException("Sanitization candidate is not active.");
         if (!operation.RemoveHiddenContent || identities.Length < 2 || pages.Length != 1
             || pages[0].AnnotationOrder.Length != 0
-            || pages[0].Geometry.MediaBox != new PdfPageBox(0, 0, 200, 100)
+            || pages[0].Geometry?.MediaBox != new PdfPageBox(0, 0, 200, 100)
             || pages[0].Copied is not { } copied
             || copied.Resources is not { Kind: CopiedPdfKind.Dictionary, Entries.Length: 0 }
             || copied.Contents is not { Kind: CopiedPdfKind.Array, Items.Length: 0 })

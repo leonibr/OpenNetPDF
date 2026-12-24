@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached input-authorization facts for an ordinary, unencrypted save.</summary>
 /// <remarks>These permissions describe the retained inputs; clear output does not enforce them.</remarks>

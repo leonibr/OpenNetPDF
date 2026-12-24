@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfSvgExportMode { Vector = 0, RasterizedPage = 1 }
 public enum PdfSvgAppearanceMode { Include = 0, ContentOnly = 1 }

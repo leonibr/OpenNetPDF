@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Closed standard-property machinery shared by native and destination planners.
 // It handles typed metadata only; it neither traverses COS nor acquires resources.

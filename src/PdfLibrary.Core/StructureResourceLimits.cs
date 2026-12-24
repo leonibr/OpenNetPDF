@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record StructureResourceLimits(int MaxStructureElements=65536,int MaxStructureNodes=524288,
     int MaxStructureDepth=64,int MaxStructureContentItems=262144,long MaxStructureTextBytes=4194304,

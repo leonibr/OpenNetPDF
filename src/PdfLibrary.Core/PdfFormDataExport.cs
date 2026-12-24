@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfFormDataFormat { Fdf, Xfdf }
 public enum PdfFormDataOmissionReason { Password, NoExport, NoValueFieldType }

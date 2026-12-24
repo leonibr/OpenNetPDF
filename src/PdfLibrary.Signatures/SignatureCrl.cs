@@ -1,7 +1,7 @@
 using System.Formats.Asn1;
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class CrlFault : Exception { }
 internal sealed record SignatureCrlEntry(DateTimeOffset Time, int? Reason);

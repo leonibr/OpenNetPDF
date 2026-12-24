@@ -97,7 +97,7 @@ internal static class ContentAssemblySample
         return new { value.PageLabels, value.PageLabelRanges, value.NamedDestinations,
             bookmarks = value.Bookmarks.Select(Bookmark).ToArray(),
             links = value.PageLinks.Select(page => new { page.PageIndex,
-                links = page.Links.Select(link => new { link.Rectangle, target = (object)link.Target, link.Contents }).ToArray() }).ToArray() };
+                links = page.Links.Select(link => new { link.Rectangle, target = (object?)link.Target, link.Contents }).ToArray() }).ToArray() };
     }
 
     private static async Task<object> Observe(Stream input, bool asynchronous, CancellationToken token)

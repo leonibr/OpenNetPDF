@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class ShapingEngine
 {

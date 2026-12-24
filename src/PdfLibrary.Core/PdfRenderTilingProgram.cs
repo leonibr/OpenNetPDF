@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Guard-owned, fully acquired typed cell execution. Replay performs no I/O and
 // calls only the original guarded execution sink, never another PDF parser.

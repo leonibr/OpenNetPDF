@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // One ordinary PDF value, one IV and one CBC state. Returned chunks remain owned
 // here until the next call/disposal; async callers must await each actual write.

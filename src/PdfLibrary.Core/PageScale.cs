@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The private page-content wrapper is axis aligned and independent of display
 // rotation. Keep four coefficients instead of retaining successive wrappers.

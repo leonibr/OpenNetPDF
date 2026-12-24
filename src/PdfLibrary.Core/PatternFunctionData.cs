@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Validation borrows only for the duration of the call. The caller owns and charges
 // snapshots, graph edges, decoded bytes and retained payloads. No evaluator runs here.

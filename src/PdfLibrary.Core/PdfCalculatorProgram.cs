@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Core validates the closed calculator syntax. Graphics borrows these immutable
 // instructions only during guarded execution; there are no procedure objects.

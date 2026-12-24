@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // A privately admitted codec result. It is not registered with the builder until
 // the complete SVG candidate publishes; failed imports drop the owned planes.

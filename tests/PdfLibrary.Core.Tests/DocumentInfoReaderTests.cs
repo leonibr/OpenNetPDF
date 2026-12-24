@@ -5,6 +5,40 @@ namespace PdfLibrary.Core.Tests;
 
 public sealed class DocumentInfoReaderTests
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AcceptsInlineCatalogProducerAsAWriterMarker(bool producerOnly)
+    {
+        var bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "mupdf-inline-producer.pdf"));
+        if (!producerOnly)
+        {
+            var keyOffset = bytes.AsSpan().IndexOf("/Producer"u8);
+            Assert.True(keyOffset >= 0);
+            "/Keywords"u8.CopyTo(bytes.AsSpan(keyOffset));
+        }
+
+        var token = TestContext.Current.CancellationToken;
+        using var source = new MemoryStream(bytes);
+        using var asyncSource = new MemoryStream(bytes);
+        if (producerOnly)
+        {
+            using var document = PdfDocument.Open(source, cancellationToken: token);
+            await using var asyncDocument = await PdfDocument.OpenAsync(asyncSource, cancellationToken: token);
+            Assert.Equal(2, document.PageCount);
+            Assert.Equal(2, asyncDocument.PageCount);
+            Assert.Null(document.GetDocumentInfo(token));
+            Assert.Null(asyncDocument.GetDocumentInfo(token));
+        }
+        else
+        {
+            var syncError = Assert.Throws<PdfException>(() => PdfDocument.Open(source, cancellationToken: token));
+            var asyncError = await Assert.ThrowsAsync<PdfException>(() => PdfDocument.OpenAsync(asyncSource, cancellationToken: token));
+            Assert.Equal("UnsupportedFeature", syncError.Code);
+            Assert.Equal(syncError.Code, asyncError.Code);
+        }
+    }
+
     [Fact]
     public void ThrowingOwnedSourceCleanupInvalidatesReaderButNotDetachedInfo()
     {

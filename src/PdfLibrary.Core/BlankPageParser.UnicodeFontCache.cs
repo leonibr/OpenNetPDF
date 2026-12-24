@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -105,8 +105,8 @@ internal sealed partial class BlankPageParser
     }
 
     private async ValueTask<UnicodeCidFont?> ReadReusableUnicodeCidFont(Dictionary font,
-        Dictionary descendant, Dictionary descriptor, SortedDictionary<int, double> widths,
-        double defaultWidth, SortedDictionary<int, byte[]> unicode, bool asynchronous,
+        Dictionary descendant, Dictionary descriptor, FontCodeMap<double> widths,
+        double defaultWidth, FontCodeMap<byte[]> unicode, bool asynchronous,
         Dictionary? scope, int codeBytes)
     {
         UnicodeCidFont? admitted = null;

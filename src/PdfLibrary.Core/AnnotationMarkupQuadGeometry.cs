@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed class AnnotationQuadGeometryPlan(PdfPageBox rectangle,PdfAnnotationQuad[] owned)
 {

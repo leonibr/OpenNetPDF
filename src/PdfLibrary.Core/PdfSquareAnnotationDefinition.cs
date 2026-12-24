@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Authors a rectangle with a bounded inset outline and optional interior fill.</summary>
 public sealed class PdfSquareAnnotationDefinition : PdfMarkupAnnotationDefinition

@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Independently owned copied byte allocations only, never reader windows or borrowed graph data.
 // The retained buffer floor remains funded even if an import normalization drops a graph alias.

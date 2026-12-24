@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Authors an ellipse; Rectangle need not have equal width and height.</summary>
 public sealed class PdfCircleAnnotationDefinition : PdfMarkupAnnotationDefinition

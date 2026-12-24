@@ -1006,9 +1006,9 @@ internal static partial class RedactionImageSample
     private static bool IsSquareAppearanceJourney(string recipe) => recipe is "square-ap-matching"
         or "square-ap-nonmatching" or "square-ap-boundary-contact" or "square-ap-shared-across-pages";
     private static bool IsSquareAppearanceControl(string? control) => control?.StartsWith("square-ap-", StringComparison.Ordinal) == true;
-    private static bool IsHardMaskControlCrop(string control) => control.Contains("hardmask-gray8-crop", StringComparison.Ordinal)
-        ||control.Contains("hardmask-rgb8-crop", StringComparison.Ordinal)||control.Contains("hardmask-cmyk8-crop", StringComparison.Ordinal);
-    private static bool IsHardMaskControlRefuseShared(string control) => control is "hardmask-gray8-refuse-shared" or "hardmask-rgb8-refuse-shared" or "hardmask-cmyk8-refuse-shared";
+    private static bool IsHardMaskControlCrop(string? control) => control is not null && (control.Contains("hardmask-gray8-crop", StringComparison.Ordinal)
+        ||control.Contains("hardmask-rgb8-crop", StringComparison.Ordinal)||control.Contains("hardmask-cmyk8-crop", StringComparison.Ordinal));
+    private static bool IsHardMaskControlRefuseShared(string? control) => control is "hardmask-gray8-refuse-shared" or "hardmask-rgb8-refuse-shared" or "hardmask-cmyk8-refuse-shared";
     private static string HardMaskControlSource(string control)
     {
         string prefix = control.StartsWith("hardmask-rgb8-", StringComparison.Ordinal) ? "hardmask-rgb8-" : "hardmask-cmyk8-";

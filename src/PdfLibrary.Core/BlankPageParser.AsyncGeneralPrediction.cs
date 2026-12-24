@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -6,7 +6,7 @@ internal sealed partial class BlankPageParser
     {
         filters = null;
         budget.Work(1, origin);
-        if (dictionary.Items is not AsyncValueMap map || map.FilterKey is not { } key) return false;
+        if (dictionary.AsyncFilterKey is not { } key) return false;
         budget.Work(1, origin);
         if (!dictionary.Items.TryGetValue(key, out var value)) return false;
         budget.Work(1, origin);

@@ -1,7 +1,15 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
+    private bool HasEmptyUnfilteredImageParameters(Dictionary dictionary, Value parameters)
+        => parameters is Dictionary { Items.Count: 0 }
+            && (!TryGet(dictionary, "Filter", out var filter) || filter is Null or Array { Items.Count: 0 });
+
+    private bool IsEmptyUnfilteredImageParameterEntry(Dictionary dictionary, KeyValuePair<byte[], Value> entry)
+        => HasEmptyUnfilteredImageParameters(dictionary, entry.Value) && Matches(entry.Key, "DecodeParms")
+            && TryGet(dictionary, "Subtype", out var subtype) && subtype is Name name && Matches(name.Bytes, "Image");
+
     private readonly record struct PngImageHeader(long Width, long Height, int Components, long Decoded, Reference? Mask, Reference Identity, int Precision = 8)
     {
         internal long CanonicalBytes => checked(Width * Height * Components * (Precision > 8 ? 2 : 1));
@@ -97,7 +105,7 @@ internal sealed partial class BlankPageParser
         await ReadOptionalObjectMembershipAsync(header,origin).ConfigureAwait(false);
         // Only bounded known metadata can be cloned; stream Filter/DecodeParms retain existing grammar.
         if(header.Items.Count>12) throw UnsupportedImage(origin);
-        var items=new SortedDictionary<byte[],Value>(header.Items.Comparer);
+        var items=new SortedDictionary<byte[],Value>(header.Comparer);
         foreach(var pair in header.Items)
         {
             budget.Work(1,origin);

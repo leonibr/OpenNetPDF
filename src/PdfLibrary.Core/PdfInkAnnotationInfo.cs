@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached native ink paths and markup metadata, independent of appearance programs.</summary>
 public sealed class PdfInkAnnotationInfo : PdfAnnotationInfo

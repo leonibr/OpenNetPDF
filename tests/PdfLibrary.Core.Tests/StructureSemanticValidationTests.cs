@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text;
-using PdfLibrary;
+using NPdf;
 using Xunit;
 
 namespace PdfLibrary.Core.Tests;
@@ -17,7 +17,7 @@ public sealed class StructureSemanticValidationTests
         var figureIndex = structure.RootElements.Single().Children.OfType<PdfStructureElementInfo>().Single()
             .Children.OfType<PdfStructureElementInfo>().Single().Index;
 
-        var report = structure.ValidateSemantics();
+        var report = structure.ValidateSemantics(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(3, report.TotalIssueCount);
         Assert.False(report.IsTruncated);
@@ -34,7 +34,7 @@ public sealed class StructureSemanticValidationTests
             "<< /Type /StructElem /S /Document /P 5 0 R /Lang ( ) /K 7 0 R >>",
             "<< /Type /StructElem /S /Formula /P 6 0 R /Lang (\\t) /ActualText (+) /Pg 3 0 R /K 0 >>");
 
-        var report = structure.ValidateSemantics();
+        var report = structure.ValidateSemantics(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Empty(report.Issues);
         Assert.Equal(0, report.TotalIssueCount);
@@ -53,7 +53,7 @@ public sealed class StructureSemanticValidationTests
         var figureElement = Assert.IsType<PdfStructureElementInfo>(documentElement.Children[0]);
         var paragraphElement = Assert.IsType<PdfStructureElementInfo>(figureElement.Children[0]);
 
-        var report = structure.ValidateSemantics();
+        var report = structure.ValidateSemantics(cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Collection(report.Issues,
             issue => Assert.Equal(("MissingDocumentLanguage", (int?)null), (issue.Code, issue.ElementIndex)),
@@ -66,9 +66,9 @@ public sealed class StructureSemanticValidationTests
     {
         var structure = MissingLanguageFigure();
 
-        var capped = structure.ValidateSemantics(new PdfStructureValidationOptions { MaxReportedIssues = 1 });
-        var countOnly = structure.ValidateSemantics(new PdfStructureValidationOptions { MaxReportedIssues = 0 });
-        var exactTraversal = structure.ValidateSemantics(new PdfStructureValidationOptions { MaxTraversalItems = 3, MaxDepth = 2 });
+        var capped = structure.ValidateSemantics(new PdfStructureValidationOptions { MaxReportedIssues = 1 }, cancellationToken: TestContext.Current.CancellationToken);
+        var countOnly = structure.ValidateSemantics(new PdfStructureValidationOptions { MaxReportedIssues = 0 }, cancellationToken: TestContext.Current.CancellationToken);
+        var exactTraversal = structure.ValidateSemantics(new PdfStructureValidationOptions { MaxTraversalItems = 3, MaxDepth = 2 }, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Single(capped.Issues);
         Assert.Equal(3, capped.TotalIssueCount);
@@ -89,7 +89,7 @@ public sealed class StructureSemanticValidationTests
         AssertLimit(structure, new() { MaxWorkUnits = 1 }, nameof(PdfStructureValidationOptions.MaxWorkUnits));
         AssertLimit(structure, new() { MaxAccountedStorageBytes = 1 }, nameof(PdfStructureValidationOptions.MaxAccountedStorageBytes));
 
-        var error = Assert.Throws<ArgumentOutOfRangeException>(() => structure.ValidateSemantics(new() { MaxReportedIssues = -1 }));
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => structure.ValidateSemantics(new() { MaxReportedIssues = -1 }, cancellationToken: TestContext.Current.CancellationToken));
         Assert.Equal(nameof(PdfStructureValidationOptions.MaxReportedIssues), error.ParamName);
     }
 
@@ -103,7 +103,7 @@ public sealed class StructureSemanticValidationTests
         var error = Assert.Throws<OperationCanceledException>(() => structure.ValidateSemantics(cancellationToken: source.Token));
 
         Assert.Equal(source.Token, error.CancellationToken);
-        Assert.Equal("MissingDocumentLanguage", structure.ValidateSemantics().Issues[0].Code);
+        Assert.Equal("MissingDocumentLanguage", structure.ValidateSemantics(cancellationToken: TestContext.Current.CancellationToken).Issues[0].Code);
     }
 
     private static PdfStructure MissingLanguageFigure()

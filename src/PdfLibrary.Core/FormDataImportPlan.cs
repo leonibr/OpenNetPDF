@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // The codec owns immutable wire strings. This mapping retains only typed requests
 // and report names; the owning importer must stage once, close its source if

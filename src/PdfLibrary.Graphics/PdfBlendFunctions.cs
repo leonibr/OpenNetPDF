@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // Only B(Cb,Cs): the caller owns alpha, shape, masks and group/backdrop removal.
 internal static class PdfBlendFunctions

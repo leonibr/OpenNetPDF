@@ -2,7 +2,7 @@
 // and UnicodeData.txt. See ShapingUnicode.LICENSE.txt for distribution terms.
 // https://www.unicode.org/Public/17.0.0/ucd/Scripts.txt
 // https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class ShapingEngine
 {

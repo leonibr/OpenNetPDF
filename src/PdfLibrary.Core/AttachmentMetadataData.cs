@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // CPU-only metadata rules. Source filename text remains inert original data;
 // ValidFileName is an authoring rule, never source-filespec admission policy.

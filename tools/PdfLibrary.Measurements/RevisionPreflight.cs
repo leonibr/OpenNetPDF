@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using PdfLibrary;
+using NPdf;
 
 internal static class RevisionPreflight
 {

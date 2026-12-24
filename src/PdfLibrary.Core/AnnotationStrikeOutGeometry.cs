@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal readonly record struct AnnotationStrikeOutSegment(double X1, double Y1, double X2, double Y2);
 internal sealed class AnnotationStrikeOutGeometryPlan(AnnotationQuadGeometryPlan quads,

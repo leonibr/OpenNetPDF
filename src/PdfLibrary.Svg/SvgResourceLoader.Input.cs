@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record SvgResourceBytes(string Identity,string MediaType,byte[] Bytes,string? Charset=null);
 

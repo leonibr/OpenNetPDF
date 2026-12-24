@@ -1,4 +1,6 @@
-namespace PdfLibrary;
+using System.Buffers;
+
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -80,7 +82,7 @@ internal sealed partial class BlankPageParser
             : node.Kind == SourceColorSpaceKind.Rgb ? scope?.Rgb
             : node.Kind == SourceColorSpaceKind.Cmyk ? scope?.Cmyk : null;
 
-    private bool PushDefaultFrame(SourceDefaultFrame[] frames, ref int count, Dictionary? resources,
+    private bool PushDefaultFrame(Span<SourceDefaultFrame> frames, ref int count, Dictionary? resources,
         SourceColorSpaceDefinition node, bool allowDefaults, int prefix, int edges, long origin)
     {
         var cached = FindDefaultUse(resources, node, allowDefaults, origin);
@@ -140,11 +142,14 @@ internal sealed partial class BlankPageParser
     }
 
     private SourceDefaultFrame[] DefaultFrames(out long storage, long origin)
+        => DefaultFrames(out storage, out _, origin, pooled: false);
+
+    private SourceDefaultFrame[] DefaultFrames(out long storage, out int maximum, long origin, bool pooled)
     {
-        int maximum = ColorResourceLimits.From(budget.Limits, budget.ImportColorLimits).MaxColorSpaceDepth;
+        maximum = ColorResourceLimits.From(budget.Limits, budget.ImportColorLimits).MaxColorSpaceDepth;
         storage = checked(64L + 128L * maximum);
         budget.Storage(storage, origin);
-        try { return new SourceDefaultFrame[maximum]; }
+        try { return pooled ? ArrayPool<SourceDefaultFrame>.Shared.Rent(maximum) : new SourceDefaultFrame[maximum]; }
         catch { budget.ReleaseStorage(storage); throw; }
     }
 }

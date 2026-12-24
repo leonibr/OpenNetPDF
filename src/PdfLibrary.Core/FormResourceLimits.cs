@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed record FormResourceLimits(int MaxFormFields, int MaxFormWidgets, int MaxFormDepth,
     int MaxFormOptions, long MaxFormTextBytes, long MaxFormAppearanceBytes, int MaxFormNodes)

@@ -123,7 +123,7 @@ public sealed class R2NavigationDemoTests
                 top: kind == 0 ? 340 : kind == 4 ? 380 : kind == 6 ? 350 : null,
                 zoom: kind == 0 ? 0 : null);
         }
-        var page = Assert.Single(nav.GetProperty("pageLinks").EnumerateArray().Where(p => p.GetProperty("links").GetArrayLength() != 0));
+        var page = Assert.Single(nav.GetProperty("pageLinks").EnumerateArray(), p => p.GetProperty("links").GetArrayLength() != 0);
         Assert.Equal(reversed ? 7 : 0, page.GetProperty("pageIndex").GetInt32());
         var links = page.GetProperty("links"); Assert.Equal(8, links.GetArrayLength());
         for (int i = 0; i < 8; i++)
@@ -172,7 +172,7 @@ public sealed class R2NavigationDemoTests
 
     private static void Links(JsonElement nav, string prefix, int pageIndex, bool scaled)
     {
-        var page = Assert.Single(nav.GetProperty("pageLinks").EnumerateArray().Where(p => p.GetProperty("links").GetArrayLength() != 0));
+        var page = Assert.Single(nav.GetProperty("pageLinks").EnumerateArray(), p => p.GetProperty("links").GetArrayLength() != 0);
         Assert.Equal(pageIndex, page.GetProperty("pageIndex").GetInt32());
         var links = page.GetProperty("links"); Assert.Equal(3, links.GetArrayLength());
         Box(links[0].GetProperty("rectangle"), scaled ? 40 : 20, scaled ? 20 : 40, scaled ? 240 : 120, scaled ? 40 : 80);
@@ -447,9 +447,9 @@ public sealed class R2NavigationDemoTests
             Assert.Equal(JsonValueKind.Null, info.GetProperty(field).ValueKind);
     }
     private static JsonElement Named(JsonElement nav, string name)
-        => Assert.Single(nav.GetProperty("namedDestinations").EnumerateArray().Where(n => n.GetProperty("name").GetString() == name)).GetProperty("destination");
+        => Assert.Single(nav.GetProperty("namedDestinations").EnumerateArray(), n => n.GetProperty("name").GetString() == name).GetProperty("destination");
     private static JsonElement PageLinks(JsonElement nav, int page)
-        => Assert.Single(nav.GetProperty("pageLinks").EnumerateArray().Where(p => p.GetProperty("pageIndex").GetInt32() == page)).GetProperty("links");
+        => Assert.Single(nav.GetProperty("pageLinks").EnumerateArray(), p => p.GetProperty("pageIndex").GetInt32() == page).GetProperty("links");
     private static void Destination(JsonElement value, int page, int kind, double? left = null, double? bottom = null, double? right = null, double? top = null, double? zoom = null)
     {
         Assert.Equal(page, value.GetProperty("pageIndex").GetInt32()); Assert.Equal(kind, value.GetProperty("kind").GetInt32());

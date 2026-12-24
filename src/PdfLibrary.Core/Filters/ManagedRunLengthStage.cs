@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // CPU-only state shared by synchronous and asynchronous iterative drivers.
 // The caller accounts decoded acceptance, edges and predictors separately.

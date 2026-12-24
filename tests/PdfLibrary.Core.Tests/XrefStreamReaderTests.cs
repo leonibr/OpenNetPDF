@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Xunit;
 using UglyToad.PdfPig.Tokens;
 using OracleDocument = UglyToad.PdfPig.PdfDocument;
@@ -9,6 +10,53 @@ public sealed class XrefStreamReaderTests
     [Fact]
     public void StandaloneUnfilteredIndexReturnsDetachedLiteralPageGeometry()
         => AssertLetter("xref-unfiltered-letter.pdf");
+
+    [Fact]
+    public void CanceledUnfilteredIndexKeepsAcceptedBytesCharged()
+    {
+        using var source = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Fixtures", "xref-unfiltered-letter.pdf"));
+        using var cancellation = new CancellationTokenSource();
+        var budget = new ReaderBudget(new(), source, source.Length, cancellation.Token, Stopwatch.GetTimestamp());
+        budget.AssetEncoded = _ =>
+        {
+            if (budget.LifetimeContentBytes == 1) cancellation.Cancel();
+        };
+
+        var parser = new BlankPageParser(budget);
+        var error = Assert.Throws<OperationCanceledException>(() => parser.Parse());
+        Assert.Equal(cancellation.Token, error.CancellationToken);
+        Assert.Equal(1, budget.LifetimeContentBytes);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task OneByteObjectZeroGenerationRequiresTheFreeSentinel(bool valid)
+    {
+        var prefix = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "xref-unfiltered-letter.pdf"))[..203];
+        var rows = Convert.FromHexString("000000FF0100090001003A00010073000100CB00");
+        if (!valid) rows[3] = 254;
+        var bytes = prefix.Concat("4 0 obj\n<< /Type /XRef /Size 5 /Root 1 0 R /W [1 2 1] /Length 20 >>\nstream\n"u8.ToArray())
+            .Concat(rows).Concat("\nendstream\nendobj\nstartxref\n203\n%%EOF\n"u8.ToArray()).ToArray();
+        var token = TestContext.Current.CancellationToken;
+        using var syncSource = new MemoryStream(bytes);
+        using var asyncSource = new MemoryStream(bytes);
+        if (valid)
+        {
+            using var syncDocument = PdfDocument.Open(syncSource, cancellationToken: token);
+            await using var asyncDocument = await PdfDocument.OpenAsync(asyncSource, cancellationToken: token);
+            var letter = new PdfPageBox(0, 0, 612, 792);
+            Assert.Equal(letter, syncDocument.GetPageInfo(0, token).MediaBox);
+            Assert.Equal(letter, asyncDocument.GetPageInfo(0, token).MediaBox);
+        }
+        else
+        {
+            var syncError = Assert.Throws<PdfException>(() => PdfDocument.Open(syncSource, cancellationToken: token));
+            var asyncError = await Assert.ThrowsAsync<PdfException>(() => PdfDocument.OpenAsync(asyncSource, cancellationToken: token));
+            Assert.Equal("MalformedInput", syncError.Code);
+            Assert.Equal(syncError.Code, asyncError.Code);
+        }
+    }
 
     [Fact]
     public void StandaloneStoredFlateIndexReturnsTheSameLiteralGeometry()

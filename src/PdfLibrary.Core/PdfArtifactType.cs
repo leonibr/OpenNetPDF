@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Page edges to which a PDF 1.7 Pagination or Background artifact is logically attached.</summary>
 [Flags]

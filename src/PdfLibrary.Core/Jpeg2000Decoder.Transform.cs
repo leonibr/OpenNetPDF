@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class Jpeg2000Decoder
 {
@@ -75,29 +75,34 @@ internal sealed partial class Jpeg2000Decoder
         if (tile.Header.Transform != 0)
         {
             var components = tile.Components!;
-            if (components[0].Integers is not null)
+            if (components[0].Integers is { } luminance)
             {
+                var blueDifference = components[1].Integers!;
+                var redDifference = components[2].Integers!;
                 for (var i = 0; i < size; i++)
                 {
                     budget.Work();
-                    var y = components[0].Integers![i];
-                    var cb = components[1].Integers![i]; var cr = components[2].Integers![i];
+                    var y = luminance[i];
+                    var cb = blueDifference[i]; var cr = redDifference[i];
                     var green = y - (cb + cr).Right(66).Left(64);
-                    components[0].Integers[i] = cr + green;
-                    components[1].Integers[i] = green;
-                    components[2].Integers[i] = cb + green;
+                    luminance[i] = cr + green;
+                    blueDifference[i] = green;
+                    redDifference[i] = cb + green;
                 }
             }
             else
             {
+                var realLuminance = components[0].Reals!;
+                var blueDifference = components[1].Reals!;
+                var redDifference = components[2].Reals!;
                 for (var i = 0; i < size; i++)
                 {
                     budget.Work();
-                    var y = components[0].Reals![i];
-                    var cb = components[1].Reals![i]; var cr = components[2].Reals![i];
-                    components[0].Reals[i] = y + 1.402 * cr;
-                    components[1].Reals[i] = y - 0.34413 * cb - 0.71414 * cr;
-                    components[2].Reals[i] = y + 1.772 * cb;
+                    var y = realLuminance[i];
+                    var cb = blueDifference[i]; var cr = redDifference[i];
+                    realLuminance[i] = y + 1.402 * cr;
+                    blueDifference[i] = y - 0.34413 * cb - 0.71414 * cr;
+                    redDifference[i] = y + 1.772 * cb;
                 }
             }
         }

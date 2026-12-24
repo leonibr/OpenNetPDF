@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 // Credential validation completes before source queries. Its counters
 // subsequently join the same reader operation rather than restarting.

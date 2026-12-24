@@ -199,6 +199,10 @@ without metrics estimation: already-subset programs need no H glyph. PDF widths
 and ToUnicode remain independent of TrueType advances/Unicode cmap. Identity-H/
 CIDFontType2 supports bounded explicit or Identity CID-to-GID maps; shown Identity
 CIDs must be in the program's glyph range. Missing map tails select `.notdef`.
+For the untagged Identity profile emitted by MuPDF, the Type0 font and descriptor
+can use the embedded program's full name while the descendant uses its PostScript
+name. Both names must match the embedded TrueType name table. This profile can
+omit `CapHeight`. Import preserves the embedded program, glyph mapping, and widths.
 Supported simple TrueType rendering currently uses explicit WinAnsi/MacRoman or
 admitted bounded Differences resolved through actual post names/supported standard
 names. Symbolic/default, StandardEncoding, MacExpert and unresolved naming profiles

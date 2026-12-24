@@ -52,6 +52,8 @@ public sealed class IntegratedLifecycleTests
         Assert.Equal("PDF-080", error.FeatureId);
         Assert.Equal("Save", error.Operation);
         Assert.Equal("MaxOutputBytes", error.LimitName);
+        Assert.Contains(error.Operation, error.Message);
+        Assert.Contains("MaxOutputBytes", error.Message);
         Assert.InRange(failedOutput.Length, 0, 1);
         AssertReaderUnchanged(reader, source, original);
         using var retry = new MemoryStream(4096);

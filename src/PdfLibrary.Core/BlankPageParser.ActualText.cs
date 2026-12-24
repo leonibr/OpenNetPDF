@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -43,15 +43,7 @@ internal sealed partial class BlankPageParser
         {
             var units = (bytes.Length - 2) / 2;
             if (units > extractionLimits.MaxTextCodeUnits - characterCount) throw budget.Limit("MaxTextCodeUnits", offset);
-            if (units > textCharacters.Length - characterCount)
-            {
-                var capacity = (int)Math.Min(extractionLimits.MaxTextCodeUnits,
-                    Math.Max(characterCount + (long)units, Math.Max(16L, 2L * textCharacters.Length)));
-                budget.Storage((64L + 2L * capacity + 7) & ~7L, offset);
-                var next = new char[capacity];
-                for (var i = 0; i < characterCount; i++) { budget.Work(1, offset); next[i] = textCharacters[i]; }
-                textCharacters = next;
-            }
+            EnsureTextCapacity(units, offset);
             for (var at = 2; at < bytes.Length; at += 2)
             { budget.Work(1, offset); textCharacters[characterCount++] = (char)((bytes[at] << 8) | bytes[at + 1]); }
         }

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // One instance belongs to the entire unpublished form operation, including every
 // widget, N/R/D state, fallback attempt, line candidate and font-size trial.

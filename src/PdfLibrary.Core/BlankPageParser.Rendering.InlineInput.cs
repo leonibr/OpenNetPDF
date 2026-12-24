@@ -1,6 +1,6 @@
 using System.IO.Compression;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {

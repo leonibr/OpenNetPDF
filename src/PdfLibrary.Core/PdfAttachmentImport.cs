@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Explicit attachment namespace and opt-in whole-collection import.</summary>
 public sealed class PdfAttachmentImportOptions

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -216,7 +216,7 @@ internal sealed partial class BlankPageParser
             var xDensity = (await WordAsync().ConfigureAwait(false)); var yDensity = (await WordAsync().ConfigureAwait(false));
             var xThumb = (await ByteAsync().ConfigureAwait(false)); var yThumb = (await ByteAsync().ConfigureAwait(false));
             if (units > 2 || xDensity == 0 || yDensity == 0 || end - at != 3 * xThumb * yThumb) throw Malformed(origin);
-            if (major != 1 || minor != 2) throw Unsupported(origin);
+            if (major != 1 || minor is not (1 or 2)) throw Unsupported(origin);
             budget!.Work(2, start);
             if (jfif || markers != 2) throw Malformed(origin);
             jfif = true;

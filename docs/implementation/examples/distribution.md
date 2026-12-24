@@ -1,4 +1,4 @@
-# NPDF package identity, dependencies and redistribution
+# NPdf package identity, dependencies and redistribution
 
 Use the [local feed instructions](../../../README.md) for the unpublished preview.
 
@@ -12,21 +12,23 @@ returning an attachment. Query parameters cannot select a file or remote source.
 
 ## Use the existing APIs
 
-Package IDs differ from the existing project, assembly and namespace names.
+Each package ID matches its public namespace.
 Both packages target the portable `net10.0` framework and contain managed
 assemblies, without OS-specific package variants or runtime identifiers. Consumers
 use the same package on different operating systems. The selected R1
 [managed Flate/PNG codec](codec-hosts.md) has no library-imposed runtime-patch,
 OS, architecture or RID gate.
-Core remains `PdfLibrary.Core.dll` with public APIs in `PdfLibrary`; Layout remains
-`PdfLibrary.Layout.dll` with its existing namespaces. No source migration or assembly
-rename is required. During development use project references to
+
+Change earlier imports from `PdfLibrary` to
+`NPdf` and from `PdfLibrary.Layout` to `NPdf.Layout`. Update qualified type names
+and recompile. Assembly files remain `PdfLibrary.Core.dll` and `PdfLibrary.Layout.dll`.
+During development use project references to
 `src/PdfLibrary.Core/PdfLibrary.Core.csproj` and, when needed,
 `src/PdfLibrary.Layout/PdfLibrary.Layout.csproj`, as the shared Web sample does.
-The release script tests both packages in a separate consumer project using a local feed.
+The release script tests each package in its own console project using a local feed.
 
 ```csharp
-using PdfLibrary;
+using NPdf;
 
 using var builder = PdfDocumentBuilder.Create();
 builder.AddPage(new PdfPageSize(612, 792));

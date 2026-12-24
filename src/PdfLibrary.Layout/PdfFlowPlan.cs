@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 public sealed class PdfFlowPlan : IDisposable
 {

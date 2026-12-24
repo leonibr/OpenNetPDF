@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // A decoder for the already admitted, independently owned font closure. It owns
 // mapping tables, but never owns the caller's decoded stream or returned strings.

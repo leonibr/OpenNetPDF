@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public sealed partial class PdfDocument
 {
@@ -69,7 +69,11 @@ public sealed partial class PdfDocument
             budget.Storage(4096); rootReserved = true;
             if (recoveryOptions is null)
             {
-                parser = new BlankPageParser(budget, asynchronous: true,structuralSourceAdmission:true);
+                parser = new BlankPageParser(budget, asynchronous: true,structuralSourceAdmission:true)
+                {
+                    RecycleAsyncSyntax = securityOpening is null && !limits.SanitizationSource
+                        && !limits.SanitizationActions && !limits.SanitizationMetadata
+                };
                 parsed = await parser.ParseAsync().ConfigureAwait(false);
                 await parser.ClearAsyncParsingAsync().ConfigureAwait(false);
                 if (limits.SanitizationSource || limits.SanitizationActions || limits.SanitizationMetadata) parser.ClearSanitizationState();

@@ -1,4 +1,4 @@
-using PdfLibrary;
+using NPdf;
 using PdfPigDocument = UglyToad.PdfPig.PdfDocument;
 using Xunit;
 

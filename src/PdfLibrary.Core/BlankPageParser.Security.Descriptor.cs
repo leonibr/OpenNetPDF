@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal sealed partial class BlankPageParser
 {
@@ -38,7 +38,7 @@ internal sealed partial class BlankPageParser
                         {
                             for(int at=0;at<bytes.Length;at+=1024)
                             {int count=Math.Min(1024,bytes.Length-at);budget.Work(count,origin);credential.RawBytes.AsSpan(at,count).CopyTo(bytes.AsSpan(at,count));}
-                            var owned=new Text(bytes);securityDescriptorObjects=new(owned,securityDescriptorObjects);result.Items[pair.Key]=owned;
+                            var owned=new Text(bytes);securityDescriptorObjects=new(owned,securityDescriptorObjects);result.MutableItems[pair.Key]=owned;
                         }
                         catch{System.Security.Cryptography.CryptographicOperations.ZeroMemory(bytes);throw;}
                     }
@@ -47,10 +47,10 @@ internal sealed partial class BlankPageParser
                 if(Matches(pair.Key,"CF"))
                 {
                     var raw=await Resolve(pair.Value).ConfigureAwait(false);
-                    if(raw is Null){result.Items[pair.Key]=raw;continue;}
+                    if(raw is Null){result.MutableItems[pair.Key]=raw;continue;}
                     if(raw is not Dictionary filters)throw PdfSecurityCrypto.Malformed(budget,origin);
                     if(filters.Items.Count>budget.Limits.MaxCryptFilters)throw budget.Limit("MaxCryptFilters",origin);
-                    var owned=Copy(filters);result.Items[pair.Key]=owned;
+                    var owned=Copy(filters);result.MutableItems[pair.Key]=owned;
                     foreach(var filter in filters.Items)
                     {
                         budget.Work(1,origin);
@@ -58,19 +58,19 @@ internal sealed partial class BlankPageParser
                         if(filter.Value is Null)continue;
                         var value=await Resolve(filter.Value).ConfigureAwait(false);
                         if(value is not Dictionary dictionary)throw PdfSecurityCrypto.Malformed(budget,origin);
-                        var entry=Copy(dictionary);owned.Items[filter.Key]=entry;
+                        var entry=Copy(dictionary);owned.MutableItems[filter.Key]=entry;
                         foreach(var item in dictionary.Items)
                         {
                             budget.Work(1,origin);
                             if(item.Value is Null)continue;
                             if(Matches(item.Key,"Type")||Matches(item.Key,"CFM")||Matches(item.Key,"Length")||Matches(item.Key,"AuthEvent"))
-                                entry.Items[item.Key]=await Resolve(item.Value).ConfigureAwait(false);
+                                entry.MutableItems[item.Key]=await Resolve(item.Value).ConfigureAwait(false);
                         }
                     }
                 }
                 else if(Matches(pair.Key,"Filter")||Matches(pair.Key,"V")||Matches(pair.Key,"R")||Matches(pair.Key,"Length")
                     ||Matches(pair.Key,"P")||Matches(pair.Key,"EncryptMetadata")||Matches(pair.Key,"StmF")||Matches(pair.Key,"StrF")||Matches(pair.Key,"EFF"))
-                    result.Items[pair.Key]=await Resolve(pair.Value).ConfigureAwait(false);
+                    result.MutableItems[pair.Key]=await Resolve(pair.Value).ConfigureAwait(false);
             }
             return result;
         }
@@ -79,7 +79,7 @@ internal sealed partial class BlankPageParser
         Dictionary Copy(Dictionary dictionary)
         {
             budget.Storage(128L+96L*dictionary.Items.Count,origin);
-            var items=new SortedDictionary<byte[],Value>(dictionary.Items.Comparer);
+            var items=new SortedDictionary<byte[],Value>(dictionary.Comparer);
             foreach(var pair in dictionary.Items){budget.Work(1,origin);items.Add(pair.Key,pair.Value);}
             return new(items);
         }

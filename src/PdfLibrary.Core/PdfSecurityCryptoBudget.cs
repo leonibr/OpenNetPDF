@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 // A real reader and a real writer share protocol/provider code while retaining
 // their own operation, offset and aggregate accounting. Owners fund this adapter.

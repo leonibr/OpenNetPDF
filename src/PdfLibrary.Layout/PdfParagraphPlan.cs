@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace PdfLibrary.Layout;
+namespace NPdf.Layout;
 
 /// <summary>Owned immutable layout. Dispose drops retained text, fonts and destination references.</summary>
 public sealed class PdfParagraphPlan : IDisposable

@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfFormFlattenDataMode { RemoveSelectedFields = 0, RetainSelectedFields = 1 }
 public enum PdfFormFlattenAppearanceMode { Regenerate = 0, PreserveExistingNormal = 1 }

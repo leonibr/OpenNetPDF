@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 /// <summary>Detached line endpoints and stored metadata. Absent leader/caption/ending facts remain absent.</summary>
 public sealed class PdfLineAnnotationInfo : PdfAnnotationInfo

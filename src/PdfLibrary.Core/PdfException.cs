@@ -1,4 +1,4 @@
-namespace PdfLibrary;
+namespace NPdf;
 
 internal enum ShapingTrialFailure { None, MissingGlyph, RequiredFontSemantics }
 
@@ -18,14 +18,14 @@ public sealed class PdfException : Exception
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(operation);
         ArgumentException.ThrowIfNullOrWhiteSpace(limitName);
-        return new PdfException("ResourceLimitExceeded", operation, limitName, "PDF-080");
+        return new PdfException("ResourceLimitExceeded", operation, limitName, "PDF-080", includeContext: false);
     }
     /// <summary>Creates an unsupported-feature failure for an optional package operation.</summary>
     public static PdfException UnsupportedFeature(string operation, string featureId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(operation);
         ArgumentException.ThrowIfNullOrWhiteSpace(featureId);
-        return new PdfException("UnsupportedFeature", operation, featureId: featureId);
+        return new PdfException("UnsupportedFeature", operation, featureId: featureId, includeContext: false);
     }
     public string Code { get; }
     public string FeatureId { get; }
@@ -44,8 +44,12 @@ public sealed class PdfException : Exception
     }
 
     internal PdfException(string code, string operation, string? limitName = null,
-        string featureId = "PDF-003", long? sourceOffset = null, PdfRecoveryFailureReason? recoveryFailureReason = null)
-        : base($"PDF operation failed: {code}.")
+        string featureId = "PDF-003", long? sourceOffset = null, PdfRecoveryFailureReason? recoveryFailureReason = null,
+        bool includeContext = true)
+        // Public factories accept caller-supplied labels. Keep those out of diagnostic text.
+        : base(!includeContext ? $"PDF operation failed: {code}."
+            : limitName is null ? $"{operation} failed ({featureId}): {code}."
+            : $"{operation} failed ({featureId}): {code} ({limitName}).")
     {
         Code = code;
         Operation = operation;

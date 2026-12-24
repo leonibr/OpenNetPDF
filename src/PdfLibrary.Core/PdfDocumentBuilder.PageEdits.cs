@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace PdfLibrary;
+namespace NPdf;
 
 public enum PdfPageResizeMode { BoxOnly = 0, ScaleContent = 1 }
 
