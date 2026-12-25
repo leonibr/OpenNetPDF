@@ -24,7 +24,14 @@ public sealed partial class PdfPageBuilder
 
 public enum PdfFillRule { Nonzero = 0, EvenOdd = 1 }
 
-public sealed record PdfPageSize(double Width, double Height);
+public sealed record PdfPageSize(double Width, double Height)
+{
+    /// <summary>US Letter portrait, 612 by 792 PDF points.</summary>
+    public static PdfPageSize Letter { get; } = new(612, 792);
+
+    /// <summary>ISO A4 portrait, rounded to 595 by 842 whole PDF points.</summary>
+    public static PdfPageSize A4 { get; } = new(595, 842);
+}
 
 public sealed record PdfSaveReport(long BytesWritten, int PageCount, bool CleanupFailed)
 {

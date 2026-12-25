@@ -2236,6 +2236,8 @@ S public override int NPdf.PdfPageSize.GetHashCode()
 S public double NPdf.PdfPageSize.Height { get; init; }
 S public override string NPdf.PdfPageSize.ToString()
 S public double NPdf.PdfPageSize.Width { get; init; }
+S public static NPdf.PdfPageSize NPdf.PdfPageSize.A4 { get; }
+S public static NPdf.PdfPageSize NPdf.PdfPageSize.Letter { get; }
 S public static bool NPdf.PdfPageSize.operator ==(NPdf.PdfPageSize? left, NPdf.PdfPageSize? right)
 S public static bool NPdf.PdfPageSize.operator !=(NPdf.PdfPageSize? left, NPdf.PdfPageSize? right)
 S public sealed class NPdf.PdfPageText
