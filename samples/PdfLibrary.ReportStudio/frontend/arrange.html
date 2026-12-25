@@ -1,0 +1,64 @@
+@if (reference() || state().repeat || state().swapPhotos) {
+  @let target = reference();
+  <section class="property-group arrange-panel" aria-labelledby="arrange-heading">
+    <div class="arrange-header">
+      <h2 id="arrange-heading">Arrange</h2>
+      @if (target) {
+        <label class="field arrange-reference">
+          <span>Align to</span>
+          <select (change)="chooseReference($event)">
+            @for (reference of references(); track reference.id) {
+              <option [value]="reference.id" [selected]="reference.id === target">{{reference.label}}</option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+    @if (target) {
+      @if (target === 'key') {
+        <label class="field arrange-key">
+          <span>Key object</span>
+          <select (change)="chooseKey($event)">
+            @for (object of state().objects; track object.id) {
+              <option [value]="object.id" [selected]="object.id === key()">{{object.name}}</option>
+            }
+          </select>
+        </label>
+      }
+      <div class="arrange-actions" role="group" aria-label="Alignment">
+        @for (action of alignment; track action.id) {
+          <button type="button" [attr.aria-label]="action.label" [title]="action.label"
+            [disabled]="!canAlign()" (click)="arrange(action.id)">
+            <folio-icon [name]="action.icon"/>
+          </button>
+        }
+      </div>
+      <div class="arrange-actions arrange-spacing" role="group" aria-label="Equal spacing">
+        <button type="button" [disabled]="!canSpace()" (click)="arrange('space-horizontal')">
+          <folio-icon name="align-horizontal-space-between"/>Horizontal<span class="sr-only"> spacing</span>
+        </button>
+        <button type="button" [disabled]="!canSpace()" (click)="arrange('space-vertical')">
+          <folio-icon name="align-vertical-space-between"/>Vertical<span class="sr-only"> spacing</span>
+        </button>
+      </div>
+      @if (target === 'key' && matchAxes().length) {
+        <div class="arrange-size" role="group" aria-label="Match key object size">
+          <div class="arrange-actions arrange-spacing">
+            <button type="button" [disabled]="!matchAxes().includes('width')" (click)="matchSize('width')">Match width</button>
+            <button type="button" [disabled]="!matchAxes().includes('height')" (click)="matchSize('height')">Match height</button>
+          </div>
+          <label class="transform-scale-lock">
+            <input type="checkbox" [checked]="keepProportions()" (change)="setMatchProportions($event)">
+            Keep proportions when matching
+          </label>
+        </div>
+      }
+    }
+    @if (state().repeat) {
+      <button class="arrange-repeat" type="button" (click)="openRepeat()">Repeat grid</button>
+    }
+    @if (state().swapPhotos) {
+      <button class="arrange-repeat" type="button" (click)="swapPhotos()">Swap photo sources</button>
+    }
+  </section>
+}

@@ -15,7 +15,8 @@ public sealed partial class PdfDocumentBuilder
             if (chunk.Commands[i].Operator is not (VectorOperator.Move or VectorOperator.Line or
                 VectorOperator.Close or VectorOperator.Fill or VectorOperator.Curve or VectorOperator.Stroke or
                 VectorOperator.SaveState or VectorOperator.RestoreState or VectorOperator.Transform or
-                VectorOperator.Clip or VectorOperator.End or VectorOperator.ArtifactBegin or VectorOperator.ArtifactEnd))
+                VectorOperator.Clip or VectorOperator.End or VectorOperator.ArtifactBegin or VectorOperator.ArtifactEnd or
+                VectorOperator.SvgWidth or VectorOperator.SvgCap or VectorOperator.SvgJoin or VectorOperator.SvgDash))
                 throw Unsupported("SaveAsync");
         }
     }

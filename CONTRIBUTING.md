@@ -1,5 +1,8 @@
 # Contributing
 
+Start with the [repository contributor instructions](AGENTS.md). The Folio sample has separate
+[Angular and ASP.NET Core instructions](samples/PdfLibrary.ReportStudio/AGENTS.md).
+
 Use the .NET SDK pinned in global.json and PowerShell 7. Run `pwsh ./release.ps1` from a clean checkout. It restores locked dependencies, builds NPDF.slnx, runs both test suites, packs Core and Layout and runs console examples using only the generated feed. It does not publish. Use an empty artifacts directory for each run.
 
 Exercise public behavior with small licensed or synthetic fixtures. Cover failure and resource limits, preserve sync and async behavior, and update the shared Web sample and relevant guide. Keep Core dependency-free. Call out public API changes explicitly.

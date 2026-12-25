@@ -1,0 +1,35 @@
+@if (panel(); as current) {
+  <section class="property-group" aria-labelledby="photo-caption-heading">
+    <h2 id="photo-caption-heading">Photo caption</h2>
+    @switch (current.kind) {
+      @case ('add') {
+        <button type="button" (click)="send({kind: 'add'})">Add caption</button>
+      }
+      @case ('attach') {
+        <button type="button" (click)="send({kind: 'attach'})">Attach selected text as caption</button>
+      }
+      @case ('select') {
+        <button type="button" (click)="send({kind: 'select'})">Select caption</button>
+      }
+      @case ('caption') {
+        <p class="muted">Attached to {{current.photoName}}</p>
+        <div class="fields">
+          <label class="field"><span>Caption placement</span>
+            <select aria-label="Caption placement" (change)="setPosition($event)">
+              <option value="below" [selected]="current.position === 'below'">Below photo</option>
+              <option value="above" [selected]="current.position === 'above'">Above photo</option>
+            </select>
+          </label>
+          <label class="field"><span>Caption gap (pt)</span>
+            <input type="number" min="0" [max]="current.maxGap" step="any" required
+              [value]="current.gap" (change)="setGap($event, current.gap)">
+          </label>
+        </div>
+        <div class="button-row">
+          <button type="button" (click)="send({kind: 'selectPhoto'})">Select photo</button>
+          <button type="button" (click)="send({kind: 'detach'})">Detach caption</button>
+        </div>
+      }
+    }
+  </section>
+}

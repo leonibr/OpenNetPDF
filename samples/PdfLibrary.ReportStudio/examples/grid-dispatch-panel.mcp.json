@@ -1,0 +1,273 @@
+{
+  "output": "grid-dispatch-panel.folio.json",
+  "design": {
+    "title": "The Grid at Dusk | Evening dispatch panel",
+    "inputs": [
+      {
+        "key": "dispatch",
+        "mode": "dataset",
+        "name": "Evening dispatch",
+        "fields": [
+          {
+            "key": "time",
+            "label": "Time"
+          },
+          {
+            "key": "solar",
+            "label": "Solar (MW)"
+          },
+          {
+            "key": "scheduled",
+            "label": "Schedule (MW)"
+          },
+          {
+            "key": "calm",
+            "label": "Calm output (MW)"
+          }
+        ],
+        "sample": [
+          {
+            "time": "16:00",
+            "scheduled": 118,
+            "calm": 114,
+            "solar": 18
+          },
+          {
+            "time": "16:30",
+            "scheduled": 126,
+            "calm": 114,
+            "solar": 6
+          },
+          {
+            "time": "17:00",
+            "scheduled": 136,
+            "calm": 114,
+            "solar": 0
+          },
+          {
+            "time": "17:30",
+            "scheduled": 144,
+            "calm": 112,
+            "solar": 0
+          },
+          {
+            "time": "18:00",
+            "scheduled": 148,
+            "calm": 112,
+            "solar": 0
+          },
+          {
+            "time": "18:30",
+            "scheduled": 146,
+            "calm": 116,
+            "solar": 0
+          },
+          {
+            "time": "19:00",
+            "scheduled": 140,
+            "calm": 120,
+            "solar": 0
+          },
+          {
+            "time": "19:30",
+            "scheduled": 132,
+            "calm": 122,
+            "solar": 0
+          },
+          {
+            "time": "20:00",
+            "scheduled": 124,
+            "calm": 120,
+            "solar": 0
+          }
+        ]
+      }
+    ],
+    "graphics": [
+      {
+        "key": "dispatchPanel",
+        "name": "Evening dispatch panel",
+        "width": 540,
+        "height": 435,
+        "layers": [
+          {
+            "kind": "rectangle",
+            "name": "Panel background",
+            "x": 0,
+            "y": 0,
+            "width": 540,
+            "height": 435,
+            "color": "#0e1a2c"
+          },
+          {
+            "kind": "text",
+            "name": "Dispatch panel label",
+            "x": 20,
+            "y": 18,
+            "width": 500,
+            "height": 20,
+            "parts": [
+              "EVENING DISPATCH  /  HALF-HOUR READINGS"
+            ],
+            "font": "mono",
+            "size": 10,
+            "color": "#9cc4ee"
+          },
+          {
+            "kind": "chart",
+            "name": "Dispatch stack",
+            "title": "Scheduled power and calm output",
+            "x": 16,
+            "y": 48,
+            "width": 508,
+            "height": 265,
+            "input": "dispatch",
+            "category": "time",
+            "style": "stacked-marks",
+            "unit": "MW",
+            "rowLimit": 9,
+            "series": [
+              {
+                "field": "solar",
+                "label": "Solar",
+                "color": "#d2a34e"
+              },
+              {
+                "field": "calm",
+                "subtractField": "solar",
+                "label": "Wind delivered",
+                "color": "#9cc4ee"
+              },
+              {
+                "field": "scheduled",
+                "subtractField": "calm",
+                "floorAtZero": true,
+                "label": "Short of schedule",
+                "color": "#ff7a45"
+              }
+            ],
+            "marks": {
+              "background": "#0e1a2c",
+              "ink": "#ffffff",
+              "pitch": 2.8,
+              "thickness": 1.8,
+              "gap": 4,
+              "valuePerMark": 2,
+              "plot": {
+                "guides": "ticks",
+                "leftInset": 44,
+                "rightInset": 8
+              }
+            },
+            "markTable": {
+              "heading": true,
+              "rows": [
+                {
+                  "field": "scheduled",
+                  "subtractField": "calm",
+                  "label": "Shortfall",
+                  "color": "#ff7a45"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "rectangle",
+            "name": "Divider",
+            "x": 20,
+            "y": 324,
+            "width": 500,
+            "height": 1,
+            "color": "#33445c"
+          },
+          {
+            "kind": "chart",
+            "name": "Shortfall total",
+            "title": "Missing from delivery",
+            "x": 20,
+            "y": 342,
+            "width": 300,
+            "height": 72,
+            "input": "dispatch",
+            "category": "time",
+            "style": "total",
+            "unit": "MWh",
+            "rowLimit": 9,
+            "series": [
+              {
+                "field": "scheduled",
+                "subtractField": "calm",
+                "floorAtZero": true,
+                "multiplier": 0.5,
+                "color": "#ff7a45"
+              }
+            ],
+            "marks": {
+              "background": "#0e1a2c",
+              "ink": "#ffffff",
+              "totalPrint": {
+                "numberSize": 40,
+                "captionGap": 18
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "name": "Dispatch dashboard",
+        "layers": [
+          {
+            "kind": "text",
+            "name": "Eyebrow",
+            "x": 36,
+            "y": 45,
+            "width": 540,
+            "height": 20,
+            "parts": [
+              "THE GRID AT DUSK  /  OPERATIONS"
+            ],
+            "font": "mono",
+            "size": 11,
+            "color": "#4a586b"
+          },
+          {
+            "kind": "text",
+            "name": "Headline",
+            "x": 36,
+            "y": 78,
+            "width": 540,
+            "height": 65,
+            "parts": [
+              "The evening gap"
+            ],
+            "font": "serif",
+            "size": 42,
+            "color": "#0e1a2c"
+          },
+          {
+            "kind": "text",
+            "name": "Editorial context",
+            "x": 36,
+            "y": 154,
+            "width": 530,
+            "height": 36,
+            "parts": [
+              "Scheduled supply, calm output, and the energy missing from delivery."
+            ],
+            "size": 14,
+            "color": "#4a586b"
+          },
+          {
+            "kind": "graphic",
+            "name": "Evening dispatch panel",
+            "graphic": "dispatchPanel",
+            "x": 36,
+            "y": 205
+          }
+        ]
+      }
+    ]
+  }
+}

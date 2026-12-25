@@ -8,9 +8,9 @@ option properties before relying on them. A supported type can contain experimen
 | Classification | Core types | Core members | Layout types | Layout members |
 | --- | ---: | ---: | ---: | ---: |
 | S · Supported | 43 | 342 | 21 | 231 |
-| E · Experimental | 389 | 3,270 | 33 | 380 |
+| E · Experimental | 391 | 3,283 | 33 | 380 |
 | I · Implementation-only | 0 | 2 | 0 | 0 |
-| Total | 432 | 3,614 | 54 | 611 |
+| Total | 434 | 3,627 | 54 | 611 |
 
 - **Supported** covers the [preview workflows and limits](implementation/examples/r1-guide.md). The preview can still change before a stable release.
 - **Experimental** APIs are callable and subject to change. Keep them out of the default examples. This includes recovery, advanced flow layout and tagged structure editing.
@@ -49,6 +49,10 @@ emitting a report. Include sync and async entry points where listed in the inven
 | Forms, annotations, attachments, navigation and tagged structure | Document relationships and preservation need explicit support boundaries. The preview's basic page edits cover page content and geometry. |
 | Visible-only extraction, pattern search, reading-order analysis and table extraction | The supported extraction contract is content-order text and glyph metrics with ordinal literal search. |
 | Rendering, broader color and graphics profiles, advanced font handling and `PdfFlow*` | The initial graphics and layout contracts cover the documented resource profiles and paragraph and table pagination. |
+
+The Folio experiment adds line caps, joins, dashes and widths, Unicode glyph
+advance measurement, trim and bleed boxes, and an option to defer direct-shading
+geometry validation. These APIs are experimental. Existing callers need no migration.
 
 Keep the caller-supplied scratch interfaces supported because they enable the
 documented nonseekable stream workflows. Keep stream feature inspection supported

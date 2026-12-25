@@ -1,0 +1,35 @@
+<dialog #dialog id="watermark-dialog" aria-labelledby="watermark-heading" (close)="closed()">
+  <form #form (submit)="add($event)">
+    <header><h2 id="watermark-heading">{{request()?.existing ? 'Edit watermark' : 'Add watermark'}}</h2>
+      <button type="button" aria-label="Close" (click)="close()"><folio-icon name="x"/></button>
+    </header>
+    <label class="field"><span>Watermark text</span><input name="text" maxlength="100" value="DRAFT" required autofocus></label>
+    <div class="fields">
+      <label class="field"><span>Size (pt)</span><input name="size" type="number" min="8" max="300" step="any" value="66" required></label>
+      <label class="field"><span>Opacity (%)</span><input name="opacity" type="number" min="1" max="100" step="any" value="18" required></label>
+      <label class="field"><span>Angle (°)</span><input name="angle" type="number" min="-360" max="360" step="any" value="-30" required></label>
+      <label class="field"><span>Color</span><input name="color" type="color" value="#476095"></label>
+    </div>
+    <label class="field"><span>Position</span>
+      <select name="position" aria-label="Position" (change)="placement($event)">
+        <option value="center">Page center</option><option value="baseline">Exact baseline</option>
+      </select>
+    </label>
+    @if (custom() && request(); as current) {
+      <div class="fields">
+        <label class="field"><span>Baseline X from left (pt)</span>
+          <input name="x" type="number" min="-10000" max="10000" step="any" [value]="current.existing?.baseline?.x ?? current.width / 2" required>
+        </label>
+        <label class="field"><span>Baseline Y from top (pt)</span>
+          <input name="y" type="number" min="-10000" max="10000" step="any" [value]="current.existing?.baseline?.y ?? current.height / 2" required>
+        </label>
+      </div>
+    }
+    @if (request()?.allowAll) {
+      <label class="field"><span>Apply to</span>
+        <select name="scope" aria-label="Apply to"><option value="current">Current page</option><option value="all">All pages</option></select>
+      </label>
+    }
+    <footer><span role="alert">{{error()}}</span><button type="submit" class="primary">{{request()?.existing ? 'Apply watermark' : 'Add watermark'}}</button></footer>
+  </form>
+</dialog>

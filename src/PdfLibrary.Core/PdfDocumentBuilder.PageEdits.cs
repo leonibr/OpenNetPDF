@@ -151,8 +151,36 @@ public sealed partial class PdfDocumentBuilder
         finally { ExitOperation(); }
     }
 
+    /// <summary>Sets or clears the explicit trim and bleed boxes on a page.</summary>
+    /// <remarks>The boxes are in PDF user space and must fit inside the current crop box.
+    /// When both are supplied, the bleed box must contain the trim box.</remarks>
+    public void SetPagePrintBoxes(int pageIndex, PdfPageBox? trimBox, PdfPageBox? bleedBox,
+        CancellationToken cancellationToken = default)
+    {
+        const string operation = "SetPagePrintBoxes";
+        EnterOperation(access: AuthorizationAccess.Assembly);
+        var started = Stopwatch.GetTimestamp(); long work = 0;
+        try
+        {
+            ThrowIfDisposed(); EditBoundary(operation, cancellationToken, started, ref work);
+            var page = PageAt(pageIndex);
+            var crop = page.Geometry?.CropBox ?? new(0, 0, page.Width, page.Height);
+            if (bleedBox is { } bleed && (!PageScale.ValidBox(bleed) || !Contains(crop, bleed)))
+                throw new ArgumentOutOfRangeException(nameof(bleedBox));
+            if (trimBox is { } trim && (!PageScale.ValidBox(trim) || !Contains(bleedBox ?? crop, trim)))
+                throw new ArgumentOutOfRangeException(nameof(trimBox));
+            PublishGeometry(page, null, 0, false, operation, cancellationToken, started, ref work, new(trimBox, bleedBox));
+        }
+        finally { ExitOperation(); }
+
+        static bool Contains(PdfPageBox outer, PdfPageBox inner) => inner.Left >= outer.Left
+            && inner.Bottom >= outer.Bottom && inner.Right <= outer.Right && inner.Top <= outer.Top;
+    }
+
+    private readonly record struct PrintBoxes(PdfPageBox? Trim, PdfPageBox? Bleed);
+
     private void PublishGeometry(Page page, PdfPageBox? cropBox, int rotation, bool changeCrop,
-        string operation, CancellationToken token, long started, ref long work)
+        string operation, CancellationToken token, long started, ref long work, PrintBoxes? print = null)
     {
         const long storage = 768;
         RequireCapacity(options.MaxAccountedStorageBytes - liveStorage, storage, "MaxAccountedStorageBytes", operation);
@@ -165,9 +193,17 @@ public sealed partial class PdfDocumentBuilder
             var old = page.Geometry;
             var next = new PdfPageGeometry(old?.MediaBox ?? new(0, 0, page.Width, page.Height),
                 changeCrop ? (cropBox is null ? null : new(cropBox.Left, cropBox.Bottom, cropBox.Right, cropBox.Top)) : old?.ExplicitCropBox,
-                changeCrop ? old?.Rotation ?? 0 : rotation,
-                old?.ExplicitBleedBox, old?.ExplicitTrimBox, old?.ExplicitArtBox) { CompatibilityReport = old?.CompatibilityReport, ImportedTransparencyGroup = old?.ImportedTransparencyGroup };
-            bool changed=changeCrop ? !Equals(old?.ExplicitCropBox,cropBox) : (old?.Rotation??0)!=rotation;
+                changeCrop || print.HasValue ? old?.Rotation ?? 0 : rotation,
+                print.HasValue ? print.Value.Bleed : old?.ExplicitBleedBox,
+                print.HasValue ? print.Value.Trim : old?.ExplicitTrimBox,
+                old?.ExplicitArtBox)
+            {
+                CompatibilityReport = old?.CompatibilityReport,
+                ImportedTransparencyGroup = old?.ImportedTransparencyGroup,
+                SourceTransparencyGroup = old?.SourceTransparencyGroup
+            };
+            bool changed = !Equals(old?.ExplicitCropBox, next.ExplicitCropBox) || (old?.Rotation ?? 0) != next.Rotation
+                || !Equals(old?.ExplicitBleedBox, next.ExplicitBleedBox) || !Equals(old?.ExplicitTrimBox, next.ExplicitTrimBox);
             using var revisions=StageStructureAttributeRevisionScope(RevisionWork,RevisionCheck,operation,
                 node=>changed&&StructureAttributeNodeTouchesPage(node,page,RevisionWork));
             work=revisionWork;

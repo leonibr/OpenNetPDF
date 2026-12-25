@@ -1,0 +1,176 @@
+<dialog #dialog id="proof-comparison" aria-labelledby="proof-comparison-title">
+  <header class="proof-header">
+    <div><h2 id="proof-comparison-title">Compare PDFs</h2><p>{{state()?.title}}</p></div>
+    <button type="button" aria-label="Close PDF comparison" (click)="close(dialog)"><folio-icon name="x"/></button>
+  </header>
+  @let current = state();
+  @let source = current?.trial ? (current?.trialName ?? 'Trial data') : current?.local ? 'Opened PDF' : 'Folio';
+  @let target = current?.label ?? 'Reference';
+  <div class="comparison-toolbar">
+    @if (current && current.choices.length > 1) {
+      <label class="proof-control comparison-reference-choice">Reference data
+        <select #edition (change)="emit({type: 'data', value: edition.value})">
+          <option value="" disabled [selected]="!current.choice">Choose data</option>
+          @for (reference of current.choices; track reference.id) {
+            <option [value]="reference.id" [selected]="current.choice === reference.id">{{reference.label}}</option>
+          }
+        </select>
+      </label>
+    }
+    <input #file type="file" accept=".pdf,application/pdf" aria-label="Reference PDF" hidden (change)="load(file)">
+    <button type="button" (click)="file.click()">{{current?.file && !current?.choice ? 'Replace reference' : 'Open reference PDF'}}</button>
+    @if (current?.file) {
+      @if (!current?.choice || (current?.choices?.length ?? 0) <= 1) {
+        <span class="comparison-filename" [title]="current?.file ?? ''">{{current?.file}}</span>
+      }
+      <button type="button" (click)="emit({type: 'remove'})">Remove reference</button>
+    }
+    <div class="proof-pagination" [attr.aria-label]="source + ' comparison pages'">
+      <button type="button" aria-label="Previous comparison page" [disabled]="(current?.page ?? 1) <= 1"
+        (click)="emit({type: 'page', value: (current?.page ?? 1) - 1})"><folio-icon name="chevron-left"/></button>
+      <label class="proof-control">{{source}} page
+        <input #pageNumber type="number" min="1" [max]="current?.pages ?? 1" [value]="current?.page || ''"
+          (change)="jump('page', pageNumber)">
+        <span> / {{current?.pages ?? 1}}</span>
+      </label>
+      <button type="button" aria-label="Next comparison page" [disabled]="(current?.page ?? 1) >= (current?.pages ?? 1)"
+        (click)="emit({type: 'page', value: (current?.page ?? 1) + 1})"><folio-icon name="chevron-right"/></button>
+    </div>
+    @if (current?.referencePages) {
+      <label class="proof-control">{{target}} page
+        <input #reference type="number" min="1" [max]="current?.referencePages ?? 1" [value]="current?.reference || ''"
+          (change)="jump('reference', reference)">
+        <span> / {{current?.referencePages}}</span>
+      </label>
+    }
+    <label class="proof-control">Comparison view
+      <select #mode (change)="emit({type: 'mode', value: mode.value})">
+        <option value="pair" [selected]="current?.mode === 'pair'">Side by side</option>
+        <option value="difference" [selected]="current?.mode === 'difference'" [disabled]="!current?.ready || !current?.matchSize">Differences</option>
+        <option value="text" [selected]="current?.mode === 'text'" [disabled]="!current?.page || !current?.reference || !current?.referencePages">Text changes</option>
+      </select>
+    </label>
+    <label class="proof-control">Comparison zoom
+      <select #zoom [disabled]="current?.mode === 'text'" (change)="emit({type: 'zoom', value: zoom.value})">
+        <option value="fit" [selected]="current?.zoom === 'fit'">Fit pages</option>
+        <option value="100" [selected]="current?.zoom === '100'">100%</option>
+        <option value="150" [selected]="current?.zoom === '150'">150%</option>
+      </select>
+    </label>
+    @if (current?.referencePages) {
+      <label class="proof-control">Review pages by
+        <select #reviewMode [disabled]="current?.loading" (change)="emit({type: 'scan-mode', value: reviewMode.value})">
+          <option value="text" [selected]="current?.reviewMode === 'text'">Text</option>
+          <option value="appearance" [selected]="current?.reviewMode === 'appearance'">Appearance</option>
+        </select>
+      </label>
+      <button type="button" aria-controls="comparison-page-review" [attr.aria-expanded]="!!current?.pageReview"
+        [disabled]="current?.loading && !current?.pageReview"
+        (click)="emit({type: 'scan'})">{{current?.pageReview ? 'Hide page review' : 'Find changed pages'}}</button>
+    }
+  </div>
+  <div class="comparison-workspace" [class.with-page-review]="!!current?.pageReview">
+    @if (current?.pageReview; as review) {
+      <aside id="comparison-page-review" [attr.aria-label]="review.mode === 'text' ? 'Page text review' : 'Page appearance review'">
+        <header>
+          <h3>{{review.mode === 'text' ? 'Page text review' : 'Page appearance review'}}</h3>
+          @if (review.running) {
+            <button type="button" (click)="emit({type: 'stop-scan'})">Stop</button>
+          }
+        </header>
+        <p role="status">
+          @if (review.running) { Checking {{review.done}} of {{review.total}} page pairs… }
+          @else if (review.done < review.total) { Checked {{review.done}} of {{review.total}} page pairs. }
+          @else if (review.entries.length) { {{review.entries.length}} {{review.entries.length === 1 ? 'result' : 'results'}} to review. }
+          @else if (review.mode === 'text') { No page text changes found. }
+          @else { No page appearance changes found. }
+          @if (review.mode === 'appearance') { <span>Tolerance {{review.threshold}} / 255</span> }
+          @if (!review.running && review.empty) {
+            <span>{{review.empty}} {{review.empty === 1 ? 'pair has' : 'pairs have'}} no selectable text.</span>
+          }
+        </p>
+        @if (review.entries.length) {
+          <ul>
+            @for (entry of review.entries; track entry.page + ':' + entry.reference) {
+              <li>
+                <button type="button" [attr.aria-current]="entry.page === current?.page && entry.reference === current?.reference ? 'true' : null"
+                  (click)="emit({type: 'review-page', page: entry.page, reference: entry.reference})">
+                  @switch (entry.kind) {
+                    @case ('current-only') { Current only · Page {{entry.page}} }
+                    @case ('reference-only') { Reference only · Page {{entry.reference}} }
+                    @case ('changed') { Text changed · Page {{entry.page}} / {{entry.reference}} }
+                    @case ('appearance') { Appearance changed · Page {{entry.page}} / {{entry.reference}} }
+                    @case ('size') { Page size changed · Page {{entry.page}} / {{entry.reference}} }
+                    @case ('unavailable') { {{review.mode === 'text' ? 'Text unavailable' : 'Appearance unavailable'}} · Page {{entry.page}} / {{entry.reference}} }
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </aside>
+    }
+  <div id="comparison-viewport" class="comparison-viewport" role="region" aria-label="Comparison pages" tabindex="0">
+    <div id="comparison-sheets" class="comparison-sheets" [hidden]="current?.mode === 'text'" [attr.aria-busy]="current?.loading ?? false">
+      <figure [hidden]="!current?.ready || !current?.page || current?.mode === 'difference'">
+        <figcaption>{{source}} · Page {{current?.page}}
+          @if (current?.currentSize; as size) { <span>{{size.width}} × {{size.height}} pt</span> }
+        </figcaption>
+        <canvas id="comparison-current" role="img" [attr.aria-label]="(current?.local ? source : source + ' PDF') + ' page ' + current?.page"></canvas>
+      </figure>
+      <figure [hidden]="!current?.ready || !current?.reference || !current?.referencePages || current?.mode === 'difference'">
+        <figcaption>{{target}} · Page {{current?.reference}}
+          @if (current?.referenceSize; as size) { <span>{{size.width}} × {{size.height}} pt</span> }
+        </figcaption>
+        <canvas id="comparison-reference" role="img" [attr.aria-label]="target + ' PDF page ' + current?.reference"></canvas>
+      </figure>
+      <figure [hidden]="!current?.ready || current?.mode !== 'difference'">
+        <figcaption>Differences · {{source}} {{current?.page}} / {{target}} {{current?.reference}}</figcaption>
+        <canvas id="comparison-difference" role="img" aria-label="PDF raster differences highlighted in magenta"></canvas>
+      </figure>
+    </div>
+    @if (current?.mode === 'text' && current?.textResult; as result) {
+      <section class="comparison-text" aria-label="Text changes">
+        @if (result.changes.length) {
+          <table>
+            <caption>{{result.changes.length}} {{result.changes.length === 1 ? 'changed passage' : 'changed passages'}}</caption>
+            <thead><tr>
+              <th scope="col">{{target}} · Page {{current?.reference}}</th>
+              <th scope="col">{{source}} · Page {{current?.page}}</th>
+            </tr></thead>
+            <tbody>
+              @for (change of result.changes; track $index) {
+                <tr>
+                  <td class="text-change-before">
+                    @for (part of change.before; track $index) {
+                      @if (part.changed) { <mark>{{part.text}}</mark> } @else { <span>{{part.text}}</span> }
+                    }
+                  </td>
+                  <td class="text-change-after">
+                    @for (part of change.after; track $index) {
+                      @if (part.changed) { <mark>{{part.text}}</mark> } @else { <span>{{part.text}}</span> }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p role="status">{{result.hasText ? 'No text changes on these pages.' : 'Neither page has selectable text.'}}</p>
+        }
+      </section>
+    }
+  </div>
+  </div>
+  <footer class="comparison-footer">
+    <span class="comparison-status" role="status">{{current?.status || current?.difference}}</span>
+    @if (current?.mode === 'difference') {
+      <label class="proof-control">Tolerance
+        <input #tolerance type="range" min="0" max="64" step="1" [value]="current?.threshold ?? 8"
+          [attr.aria-valuetext]="(current?.threshold ?? 8) + ' of 255'"
+          (input)="emit({type: 'threshold', value: tolerance.valueAsNumber})">
+        <span aria-hidden="true">{{current?.threshold}} / 255</span>
+      </label>
+    }
+  </footer>
+</dialog>

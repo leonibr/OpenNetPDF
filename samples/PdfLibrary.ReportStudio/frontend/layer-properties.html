@@ -1,0 +1,61 @@
+@if (state(); as layer) {
+  @if (layer.wrap; as wrap) {
+    <section class="property-group">
+      <h2>Text wrap</h2>
+      <label class="field"><span>Wrap mode</span>
+        <select #mode (change)="wrapMode(mode.value)">
+          @for (choice of modes; track choice[0]) {
+            <option [value]="choice[0]" [selected]="(wrap.settings?.mode ?? 'none') === choice[0]">{{choice[1]}}</option>
+          }
+        </select>
+      </label>
+      @if (wrap.settings; as settings) {
+        <label class="field"><span>Wrap gap (pt)</span>
+          <input #gap type="number" step="any" [value]="settings.gap" (change)="wrapGap(gap)">
+        </label>
+      }
+    </section>
+  }
+  @if (layer.shadow; as shadow) {
+    <section class="property-group">
+      <h2>Drop shadow</h2>
+      @if (shadow.settings; as settings) {
+        <label class="field"><span>Shadow color</span>
+          <input #color type="color" [value]="settings.color" (change)="edit({type: 'shadow-color', value: color.value})">
+        </label>
+        @for (field of fields; track field.key) {
+          <label class="field"><span>{{field.label}}</span>
+            <input #number type="number" step="any" [value]="shadowNumber(settings, field.key)"
+              (change)="setShadowNumber(field.key, number)">
+          </label>
+        }
+        <button type="button" (click)="edit({type: 'remove-shadow'})">Remove drop shadow</button>
+      } @else {
+        <button type="button" (click)="edit({type: 'enable-shadow'})">Enable drop shadow</button>
+      }
+    </section>
+  }
+  @if (layer.link; as link) {
+    <section class="property-group">
+      <h2>Page link</h2>
+      @if (link.active) {
+        <label class="field"><span>Link destination</span>
+          <select #target (change)="edit({type: 'link-target', id: target.value})">
+            <option value="" [selected]="!link.target">Choose a page</option>
+            @for (destination of link.destinations; track destination.id) {
+              <option [value]="destination.id" [selected]="destination.id === link.target">{{destination.name}}</option>
+            }
+          </select>
+        </label>
+        @if (!link.fixedFrame) {
+          <div class="button-row">
+            <button type="button" (click)="edit({type: 'fit-link'})">Fit link to object</button>
+            <button type="button" (click)="edit({type: 'remove-link'})">Remove page link</button>
+          </div>
+        }
+      } @else {
+        <button type="button" (click)="edit({type: 'add-link'})">Add page link</button>
+      }
+    </section>
+  }
+}

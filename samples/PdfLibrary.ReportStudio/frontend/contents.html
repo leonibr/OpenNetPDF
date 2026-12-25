@@ -1,0 +1,45 @@
+@if (state(); as current) {
+  <section class="property-group" aria-label="Table of contents">
+    <h2>Table of contents</h2>
+    <label class="field"><span>Include bookmark levels</span>
+      <select #level (change)="change('maxLevel', +level.value)">
+        <option value="1" [selected]="current.frame.maxLevel === 1">Sections</option>
+        <option value="2" [selected]="current.frame.maxLevel === 2">Sections and subsections</option>
+        <option value="3" [selected]="current.frame.maxLevel === 3">All levels</option>
+      </select>
+    </label>
+    <label class="field"><span>Contents font</span>
+      <select #font (change)="change('font', +font.value)">
+        @for (choice of current.fonts; track choice[0]) {
+          <option [value]="choice[0]" [selected]="current.frame.font === choice[0]">{{choice[1]}}</option>
+        }
+      </select>
+    </label>
+    <div class="fields">
+      <label class="field"><span>Contents width (pt)</span>
+        <input #width type="number" min="16" max="2880" step="any" required [value]="current.frame.width" (change)="number('width', width)">
+      </label>
+      <label class="field"><span>Contents height (pt)</span>
+        <input #height type="number" min="4" max="2880" step="any" required [value]="current.frame.height" (change)="number('height', height)">
+      </label>
+      <label class="field"><span>Contents size (pt)</span>
+        <input #size type="number" min="6" max="144" step="any" required [value]="current.frame.size" (change)="number('size', size)">
+      </label>
+      <label class="field"><span>Contents leading (pt)</span>
+        <input #leading type="number" min="6" max="288" step="any" required [value]="current.frame.leading" (change)="number('leading', leading)">
+      </label>
+      <label class="field"><span>Contents ink</span>
+        <input #ink type="color" [value]="current.frame.color" (change)="change('color', ink.value)">
+      </label>
+    </div>
+    <label class="text-fit-toggle">
+      <input #leaders type="checkbox" [checked]="current.frame.leaders" (change)="change('leaders', leaders.checked)">
+      <span>Dot leaders</span>
+    </label>
+    @if (current.overflow) {
+      <p class="muted overset" role="status">{{current.overflow}} contents entries overset. Widen or enlarge the frame.</p>
+    } @else if (!current.shown) {
+      <p class="muted" role="status">Set bookmark levels on the pages you want to list.</p>
+    }
+  </section>
+}

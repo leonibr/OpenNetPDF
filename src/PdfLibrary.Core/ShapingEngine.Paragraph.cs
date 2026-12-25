@@ -38,7 +38,7 @@ internal sealed partial class ShapingEngine
         switch (profile)
         {
             case ParagraphShapingProfile.Latin:
-                if (scalar is >= 0x20 and <= 0x7E or >= 0xA0 and <= 0x24F or >= 0x300 and <= 0x36F or >= 0x1E00 and <= 0x1EFF or >= 0xFB00 and <= 0xFB06) return;
+                if (LatinScalar(scalar)) return;
                 break;
             case ParagraphShapingProfile.Arabic:
                 if (ArabicAdmission(scalar, work, out mark) || scalar is >= 0x20 and <= 0x40 or >= 0x5B and <= 0x60 or >= 0x7B and <= 0x7E or >= 0x660 and <= 0x669 or >= 0x6F0 and <= 0x6F9 or 0x60C or 0x61B or 0x61F or 0x640) return;
@@ -59,4 +59,11 @@ internal sealed partial class ShapingEngine
         }
         throw Unsupported();
     }
+
+    private static bool LatinScalar(int scalar) => scalar is
+        >= 0x20 and <= 0x7E or >= 0xA0 and <= 0x24F or >= 0x300 and <= 0x36F
+        or >= 0x1E00 and <= 0x1EFF or >= 0xFB00 and <= 0xFB06
+        or >= 0x2010 and <= 0x2015 or >= 0x2018 and <= 0x201F
+        or >= 0x2020 and <= 0x2022 or 0x2026 or 0x2030 or 0x2032 or 0x2033 or 0x2039 or 0x203A
+        or 0x20AC or 0x2122 or 0x2212;
 }

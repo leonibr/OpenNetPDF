@@ -35,9 +35,12 @@ public sealed partial class PdfDocumentBuilder
     }
 
     internal void AppendContent(object identity, VectorOperator kind, decimal x, decimal y,
-        PdfFillRule rule, CancellationToken token, decimal x2 = 0, decimal y2 = 0, decimal x3 = 0, decimal y3 = 0)
+        PdfFillRule rule, CancellationToken token, decimal x2 = 0, decimal y2 = 0, decimal x3 = 0, decimal y3 = 0,
+        ReadOnlySpan<decimal> dash = default)
     {
-        var operation = kind switch { VectorOperator.Move => "MoveTo", VectorOperator.Line => "LineTo", VectorOperator.Close => "ClosePath", VectorOperator.Curve => "CurveTo", VectorOperator.Stroke => "Stroke", VectorOperator.SaveState => "SaveGraphicsState", VectorOperator.RestoreState => "RestoreGraphicsState", VectorOperator.Transform => "Transform", VectorOperator.Clip => "Clip", VectorOperator.End => "EndPath", _ => "Fill" };
+        var operation = kind switch { VectorOperator.Move => "MoveTo", VectorOperator.Line => "LineTo", VectorOperator.Close => "ClosePath", VectorOperator.Curve => "CurveTo", VectorOperator.Stroke => "Stroke", VectorOperator.SaveState => "SaveGraphicsState", VectorOperator.RestoreState => "RestoreGraphicsState", VectorOperator.Transform => "Transform", VectorOperator.Clip => "Clip", VectorOperator.End => "EndPath",
+            VectorOperator.SvgWidth => "SetLineWidth", VectorOperator.SvgCap => "SetLineCap",
+            VectorOperator.SvgJoin => "SetLineJoin", VectorOperator.SvgDash => "SetLineDash", _ => "Fill" };
         EnterOperation(operation, AuthorizationAccess.General);
         var started = Stopwatch.GetTimestamp();
         long work = 0;
@@ -49,6 +52,23 @@ public sealed partial class PdfDocumentBuilder
             if (kind is VectorOperator.Move or VectorOperator.Line) { Validate(x, "x"); Validate(y, "y"); }
             if (kind == VectorOperator.Curve) { Validate(x, "x1"); Validate(y, "y1"); Validate(x2, "x2"); Validate(y2, "y2"); Validate(x3, "x3"); Validate(y3, "y3"); }
             if (kind == VectorOperator.Transform) { Validate(x, "a"); Validate(y, "b"); Validate(x2, "c"); Validate(y2, "d"); Validate(x3, "e"); Validate(y3, "f"); }
+            if (kind == VectorOperator.SvgWidth) { Validate(x, "width"); if (x < 0) throw new ArgumentOutOfRangeException("width"); }
+            if (kind is VectorOperator.SvgCap or VectorOperator.SvgJoin && x is not (0 or 1 or 2))
+                throw new ArgumentOutOfRangeException(kind == VectorOperator.SvgCap ? "cap" : "join");
+            if (kind == VectorOperator.SvgDash)
+            {
+                Validate(x, "phase");
+                if (x < 0) throw new ArgumentOutOfRangeException("phase");
+                if (dash.Length > 8) throw new ArgumentOutOfRangeException(nameof(dash));
+                bool positive = dash.IsEmpty;
+                foreach (decimal length in dash)
+                {
+                    Validate(length, nameof(dash));
+                    if (length < 0) throw new ArgumentOutOfRangeException(nameof(dash));
+                    positive |= length > 0;
+                }
+                if (!positive) throw new ArgumentException("The dash pattern cannot be all zero.", nameof(dash));
+            }
             if (kind is VectorOperator.Fill or VectorOperator.Clip && rule is not PdfFillRule.Nonzero and not PdfFillRule.EvenOdd)
                 throw new ArgumentOutOfRangeException(nameof(rule));
             var content = surface.Content;
@@ -65,9 +85,11 @@ public sealed partial class PdfDocumentBuilder
             var objectCount = 2L + pageCount + (documentInfo is null ? 0 : 1) + contentPageCount
                 + (content is null ? 1 : 0) + usedFontObjectCount + usedImageObjectCount + copiedObjectCount + ScaleObjectCount;
             if (objectCount > options.MaxIndirectObjects) throw ContentLimit("MaxIndirectObjects", operation);
-            var reservation = (content is null ? 512 : 0) + (needsChunk ? 8192 : 0);
+            var reservation = (content is null ? 512 : 0) + (needsChunk ? 8192 : 0)
+                + (dash.IsEmpty ? 0 : 32 + 16L * dash.Length);
             if (reservation > options.MaxAccountedStorageBytes - liveStorage) throw ContentLimit("MaxAccountedStorageBytes", operation);
-            var candidate = new VectorCommand(kind, x, y, rule, x2, y2, x3, y3);
+            var candidate = new VectorCommand(kind, x, y, rule, x2, y2, x3, y3,
+                ColorComponents: dash.IsEmpty ? null : dash.ToArray());
             candidate = PreparePatternCommand(surface, candidate, Charge, operation);
             AdmitAuthoredPatternAppend(surface, candidate, Charge, operation);
             using var revisions=StageStructureContentRevision(surface,Charge,Check,operation);

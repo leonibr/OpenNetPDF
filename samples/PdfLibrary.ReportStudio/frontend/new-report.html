@@ -1,0 +1,42 @@
+<dialog #dialog id="new-project" aria-labelledby="new-project-heading" (close)="closed()">
+  <form #form id="new-project-form" (submit)="submit($event)">
+    <header>
+      <h2 id="new-project-heading">New report</h2>
+      <button type="button" id="cancel-new" aria-label="Close" (click)="dialog.close()"><folio-icon name="x"></folio-icon></button>
+    </header>
+    <label class="field"><span>Start from</span>
+      <select #source id="new-template" name="source" [disabled]="busy()" (change)="sourceChanged(source.value)">
+        <option value="blank">Blank page</option>
+        @for (template of templates(); track template.key) {
+          <option [value]="template.key">{{template.title}}</option>
+        }
+      </select>
+    </label>
+    <label class="field"><span>Report title</span><input id="new-title" name="title" [disabled]="busy()" maxlength="120" placeholder="Untitled report"></label>
+    <div id="new-geometry" class="fields" [hidden]="!blank()">
+      <label class="field"><span>Paper size</span>
+        <select #paperSize id="new-paper" name="paper" [disabled]="busy()" (change)="paperChanged(paperSize.value)">
+          @for (option of paperOptions; track option[0]) {
+            <option [value]="option[0]">{{option[1].label}}</option>
+          }
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+      <label class="field"><span>Orientation</span>
+        <select id="new-orientation" name="orientation" [disabled]="busy() || custom()">
+          <option value="portrait">Portrait</option><option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label class="field custom-paper" [hidden]="!custom()"><span>Width (pt)</span>
+        <input id="new-width" name="width" type="number" [min]="minimum" [max]="maximum" step="1" value="612" [disabled]="busy() || !custom()">
+      </label>
+      <label class="field custom-paper" [hidden]="!custom()"><span>Height (pt)</span>
+        <input id="new-height" name="height" type="number" [min]="minimum" [max]="maximum" step="1" value="792" [disabled]="busy() || !custom()">
+      </label>
+    </div>
+    <footer>
+      <span id="new-error" role="alert">{{error()}}</span>
+      <button type="submit" class="primary" [disabled]="busy()">Create report</button>
+    </footer>
+  </form>
+</dialog>

@@ -1,0 +1,26 @@
+<dialog #dialog id="command-palette" aria-labelledby="command-palette-title">
+  <header>
+    <h2 id="command-palette-title">Commands</h2>
+    <button type="button" aria-label="Close commands" (click)="close()"><folio-icon name="x"/></button>
+  </header>
+  <label class="command-search">
+    <folio-icon name="search"/>
+    <span class="sr-only">Search commands</span>
+    <input #search type="text" role="combobox" autocomplete="off" spellcheck="false"
+      aria-autocomplete="list" aria-controls="command-results" [attr.aria-expanded]="matches().length > 0"
+      [attr.aria-activedescendant]="active() ? 'command-' + active()?.id : null"
+      placeholder="Search commands" [value]="query()" (input)="filter(search.value)" (keydown)="handleKey($event)">
+  </label>
+  <ul #results id="command-results" role="listbox" aria-label="Matching commands" [hidden]="!matches().length">
+    @for (command of matches(); track command.id) {
+      <li [id]="'command-' + command.id" role="option" [attr.aria-selected]="active()?.id === command.id"
+        [attr.aria-disabled]="command.enabled ? null : 'true'" (click)="run(command)">
+        @if (command.icon) { <folio-icon [name]="command.icon"/> }
+        <span>{{command.label}}</span>
+        <small>{{command.pressed ? 'On · ' : ''}}{{command.group}}</small>
+      </li>
+    }
+  </ul>
+  <p class="command-empty" role="status" [hidden]="matches().length > 0">No matching commands.</p>
+  <footer><span>↑ ↓ Navigate</span><span>Enter Run</span><span>Esc Close</span></footer>
+</dialog>

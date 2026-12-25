@@ -1,0 +1,135 @@
+@if (state(); as current) {
+  @let chart = current.chart;
+  <section class="property-group">
+    <h2>Chart</h2>
+    <label class="field"><span>Chart title</span>
+      <input #title type="text" [value]="chart.title" (change)="edit({type: 'text', key: 'title', value: title.value})">
+    </label>
+    <div class="fields">
+      <label class="field"><span>Style</span>
+        <select #style (change)="edit({type: 'text', key: 'style', value: style.value})">
+          @for (option of styles; track option[0]) {
+            <option [value]="option[0]" [selected]="chart.style === option[0]">{{option[1]}}</option>
+          }
+        </select>
+      </label>
+      @if (chart.style === 'line' && !chart.valueAxis) {
+        <label class="field"><span>Value axis</span>
+          <select #axis (change)="edit({type: 'text', key: 'axis', value: axis.value})">
+            <option value="zero" [selected]="chart.axis !== 'fit'">Include zero</option>
+            <option value="fit" [selected]="chart.axis === 'fit'">Fit to data</option>
+          </select>
+        </label>
+      }
+      @if (!chart.binding && !chart.snapshot) {
+        <label class="field"><span>Series color</span>
+          <input #accent type="color" [value]="chart.accent" (change)="edit({type: 'text', key: 'accent', value: accent.value})">
+        </label>
+      }
+      @if (!chart.dispatchSource) {
+        <label class="field"><span>Value unit</span>
+          <input #unit type="text" maxlength="12" [value]="chart.unit ?? ''"
+            (change)="edit({type: 'text', key: 'unit', value: unit.value})">
+        </label>
+      }
+      <label class="field"><span>Chart width (pt)</span>
+        <input #width type="number" step="any" [value]="chart.width" (change)="number('width', width)">
+      </label>
+      <label class="field"><span>Chart height (pt)</span>
+        <input #height type="number" step="any" [value]="chart.height" (change)="number('height', height)">
+      </label>
+      @if (chart.style === 'total') {
+        <label class="field"><span>Label color</span>
+          <input #ink type="color" [value]="current.labelColor" (change)="edit({type: 'text', key: 'label-color', value: ink.value})">
+        </label>
+      }
+    </div>
+  </section>
+  @if (!chart.dispatchSource) {
+    <section class="property-group">
+      <h2>Chart data</h2>
+      <label class="field"><span>Data source</span>
+        <select #source (change)="edit({type: 'text', key: 'source', value: source.value})">
+          @for (option of current.sources; track option.value) {
+            <option [value]="option.value" [selected]="(chart.binding?.tableId ?? '') === option.value">{{option.label}}</option>
+          }
+        </select>
+      </label>
+      @if (current.linked; as linked) {
+        <label class="field"><span>Label column</span>
+          <select #category (change)="edit({type: 'category', value: category.value})">
+            @for (option of linked.categories; track option.value) {
+              <option [value]="option.value" [selected]="linked.category === option.value">{{option.label}}</option>
+            }
+          </select>
+        </label>
+        @for (series of linked.series; track $index; let index = $index) {
+          <div class="fields chart-series">
+            <label class="field"><span>Series {{series.ordinal}}</span>
+              <select #column (change)="edit({type: 'series', index, key: 'column', value: column.value})">
+                @for (option of series.options; track option.value) {
+                  <option [value]="option.value" [selected]="series.column === option.value">{{option.label}}</option>
+                }
+              </select>
+            </label>
+            <label class="field"><span>Series {{series.ordinal}} color</span>
+              <input #color type="color" [value]="series.color"
+                (change)="edit({type: 'series', index, key: 'color', value: color.value})">
+            </label>
+            @if (series.expanded) {
+              <label class="field"><span>Subtract from series {{series.ordinal}}</span>
+                <select #subtract (change)="edit({type: 'series', index, key: 'subtractColumn', value: subtract.value})">
+                  @for (option of series.subtract; track option.value) {
+                    <option [value]="option.value" [selected]="(series.subtractColumn ?? '') === option.value">{{option.label}}</option>
+                  }
+                </select>
+              </label>
+              <label class="field"><span>Series {{series.ordinal}} multiplier</span>
+                <input #factor type="number" step="any" [value]="series.multiplier ?? 1" (change)="multiplier(index, factor)">
+              </label>
+              <label class="field"><span>Series {{series.ordinal}} values below zero</span>
+                <select #floor (change)="edit({type: 'floor', index, enabled: floor.value === 'zero'})">
+                  <option value="keep" [selected]="!series.floorAtZero">Keep signed values</option>
+                  <option value="zero" [selected]="!!series.floorAtZero">Use zero</option>
+                </select>
+              </label>
+              <label class="field"><span>Series {{series.ordinal}} legend</span>
+                <input #legend type="text" maxlength="60" [value]="series.label ?? ''"
+                  (change)="edit({type: 'series', index, key: 'label', value: legend.value})">
+              </label>
+            }
+            @if (series.canMove) {
+              <button type="button" (click)="edit({type: 'reorder-series', index})">
+                Move series {{series.ordinal}} {{chart.style === 'stacked-marks' ? 'down the stack' : 'toward zero'}}
+              </button>
+            }
+            <button type="button" (click)="edit({type: 'remove-series', index})">Remove series {{series.ordinal}}</button>
+          </div>
+        }
+        <div class="fields">
+          <label class="field"><span>First table row</span>
+            <input #first type="number" step="any" [value]="chart.binding?.first ?? 1" (change)="number('first', first)">
+          </label>
+          <label class="field"><span>Rows to plot</span>
+            <input #limit type="number" step="any" [value]="chart.binding?.limit ?? 20" (change)="number('limit', limit)">
+          </label>
+        </div>
+        <div class="button-row">
+          @if (linked.canAdd) {
+            <button type="button" (click)="edit({type: 'add-series'})">Add value series</button>
+          }
+          <button type="button" (click)="edit({type: 'edit-source'})">Edit source data</button>
+          <button type="button" (click)="edit({type: 'detach'})">Detach chart data</button>
+        </div>
+      }
+      @if (current.issue || current.rows) {
+        <p class="muted" [class.overset]="!!current.issue">{{current.issue || current.rows}}</p>
+      }
+      @if (current.manual !== null) {
+        <label class="field"><span>Label, value per line</span>
+          <textarea #rows [value]="current.manual" (change)="edit({type: 'text', key: 'rows', value: rows.value})"></textarea>
+        </label>
+      }
+    </section>
+  }
+}

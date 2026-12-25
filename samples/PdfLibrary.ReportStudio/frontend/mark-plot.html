@@ -1,0 +1,41 @@
+@if (state(); as current) {
+  @if (current.kind === 'stack') {
+  <section class="property-group" aria-label="Stacked mark plot">
+    <h3>Stacked mark plot</h3>
+    <label class="text-fit-toggle">
+      <input #fixed type="checkbox" [checked]="current.plot.fixedSpacing" (change)="edit({fixedSpacing: fixed.checked})">
+      Keep mark spacing fixed
+    </label>
+    <div class="fields">
+      <label class="field"><span>Value guides</span>
+        <select #mode (change)="edit({guides: mode.value})">
+          @for (guide of guides; track guide.value) {
+            <option [value]="guide.value" [selected]="guide.value === current.plot.guides">{{guide.label}}</option>
+          }
+        </select>
+      </label>
+      @for (inset of insets; track inset.key) {
+        <label class="field"><span>{{inset.label}}</span>
+          <input #value type="number" step="any" min="0" [max]="current.limit" placeholder="Auto"
+            [value]="current.plot[inset.key] ?? ''" (change)="insetValue(inset.key, value)">
+        </label>
+      }
+    </div>
+    <p role="status" [hidden]="!error()">{{error()}}</p>
+  </section>
+  } @else {
+    <section class="property-group" aria-label="Calculated total typography">
+      <h3>Calculated total typography</h3>
+      <div class="fields">
+        @for (field of totalFields; track field.key) {
+          <label class="field"><span>{{field.label}}</span>
+            <input #value type="number" step="any" [min]="field.min" [max]="field.max"
+              [placeholder]="current.defaults[field.key].toString()"
+              [value]="current.total[field.key] ?? ''" (change)="totalValue(field.key, value)">
+          </label>
+        }
+      </div>
+      <p role="status" [hidden]="!error()">{{error()}}</p>
+    </section>
+  }
+}

@@ -1,0 +1,106 @@
+@if (vector(); as current) {
+  @if (current.closed) {
+    <section class="property-group">
+      <h2>Path appearance</h2>
+      <label class="field">
+        <span>Fill type</span>
+        <select #fillTypeInput (change)="fill(fillTypeInput.value)">
+          @for (choice of fills; track choice[0]) {
+            <option [value]="choice[0]" [selected]="fillType(current) === choice[0]">{{choice[1]}}</option>
+          }
+        </select>
+      </label>
+      @if (!current.noFill) {
+        @if (current.gradient; as gradient) {
+          <label class="field">
+            <span>Angle (°)</span>
+            <input #angle type="number" step="any" [value]="gradient.angle" (change)="number('angle', angle)">
+          </label>
+          <button type="button" (click)="edit({type: 'draw-direction'})">Draw gradient direction</button>
+          @for (stop of gradient.stops; track $index; let index = $index, first = $first, last = $last) {
+            @let label = first ? 'Start' : last ? 'End' : 'Stop ' + index;
+            <div class="gradient-stop">
+              <label class="field">
+                <span>{{label}} color</span>
+                <input #color type="color" [value]="stop.color" (change)="edit({type: 'stop-color', index, value: color.value})">
+              </label>
+              <label class="field">
+                <span>{{label}} opacity (%)</span>
+                <input #opacity type="number" step="any" [value]="percent(stop.opacity ?? 1)" (change)="stopNumber('stop-opacity', index, opacity)">
+              </label>
+              @if (!first && !last) {
+                <label class="field">
+                  <span>{{label}} (%)</span>
+                  <input #offset type="number" step="any" [value]="percent(stop.offset)" (change)="stopNumber('stop-offset', index, offset)">
+                </label>
+                <button class="gradient-remove" type="button" (click)="edit({type: 'remove-stop', index})">Remove stop {{index}}</button>
+              }
+            </div>
+          }
+          @if (gradient.stops.length < 8) {
+            <button type="button" (click)="edit({type: 'add-stop'})">Add color stop</button>
+          }
+        } @else {
+          <label class="field">
+            <span>Path fill</span>
+            <input #fillColor type="color" [value]="current.color" (change)="edit({type: 'fill-color', value: fillColor.value})">
+          </label>
+        }
+        <label class="field">
+          <span>Fill opacity (%)</span>
+          <input #opacity type="number" step="any" [value]="percent(current.opacity ?? 1)" (change)="number('fill-opacity', opacity)">
+        </label>
+      }
+    </section>
+  }
+  <section class="property-group">
+    <h2>Stroke</h2>
+    @if (stroke(); as currentStroke) {
+      <div class="fields">
+        <label class="field">
+          <span>{{current.closed ? 'Stroke color' : 'Line color'}}</span>
+          <input #color type="color" [value]="currentStroke.color" (change)="edit({type: 'stroke-color', value: color.value})">
+        </label>
+        <label class="field">
+          <span>Stroke width (pt)</span>
+          <input #width type="number" step="any" [value]="currentStroke.width" (change)="number('stroke-width', width)">
+        </label>
+        <label class="field">
+          <span>Stroke opacity (%)</span>
+          <input #opacity type="number" step="any" [value]="percent(currentStroke.opacity)" (change)="number('stroke-opacity', opacity)">
+        </label>
+        @if (currentStroke.endWidth == null) {
+          <label class="field">
+            <span>Stroke pattern</span>
+            <select #pattern (change)="strokeChoice('stroke-pattern', pattern.value)">
+              @for (choice of patterns; track choice.value) {
+                <option [value]="choice.value" [selected]="currentStroke.pattern === choice.value">{{choice.label}}</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            <span>Line ends</span>
+            <select #cap (change)="strokeChoice('stroke-cap', cap.value)">
+              @for (choice of caps; track choice.value) {
+                <option [value]="choice.value" [selected]="currentStroke.cap === choice.value">{{choice.label}}</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            <span>Line joins</span>
+            <select #join (change)="strokeChoice('stroke-join', join.value)">
+              @for (choice of joins; track choice.value) {
+                <option [value]="choice.value" [selected]="currentStroke.join === choice.value">{{choice.label}}</option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+      @if (current.closed && !current.noFill) {
+        <button type="button" (click)="edit({type: 'remove-stroke'})">Remove stroke</button>
+      }
+    } @else {
+      <button type="button" (click)="edit({type: 'add-stroke'})">Add stroke</button>
+    }
+  </section>
+}

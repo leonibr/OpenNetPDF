@@ -1,0 +1,98 @@
+@if (state(); as current) {
+  <section class="property-group chart-table" aria-labelledby="chart-table-heading">
+    <h2 id="chart-table-heading">Chart data table</h2>
+    @if (current.table; as table) {
+      <label class="text-fit-toggle">
+        <input type="checkbox" [checked]="table.heading" (change)="heading(current, $event)">
+        <span>Show chart title and legend</span>
+      </label>
+      @if (current.columns.length) {
+      <label class="field"><span>Label peak series</span>
+        <select aria-label="Label peak series" (change)="peak(current, $event)">
+          <option value="" [selected]="!table.peak">None</option>
+          @for (series of current.series; track series.id) {
+            <option [value]="series.id" [selected]="table.peak?.column === series.id">{{series.label}}</option>
+          }
+        </select>
+      </label>
+      }
+      @if (table.peak) {
+        <label class="field"><span>Peak label suffix</span>
+          <input maxlength="24" [value]="table.peak.suffix" (change)="peakSuffix(current, $event)">
+        </label>
+        <label class="field"><span>Peak label size (pt)</span>
+          <input #peakLabelSize type="number" min="6" max="36" step="any" [value]="table.peak.size ?? 14"
+            (change)="peakSize(current, peakLabelSize)">
+        </label>
+      }
+      <details>
+        <summary>Table typography and rules</summary>
+        <div class="fields">
+          <label class="field"><span>Table heading</span>
+            <input #columnHeading maxlength="24" [value]="table.print?.columnHeading ?? current.defaultHeading"
+              (change)="print(current, {columnHeading: columnHeading.value.trim()})">
+          </label>
+          @for (field of lengths; track field.key) {
+            <label class="field"><span>{{field.label}}</span>
+              <input #length type="number" [min]="field.min" [max]="field.max" step="any"
+                [value]="table.print?.[field.key] ?? current.defaults[field.key]"
+                (change)="printLength(current, field.key, length)">
+            </label>
+          }
+          <label class="field"><span>Table rule color</span>
+            <input #ruleColor type="color" [value]="table.print?.ruleColor ?? current.defaultRuleColor"
+              (change)="print(current, {ruleColor: ruleColor.value})">
+          </label>
+          <label class="field"><span>Table header and peak color</span>
+            <input #ink type="color" [value]="table.print?.ink ?? current.color" (change)="print(current, {ink: ink.value})">
+          </label>
+        </div>
+      </details>
+      @for (row of table.rows; track $index; let index = $index) {
+        <fieldset>
+          <legend>Data row {{index + 1}}</legend>
+          <label class="text-fit-toggle">
+            <input #bold type="checkbox" [checked]="!!row.bold" (change)="emphasize(current, index, bold.checked)">
+            <span>Bold row {{index + 1}} label</span>
+          </label>
+          @if (current.columns.length) {
+          <div class="fields">
+            <label class="field"><span>Row label</span>
+              <input [attr.aria-label]="'Row ' + (index + 1) + ' label'" maxlength="24" [value]="row.label"
+                (change)="edit(current, index, 'label', $event)">
+            </label>
+            <label class="field"><span>Row color</span>
+              <input [attr.aria-label]="'Row ' + (index + 1) + ' color'" type="color" [value]="row.color"
+                (change)="edit(current, index, 'color', $event)">
+            </label>
+            <label class="field"><span>Value column</span>
+              <select [attr.aria-label]="'Row ' + (index + 1) + ' value column'" [value]="row.column"
+                (change)="edit(current, index, 'column', $event)">
+                @for (column of current.columns; track column.id) {
+                  <option [value]="column.id" [selected]="column.id === row.column">{{column.label}}</option>
+                }
+              </select>
+            </label>
+            <label class="field"><span>Subtract column</span>
+              <select [attr.aria-label]="'Row ' + (index + 1) + ' subtract column'"
+                (change)="edit(current, index, 'subtractColumn', $event)">
+                <option value="" [selected]="!row.subtractColumn">None</option>
+                @for (column of current.columns; track column.id) {
+                  @if (column.id !== row.column) {
+                    <option [value]="column.id" [selected]="column.id === row.subtractColumn">{{column.label}}</option>
+                  }
+                }
+              </select>
+            </label>
+          </div>
+          <button type="button" [attr.aria-label]="'Remove chart data row ' + (index + 1)" (click)="remove(current, index)">Remove row</button>
+          }
+        </fieldset>
+      }
+    }
+    @if (current.columns.length) {
+      <button type="button" [disabled]="(current.table?.rows?.length ?? 0) >= current.limit" (click)="add(current)">Add chart data row</button>
+    }
+    <p role="status" [hidden]="!error()">{{error()}}</p>
+  </section>
+}

@@ -1,0 +1,173 @@
+<dialog #dialog id="data-field-dialog" aria-labelledby="data-field-heading">
+  <form id="data-field-form" (submit)="apply($event)">
+    @let field = binding();
+    <header>
+      <h2 id="data-field-heading">{{connection()?.field ? 'Edit data field' : 'Insert data field'}}</h2>
+      <button type="button" id="cancel-data-field" aria-label="Close" (click)="close()"><folio-icon name="x"/></button>
+    </header>
+    <label class="field"><span>Source table</span>
+      <select id="data-field-table" (change)="choose('tableId', $event)">
+        @for (option of options(tables(), binding().tableId); track option.value) {
+          <option [value]="option.value" [selected]="option.value === binding().tableId">{{option.label}}</option>
+        }
+      </select>
+    </label>
+    <div class="fields">
+      <label class="field"><span>Calculation</span>
+        <select id="data-field-kind" (change)="choose('kind', $event)">
+          <option value="cell" [selected]="field.kind === 'cell'">Cell value</option>
+          @if (connection()?.repeatTable === field.tableId || field.kind === 'record') {
+            <option value="record" [selected]="field.kind === 'record'">Current page record</option>
+          }
+          <option value="difference" [selected]="field.kind === 'difference'">Difference from another row</option>
+          <option value="gap" [selected]="field.kind === 'gap'">Absolute difference</option>
+          <option value="row-difference" [selected]="field.kind === 'row-difference'">Difference between columns in one row</option>
+          <option value="comparison" [selected]="field.kind === 'comparison'">Text based on a comparison</option>
+          <option value="extreme" [selected]="field.kind === 'extreme'">Value from the highest or lowest row</option>
+          <option value="sum" [selected]="field.kind === 'sum'">Sum of rows</option>
+        </select>
+      </label>
+      <label class="field"><span>{{field.kind === 'extreme' ? 'Return column' : 'Value column'}}</span>
+        <select id="data-field-value" (change)="choose('valueColumn', $event)">
+          @for (option of options(columns(), field.valueColumn); track option.value) {
+            <option [value]="option.value" [selected]="option.value === field.valueColumn">{{option.label}}</option>
+          }
+        </select>
+      </label>
+      @if (field.kind === 'sum' || field.kind === 'row-difference') {
+        <label class="field"><span>Subtract column</span>
+          <select (change)="choose('subtractColumn', $event)">
+            <option value="" [selected]="!field.subtractColumn">{{field.kind === 'sum' ? 'None' : 'Choose a column'}}</option>
+            @for (option of options(columns(), field.subtractColumn); track option.value) {
+              <option [value]="option.value" [selected]="option.value === field.subtractColumn"
+                [disabled]="option.value === field.valueColumn">{{option.label}}</option>
+            }
+          </select>
+        </label>
+      }
+      @if (field.kind === 'sum') {
+        <label class="field"><span>First source row</span>
+          <input #first type="number" min="1" [max]="engine()?.tableLimits?.rows ?? 1" [value]="field.firstRow ?? 1"
+            (input)="changeNumber('firstRow', first)">
+        </label>
+        <label class="field"><span>Rows to include</span>
+          <input #count type="number" min="1" [max]="engine()?.tableLimits?.rows ?? 1" placeholder="All remaining"
+            [value]="field.rowLimit ?? ''" (input)="changeNumber('rowLimit', count)">
+        </label>
+        <label class="field"><span>Multiply total by</span>
+          <input #factor type="number" min="0" max="1000000" step="any" [value]="field.factor ?? 1"
+            (input)="changeNumber('factor', factor)">
+        </label>
+        <label class="template-pagination">
+          <input #positive type="checkbox" [checked]="!!field.floorAtZero" (change)="changeFloor(positive.checked)">
+          Count positive values only
+        </label>
+      } @else if (field.kind === 'extreme') {
+        <label class="field"><span>Rank by column</span>
+          <select #rankColumn (change)="changeExtreme({byColumn: rankColumn.value})">
+            @for (option of options(columns(), field.extreme.byColumn); track option.value) {
+              <option [value]="option.value" [selected]="option.value === field.extreme.byColumn">{{option.label}}</option>
+            }
+          </select>
+        </label>
+        <label class="field"><span>Choose row with</span>
+          <select #direction (change)="changeDirection(direction.value)">
+            <option value="maximum" [selected]="field.extreme.direction === 'maximum'">Highest value</option>
+            <option value="minimum" [selected]="field.extreme.direction === 'minimum'">Lowest value</option>
+          </select>
+        </label>
+        <label class="template-pagination">
+          <input #secondRank type="checkbox" [checked]="!!field.extreme.also" (change)="toggleSecondRank(secondRank.checked)">
+          Require one row to lead in both columns
+        </label>
+        @if (field.extreme.also; as second) {
+          <label class="field"><span>Second ranking column</span>
+            <select #secondColumn (change)="changeSecondRank({byColumn: secondColumn.value})">
+              @for (option of options(columns(), second.byColumn); track option.value) {
+                <option [value]="option.value" [selected]="option.value === second.byColumn"
+                  [disabled]="option.value === field.extreme.byColumn">{{option.label}}</option>
+              }
+            </select>
+          </label>
+          <label class="field"><span>Second ranking direction</span>
+            <select #secondDirection (change)="changeSecondDirection(secondDirection.value)">
+              <option value="maximum" [selected]="second.direction === 'maximum'">Highest value</option>
+              <option value="minimum" [selected]="second.direction === 'minimum'">Lowest value</option>
+            </select>
+          </label>
+          <label class="field"><span>Text if no single row leads both</span>
+            <input #otherwise type="text" [value]="second.otherwiseText" [maxLength]="engine()?.comparisonTextLimit ?? 0"
+              (input)="changeSecondRank({otherwiseText: otherwise.value.normalize('NFC')})">
+          </label>
+        } @else {
+          <label class="field"><span>Text if tied (optional)</span>
+            <input #tieText type="text" [value]="field.extreme.tieText ?? ''" [maxLength]="engine()?.comparisonTextLimit ?? 0"
+              (input)="changeExtreme({tieText: tieText.value.trim() ? tieText.value.normalize('NFC') : undefined})">
+          </label>
+        }
+      } @else if (field.kind !== 'record') {
+        <label class="field"><span>Row label column</span>
+          <select id="data-field-label" (change)="choose('labelColumn', $event)">
+            @for (option of options(columns(), field.labelColumn); track option.value) {
+              <option [value]="option.value" [selected]="option.value === field.labelColumn">{{option.label}}</option>
+            }
+          </select>
+        </label>
+        <label class="field"><span>Source row</span>
+          <select id="data-field-row" (change)="choose('rowLabel', $event)">
+            @for (option of options(rows(), field.rowLabel); track option.value) {
+              <option [value]="option.value" [selected]="option.value === field.rowLabel">{{option.label}}</option>
+            }
+          </select>
+        </label>
+        @if (field.kind === 'comparison') {
+          <label class="field"><span>Compare with</span>
+            <select #reference (change)="changeReference(reference.value)">
+              <option value="row" [selected]="comparison().against === 'row'">Another row</option>
+              <option value="minimum" [selected]="comparison().against === 'minimum'">Lowest value in the other rows</option>
+            </select>
+          </label>
+        }
+        @if (field.kind === 'difference' || field.kind === 'gap' || (field.kind === 'comparison' && comparison().against === 'row')) {
+          <label class="field" id="data-field-other-row"><span>Comparison row</span>
+            <select id="data-field-other" (change)="choose('otherRow', $event)">
+              @for (option of options(rows(), field.otherRow); track option.value) {
+                <option [value]="option.value" [selected]="option.value === field.otherRow">{{option.label}}</option>
+              }
+            </select>
+          </label>
+        }
+      }
+    </div>
+    @if (field.kind === 'comparison') {
+      <p id="comparison-help" class="muted">Use <code>{{'{gap}'}}</code> to insert the absolute difference.</p>
+      <label class="field"><span>Text if lower</span>
+        <input #less type="text" [value]="comparison().less" [maxLength]="engine()?.comparisonTextLimit ?? 0"
+          aria-describedby="comparison-help" (input)="changePhrase('less', less.value)">
+      </label>
+      <label class="field"><span>Text if equal</span>
+        <input #equal type="text" [value]="comparison().equal" [maxLength]="engine()?.comparisonTextLimit ?? 0"
+          aria-describedby="comparison-help" (input)="changePhrase('equal', equal.value)">
+      </label>
+      <label class="field"><span>Text if higher</span>
+        <input #greater type="text" [value]="comparison().greater" [maxLength]="engine()?.comparisonTextLimit ?? 0"
+          aria-describedby="comparison-help" (input)="changePhrase('greater', greater.value)">
+      </label>
+    } @else {
+      <folio-field-format-controls [format]="format()" [allowDate]="field.kind === 'cell' || field.kind === 'extreme' || field.kind === 'record'"
+        [locales]="engine()?.fieldLocales ?? []" [currencies]="engine()?.fieldCurrencies ?? []"
+        (edited)="changeFormat($event)"/>
+    }
+    <footer>
+      <div class="data-field-preview">
+        <span>Preview</span>
+        <output id="data-field-preview" role="status" [class.invalid]="!!preview().issue">
+          {{preview().issue ?? preview().text}}
+        </output>
+      </div>
+      <button type="submit" id="apply-data-field" class="primary" [disabled]="!!preview().issue">
+        {{connection()?.field ? 'Apply field' : 'Insert field'}}
+      </button>
+    </footer>
+  </form>
+</dialog>

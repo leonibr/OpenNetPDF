@@ -1,0 +1,29 @@
+<dialog #dialog id="text-editor" aria-labelledby="text-editor-heading" (close)="finish()">
+  <form method="dialog" (submit)="submit($event)">
+    <header>
+      <h2 id="text-editor-heading">Edit text on page</h2>
+      <button value="cancel" aria-label="Cancel edits"><folio-icon name="x"/></button>
+    </header>
+    <div class="text-style-tools" role="group" aria-label="Format selected text">
+      <button id="page-style-bold" type="button" title="Apply Lato Bold (Ctrl+B)" (click)="format({font: 1})">Bold</button>
+      <select #font id="page-style-font" aria-label="Selection font" (change)="formatChoice(font, 'font')">
+        <option value="">Font</option>
+        @for (choice of fonts(); track choice[0]) { <option [value]="choice[0]">{{ choice[1] }}</option> }
+      </select>
+      <select #size id="page-style-scale" aria-label="Selection size" (change)="formatChoice(size, 'scale')">
+        <option value="">Size</option><option value="0.75">75%</option><option value="1">100%</option>
+        <option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option>
+      </select>
+      <input #color id="page-style-color" type="color" aria-label="Selection color" title="Selection color" value="#192940"
+        (change)="formatColor(color.value)">
+      <button id="page-style-clear" type="button" (click)="format(null)">Clear style</button>
+    </div>
+    <label class="sr-only" for="page-text">Page text</label>
+    <textarea #text id="page-text" rows="5" maxlength="16000" spellcheck="true" aria-describedby="text-editor-status" [attr.aria-invalid]="invalid()"
+      (beforeinput)="rememberSelection()" (input)="update($event)" (compositionend)="update()" (keydown)="shortcut($event)"></textarea>
+    <footer>
+      <span id="text-editor-status" role="alert">{{ status() }}</span>
+      <button class="primary" id="apply-page-text" value="apply" [disabled]="invalid()">Apply</button>
+    </footer>
+  </form>
+</dialog>

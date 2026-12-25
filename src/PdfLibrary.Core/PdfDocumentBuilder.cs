@@ -156,6 +156,7 @@ public sealed partial class PdfDocumentBuilder : IDisposable
             MaxIndirectObjects = options.MaxIndirectObjects,
             MaxAccountedStorageBytes = options.MaxAccountedStorageBytes,
             MaxWorkPerOperation = options.MaxWorkPerOperation,
+            DeferDirectShadingGeometryValidation = options.DeferDirectShadingGeometryValidation,
             MaxLifetimeWork = options.MaxLifetimeWork,
             Deadline = options.Deadline
         });
@@ -503,7 +504,7 @@ public sealed partial class PdfDocumentBuilder : IDisposable
                 copiedFrames = new CopiedEmitFrame[CopiedEmitFrameCapacity];
             }
             long[]? offsets = null;
-            if (saveLinearization is not null || saveEncryption is not null || pageCount > 1 || documentInfo is not null || contentPages != 0 || copiedBatches is not null || ScaleObjectCount != 0 || transparencyObjectCount != 0 || HasNavigation || pages[0].DefaultColors is not null)
+            if (!minimalBlankSave)
             {
                 var count = 3L + pageCount + (documentInfo is null ? 0 : 1) + contentPages + usedFontObjectCount + usedImageObjectCount + savedCopiedObjects + ScaleObjectCount + PatternScopeObjectCount + transparencyObjectCount;
                 if(saveEncryption is not null)

@@ -115,6 +115,13 @@ public sealed class PdfBuildOptions
     public int MaxIndirectObjects { get; init; } = 250_000;
     public long MaxAccountedStorageBytes { get; init; } = 128L * 1024 * 1024;
     public long MaxWorkPerOperation { get; init; } = 10_000_000;
+    /// <summary>
+    /// Defers composed-geometry validation for basic drawing commands in authored
+    /// documents with shadings and no tiling patterns or imported pages. Shading, group,
+    /// and mask placement, resource limits, and drawing-state checks still apply while
+    /// authoring. The default validates composed geometry at each append.
+    /// </summary>
+    public bool DeferDirectShadingGeometryValidation { get; init; }
     public long MaxLifetimeWork { get; init; } = 100_000_000;
     public TimeSpan Deadline { get; init; } = TimeSpan.FromSeconds(30);
 }

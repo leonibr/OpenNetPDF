@@ -1,0 +1,55 @@
+@if (state(); as current) {
+  @if (current.grid; as grid) {
+    <section class="property-group">
+      <h2>Report figure data</h2>
+      <div class="data-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{grid.firstColumn}}</th>
+              @for (column of grid.columns; track $index) { <th scope="col">{{column}}</th> }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of grid.rows; track $index; let rowIndex = $index) {
+              <tr>
+                <td>{{row.label}}</td>
+                @for (value of row.values; track $index; let column = $index) {
+                  <td>
+                    <input #number type="number" [step]="grid.step" [value]="value" [readOnly]="row.derived"
+                      [attr.aria-label]="row.label + ' ' + grid.columns[column]" [attr.title]="row.derived ? row.explanation : null"
+                      (change)="cell(rowIndex, column, number)">
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Paste series data</summary>
+        <label class="field"><span>Series data</span>
+          <textarea #bulk rows="10" [value]="grid.text" (change)="edit({type: 'paste', value: bulk.value})"></textarea>
+        </label>
+      </details>
+      <p class="muted">{{grid.note}}</p>
+      @if (grid.canCopy) {
+        <button type="button" (click)="edit({type: 'copy-page'})">Copy values to a new data page</button>
+      }
+    </section>
+  }
+  @if (current.link; as link) {
+    <section class="property-group">
+      <h2>{{link.title}}</h2>
+      <p class="muted" [class.overset]="!link.available">
+        {{link.available ? 'Uses the evening dispatch figures in MWh.' : 'The evening dispatch figure is missing.'}}
+      </p>
+      <div class="button-row">
+        @if (link.available) {
+          <button type="button" (click)="edit({type: 'open-dispatch'})">Edit dispatch data</button>
+        }
+        <button type="button" (click)="edit({type: 'detach-dispatch'})">Detach dispatch data</button>
+      </div>
+    </section>
+  }
+}

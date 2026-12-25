@@ -1,0 +1,43 @@
+<dialog #dialog id="page-organizer" aria-labelledby="page-organizer-heading"
+  [style.--organizer-width]="width()" (close)="onClose()" (keydown)="keydown($event)">
+  <header class="organizer-header">
+    <div><h2 id="page-organizer-heading">Organize pages</h2><p id="organizer-title">{{title()}}</p></div>
+    <button id="organizer-close" aria-label="Close page organizer" type="button" (click)="dialog.close()"><folio-icon name="x"></folio-icon></button>
+  </header>
+  <div class="organizer-toolbar">
+    <div class="organizer-buttons">
+      <button id="organizer-earlier" type="button" title="Move earlier (Alt+Left)"
+        [disabled]="samePageOrder(pages(), earlier())" (click)="move(earlier())">← Move earlier</button>
+      <button id="organizer-later" type="button" title="Move later (Alt+Right)"
+        [disabled]="samePageOrder(pages(), later())" (click)="move(later())">Move later →</button>
+      <button id="organizer-undo" type="button" [disabled]="!canUndo()" (click)="undo()">Undo move</button>
+    </div>
+    <output id="organizer-count" aria-live="polite">{{count()}}</output>
+  </div>
+  <div #list id="organizer-pages" role="group" aria-label="Page thumbnails" (dragleave)="leaveList($event, list)">
+    @for (card of cards(); track card.id; let index = $index) {
+      <button #button class="organizer-card" type="button" draggable="true" [attr.data-page-id]="card.id"
+        [tabIndex]="focused() === card.id ? 0 : -1" [attr.aria-current]="active() === card.id"
+        [attr.aria-pressed]="isSelected(card.id)" [class.drop-before]="drop()?.id === card.id && !drop()?.after"
+        [class.drop-after]="drop()?.id === card.id && drop()?.after"
+        (click)="select(card.id, $event)" (focus)="focused.set(card.id)"
+        (dragstart)="beginDrag($event, card.id)" (dragend)="endDrag()" (dragover)="showDrop($event, button, card.id)"
+        (drop)="finishDrop($event, button, card.id)">
+        <span class="organizer-paper">
+          <span class="organizer-artwork" [style.--page-width]="card.artworkWidth" [style.--page-height]="card.artworkHeight"
+            [folioThumbnail]="card.thumbnail" [thumbnailRoot]="list" [discardOutside]="true"></span>
+        </span>
+        <span class="organizer-label"><span>{{index + 1}}</span><strong>{{card.name}}</strong></span>
+      </button>
+    }
+  </div>
+  <div id="organizer-flow" [hidden]="!flowNote()">
+    <p id="organizer-flow-note">{{flowNote()}}</p>
+    <label><input #reflowInput id="organizer-reflow" type="checkbox" [checked]="reflow()"
+      (change)="reflow.set(reflowInput.checked)"> Reflow linked frames in page order</label>
+  </div>
+  <footer class="organizer-footer">
+    <button id="organizer-cancel" type="button" (click)="dialog.close()">Cancel</button>
+    <button id="organizer-apply" class="primary" type="button" [disabled]="!canApply()" (click)="apply()">Apply page order</button>
+  </footer>
+</dialog>

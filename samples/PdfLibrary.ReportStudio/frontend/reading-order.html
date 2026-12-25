@@ -1,0 +1,58 @@
+<dialog #dialog id="reading-order-dialog" aria-labelledby="reading-order-heading">
+  <form (submit)="apply($event)">
+    <header>
+      <h2 id="reading-order-heading">Reading order</h2>
+      <button type="button" aria-label="Close reading order" (click)="close()"><folio-icon name="x"/></button>
+    </header>
+    <p class="muted">Add page layers in the order they should be read. Drag a layer name or use the arrows to reorder it.</p>
+    <div class="fields">
+      <label class="field"><span>Document language</span>
+        <input #lang maxlength="63" [value]="language()" (input)="language.set(lang.value)">
+      </label>
+      <div class="reading-add">
+        <label class="field"><span>Available layer</span>
+          <select #layer>
+            @for (option of available(); track option.id) {
+              <option [value]="option.id">{{option.name}}</option>
+            }
+          </select>
+        </label>
+        <button type="button" [disabled]="!available().length" (click)="add(layer.value)">Add layer</button>
+      </div>
+    </div>
+    <ol class="reading-list" aria-label="Ordered layers" (dragover)="dragOver($event)"
+      (dragleave)="leaveList($event)" (drop)="drop($event)">
+      @for (tag of tags(); track tag.id; let index = $index; let last = $last) {
+        @let label = labels().get(tag.id);
+        @let drop = dropPosition();
+        <li [attr.data-layer-id]="tag.id"
+          [class.reading-drop-before]="drop?.id === tag.id && !drop?.after"
+          [class.reading-drop-after]="drop?.id === tag.id && !!drop?.after">
+          <div class="reading-row">
+            <strong [attr.draggable]="tags().length > 1 ? 'true' : null" [attr.title]="label"
+              (dragstart)="startDrag($event, tag.id)" (dragend)="finishDrag()">{{label}}</strong>
+            <select #role [attr.aria-label]="'Reading role for ' + label" (change)="updateRole(tag.id, role.value)">
+              @for (option of roles; track option.key) {
+                <option [value]="option.key" [selected]="option.key === tag.role"
+                  [disabled]="option.key === 'Table' && !tableLayers().has(tag.id)">{{option.label}}</option>
+              }
+            </select>
+            <button type="button" [attr.aria-label]="'Move up ' + label" [disabled]="index === 0" (click)="move(index, -1)"><folio-icon name="arrow-up"/></button>
+            <button type="button" [attr.aria-label]="'Move down ' + label" [disabled]="last" (click)="move(index, 1)"><folio-icon name="arrow-down"/></button>
+            <button type="button" [attr.aria-label]="'Remove ' + label + ' from reading order'" (click)="remove(tag.id)"><folio-icon name="x"/></button>
+          </div>
+          @if (tag.role === 'Figure') {
+            <label class="field"><span>Figure description</span>
+              <textarea #alt maxlength="500" rows="2" [value]="tag.alt ?? ''" [attr.aria-label]="'Description for ' + label"
+                (input)="updateAlt(tag.id, alt.value)"></textarea>
+            </label>
+          }
+        </li>
+      }
+    </ol>
+    <footer class="dialog-actions">
+      <p class="muted" role="status">{{status()}}</p>
+      <button type="submit" class="primary">Apply reading order</button>
+    </footer>
+  </form>
+</dialog>

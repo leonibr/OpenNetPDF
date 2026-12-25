@@ -1,0 +1,81 @@
+@if (state(); as current) {
+  @if (current.specimen; as specimen) {
+    <section class="property-group">
+      <h2>Leaf measurements</h2>
+      @if (specimen.origin) {
+        <label class="field"><span>Specimen caption</span>
+          <input #caption type="text" maxlength="60" [value]="specimen.label ?? ''"
+            (change)="edit({type: 'caption', value: caption.value})">
+        </label>
+        <label class="field"><span>Leaf shape</span>
+          <select #bay (change)="shape(bay.value)">
+            @for (choice of leafShapes; track $index; let index = $index) {
+              <option [value]="index" [selected]="index === specimen.bay">{{choice}}</option>
+            }
+          </select>
+        </label>
+        <label class="field"><span>Leaf color</span>
+          <input #color type="color" [value]="current.color" (change)="edit({type: 'color', value: color.value})">
+        </label>
+      }
+      <label class="field"><span>Length (cm)</span>
+        <input #length type="number" step=".1" [value]="specimen.lengthCm" [readOnly]="!!current.data" (change)="measure('lengthCm', length)">
+      </label>
+      <label class="field"><span>Scorches per 100</span>
+        <input #scorches type="number" step=".1" [value]="specimen.scorches" [readOnly]="!!current.data || current.linked"
+          (change)="measure('scorches', scorches)">
+      </label>
+      @if (!current.data) {
+        @if (current.linked) {
+          @if (current.canOpenResults) {
+            <button type="button" (click)="edit({type: 'open-results'})">Edit trial results</button>
+          }
+          <button type="button" (click)="edit({type: 'link-counts', enabled: false})">Detach scorch counts</button>
+        } @else if (current.canOpenResults) {
+          <button type="button" (click)="edit({type: 'link-counts', enabled: true})">Link scorch counts</button>
+        }
+      }
+    </section>
+    @if (specimen.origin) {
+      <section class="property-group">
+        <h2>Specimen data</h2>
+        <label class="field"><span>Specimen source</span>
+          <select #source (change)="edit({type: 'source', value: source.value})">
+            @for (option of current.sources; track option.key) {
+              <option [value]="option.key" [selected]="option.key === (specimen.tableBinding?.tableId ?? '')">{{option.label}}</option>
+            }
+          </select>
+        </label>
+        @if (current.data; as data) {
+          @for (field of data.fields; track field.key) {
+            <label class="field"><span>{{field.label}}</span>
+              <select #column (change)="edit({type: 'column', key: field.key, value: column.value})">
+                @for (option of field.options; track option.key) {
+                  <option [value]="option.key" [selected]="option.key === field.selected">{{option.label}}</option>
+                }
+              </select>
+            </label>
+          }
+          <label class="field"><span>Specimen row</span>
+            <select #row (change)="edit({type: 'row', value: row.value})">
+              @for (option of data.rows; track option.key) {
+                <option [value]="option.key" [selected]="option.key === data.selectedRow">{{option.label}}</option>
+              }
+            </select>
+          </label>
+          @if (data.canOpen) { <button type="button" (click)="edit({type: 'open-source'})">Edit specimen source data</button> }
+          @if (data.issue) { <p class="muted overset">{{data.issue}}</p> }
+        }
+      </section>
+    }
+  }
+  @if (current.textLink; as link) {
+    <section class="property-group">
+      <h2>Linked data</h2>
+      @if (!link.specimen) { <p class="muted">Linked to greenhouse trial data.</p> }
+      <button type="button" (click)="edit({type: 'detach-text'})">
+        {{link.specimen ? 'Detach specimen data' : 'Detach from figure data'}}
+      </button>
+    </section>
+  }
+}

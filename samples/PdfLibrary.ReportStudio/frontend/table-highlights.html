@@ -1,0 +1,84 @@
+@if (state(); as current) {
+  <section class="property-group" aria-labelledby="table-highlights-heading">
+    <details [open]="!!current.rules.length">
+      <summary id="table-highlights-heading">Table highlights</summary>
+      @if (draft(); as editor) {
+        <form class="table-highlight-form" (submit)="$event.preventDefault(); apply()">
+          <label class="field"><span>Condition column</span>
+            <select #source (change)="update({source: source.value})">
+              <option value="" [selected]="!editor.source">Choose a column</option>
+              @for (column of current.columns; track column.id) {
+                <option [value]="column.id" [selected]="editor.source === column.id">{{column.label}}</option>
+              }
+            </select>
+          </label>
+          <label class="field"><span>Match when</span>
+            <select #condition aria-label="Match when" (change)="chooseOperator(condition.value)">
+              @for (option of operators; track option.id) {
+                <option [value]="option.id" [selected]="editor.operator === option.id">{{option.label}}</option>
+              }
+            </select>
+          </label>
+          @if (needsValue()) {
+            <label class="field"><span>Compare with</span>
+              <input #comparison maxlength="300" [value]="editor.value" (input)="update({value: comparison.value})">
+            </label>
+          }
+          <label class="field"><span>Highlight target</span>
+            <select #target (change)="update({target: target.value === 'cell' ? 'cell' : 'row'})">
+              <option value="row" [selected]="editor.target === 'row'">Entire row</option>
+              <option value="cell" [selected]="editor.target === 'cell'">One column</option>
+            </select>
+          </label>
+          @if (editor.target === 'cell') {
+            <label class="field"><span>Highlight column</span>
+              <select #destination (change)="update({columnId: destination.value})">
+                <option value="" [selected]="!editor.columnId">Choose a column</option>
+                @for (column of current.columns; track column.id) {
+                  <option [value]="column.id" [selected]="editor.columnId === column.id">{{column.label}}</option>
+                }
+              </select>
+            </label>
+          }
+          <div class="fields table-highlight-colors">
+            <div>
+              <label><input #useFill type="checkbox" [checked]="editor.useFill"
+                (change)="update({useFill: useFill.checked})"> Fill</label>
+              <input #fill type="color" aria-label="Highlight fill color" [value]="editor.fill"
+                [disabled]="!editor.useFill" (input)="update({fill: fill.value})">
+            </div>
+            <div>
+              <label><input #useInk type="checkbox" [checked]="editor.useInk"
+                (change)="update({useInk: useInk.checked})"> Text</label>
+              <input #ink type="color" aria-label="Highlight text color" [value]="editor.ink"
+                [disabled]="!editor.useInk" (input)="update({ink: ink.value})">
+            </div>
+          </div>
+          <div class="button-row">
+            <button type="submit" [disabled]="!canApply()">Save highlight</button>
+            <button type="button" (click)="closeEditor()">Cancel</button>
+            @if (editor.index < current.rules.length) {
+              <button type="button" (click)="remove(editor.index)">Remove</button>
+            }
+          </div>
+        </form>
+      } @else {
+        @for (rule of current.rules; track $index) {
+          <div class="table-highlight-rule">
+            <button type="button" class="table-highlight-edit" [attr.aria-label]="'Edit highlight ' + ($index + 1)"
+              (click)="edit($index)">{{describe(rule)}}</button>
+            @if (current.rules.length > 1) {
+              <button type="button" [disabled]="$first" [attr.aria-label]="'Move highlight ' + ($index + 1) + ' up'"
+                (click)="move($index, -1)"><folio-icon name="arrow-up"/></button>
+              <button type="button" [disabled]="$last" [attr.aria-label]="'Move highlight ' + ($index + 1) + ' down'"
+                (click)="move($index, 1)"><folio-icon name="arrow-down"/></button>
+            }
+          </div>
+        }
+        <button type="button" [disabled]="current.rules.length >= current.maxRules"
+          (click)="edit(current.rules.length)">Add highlight</button>
+      }
+      @if (current.issue) { <p class="muted overset" role="status">{{current.issue}}</p> }
+    </details>
+  </section>
+}

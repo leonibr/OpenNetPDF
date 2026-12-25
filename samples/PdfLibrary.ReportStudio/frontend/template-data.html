@@ -1,0 +1,209 @@
+<dialog #dialog id="template-data" aria-labelledby="template-data-heading" (cancel)="cancel($event)">
+  <header class="template-data-header">
+    <div><h2 id="template-data-heading">Template data</h2>
+      @if (connection(); as current) { <p class="template-data-title">{{ current.scene.title }}</p> }
+    </div>
+    <button type="button" aria-label="Close template data" [disabled]="busy()" (click)="close()"><folio-icon name="x"/></button>
+  </header>
+  <div class="template-data-workspace">
+    <section class="template-data-sources" aria-label="Template input definitions">
+      @if (namedValues().length) {
+        <form class="template-input named-values-form" aria-label="New named values" (submit)="$event.preventDefault(); createNamedGroup()">
+          <label class="field"><span>Group name</span>
+            <input #groupName required maxlength="100" [value]="namedGroup()" (input)="namedGroup.set(value($event))">
+          </label>
+          @for (entry of namedValues(); track entry.id; let index = $index) {
+            <div class="named-value-row">
+              <label class="field"><span>Value name</span>
+                <input required maxlength="100" [value]="entry.label" (input)="updateNamedValue(entry.id, 'label', value($event))">
+              </label>
+              <label class="field"><span>Sample value</span>
+                <input required maxlength="300" [value]="entry.sample" (input)="updateNamedValue(entry.id, 'sample', value($event))">
+              </label>
+              @if (namedValues().length > 1) {
+                <button type="button" [attr.aria-label]="'Remove value ' + (index + 1)" (click)="removeNamedValue(entry.id)">
+                  <folio-icon name="x"/>
+                </button>
+              }
+            </div>
+          }
+          <div class="button-row">
+            <button type="button" [disabled]="namedValues().length >= (engine()?.maxNamedValues ?? 0)" (click)="addNamedValue()">Add value</button>
+            <button type="button" (click)="cancelNamedGroup()">Cancel</button>
+            <button type="submit">Create group</button>
+          </div>
+        </form>
+      } @else {
+        <div class="button-row">
+          <button #newGroupButton type="button" class="new-named-values" [disabled]="busy() || !engine()" (click)="startNamedGroup()"><folio-icon name="plus"/> New named values</button>
+          <button type="button" [disabled]="busy() || !engine()" (click)="datasetFile.click()">Import CSV dataset</button>
+          <input #datasetFile type="file" accept=".csv,text/csv" aria-label="CSV dataset file" hidden (change)="importDataset(datasetFile)">
+        </div>
+      }
+      <div class="template-data-add">
+        <label class="field"><span>Source table</span>
+          <select [value]="selected()" [disabled]="!sources().length" (change)="selected.set(value($event))">
+            @if (!sources().length) { <option value="">No available tables</option> }
+            @for (source of sources(); track source[0]) { <option [value]="source[0]">{{source[1].name}}</option> }
+          </select>
+        </label>
+        <button type="button" [disabled]="!engine() || !sources().length" (click)="add()">Add input</button>
+      </div>
+      @if (!inputs().length) {
+        <p class="muted">Create named values for report text, or connect a source table for repeating rows.</p>
+      }
+      @for (input of inputs(); track input.tableId) {
+        <section class="template-input">
+          <header>
+            <h3>{{report()?.tables?.[input.tableId]?.name ?? 'Missing table'}}</h3>
+            <button type="button" (click)="remove(input.tableId)">Remove input</button>
+          </header>
+          @if (report()?.tables?.[input.tableId]; as table) {
+            <div class="fields">
+              <label class="field"><span>Input key</span><input maxlength="64" [value]="input.key" (input)="update(input.tableId, value($event))"></label>
+              <label class="field"><span>Data shape</span>
+                <select [value]="input.mode" (change)="setMode(input.tableId, $any(value($event)))">
+                  <option value="dataset">Dataset rows</option><option value="values">Named values</option>
+                </select>
+              </label>
+            </div>
+            @if (input.mode === 'values') {
+              <p class="muted">{{connection()?.canPlace ? 'Place a value as live text on this page.' : 'Open a report page to place live text.'}}</p>
+            } @else {
+              <label class="template-pagination">
+                <input type="checkbox" [checked]="input.paginate ?? false" (change)="setPagination(input.tableId, $event)">
+                Add continuation pages
+              </label>
+            }
+            <div class="fields">
+              @for (column of input.columns; track column.id) {
+                <div class="template-column">
+                  <label class="field"><span>{{columnName(input, column.id)}}</span>
+                    <input maxlength="64" [value]="column.key" (input)="updateColumn(input.tableId, column.id, value($event))">
+                  </label>
+                  @if (input.mode === 'values' && connection()?.canPlace) {
+                    <button type="button" [disabled]="busy() || !!namedValues().length"
+                      [attr.aria-label]="'Place ' + columnName(input, column.id) + ' from ' + table.name + ' as text'"
+                      title="Place live text on the current page"
+                      (click)="apply('save', {tableId: input.tableId, columnId: column.id})"><folio-icon name="type"/> Place</button>
+                  }
+                </div>
+              }
+            </div>
+            @if (needsRefresh(input, table)) {
+              <button type="button" (click)="setMode(input.tableId, input.mode)">Refresh columns</button>
+            }
+            @if (connection()?.usages?.get(input.tableId); as uses) {
+              <details class="template-input-uses">
+                <summary>Used by {{uses.length}} {{uses.length === 1 ? 'placement' : 'placements'}}</summary>
+                <ul [attr.aria-label]="'Uses of ' + table.name">
+                  @for (use of uses; track use.id) {
+                    <li>
+                      <button type="button" [disabled]="busy()" (click)="locateInputUse(use.id)"
+                        [attr.aria-label]="'Locate ' + use.label + ' on ' + use.location">
+                        <span>{{use.label}}</span><small>{{use.location}} · {{use.roles.join(', ')}}</small>
+                      </button>
+                    </li>
+                  }
+                </ul>
+              </details>
+            }
+          }
+        </section>
+      }
+      @if (colorInputs().length) {
+        <details class="template-image-frames">
+          <summary>Color inputs</summary>
+          <dl>
+            @for (color of colorInputs(); track color.source) {
+              <dt>{{color.key}}</dt><dd>{{color.source}}</dd>
+            }
+          </dl>
+        </details>
+      }
+      @if (imageFrames().length) {
+        <details class="template-image-frames" [open]="slots().length > 0">
+          <summary>Image inputs</summary>
+          <p class="muted">Give image frames the same key to replace them together.</p>
+          @for (frame of imageFrames(); track frame.entry.id) {
+            <label class="field"><span>{{frame.entry.name}} <small>{{frame.scope}}</small></span>
+              <input maxlength="64" [value]="imageKey(frame.entry)" [disabled]="busy()"
+                [attr.aria-label]="'Image key for ' + frame.entry.name"
+                (input)="updateImageKey(frame.entry.id, value($event))">
+            </label>
+          }
+        </details>
+      }
+    </section>
+    <section class="template-data-preview" aria-label="Template test data">
+      @if (slots().length) {
+        @for (key of slots(); track key) {
+          <label class="field template-image-file"><span>Image for {{key}}</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp" [disabled]="busy()" (change)="loadImage(key, $event)">
+          </label>
+        }
+      }
+      <label class="field"><span>Open JSON file</span>
+        <input #dataFile type="file" accept="application/json,.json" [disabled]="busy() || !engine() || !hasInputs()"
+          (change)="loadData(dataFile)">
+      </label>
+      <label class="field"><span>Data JSON</span><textarea id="template-data-json" rows="14" spellcheck="false" [value]="json()" [disabled]="busy() || !engine()" (input)="json.set(value($event))"></textarea></label>
+      <div class="button-row">
+        <button type="button" [disabled]="busy() || !engine() || !hasInputs()" (click)="sample()">Use sample data</button>
+        <button type="button" [disabled]="busy() || !engine() || !hasInputs() || !json().trim()" (click)="downloadData()">Download data JSON</button>
+        <button type="button" [disabled]="busy() || !engine() || !hasInputs()" (click)="schema()">Download data schema</button>
+        <button type="button" [disabled]="busy() || !engine() || !hasInputs() || !!namedValues().length"
+          (click)="downloadBundle()"><folio-icon name="download"/> Download template bundle</button>
+      </div>
+      <label class="field"><span>Check JSON files</span>
+        <input #trialFiles type="file" multiple accept="application/json,.json"
+          [disabled]="busy() || !engine() || !hasInputs() || !!namedValues().length" (change)="checkFiles(trialFiles)">
+      </label>
+      @if (checkingFiles()) {
+        <button type="button" (click)="stopFileChecks()">Stop after current file</button>
+      }
+      @if (fileChecks().length) {
+        <ul class="trial-file-results" aria-label="Trial file results">
+          @for (result of fileChecks(); track result.index) {
+            <li>
+              <strong>{{result.file.name}}</strong>
+              @if (result.check; as check) {
+                <span>{{check.pageCount}} {{check.pageCount === 1 ? 'page' : 'pages'}} ·
+                  @if (check.issues) { {{check.issues}} {{check.issues === 1 ? 'issue' : 'issues'}} }
+                  @else if (check.warnings) { {{check.warnings}} {{check.warnings === 1 ? 'warning' : 'warnings'}} }
+                  @else { Passed }
+                </span>
+                <div class="trial-file-actions">
+                  @if (check.pageCount) {
+                    <button type="button" [disabled]="busy()" (click)="proofFile(result)"
+                      [attr.aria-label]="'Proof ' + result.file.name">Proof</button>
+                  }
+                  @if (check.issues || check.warnings) {
+                    <button type="button" [disabled]="busy()" (click)="reviewCheck(check, result.file.name)"
+                      [attr.aria-label]="'Review ' + result.file.name">Review</button>
+                  }
+                </div>
+              } @else {
+                <span class="overset">{{result.error}}</span>
+              }
+            </li>
+          }
+        </ul>
+        @if (hasReadyFiles()) {
+          <button type="button" [disabled]="busy()" (click)="downloadReadyPdfs()">
+            <folio-icon name="download"/> Download ready PDFs
+          </button>
+        }
+      }
+    </section>
+  </div>
+  <footer class="template-data-footer">
+    <p id="template-data-status" role="status">{{status()}}</p>
+    <button type="button" [disabled]="busy() || !engine() || !!namedValues().length" (click)="apply('save')">Save inputs</button>
+    <button type="button" [disabled]="busy() || !engine() || !hasInputs() || !json().trim() || !!namedValues().length"
+      (click)="apply('check')">Check trial data</button>
+    <button type="button" [disabled]="busy() || !engine() || !hasInputs() || !!namedValues().length"
+      (click)="apply('proof')"><folio-icon name="printer"/> Proof with data</button>
+    <button class="primary" type="button" [disabled]="busy() || !engine() || !hasInputs() || !!namedValues().length" (click)="apply('apply')">Apply data</button>
+  </footer>
+</dialog>

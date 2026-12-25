@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": true,
+    "noEmitOnError": true,
+    "rootDir": "frontend-runtime",
+    "outDir": "wwwroot"
+  },
+  "include": ["frontend-runtime/**/*.ts"],
+  "exclude": ["frontend-runtime/**/*.spec.ts", "frontend-runtime/**/*.test.ts"]
+}

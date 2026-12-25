@@ -1,0 +1,21 @@
+<header class="appbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><span>Folio <b>Studio</b></span></div>
+  <label class="sr-only" for="template">Report template</label><select id="template" class="document-name"></select>
+  <button type="button" class="command-launcher" data-action="commands" aria-label="Commands" aria-haspopup="dialog"
+    aria-keyshortcuts="Control+K Meta+K" title="Commands (Ctrl+K or ⌘K)">
+    <folio-icon name="command"/>
+  </button>
+  <div class="actions" data-command-group="Report">
+    <button data-action="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo"><folio-icon name="undo-2"></folio-icon></button>
+    <button data-action="redo" class="icon" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><folio-icon name="redo-2"></folio-icon></button>
+    <button data-action="new"><folio-icon name="file-plus"></folio-icon>New</button>
+    <button data-action="open" title="Open a Folio project, template bundle, or PDF"><folio-icon name="folder-open"></folio-icon>Open</button><input type="file" id="open-file" folioProjectFile="project" accept=".json,application/json,.zip,application/zip,.pdf,application/pdf" hidden>
+    <button data-action="find" aria-controls="text-search" [attr.aria-expanded]="search.open()" title="Find and replace (Ctrl+F)"><folio-icon name="search"></folio-icon>Find</button>
+    <button data-action="save" title="Download editable project"><folio-icon name="save"></folio-icon>Save project</button>
+    <button data-action="versions" aria-controls="project-versions" title="Compare saved versions"><folio-icon name="history"></folio-icon>Versions</button>
+    <button data-action="template-data" aria-controls="template-data" data-command-keywords="dataset placeholders variables"><folio-icon name="database"></folio-icon>Template data</button>
+    <button data-action="preflight" aria-controls="export-review" title="Check the report for export issues"><folio-icon name="scan"/>Preflight</button>
+    <button data-action="proof" title="Review the exported PDF"><folio-icon name="printer"></folio-icon>Print proof</button>
+    <button data-action="export" class="primary"><folio-icon name="download"></folio-icon>Export PDF </button>
+  </div>
+</header>

@@ -1,0 +1,51 @@
+@if (state(); as line) {
+  <section class="property-group">
+    <h2>Typography</h2>
+    @if (line.pageField; as field) {
+      <label class="field"><span>Field content</span>
+        <select #kind (change)="fieldKind(kind.value)">
+          @for (choice of kinds; track choice[0]) {
+            <option [value]="choice[0]" [selected]="choice[0] === field.kind">{{choice[1]}}</option>
+          }
+        </select>
+      </label>
+      <label class="field"><span>Alignment</span>
+        <select #position (change)="alignment(position.value)">
+          @for (choice of alignments; track choice[0]) {
+            <option [value]="choice[0]" [selected]="choice[0] === field.alignment">{{choice[1]}}</option>
+          }
+        </select>
+      </label>
+      <label class="field"><span>Prefix</span>
+        <input #prefix type="text" maxlength="80" [value]="field.prefix"
+          (change)="edit({type: 'affix', key: 'prefix', value: prefix.value})">
+      </label>
+      <label class="field"><span>Suffix</span>
+        <input #suffix type="text" maxlength="80" [value]="field.suffix"
+          (change)="edit({type: 'affix', key: 'suffix', value: suffix.value})">
+      </label>
+    } @else {
+      <label class="field"><span>Text</span>
+        <textarea #content [value]="line.text" (change)="edit({type: 'text', value: content.value})"></textarea>
+      </label>
+      @if (line.editable) {
+        <button type="button" (click)="edit({type: 'edit-on-page'})">Edit on page</button>
+      }
+    }
+    <div class="fields">
+      <label class="field"><span>Font</span>
+        <select #family (change)="font(family)">
+          @for (choice of line.fonts; track choice[0]) {
+            <option [value]="choice[0]" [selected]="choice[0] === '' + line.font">{{choice[1]}}</option>
+          }
+        </select>
+      </label>
+      <label class="field"><span>Size (pt)</span>
+        <input #typeSize type="number" step="any" [value]="line.size" (change)="size(typeSize)">
+      </label>
+    </div>
+    @if (line.canConvert) {
+      <button type="button" (click)="edit({type: 'convert'})">Use paragraph styles</button>
+    }
+  </section>
+}

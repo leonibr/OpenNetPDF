@@ -1,0 +1,64 @@
+@if (state(); as current) {
+  <header class="proof-notes-header">
+    <h3>Review notes</h3>
+    <button type="button" aria-label="Close review notes" (click)="emit({type: 'close'})"><folio-icon name="x"/></button>
+  </header>
+  @if (current.page; as page) {
+    <p class="proof-notes-page">{{page.name}}</p>
+    @if (draft(); as note) {
+      <form class="proof-note-editor" (submit)="save($event)">
+        <label class="field"><span>Note text</span>
+          <textarea #text rows="4" required [maxLength]="current.maxLength" [value]="note.text"
+            (input)="update('text', text.value)"></textarea>
+        </label>
+        <div class="proof-note-coordinates">
+          <label class="field"><span>Note X (pt)</span>
+            <input #x type="number" min="0" [max]="page.width" step="any" required [value]="note.x"
+              (input)="update('x', x.valueAsNumber)">
+          </label>
+          <label class="field"><span>Note Y (pt)</span>
+            <input #y type="number" min="0" [max]="page.height" step="any" required [value]="note.y"
+              (input)="update('y', y.valueAsNumber)">
+          </label>
+        </div>
+        <button type="button" [attr.aria-pressed]="current.picking"
+          (click)="emit({type: current.picking ? 'cancel-pick' : 'pick'})">Pick position</button>
+        @if (current.picking) { <p role="status">Click a point inside the trim.</p> }
+        <div class="button-row">
+          <button class="primary" type="submit">Save note</button>
+          <button type="button" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+    } @else if (current.editable) {
+      <button type="button" [disabled]="page.notes.length >= current.maxNotes" (click)="start()">
+        <folio-icon name="plus"/> Add note
+      </button>
+    }
+    @if (error()) { <p class="proof-warning" role="alert">{{error()}}</p> }
+    <ol class="proof-note-list">
+      @for (item of page.notes; track item.id; let index = $index) {
+        <li [class.resolved]="item.resolved">
+          <button type="button" [attr.aria-expanded]="selected() === item.id"
+            [attr.data-selected-note]="selected() === item.id ? '' : null" (click)="select(item.id)">
+            <span class="proof-note-number">{{index + 1}}</span>
+            <span>{{item.text}}</span>
+          </button>
+          @if (selected() === item.id) {
+            <p class="muted">{{item.resolved ? 'Resolved' : 'Open'}} · {{item.x}} × {{item.y}} pt</p>
+            @if (current.editable && !draft()) {
+              <div class="button-row">
+                <button type="button" (click)="start(item)">Edit note</button>
+                <button type="button" (click)="emit({type: 'resolve', id: item.id})">{{item.resolved ? 'Reopen' : 'Resolve'}}</button>
+                <button type="button" (click)="emit({type: 'delete', id: item.id})">Delete note</button>
+              </div>
+            }
+          }
+        </li>
+      } @empty {
+        @if (!draft()) { <li class="muted">No review notes on this page.</li> }
+      }
+    </ol>
+  } @else {
+    <p class="muted">Review notes belong to editable report pages.</p>
+  }
+}

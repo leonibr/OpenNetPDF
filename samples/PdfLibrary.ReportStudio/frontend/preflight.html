@@ -1,0 +1,73 @@
+<dialog #dialog id="export-review" aria-labelledby="export-review-heading" aria-describedby="export-review-message">
+  <form method="dialog">
+    <header>
+      <h2 id="export-review-heading">
+        @if (review().mode === 'trial') { Trial preflight }
+        @else if (review().mode === 'check') { Preflight }
+        @else if (onlyOverset()) { Overset text }
+        @else { Review export }
+      </h2>
+      <button value="cancel" aria-label="Close"><folio-icon name="x"/></button>
+    </header>
+
+    @if (review().filename; as filename) { <p class="preflight-filename">{{filename}}</p> }
+    <p id="export-review-message">
+      @if (review().mode === 'trial' && review().pageCount; as count) {
+        <span>{{count}} {{count === 1 ? 'page' : 'pages'}} with trial data. </span>
+      }
+      @if (!review().issues.length) { Layout, data, and link checks passed for the printed report. }
+      @else if (review().mode === 'export' && onlyOverset()) {
+        Some frames contain more text or rows than they can display. Enlarge the frames or add continuations to include the rest.
+      } @else if (review().issues.length === 1) { 1 issue in the printed report. }
+      @else { {{review().issues.length}} issues in the printed report. }
+    </p>
+
+    @if (groups().length > 1) {
+      <div class="preflight-filters" role="group" aria-label="Issue type">
+        <button type="button" [attr.aria-pressed]="filter() === 'all'" (click)="filter.set('all')">
+          All issues <span>{{review().issues.length}}</span>
+        </button>
+        @for (group of groups(); track group.kind) {
+          <button type="button" [attr.aria-pressed]="filter() === group.kind" (click)="filter.set(group.kind)">
+            {{group.label}} <span>{{group.count}}</span>
+          </button>
+        }
+      </div>
+    }
+
+    @if (results().length) {
+      <ul id="export-issues" aria-label="Preflight issues">
+        @for (issue of results(); track issue) {
+          <li>
+            @if (issue.canLocate) {
+              <button type="button" class="preflight-issue" (click)="locate(dialog, issue.id)">
+                <span class="preflight-issue-location">{{issue.location}} · {{issue.name}}</span>
+                <span>@if (issue.warning) { <strong>Warning · </strong> }{{issue.detail}}</span>
+              </button>
+            } @else {
+              <div class="preflight-issue">
+                <span class="preflight-issue-location">{{issue.location}}</span>
+                <span>@if (issue.warning) { <strong>Warning · </strong> }{{issue.detail}}</span>
+              </div>
+            }
+            @if (issue.omittedText; as text) {
+              <details class="omitted-text">
+                <summary>Omitted text</summary>
+                <pre tabindex="0">{{text}}</pre>
+              </details>
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    <footer>
+      <button value="cancel">{{review().mode === 'trial' ? 'Back to trial data' : 'Back to editing'}}</button>
+      @if (review().canExport) {
+        <button type="button" class="primary" (click)="export(dialog)">
+          @if (onlyOverset()) { Export visible text } @else { Export PDF }
+        </button>
+      }
+    </footer>
+  </form>
+</dialog>

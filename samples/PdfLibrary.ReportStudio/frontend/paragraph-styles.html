@@ -1,0 +1,63 @@
+<dialog #dialog id="paragraph-styles" aria-labelledby="paragraph-styles-heading" (close)="close()">
+  @let current = active();
+  <header>
+    <h2 id="paragraph-styles-heading">Paragraph styles</h2>
+    <button type="button" id="close-paragraph-styles" aria-label="Close styles" (click)="dialog.close()"><folio-icon name="x"/></button>
+  </header>
+  <div class="paragraph-style-library">
+    <div>
+      <label class="field"><span>Document styles</span>
+        <select #styles id="paragraph-style-library" size="8" (change)="choose(styles.value)">
+          @for (style of library().styles; track style.id) {
+            <option [value]="style.id" [selected]="style.id === current?.id">{{ style.name }}</option>
+          }
+        </select>
+      </label>
+      <button type="button" id="add-paragraph-style" [disabled]="library().styles.length >= limits" (click)="add()">New style</button>
+    </div>
+    <div id="paragraph-style-details">
+      @if (current && appearance(); as style) {
+        <label class="field"><span>Style name</span>
+          <input #styleName type="text" maxlength="60" [value]="current.name" (change)="rename(styleName)">
+        </label>
+        <label class="field"><span>Style Font</span>
+          <select #font (change)="setFont(font.value)">
+            @for (choice of library().fonts; track choice[0]) {
+              <option [value]="choice[0]" [selected]="choice[0] === '' + style.font">{{ choice[1] }}</option>
+            }
+          </select>
+        </label>
+        <label class="field"><span>Style Alignment</span>
+          <select #alignment (change)="setAlignment(alignment.value)">
+            @for (choice of alignments; track choice[0]) {
+              <option [value]="choice[0]" [selected]="choice[0] === style.alignment">{{ choice[1] }}</option>
+            }
+          </select>
+        </label>
+        <div class="fields">
+          @for (item of measurements; track item.property) {
+            <label class="field"><span>{{ item.label }}</span>
+              <input #measurement type="number" step="any" [min]="item.min" [max]="item.max" [value]="style[item.property]"
+                (change)="setMeasurement(measurement, item.property, item.min, item.max)">
+            </label>
+          }
+          @if (preview(); as sample) {
+            <label class="field"><span>Style Fill</span>
+              <input #color type="color" [value]="sample.color" (change)="setColor(color.value)">
+            </label>
+          }
+        </div>
+        @if (preview(); as sample) {
+          <p class="paragraph-style-preview" [style.font-family]="current.family" [style.font-size.pt]="sample.size"
+            [style.line-height]="sample.lineHeight" [style.text-align]="style.alignment" [style.transform-origin]="sample.origin"
+            [style.transform]="sample.transform" [style.padding-left.pt]="style.hangingIndent" [style.text-indent.pt]="sample.indent"
+            [style.color]="sample.color" [style.background-color]="sample.background">The quick brown fox</p>
+        }
+      }
+    </div>
+  </div>
+  <footer>
+    <span id="paragraph-style-status" role="status">{{ status() }}</span>
+    <button id="delete-paragraph-style" type="button" [hidden]="!current" (click)="remove()">Delete style</button>
+  </footer>
+</dialog>

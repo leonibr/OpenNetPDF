@@ -15,6 +15,18 @@ public sealed partial class PdfPageBuilder
     public void Fill(PdfFillRule rule, CancellationToken cancellationToken = default) => owner.AppendContent(identity, VectorOperator.Fill, 0, 0, rule, cancellationToken);
     public void CurveTo(decimal x1, decimal y1, decimal x2, decimal y2, decimal x3, decimal y3, CancellationToken cancellationToken = default) => owner.AppendContent(identity, VectorOperator.Curve, x1, y1, default, cancellationToken, x2, y2, x3, y3);
     public void Stroke(CancellationToken cancellationToken = default) => owner.AppendContent(identity, VectorOperator.Stroke, 0, 0, default, cancellationToken);
+    /// <summary>Sets the width of subsequent strokes in user-space units.</summary>
+    public void SetLineWidth(decimal width, CancellationToken cancellationToken = default)
+        => owner.AppendContent(identity, VectorOperator.SvgWidth, width, 0, default, cancellationToken);
+    /// <summary>Sets the ending shape of a stroke or dash.</summary>
+    public void SetLineCap(PdfLineCap cap, CancellationToken cancellationToken = default)
+        => owner.AppendContent(identity, VectorOperator.SvgCap, (decimal)cap, 0, default, cancellationToken);
+    /// <summary>Sets the shape where stroked segments meet.</summary>
+    public void SetLineJoin(PdfLineJoin join, CancellationToken cancellationToken = default)
+        => owner.AppendContent(identity, VectorOperator.SvgJoin, (decimal)join, 0, default, cancellationToken);
+    /// <summary>Sets up to eight alternating dash and gap lengths and a phase in user-space units. An empty pattern restores a solid stroke.</summary>
+    public void SetLineDash(ReadOnlySpan<decimal> pattern, decimal phase = 0, CancellationToken cancellationToken = default)
+        => owner.AppendContent(identity, VectorOperator.SvgDash, phase, 0, default, cancellationToken, dash: pattern);
     public void SaveGraphicsState(CancellationToken cancellationToken = default) => owner.AppendContent(identity, VectorOperator.SaveState, 0, 0, default, cancellationToken);
     public void RestoreGraphicsState(CancellationToken cancellationToken = default) => owner.AppendContent(identity, VectorOperator.RestoreState, 0, 0, default, cancellationToken);
     public void Transform(decimal a, decimal b, decimal c, decimal d, decimal e, decimal f, CancellationToken cancellationToken = default) => owner.AppendContent(identity, VectorOperator.Transform, a, b, default, cancellationToken, c, d, e, f);
@@ -23,6 +35,8 @@ public sealed partial class PdfPageBuilder
 }
 
 public enum PdfFillRule { Nonzero = 0, EvenOdd = 1 }
+public enum PdfLineCap { Butt = 0, Round = 1, Square = 2 }
+public enum PdfLineJoin { Miter = 0, Round = 1, Bevel = 2 }
 
 public sealed record PdfPageSize(double Width, double Height)
 {

@@ -1,0 +1,63 @@
+@if (layout().omittedText; as text) {
+  <details class="property-group omitted-text">
+    <summary>Omitted text</summary>
+    <pre tabindex="0">{{text}}</pre>
+    @if (layout().canGrow; as id) {
+      <button type="button" class="grow-text-frame" (click)="grow(id)">Grow frame to fit</button>
+    }
+  </details>
+}
+@if (layout().frame; as current) {
+  <section class="property-group text-fit-panel" aria-label="Text fitting">
+    <label class="text-fit-toggle">
+      <input type="checkbox" [checked]="current.minimum !== undefined" (change)="toggle(current, $event)">
+      <span>Shrink text to fit</span>
+    </label>
+    @if (current.minimum !== undefined) {
+      <div class="text-fit-controls">
+        <label class="field"><span>Minimum base size (pt)</span>
+          <input type="number" min="1" [max]="current.size" step="any" required
+            [value]="current.minimum < current.size ? current.minimum : current.size" (change)="setMinimum(current, $event)">
+        </label>
+        <output [class.overset]="current.overflow > 0">
+          {{current.rendered}} pt in output
+          @if (current.overflow) { <span> · {{current.overflow}} characters overset</span> }
+        </output>
+      </div>
+    }
+  </section>
+}
+@if (layout().typography; as typography) {
+  <section class="property-group" aria-label="Typography">
+    <label class="field"><span>Character width (%)</span>
+      <input #width type="number" step="any" required [min]="typography.minCharacterWidth"
+        [max]="typography.maxCharacterWidth" [value]="typography.characterWidth" (change)="setMeasure('characterWidth', width)">
+    </label>
+    <div class="fields">
+      <label class="field"><span>First-line indent (pt)</span>
+        <input #first type="number" step="any" min="0" required [max]="typography.maxIndent"
+          [value]="typography.firstLineIndent" (change)="setMeasure('firstLineIndent', first)">
+      </label>
+      <label class="field"><span>Hanging indent (pt)</span>
+        <input #hanging type="number" step="any" min="0" required [max]="typography.maxIndent"
+          [value]="typography.hangingIndent" (change)="setMeasure('hangingIndent', hanging)">
+      </label>
+    </div>
+    <label class="text-fit-toggle">
+      <input type="checkbox" [checked]="typography.fixedLeading" (change)="setTypography(typography.id, 'fixedLeading', $event)">
+      <span>Use exact line spacing</span>
+    </label>
+    <label class="text-fit-toggle">
+      <input type="checkbox" [checked]="typography.glyphFallback" (change)="setTypography(typography.id, 'glyphFallback', $event)">
+      <span>Keep font for supported characters</span>
+    </label>
+  </section>
+}
+@if (layout().flow; as flow) {
+  <section class="property-group" aria-label="Paragraph breaks">
+    <label class="text-fit-toggle">
+      <input type="checkbox" [checked]="flow.keepParagraphLines" (change)="setParagraphProtection(flow.id, $event)">
+      <span>Keep two lines at paragraph breaks</span>
+    </label>
+  </section>
+}

@@ -1,0 +1,88 @@
+@if (state(); as current) {
+  <section class="property-group" aria-label="Repeat page">
+    <details [open]="!!current.repeat">
+      <summary>Repeat page for records</summary>
+      <label class="field"><span>Page dataset</span>
+        <select #dataset [value]="table()" (change)="selectTable(dataset.value)">
+          <option value="">Choose a dataset</option>
+          @for (source of current.sources; track source.id) {
+            <option [value]="source.id" [selected]="source.id === table()">{{source.name}}</option>
+          }
+        </select>
+      </label>
+      @for (source of current.sources; track source.id) {
+        @if (source.id === table()) {
+          <label class="field"><span>Page key column</span>
+            <select #key [value]="column()" (change)="column.set(key.value)">
+              <option value="">Choose a unique record key</option>
+              @for (field of source.columns; track field.id) {
+                <option [value]="field.id" [selected]="field.id === column()">{{field.label}}</option>
+              }
+            </select>
+          </label>
+          <details [open]="!!current.repeat?.view">
+            <summary>Filter and sort records</summary>
+            <label class="field"><span>Filter records by</span>
+              <select #filter [value]="filterColumn()" (change)="filterColumn.set(filter.value)">
+                <option value="">All records</option>
+                @for (field of source.columns; track field.id) {
+                  <option [value]="field.id" [selected]="field.id === filterColumn()">{{field.label}}</option>
+                }
+              </select>
+            </label>
+            @if (filterColumn()) {
+              <label class="field"><span>Record filter condition</span>
+                <select #operatorSelect (change)="setOperator(operatorSelect.value)">
+                  @for (choice of operators; track choice.id) {
+                    <option [value]="choice.id" [selected]="choice.id === operator()">{{choice.label}}</option>
+                  }
+                </select>
+              </label>
+              @if (needsValue()) {
+                <label class="field"><span>Record filter value</span>
+                  <input #comparison maxlength="300" [value]="value()" (input)="value.set(comparison.value)">
+                </label>
+              }
+            }
+            <label class="field"><span>Sort records by</span>
+              <select #sort [value]="sortColumn()" (change)="sortColumn.set(sort.value)">
+                <option value="">Source order</option>
+                @for (field of source.columns; track field.id) {
+                  <option [value]="field.id" [selected]="field.id === sortColumn()">{{field.label}}</option>
+                }
+              </select>
+            </label>
+            @if (sortColumn()) {
+              <div class="fields">
+                <label class="field"><span>Record sort type</span>
+                  <select #kind (change)="setSortKind(kind.value)">
+                    <option value="text" [selected]="sortKind() === 'text'">Text</option>
+                    <option value="number" [selected]="sortKind() === 'number'">Number</option>
+                  </select>
+                </label>
+                <label class="field"><span>Record sort direction</span>
+                  <select #order (change)="setDirection(order.value)">
+                    <option value="ascending" [selected]="direction() === 'ascending'">Ascending</option>
+                    <option value="descending" [selected]="direction() === 'descending'">Descending</option>
+                  </select>
+                </label>
+              </div>
+            }
+          </details>
+          @if (current.repeat?.tableId === source.id) {
+            @if (current.repeat?.view?.filter) {
+              <p class="muted">{{current.included}} of {{source.rows}} records match the saved filter.</p>
+            } @else {
+              <p class="muted">{{source.rows}} {{source.rows === 1 ? 'record' : 'records'}} with current data.</p>
+            }
+          }
+        }
+      }
+      @if (current.issue || current.mappingIssue) { <p class="muted overset" role="status">{{current.issue || current.mappingIssue}}</p> }
+      <div class="button-row">
+        <button type="button" [disabled]="!canApply()" (click)="apply()">Apply page repeat</button>
+        @if (current.repeat) { <button type="button" (click)="save(null)">Remove page repeat</button> }
+      </div>
+    </details>
+  </section>
+}

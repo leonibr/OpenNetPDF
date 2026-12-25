@@ -1,0 +1,45 @@
+@if (state(); as current) {
+  @if (current.kind === 'page') {
+    <section class="property-group" aria-labelledby="baseline-grid-heading">
+      <details [open]="!!current.grid">
+        <summary id="baseline-grid-heading">Baseline grid</summary>
+        <label class="field"><span>Text baselines</span>
+          <select #mode (change)="setMode(mode.value)">
+            @if (!current.isMaster) {
+              <option value="master" [selected]="current.mode === 'master'">Use master grid</option>
+            }
+            <option value="custom" [selected]="current.mode === 'custom'">Custom</option>
+            <option value="off" [selected]="current.mode === 'off'">Off</option>
+          </select>
+        </label>
+        @if (current.grid; as grid) {
+          @if (current.mode === 'custom') {
+            <label class="field"><span>Baseline spacing (pt)</span>
+              <input #step type="number" [min]="current.minStep" [max]="current.maxStep"
+                step="any" required [value]="grid.step" (change)="setValue('step', step)">
+            </label>
+            <label class="field"><span>Offset from top margin (pt)</span>
+              <input #offset type="number" min="0" [max]="current.maxOffset"
+                step="any" required [value]="grid.offset" (change)="setValue('offset', offset)">
+            </label>
+          } @else if (current.inherited) {
+            <output class="muted">Every {{grid.step}} pt · Starts {{grid.offset}} pt below top margin</output>
+          }
+        }
+      </details>
+    </section>
+  } @else {
+    <section class="property-group" aria-label="Baseline alignment">
+      <label class="text-fit-toggle">
+        <input #aligned type="checkbox" [checked]="current.aligned"
+          [disabled]="!current.supported && !current.aligned" (change)="setAlignment(aligned)">
+        <span>Align to baseline grid</span>
+      </label>
+      @if (current.aligned && !current.supported) {
+        <div class="muted">Alignment resumes when the frame is ungrouped and upright at its original vertical scale.</div>
+      } @else if (current.aligned && !current.available) {
+        <div class="muted">Enable a baseline grid on this page or its master.</div>
+      }
+    </section>
+  }
+}

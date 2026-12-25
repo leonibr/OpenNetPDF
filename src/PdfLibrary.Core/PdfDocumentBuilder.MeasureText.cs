@@ -40,6 +40,41 @@ public sealed partial class PdfDocumentBuilder
         finally { ExitOperation(); }
     }
 
+    /// <summary>Measures individual Unicode glyph advances in 1000-em units using an admitted OpenType TrueType font.</summary>
+    /// <remarks>A missing glyph has a null advance. The result excludes shaping, kerning, and ligatures.</remarks>
+    public decimal?[] MeasureUnicodeGlyphs(PdfFont font, ReadOnlySpan<int> scalars, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(font);
+        const string operation = "MeasureUnicodeGlyphs";
+        EnterOperation(access: AuthorizationAccess.Facts);
+        var started = Stopwatch.GetTimestamp();
+        long work = 0;
+        try
+        {
+            ThrowIfDisposed();
+            Check();
+            if (!ReferenceEquals(font.Owner, this)) throw new ArgumentException("Font belongs to a different builder.", nameof(font));
+            if (font.Unicode is not { } unicode) throw new PdfException("UnsupportedFeature", operation, featureId: "PDF-012");
+            if (scalars.Length > options.MaxTextCodeUnitsPerRun) throw ContentLimit("MaxTextCodeUnitsPerRun", operation);
+            RequireCapacity(options.MaxAccountedStorageBytes - liveStorage, ArrayStorage(scalars.Length, 24), "MaxAccountedStorageBytes", operation);
+            Charge(scalars.Length);
+            var advances = new decimal?[scalars.Length];
+            for (int index = 0; index < scalars.Length; index++)
+            {
+                var scalar = scalars[index];
+                if (!System.Text.Rune.IsValid(scalar)) throw new ArgumentOutOfRangeException(nameof(scalars));
+                var glyph = unicode.GlyphForScalar(scalar, Charge, Check);
+                if (glyph != 0) advances[index] = unicode.AdvanceUnits(glyph) * 1000m / unicode.Facts.UnitsPerEm;
+            }
+            Check();
+            return advances;
+        }
+        finally { ExitOperation(); }
+
+        void Check() => CheckBoundary(cancellationToken, started, options.Deadline, operation);
+        void Charge(long amount) => ChargeContentWork(amount, ref work, operation);
+    }
+
     private static decimal SerializedMetric(decimal value)
     {
         Span<char> buffer = stackalloc char[32];

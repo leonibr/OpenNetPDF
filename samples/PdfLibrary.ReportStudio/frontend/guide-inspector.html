@@ -1,0 +1,28 @@
+@if (state(); as current) {
+  <section class="property-group">
+    @if (current.guide; as guide) {
+      <h2>{{guide.name}}</h2>
+      <label class="field">
+        <span>Guide position ({{current.unit}})</span>
+        <input #position type="number" step="any" [value]="guide.value" (change)="setPosition(position)">
+      </label>
+      @if (error(); as message) { <p class="layout-error" role="alert">{{message}}</p> }
+      <button type="button" (click)="edit({type: 'remove'})">Remove guide</button>
+    } @else {
+      <details #details [open]="expanded()" (toggle)="toggle(details)">
+        <summary #summary>Alignment guides</summary>
+        <div class="guide-controls">
+          <button type="button" (click)="edit({type: 'add', axis: 'x'})">Add vertical guide</button>
+          <button type="button" (click)="edit({type: 'add', axis: 'y'})">Add horizontal guide</button>
+        </div>
+        @if (current.guides.length) {
+          <div class="guide-list">
+            @for (guide of current.guides; track guide.id) {
+              <button type="button" (click)="edit({type: 'select', id: guide.id})">{{guide.label}}</button>
+            }
+          </div>
+        }
+      </details>
+    }
+  </section>
+}

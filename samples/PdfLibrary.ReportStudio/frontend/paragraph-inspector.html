@@ -1,0 +1,112 @@
+@if (state(); as paragraph) {
+  @let block = paragraph.block;
+  <section class="property-group">
+    <h2>Paragraph</h2>
+    <label class="field"><span>Paragraph style</span>
+      <select #style (change)="edit({type: 'style', value: style.value})">
+        <option value="" [selected]="!paragraph.style">None</option>
+        @for (choice of paragraph.styles; track choice.id) {
+          <option [value]="choice.id" [selected]="choice.id === paragraph.style">{{choice.name}}</option>
+        }
+      </select>
+    </label>
+    <div class="button-row paragraph-style-actions">
+      <button type="button" (click)="edit({type: 'manage-styles'})">Manage paragraph styles</button>
+      <button type="button" [disabled]="!paragraph.canSaveStyle" (click)="edit({type: 'save-style'})">Save as paragraph style</button>
+      @if (paragraph.canReset) {
+        <button type="button" (click)="edit({type: 'reset-style'})">Reset style overrides</button>
+      }
+    </div>
+    <label class="field"><span>Text</span>
+      <textarea #source [value]="paragraph.source" [readOnly]="!!block.binding" (focus)="touchSource()"
+        (change)="edit({type: 'text', value: source.value})"></textarea>
+    </label>
+    @if (paragraph.showInsertField) {
+      <button type="button" [disabled]="!paragraph.canInsertField" (click)="insertField(source)">Insert data field</button>
+    }
+    <label class="field"><span>Font</span>
+      <select #font (change)="selectNumber('font', font.value)">
+        @for (choice of paragraph.fonts; track choice[0]) {
+          <option [value]="choice[0]" [selected]="choice[0] === '' + block.font">{{choice[1]}}</option>
+        }
+      </select>
+    </label>
+    <label class="field"><span>Alignment</span>
+      <select #alignment (change)="edit({type: 'alignment', value: alignment.value})">
+        @for (choice of alignments; track choice[0]) {
+          <option [value]="choice[0]" [selected]="choice[0] === (block.alignment ?? 'left')">{{choice[1]}}</option>
+        }
+      </select>
+    </label>
+    <div class="fields">
+      @for (field of numbers; track field.key) {
+        @if (field.key !== 'width' || !paragraph.caption) {
+          <label class="field"><span>{{field.label}}</span>
+            <input #value type="number" step="any" [value]="block[field.key] ?? (field.key === 'spaceAfter' ? 0 : '')"
+              (change)="number(field.key, value)">
+          </label>
+        }
+      }
+      <label class="field"><span>Fill</span>
+        <input #ink type="color" [value]="paragraph.fill" (change)="edit({type: 'fill', value: ink.value})">
+      </label>
+      @if (!paragraph.caption) {
+        <label class="field"><span>Columns</span>
+          <select #count (change)="selectNumber('columns', count.value)">
+            @for (option of columns; track option) {
+              <option [value]="option" [selected]="option === (block.columns?.count ?? 1)">{{option}}</option>
+            }
+          </select>
+        </label>
+      }
+      @if (block.columns; as column) {
+        <label class="field"><span>Column gutter (pt)</span>
+          <input #gutter type="number" step="any" [value]="column.gutter" (change)="number('gutter', gutter)">
+        </label>
+        <label class="field"><span>Column fill</span>
+          <select #fill (change)="edit({type: 'balance', enabled: fill.value === 'balance'})">
+            <option value="sequential" [selected]="!column.balance">Fill in order</option>
+            <option value="balance" [selected]="column.balance">Balance when text fits</option>
+          </select>
+        </label>
+      }
+    </div>
+    @if (!block.binding) {
+      <button type="button" (click)="edit({type: 'edit-on-page'})">Edit on page</button>
+    }
+  </section>
+  @if (paragraph.data; as data) {
+    <section class="property-group">
+      <h2>Data fields</h2>
+      @for (field of data.fields; track field.id) {
+        <div class="button-row">
+          <button type="button" (click)="edit({type: 'edit-field', id: field.id})">Edit field {{field.id}}</button>
+          <span class="muted">{{'{{' + field.id + '}} · ' + field.value}}</span>
+        </div>
+      }
+      @for (table of data.tables; track table.id) {
+        <button type="button" (click)="edit({type: 'edit-table', id: table.id})">Edit {{table.name}}</button>
+      }
+      @if (data.issue) { <p class="muted overset">{{data.issue}}</p> }
+      <button type="button" (click)="edit({type: 'detach-fields'})">Detach data fields</button>
+    </section>
+  }
+  @if (paragraph.flow; as flow) {
+    <section class="property-group">
+      <h2>Text flow</h2>
+      <p class="muted" [class.overset]="flow.overset">{{flow.summary}}</p>
+      <div class="button-row">
+        @if (flow.previous) {
+          <button type="button" (click)="edit({type: 'previous'})">Go to previous frame</button>
+        }
+        <button type="button" (click)="edit({type: 'next'})">{{flow.continued ? 'Go to next frame' : 'Continue on next page'}}</button>
+        @if (flow.continued) {
+          <button type="button" (click)="edit({type: 'split'})">Split story after frame</button>
+        }
+        @if (flow.linkable) {
+          <button type="button" (click)="edit({type: 'link'})">{{flow.linking ? 'Cancel linking' : 'Link to existing frame'}}</button>
+        }
+      </div>
+    </section>
+  }
+}

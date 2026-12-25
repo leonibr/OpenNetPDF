@@ -35,7 +35,7 @@ internal sealed partial class ShapingEngine
             }
             else
             {
-                if (!(scalar is >= 0x20 and <= 0x7E or >= 0xA0 and <= 0x24F or >= 0x300 and <= 0x36F or >= 0x1E00 and <= 0x1EFF or >= 0xFB00 and <= 0xFB06)) throw Unsupported();
+                if (!LatinScalar(scalar)) throw Unsupported();
                 var category = Rune.GetUnicodeCategory(new Rune(scalar));
                 mark = category is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark;
             }

@@ -1,0 +1,120 @@
+<div class="workspace">
+  <aside id="folio-navigator" folioNavigator class="navigator"></aside>
+  <main class="editor">
+    <div class="editor-bar">
+      <div class="tools" aria-label="Drawing tools" data-command-group="Design">
+        <button data-tool="select" class="active" aria-label="Select" title="Select (V)"><folio-icon name="mouse-pointer-2"></folio-icon></button>
+        <button data-tool="text" aria-label="Text" title="Add text (T)"><folio-icon name="type"></folio-icon></button>
+        <button data-tool="shape" aria-label="Rectangle" title="Draw rectangle (R)"><folio-icon name="square"></folio-icon></button>
+        <button data-tool="link" aria-label="Link area" title="Draw link area (L)"><folio-icon name="link-2"></folio-icon></button>
+        <button data-tool="pen" aria-label="Pen tool" title="Draw vector path (P)"><folio-icon name="pen-tool"></folio-icon></button>
+        <button data-tool="nodes" aria-label="Node tool" title="Edit path nodes (N)"><folio-icon name="spline-pointer"></folio-icon></button>
+        <button data-action="page-field" aria-label="Insert page field" title="Insert page field"><folio-icon name="hash"></folio-icon></button>
+        <button data-action="table" aria-label="Insert table" title="Insert table"><folio-icon name="table-2"></folio-icon></button>
+        <button data-action="chart" aria-label="Add chart" title="Add data chart"><folio-icon name="chart-column"></folio-icon></button>
+        <button data-tool="specimen" aria-label="Place leaf specimen" title="Place a life-size leaf specimen"><folio-icon name="leaf"></folio-icon></button>
+        <button data-action="specimen-results" aria-label="Place specimen results" title="Place linked specimen results"><folio-icon name="table-2"></folio-icon></button>
+        <button data-tool="reserve" aria-label="Place lease comparison" title="Place a battery lease comparison"><folio-icon name="battery-charging"></folio-icon></button>
+        <button data-action="colors" aria-label="Report colors" title="Report colors"><folio-icon name="palette"></folio-icon></button>
+        <button data-action="fonts" aria-label="Manage fonts" title="Manage fonts"><folio-icon name="case-sensitive"></folio-icon></button>
+        <button data-action="watermark" aria-label="Add watermark" title="Add watermark"><folio-icon name="droplets"></folio-icon></button>
+        <button data-action="graphics" aria-label="Graphic library" title="Graphic library"><folio-icon name="shapes"></folio-icon></button>
+        <button data-action="image" aria-label="Place image" title="Open the image library"><folio-icon name="image"></folio-icon></button>
+      </div>
+      <div class="view-tools" data-command-group="View">
+        <button data-action="grid" aria-pressed="false" title="Show grid">Grid</button>
+        <button data-action="preview-links" aria-pressed="false" aria-label="Preview links" title="Preview links">Links</button>
+        <button data-action="layout-guides" aria-pressed="false" aria-label="Layout guides" title="Show margins, bleed, and alignment guides">Guides</button>
+        <button data-action="snap" aria-pressed="true" title="Snap to guides">Snap</button>
+        <button data-action="show-flow" aria-pressed="false" aria-label="Show frame flow" title="Show text and table continuations">Flow</button>
+        <button data-action="facing-pages" aria-pressed="false" aria-label="Facing pages" title="Show facing pages">Spread</button>
+        <select id="ruler-unit" aria-label="Ruler unit" title="Ruler unit"><option value="in">in</option><option value="cm">cm</option><option value="mm">mm</option><option value="pt">pt</option><option value="px">px</option></select>
+        <span class="separator"></span>
+        <button id="hand-tool" type="button" aria-label="Pan canvas" aria-pressed="false" title="Pan canvas (hold Space temporarily)"><folio-icon name="hand"></folio-icon>Pan</button>
+        <button data-action="zoom-out" aria-label="Zoom out"><folio-icon name="minus"></folio-icon></button>
+        <button data-action="fit" id="zoom-label" data-command-label="Fit page or spread" title="Fit page">Fit</button>
+        <button data-action="zoom-in" aria-label="Zoom in"><folio-icon name="plus"></folio-icon></button>
+        <button data-action="zoom-selection" aria-label="Fit selection" title="Fit selection (Shift+2)" disabled><folio-icon name="scan"></folio-icon></button>
+      </div>
+    </div>
+    <div>
+      <folio-pdf-reference/>
+      <folio-record-preview/>
+    </div>
+    <div id="viewport" class="viewport" role="region" aria-label="Report canvas" tabindex="0">
+      <div class="stage">
+        <section id="active-page-surface" class="page-surface" aria-labelledby="page-label">
+          <div id="page-label" class="page-label"></div>
+          <div class="page-frame">
+            <div id="ruler-top" class="ruler horizontal" data-ruler-side="top"></div>
+            <div id="ruler-left" class="ruler vertical" data-ruler-side="left"></div>
+            <div id="paper" class="paper"></div>
+            <div id="ruler-right" class="ruler vertical" data-ruler-side="right"></div>
+            <div id="ruler-bottom" class="ruler horizontal" data-ruler-side="bottom"></div>
+          </div>
+        </section>
+        <section id="facing-page-surface" class="page-surface" aria-labelledby="facing-page-label" hidden>
+          <button id="facing-page-label" class="page-label" type="button"></button>
+          <div class="page-frame">
+            <div class="ruler horizontal" data-ruler-side="top" aria-hidden="true"></div>
+            <div class="ruler vertical" data-ruler-side="left" aria-hidden="true"></div>
+            <div id="facing-paper" class="paper"></div>
+            <div class="ruler vertical" data-ruler-side="right" aria-hidden="true"></div>
+            <div class="ruler horizontal" data-ruler-side="bottom" aria-hidden="true"></div>
+          </div>
+        </section>
+        <div id="flow-overlay" class="flow-overlay" hidden></div>
+      </div>
+    </div>
+    <footer class="status"><span id="feedback" role="status">Loading report…</span><span id="page-meta"></span></footer>
+  </main>
+  <aside class="inspector">
+    <div class="inspector-title" [hidden]="search.open()"><h1>Properties</h1><span id="selection-type" folioInspectorHeading></span></div>
+    <div id="properties" class="properties" [hidden]="search.open()">
+      <folio-arrange/>
+      <folio-object-transform/>
+      <folio-appearance-clipboard/>
+      <folio-photo-caption/>
+      <folio-photo-inspector/>
+      <folio-photo-placement/>
+      <folio-photo-crop/>
+      <folio-record-photo/>
+      <folio-path-geometry/>
+      <folio-shape-style/>
+      <folio-path-appearance/>
+      <folio-stacked-fade/>
+      <folio-graphic-slots/>
+      <folio-layer-visibility/>
+      <folio-page-repeat/>
+      <folio-column-grid/>
+      <folio-baseline-grid/>
+      <folio-table-frame-inspector/>
+      <folio-table-print-view/>
+      <folio-table-highlights/>
+      <folio-table-column-format/>
+      <folio-chart-inspector/>
+      <folio-chart-appearance/>
+      <folio-chart-scale/>
+      <folio-line-plot/>
+      <folio-chart-table/>
+      <folio-mark-plot/>
+      <folio-lease-inspector/>
+      <folio-lease-presentation/>
+      <folio-specimen-inspector/>
+      <folio-specimen-results/>
+      <folio-sample-figure-inspector/>
+      <folio-line-typography/>
+      <folio-paragraph-inspector/>
+      <folio-text-fit/>
+      <folio-contents/>
+      <folio-page-background/>
+      <folio-page-layout/>
+      <folio-page-properties/>
+      <folio-layer-properties/>
+      <folio-selection-actions/>
+      <folio-inspector-details/>
+      <folio-guide-inspector/>
+    </div>
+    <section id="text-search" folioDocumentSearch aria-labelledby="text-search-heading"></section>
+  </aside>
+</div>

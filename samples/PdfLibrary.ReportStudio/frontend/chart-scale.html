@@ -1,0 +1,81 @@
+@if (state(); as current) {
+  <section class="property-group" aria-label="Chart legend">
+    <label class="field"><span>Legend placement</span>
+      <select #legend [disabled]="current.lineEnds" (change)="setLegend(legend)">
+        <option value="auto" [selected]="current.legendPlacement === 'auto'">Automatic</option>
+        <option value="above" [selected]="current.legendPlacement === 'above'">Above plot</option>
+        <option value="below" [selected]="current.legendPlacement === 'below'">Below plot</option>
+        <option value="hidden" [selected]="current.legendPlacement === 'hidden'">Hidden</option>
+      </select>
+    </label>
+    @if (current.legendIssue) { <p class="muted overset" role="status">{{current.legendIssue}}</p> }
+    @if (current.lineEnds) { <p class="muted">Series are labeled at the line ends.</p> }
+  </section>
+  <section class="property-group chart-scale" aria-labelledby="chart-scale-heading">
+    <details [open]="!!current.axis || !!current.target || !!current.line?.dateTickDays || current.line?.showHeading === false">
+      <summary id="chart-scale-heading">Chart scale and target</summary>
+      <form (submit)="$event.preventDefault(); apply()">
+        @if (current.line) {
+          <label class="field"><span>Horizontal axis</span>
+            <select #horizontalAxis (change)="calendar.set(horizontalAxis.value === 'date')">
+              <option value="category" [selected]="!calendar()">Evenly spaced categories</option>
+              <option value="date" [selected]="calendar()">Calendar dates</option>
+            </select>
+          </label>
+          @if (calendar()) {
+            <label class="field"><span>Date tick interval (days)</span>
+              <input #days type="number" min="1" max="365" step="1" [value]="dateTickDays()"
+                (input)="dateTickDays.set(days.valueAsNumber)">
+            </label>
+            <p class="muted">Use one row per date in YYYY-MM-DD order.</p>
+          }
+          <label class="chart-scale-toggle"><input type="checkbox" #heading [checked]="showHeading()"
+            (change)="showHeading.set(heading.checked)"> Show chart title</label>
+        }
+        <label class="chart-scale-toggle"><input type="checkbox" #fixedScale [checked]="fixed()"
+          (change)="fixed.set(fixedScale.checked)"> Fixed value scale</label>
+        @if (fixed()) {
+          <div class="fields">
+            <label class="field"><span>Axis minimum</span>
+              <input #minimum type="number" step="any" [value]="axis().minimum"
+                (input)="axisNumber('minimum', minimum.valueAsNumber)">
+            </label>
+            <label class="field"><span>Axis maximum</span>
+              <input #maximum type="number" step="any" [value]="axis().maximum"
+                (input)="axisNumber('maximum', maximum.valueAsNumber)">
+            </label>
+          </div>
+          <label class="field"><span>Axis intervals</span>
+            <select #interval (change)="axisNumber('intervals', +interval.value)">
+              @for (count of intervals; track count) {
+                <option [value]="count" [selected]="axis().intervals === count">{{count}}</option>
+              }
+            </select>
+          </label>
+          @if (invalidAxis()) {
+            <p class="muted overset" role="status">{{current.needsZero
+              ? 'Enter an increasing range that includes zero.' : 'Enter an increasing range.'}}</p>
+          }
+        }
+        <label class="chart-scale-toggle"><input type="checkbox" #targetEnabled [checked]="showTarget()"
+          (change)="showTarget.set(targetEnabled.checked)"> Show target line</label>
+        @if (showTarget()) {
+          <div class="fields">
+            <label class="field"><span>Target value</span>
+              <input #value type="number" step="any" [value]="target().value"
+                (input)="updateTarget({value: value.valueAsNumber})">
+            </label>
+            <label class="field"><span>Target color</span>
+              <input #color type="color" [value]="target().color" (input)="updateTarget({color: color.value})">
+            </label>
+          </div>
+          <label class="field"><span>Target label</span>
+            <input #label maxlength="48" [value]="target().label" (input)="updateTarget({label: label.value})">
+          </label>
+        }
+        <button type="submit" [disabled]="invalidAxis() || invalidTarget() || invalidDateInterval()">Apply scale and target</button>
+      </form>
+      @if (current.issue) { <p class="muted overset" role="status">{{current.issue}}</p> }
+    </details>
+  </section>
+}

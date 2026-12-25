@@ -1,0 +1,30 @@
+@if (state(); as current) {
+  <section class="property-group" aria-label="Stacked fade settings">
+    <h3>Stacked fade</h3>
+    <div class="fields">
+      <label class="field"><span>Fade angle (°)</span>
+        <input #angle type="number" min="-360" max="360" step="any" [value]="current.settings.angle"
+          (change)="number('angle', angle)">
+      </label>
+      <label class="field"><span>Fade distance (%)</span>
+        <input #extent type="number" min="0.001" max="100" step="any" [value]="current.settings.extent * 100"
+          (change)="number('extent', extent, 100)">
+      </label>
+      <label class="field"><span>Tint layers</span>
+        <input #layers type="number" min="2" [max]="current.maxLayers" step="1" [value]="current.settings.layers"
+          (change)="number('layers', layers)">
+      </label>
+      <label class="field"><span>Opacity per layer (%)</span>
+        <input #opacity type="number" min="0" max="100" step="any" [value]="current.settings.opacity * 100"
+          (change)="number('opacity', opacity, 100)">
+      </label>
+      <label class="field"><span>Darkest end</span>
+        <select #darkest (change)="direction(darkest.value)">
+          <option value="start" [selected]="current.settings.darkest === 'start'">Start</option>
+          <option value="end" [selected]="current.settings.darkest === 'end'">End</option>
+        </select>
+      </label>
+    </div>
+    <p role="status" [hidden]="!error()">{{error()}}</p>
+  </section>
+}

@@ -1,0 +1,32 @@
+{
+  "name": "folio-report-studio",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.runtime.json && ng build",
+    "postinstall": "node prepare-proof-runtime.mjs",
+    "test": "ng test --watch=false"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@modelcontextprotocol/server": "2.6.0",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "6.5.438",
+    "playwright": "1.66.1",
+    "rxjs": "7.8.2",
+    "svg-pathdata": "9.0.0",
+    "zod": "4.6.7"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@modelcontextprotocol/client": "2.6.0",
+    "jsdom": "31.3.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

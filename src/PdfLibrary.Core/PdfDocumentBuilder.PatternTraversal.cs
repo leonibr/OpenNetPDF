@@ -27,7 +27,23 @@ public sealed partial class PdfDocumentBuilder
     // current commands without mutating chunks, resources or graphics state.
     private void AdmitAuthoredPatternAppend(DrawingSurface surface, VectorCommand command,
         Action<long> charge, string operation)
-        => TraverseAuthoredPatterns(surface, command, charge, operation);
+    {
+        if (options.DeferDirectShadingGeometryValidation && surface is Page
+            && patternShadingCount != 0 && patternCount == 0 && copiedBatches is null
+            && command.Transparency?.Mask is null
+            && command.Operator is VectorOperator.Move or VectorOperator.Line or VectorOperator.Curve
+                or VectorOperator.Close or VectorOperator.Fill or VectorOperator.Stroke
+                or VectorOperator.End or VectorOperator.SaveState or VectorOperator.RestoreState
+                or VectorOperator.Transform or VectorOperator.FillGray or VectorOperator.StrokeGray
+                or VectorOperator.FillRgb or VectorOperator.StrokeRgb or VectorOperator.Text
+                or VectorOperator.Image or VectorOperator.Transparency)
+        {
+            // Basic operations do not add shading, group, or mask invocations. Their
+            // local limits are checked by callers, and save checks composed geometry.
+            return;
+        }
+        TraverseAuthoredPatterns(surface, command, charge, operation);
+    }
 
     private void TraverseAuthoredPatterns(DrawingSurface? pendingSurface, VectorCommand? pendingCommand,
         Action<long> charge, string operation, Action<Page, long, long>? pageInvocations = null,

@@ -1,0 +1,54 @@
+@if (state().scope; as scope) {
+  <section class="property-group">
+    @switch (scope.kind) {
+      @case ('group') {
+        <h2>{{scope.name}}</h2>
+        <button type="button" (click)="edit(scope.id, {type: 'back'})">Back one level</button>
+      }
+      @case ('graphic') {
+        <h2>Reusable graphic</h2>
+        <label class="field"><span>Graphic name</span>
+          <input #name type="text" [value]="scope.name" (change)="rename(scope.id, name)">
+        </label>
+        <button type="button" (click)="edit(scope.id, {type: 'back'})">Back to layout</button>
+      }
+      @case ('master') {
+        <h2>Master</h2>
+        <label class="field"><span>Master name</span>
+          <input #name type="text" [value]="scope.name" (change)="rename(scope.id, name)">
+        </label>
+        <div class="button-row">
+          <button type="button" (click)="edit(scope.id, {type: 'back'})">Return to report</button>
+          <button type="button" (click)="edit(scope.id, {type: 'delete-master'})">Delete master</button>
+        </div>
+      }
+    }
+  </section>
+}
+@if (state().object; as object) {
+  @if (object.fill; as fill) {
+    <section class="property-group">
+      <h2>Appearance</h2>
+      <label class="field"><span>Fill</span>
+        <input #color type="color" [value]="fill.color" (change)="edit(object.id, {type: 'fill', value: color.value})">
+      </label>
+      @if (fill.opacity !== null) {
+        <label class="field"><span>Opacity (%)</span>
+          <input #alpha type="number" step="any" [value]="fill.opacity" (change)="opacity(object.id, alpha)">
+        </label>
+      }
+      @if (fill.canEditPath) {
+        <button type="button" (click)="edit(object.id, {type: 'edit-path'})">Edit path and gradient</button>
+      }
+    </section>
+  }
+  @if (object.instance) {
+    <section class="property-group">
+      <h2>Reusable graphic</h2>
+      <div class="button-row">
+        <button type="button" (click)="edit(object.id, {type: 'edit-graphic'})">Edit shared graphic</button>
+        <button type="button" (click)="edit(object.id, {type: 'detach-graphic'})">Detach from graphic</button>
+      </div>
+    </section>
+  }
+}

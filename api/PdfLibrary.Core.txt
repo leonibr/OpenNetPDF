@@ -349,6 +349,7 @@ S public sealed class NPdf.PdfBuildOptions
 S public NPdf.PdfBuildOptions.PdfBuildOptions()
 S public System.TimeSpan NPdf.PdfBuildOptions.Deadline { get; init; }
 S public long NPdf.PdfBuildOptions.MaxAccountedStorageBytes { get; init; }
+E public bool NPdf.PdfBuildOptions.DeferDirectShadingGeometryValidation { get; init; }
 E public long NPdf.PdfBuildOptions.MaxAnnotationAppearanceBytes { get; init; }
 E public int NPdf.PdfBuildOptions.MaxAnnotationDepth { get; init; }
 E public int NPdf.PdfBuildOptions.MaxAnnotationNodes { get; init; }
@@ -845,6 +846,7 @@ S public NPdf.PdfPageBuilder NPdf.PdfDocumentBuilder.InsertPage(int pageIndex, N
 E public NPdf.PdfShapedParagraphMeasurement NPdf.PdfDocumentBuilder.MeasureShapedParagraph(NPdf.PdfShapedParagraph paragraph, decimal fontSize, decimal lineHeight, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public NPdf.PdfTextMeasurement NPdf.PdfDocumentBuilder.MeasureShapedText(NPdf.PdfShapedTextRun run, decimal fontSize, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public NPdf.PdfTextMeasurement NPdf.PdfDocumentBuilder.MeasureText(NPdf.PdfFont font, string text, decimal fontSize, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public decimal?[] NPdf.PdfDocumentBuilder.MeasureUnicodeGlyphs(NPdf.PdfFont font, System.ReadOnlySpan<int> scalars, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfDocumentBuilder.MoveStructureElementBefore(NPdf.PdfStructureElement element, NPdf.PdfStructureElement beforeElement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfDocumentBuilder.MoveStructureElementToParent(NPdf.PdfStructureElement element, NPdf.PdfStructureElement? newParent, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfDocumentBuilder.RegenerateFormAppearances(NPdf.PdfFormAppearanceOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
@@ -874,6 +876,7 @@ E public void NPdf.PdfDocumentBuilder.SetOptionalContent(NPdf.PdfOptionalContent
 S public void NPdf.PdfDocumentBuilder.SetPageCropBox(int pageIndex, NPdf.PdfPageBox? cropBox, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfDocumentBuilder.SetPageLabels(System.Collections.Generic.IReadOnlyList<NPdf.PdfPageLabelRange> ranges, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfDocumentBuilder.SetPageLinks(int pageIndex, System.Collections.Generic.IReadOnlyList<NPdf.PdfLinkAnnotation> links, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public void NPdf.PdfDocumentBuilder.SetPagePrintBoxes(int pageIndex, NPdf.PdfPageBox? trimBox, NPdf.PdfPageBox? bleedBox, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public void NPdf.PdfDocumentBuilder.SetPageRotation(int pageIndex, int degrees, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfDocumentBuilder.SetPortfolio(NPdf.PdfPortfolio? portfolio, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfDocumentBuilder.SetStructureDocumentLanguage(string language, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
@@ -1372,6 +1375,10 @@ E public NPdf.PdfAnnotationPoint NPdf.PdfLineAnnotationInfo.Start { get; }
 E public NPdf.PdfLineEndingStyle? NPdf.PdfLineAnnotationInfo.StartEnding { get; }
 E public string? NPdf.PdfLineAnnotationInfo.StartEndingName { get; }
 E public string? NPdf.PdfLineAnnotationInfo.Subject { get; }
+E public enum NPdf.PdfLineCap : int
+E NPdf.PdfLineCap.Butt = 0
+E NPdf.PdfLineCap.Round = 1
+E NPdf.PdfLineCap.Square = 2
 E public enum NPdf.PdfLineEndingStyle : int
 E NPdf.PdfLineEndingStyle.Butt = 6
 E NPdf.PdfLineEndingStyle.Circle = 2
@@ -1383,6 +1390,10 @@ E NPdf.PdfLineEndingStyle.ReverseClosedArrow = 8
 E NPdf.PdfLineEndingStyle.ReverseOpenArrow = 7
 E NPdf.PdfLineEndingStyle.Slash = 9
 E NPdf.PdfLineEndingStyle.Square = 1
+E public enum NPdf.PdfLineJoin : int
+E NPdf.PdfLineJoin.Bevel = 2
+E NPdf.PdfLineJoin.Miter = 0
+E NPdf.PdfLineJoin.Round = 1
 E public sealed class NPdf.PdfLinearizationLimits
 E public NPdf.PdfLinearizationLimits.PdfLinearizationLimits()
 E public long NPdf.PdfLinearizationLimits.MaxLinearizationAccountedStorageBytes { get; init; }
@@ -2123,6 +2134,10 @@ S public void NPdf.PdfPageBuilder.SetFillGray(decimal gray, System.Threading.Can
 E public void NPdf.PdfPageBuilder.SetFillPattern(NPdf.PdfPattern pattern, NPdf.PdfColorSpace underlyingSpace, System.ReadOnlyMemory<decimal> components, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfPageBuilder.SetFillPattern(NPdf.PdfPattern pattern, System.ReadOnlyMemory<decimal> components = default(System.ReadOnlyMemory<decimal>), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public void NPdf.PdfPageBuilder.SetFillRgb(decimal red, decimal green, decimal blue, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public void NPdf.PdfPageBuilder.SetLineCap(NPdf.PdfLineCap cap, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public void NPdf.PdfPageBuilder.SetLineDash(System.ReadOnlySpan<decimal> pattern, decimal phase = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public void NPdf.PdfPageBuilder.SetLineJoin(NPdf.PdfLineJoin join, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+E public void NPdf.PdfPageBuilder.SetLineWidth(decimal width, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfPageBuilder.SetOverprint(NPdf.PdfOverprintOptions options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfPageBuilder.SetRenderingIntent(NPdf.PdfRenderingIntent intent, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void NPdf.PdfPageBuilder.SetStrokeCmyk(decimal cyan, decimal magenta, decimal yellow, decimal black, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))

@@ -1,0 +1,32 @@
+@if (state(); as current) {
+  <section class="property-group" aria-label="Photo placement">
+    <h3>Photo placement</h3>
+    @if (current.canFillPage) {
+      <div class="button-row">
+        <button type="button" (click)="fill('trim')">Fill page trim</button>
+        @if (current.hasBleed) {
+          <button type="button" (click)="fill('bleed')">Fill page bleed</button>
+        }
+      </div>
+    }
+    @if (current.cropped) {
+      <label class="crop-outside-control">
+        <input #enabled type="checkbox" [checked]="current.position !== null" (change)="toggle(enabled.checked)">
+        Position photo independently of mask
+      </label>
+      @if (current.position; as position) {
+        <div class="fields">
+          @for (field of fields; track field.key) {
+            <label class="field">
+              <span>{{field.label}}</span>
+              <input #value type="number" step="any"
+                [min]="field.key === 'width' || field.key === 'height' ? current.minimum : -current.limit"
+                [max]="current.limit" [value]="position[field.key]" (change)="edit(field.key, value)">
+            </label>
+          }
+        </div>
+        <p role="status" [hidden]="!error()">{{error()}}</p>
+      }
+    }
+  </section>
+}
