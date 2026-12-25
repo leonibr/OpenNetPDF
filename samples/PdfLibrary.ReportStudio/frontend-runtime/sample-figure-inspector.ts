@@ -6,11 +6,13 @@ import type {SampleFigure} from './sample-report-model.js';
 import type {SceneLayer, ScenePage} from './scene-model.js';
 import {newItem} from './scene.js';
 import {newTable} from './tables.js';
+import {maxReportPages} from './template-pagination.js';
 
 type FigureLayer = SceneLayer & {figure: SampleFigure};
 type SampleReport = {pages: ScenePage[]};
 type FigureEdit = {type: 'cell'; row: number; column: number; value: number} | {type: 'paste'; value: string};
-export type SampleFigureCommand = FigureEdit | {type: 'copy-page' | 'open-dispatch' | 'detach-dispatch'};
+export type SampleFigureCommand = FigureEdit
+  | {type: 'copy-page'} | {type: 'open-dispatch'} | {type: 'detach-dispatch'};
 
 const firstColumn = (figure: SampleFigure) => figure.type === 'leaf-results' ? 'Measure' : 'Time';
 
@@ -27,7 +29,7 @@ export function sampleFigureInspector(report: SampleReport, entry: SceneLayer, i
     note: figure.dispatchId ? 'The cover chart, dispatch total, and supporting text use these values.'
       : figure.linked ? 'Calculated values and linked paragraphs follow these edits.'
       : 'Changes update this figure. The surrounding narrative is editable separately.',
-    canCopy: !inDefinition && report.pages.length < 30
+    canCopy: !inDefinition && report.pages.length < maxReportPages
   } : null;
   return link || grid ? {id: entry.id, grid, link: link && {title: link.title, available: !!link.source}} : null;
 }

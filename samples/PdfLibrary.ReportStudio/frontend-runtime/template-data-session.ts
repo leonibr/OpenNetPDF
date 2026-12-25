@@ -1,4 +1,4 @@
-import type {TemplateBundle} from '../template-bundle.js';
+import type {TemplateBundle} from './template-bundle.js';
 import type {editorOutput} from './editor-output.js';
 import {proofPageIndex} from './layer-visibility.js';
 import type {printProof} from './print-proof.js';

@@ -1,8 +1,6 @@
 import {Component, ElementRef, inject, signal} from '@angular/core';
 
-type Option = {id: string; label: string};
-type ResultsState = {id: string; tables: Option[]; tableId: string; columns: Option[];
-  fields: {key: string; label: string; value: string}[]; issue?: string};
+import type {SpecimenResultsEdit, SpecimenResultsState as ResultsState} from '../frontend-runtime/sample-report-editor';
 
 @Component({
   selector: 'folio-specimen-results',
@@ -17,13 +15,13 @@ export class FolioSpecimenResults {
     this.state.set((event as CustomEvent<ResultsState | null>).detail);
   }
 
-  protected select(key: string, event: Event) {
+  protected select(key: SpecimenResultsEdit['key'], event: Event) {
     this.send(key, (event.currentTarget as HTMLSelectElement).value);
   }
 
-  protected send(key: string, value = '') {
+  protected send(key: SpecimenResultsEdit['key'], value = '') {
     const state = this.state();
-    if (state) this.element.dispatchEvent(new CustomEvent('folio-specimen-results-edit', {
+    if (state) this.element.dispatchEvent(new CustomEvent<SpecimenResultsEdit>('folio-specimen-results-edit', {
       detail: {id: state.id, key, value}
     }));
   }

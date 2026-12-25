@@ -1,6 +1,8 @@
 import {Component, ElementRef, inject, signal} from '@angular/core';
 import type {SpecimenCommand, SpecimenInspectorState, SpecimenMeasurement} from '../frontend-runtime/specimen-inspector';
 
+import type {SpecimenLayerEdit} from '../frontend-runtime/sample-report-editor';
+
 @Component({
   selector: 'folio-specimen-inspector',
   templateUrl: './specimen-inspector.html',
@@ -17,7 +19,7 @@ export class FolioSpecimenInspector {
 
   protected edit(command: SpecimenCommand) {
     const state = this.state();
-    if (state) this.element.dispatchEvent(new CustomEvent('folio-specimen-inspector-edit', {detail: {id: state.id, command}}));
+    if (state) this.element.dispatchEvent(new CustomEvent<SpecimenLayerEdit>('folio-specimen-inspector-edit', {detail: {id: state.id, command}}));
   }
 
   protected shape(value: string) {

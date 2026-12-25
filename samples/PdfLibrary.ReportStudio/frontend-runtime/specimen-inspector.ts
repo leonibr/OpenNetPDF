@@ -17,7 +17,8 @@ type SpecimenEdit =
   | {type: 'caption' | 'color' | 'source' | 'row'; value: string}
   | {type: 'column'; key: SpecimenColumn; value: string}
   | {type: 'link-counts'; enabled: boolean};
-export type SpecimenCommand = SpecimenEdit | {type: 'open-source' | 'open-results' | 'detach-text'};
+export type SpecimenCommand = SpecimenEdit
+  | {type: 'open-source'} | {type: 'open-results'} | {type: 'detach-text'};
 
 type Choice = {key: string; label: string};
 function withUnavailable(choices: Choice[], key: string) {

@@ -1,7 +1,8 @@
 import {Component, ElementRef, inject, signal} from '@angular/core';
 
+import type {PhotoInspectorAction, PhotoInspectorCommand} from '../frontend-runtime/photo-authoring';
+
 export type PhotoInspectorState = {id: string; canEditCrop: boolean; canAddCrop: boolean};
-export type PhotoInspectorAction = 'replace' | 'resolution' | 'edit-crop' | 'add-crop';
 
 @Component({
   selector: 'folio-photo-inspector',
@@ -34,6 +35,6 @@ export class FolioPhotoInspector {
 
   protected run(action: PhotoInspectorAction) {
     const photo = this.state();
-    if (photo) this.element.dispatchEvent(new CustomEvent('folio-photo-inspector-action', {detail: {id: photo.id, action}}));
+    if (photo) this.element.dispatchEvent(new CustomEvent<PhotoInspectorCommand>('folio-photo-inspector-action', {detail: {id: photo.id, action}}));
   }
 }

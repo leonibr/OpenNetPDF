@@ -3,6 +3,7 @@ import type {
   Box, InternalLink, LinkLocation, PageBox, PdfJs, ProofAction, ProofCommand, ProofFocus, ProofIssue,
   ProofOptions, ProofOverlay, ProofPage, ProofPlacements, ProofScene, ProofServices, ProofSession, ProofView, ProofZoom
 } from './proof-model.js';
+import type {OutputReport} from './report-output.js';
 import type {ProofMatch} from './proof-text.js';
 import type {NoteCommand} from './proof-notes.js';
 import type {ProofReadingCommand, ProofReadingState, ReadingEntry} from './proof-reading.js';
@@ -518,9 +519,12 @@ export function printProof({generate, download, review, checkPhotos}: ProofServi
     }
   }
 
-  async function open(scene: ProofScene, from: number, issues: ProofIssue[], {preview = false, pageIds, updateNotes, file,
-    placeReference, placeText, placePhotos, placeVectors, trialName, baselines = []}: ProofOptions = {}) {
+  async function openScene(source: {report: OutputReport} | {file: File}, from: number, issues: ProofIssue[],
+    {preview = false, pageIds, updateNotes, placeReference, placeText, placePhotos, placeVectors, trialName, baselines = []}: ProofOptions = {}) {
     if (dialog.open) return;
+    const file = 'file' in source ? source.file : undefined;
+    const report = 'report' in source ? source.report : undefined;
+    const scene: ProofScene = 'file' in source ? {title: source.file.name, pages: []} : source.report;
     const local = Boolean(file);
     const presentation: ProofSession['presentation'] = {
       local,
@@ -538,7 +542,7 @@ export function printProof({generate, download, review, checkPhotos}: ProofServi
       placePhotos: Boolean(placePhotos),
       placeVectors: Boolean(placeVectors)
     };
-    const snapshot: ProofSession = proof = {scene, issues, preview, pageIds, updateNotes, file, placeReference, placeText, placePhotos, placeVectors, trialName, baselines, presentation,
+    const snapshot: ProofSession = proof = {scene, report, issues, preview, pageIds, updateNotes, file, placeReference, placeText, placePhotos, placeVectors, trialName, baselines, presentation,
       request: new AbortController(),
       links: new Map(), text: new Map(), reading: new Map(), history: [], navigation: []};
     pageIndex = from;
@@ -554,9 +558,14 @@ export function printProof({generate, download, review, checkPhotos}: ProofServi
       const pdfjsPromise = (import(runtime + 'pdf.min.mjs') as Promise<PdfJs>).catch(() => {
         throw Error('The print proof runtime is missing. Install the local PDF.js assets using the studio setup instructions.');
       });
-      const [generated, pdfjs] = await Promise.all([file ? {bytes: file, boxes: undefined, artwork: undefined} : generate(scene, snapshot.request.signal), pdfjsPromise]);
+      const output = 'file' in source ? Promise.resolve({bytes: source.file, boxes: undefined, artwork: undefined})
+        : generate(source.report, snapshot.request.signal);
+      const [generated, pdfjs] = await Promise.all([output, pdfjsPromise]);
       const {bytes, boxes, artwork} = generated;
-      if (artwork) snapshot.scene = artwork;
+      if (artwork) {
+        snapshot.scene = artwork;
+        snapshot.report = artwork;
+      }
       if (snapshot !== proof) return;
       if (!local) snapshot.bytes = bytes;
       snapshot.boxes = boxes;
@@ -591,9 +600,13 @@ export function printProof({generate, download, review, checkPhotos}: ProofServi
     }
   }
 
+  function open(report: OutputReport, from: number, issues: ProofIssue[], options?: ProofOptions) {
+    return openScene({report}, from, issues, options);
+  }
+
   function openFile(file: File, placements: ProofPlacements = {}, index = 0) {
     validateLocalPdf(file);
-    return open({title: file.name, pages: []}, index, [], {file, ...placements});
+    return openScene({file}, index, [], placements);
   }
 
   function close() {
@@ -617,7 +630,7 @@ export function printProof({generate, download, review, checkPhotos}: ProofServi
     delete viewport.dataset.page;
     delete viewport.dataset.box;
     delete viewport.dataset.zoom;
-    if (dialog.returnValue === 'review' && snapshot?.issues.length) review(snapshot.issues, snapshot.scene);
+    if (dialog.returnValue === 'review' && snapshot?.report && snapshot.issues.length) review(snapshot.issues, snapshot.report);
   }
 
   printGuides.addEventListener('folio-proof-guides-toggle', event => {
@@ -786,7 +799,7 @@ export function printProof({generate, download, review, checkPhotos}: ProofServi
   const commands: Record<ProofAction, () => void> = {
     close: () => dialog.close(),
     review: () => dialog.close('review'),
-    resolution: () => { if (proof) checkPhotos(proof.scene, proof.preview); },
+    resolution: () => { if (proof?.report) checkPhotos(proof.report, proof.preview); },
     compare, download: downloadPdf,
     'use-reference': () => placeReference(false),
     'add-tracing-page': () => placeReference(true),

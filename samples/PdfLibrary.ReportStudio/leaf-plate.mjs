@@ -13,6 +13,7 @@ export async function linkLeafPlateHeading(page, controls, applyTable) {
 
   await layer('Open bay specimen').click();
   await button('Edit specimen source data').click();
+  await header(1).waitFor();
   const count = await sheet.getByRole('textbox', {name: /^Header \d+$/}).count();
   await header(count).click();
   await button('Add column').click();

@@ -106,6 +106,16 @@ try {
   assert.ok(savedPhoto.crop.zoom > image.crop.zoom);
   assert.equal(savedPhoto.commands.find(command => command.op === 'image').text, 'solar');
 
+  await record.selectOption({label: '1 · N-14'});
+  await paper.locator('[data-item="' + image.id + '"] image[href$="/wind"]').waitFor({state: 'attached'});
+  await button('Print proof').click();
+  await button('Photo resolution').click();
+  const resolution = page.getByRole('dialog', {name: 'Photo resolution'});
+  await resolution.getByRole('button', {name: /Locate .* on page 2$/}).click();
+  await resolution.waitFor({state: 'hidden'});
+  assert.equal(await record.locator('option:checked').textContent().then(text => text.trim()), '2 · W-08');
+  await paper.locator('[data-item="' + image.id + '"] image[href$="/greenhouse"]').waitFor({state: 'attached'});
+
   const visual = await download('Export PDF');
   await writeFile(join(folder, 'edited.folio.json'), edited);
   await writeFile(join(folder, 'records.json'), JSON.stringify(data(rows)));

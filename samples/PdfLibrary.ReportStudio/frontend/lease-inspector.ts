@@ -3,6 +3,8 @@ import {leaseOptions, leaseTermNumbers} from '../frontend-runtime/lease-inspecto
 import type {LeaseInspectorCommand, LeaseInspectorState, LeaseMappingNumber, LeaseTermNumber} from '../frontend-runtime/lease-inspector';
 import type {ReserveOption} from '../frontend-runtime/sample-report-model';
 
+import type {LeaseLayerEdit} from '../frontend-runtime/sample-report-editor';
+
 @Component({
   selector: 'folio-lease-inspector',
   templateUrl: './lease-inspector.html',
@@ -20,7 +22,7 @@ export class FolioLeaseInspector {
 
   protected edit(command: LeaseInspectorCommand) {
     const state = this.state();
-    if (state) this.element.dispatchEvent(new CustomEvent('folio-lease-inspector-edit', {detail: {id: state.id, command}}));
+    if (state) this.element.dispatchEvent(new CustomEvent<LeaseLayerEdit>('folio-lease-inspector-edit', {detail: {id: state.id, command}}));
   }
 
   protected trial(value: string) {

@@ -8,7 +8,7 @@ import {maxReportPages} from './template-pagination.js';
 type EditorLocation = Parameters<typeof snapshotProject>[1];
 type Group = SceneLayer & {children: SceneLayer[]};
 type LayerContainer = ScenePage | Group;
-type ReportTarget = {entry: SceneLayer; trail: readonly string[]; owner: ScenePage};
+export type ReportTarget = {entry: Pick<SceneLayer, 'id'>; trail: readonly string[]; owner: Pick<ScenePage, 'name'>};
 type Options = {
   report: () => EditableProject;
   viewport: HTMLElement;

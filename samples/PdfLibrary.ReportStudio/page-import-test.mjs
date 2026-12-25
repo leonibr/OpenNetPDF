@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {mkdir, readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {packTemplateBundle} from './template-bundle.js';
+import {packTemplateBundle} from './wwwroot/template-bundle.js';
 
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const url = process.env.STUDIO_URL || 'http://127.0.0.1:5187';

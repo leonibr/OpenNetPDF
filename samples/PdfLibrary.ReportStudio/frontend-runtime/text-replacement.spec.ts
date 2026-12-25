@@ -1,4 +1,5 @@
 import {beforeAll, expect, it, vi} from 'vitest';
+import {findSession, type SearchRequest} from './find-session.js';
 import {findDocuments, findMatches} from './find-text.js';
 import {loadFontMetrics} from './fonts.js';
 import {initializeProject} from './project-state.js';
@@ -45,4 +46,28 @@ it('keeps styles aligned when a replacement combines with an adjoining character
   expect(plan.apply()).toHaveLength(1);
   expect(frame.textBlock.text).toBe('é Z');
   expect(frame.textBlock.styles).toEqual([{start: 2, end: 3, font: 1}]);
+});
+
+it('rejects stale search results and replaces text after the results are refreshed', () => {
+  const frame = paragraph('oak specimen');
+  const {report} = search([frame], 'oak');
+  let revision = 0;
+  const show = vi.fn<(request: SearchRequest) => void>();
+  const reveal = vi.fn(() => true);
+  const open = findSession({
+    current: () => ({report, revision}), show, reveal, clear() {}, refreshParagraph() {},
+    change(apply) {apply(); revision++;}
+  });
+  open();
+  const [[request]] = show.mock.calls;
+  const matches = () => findMatches(request.documents(), 'oak', {matchCase: false, wholeWords: true});
+  const old = matches();
+  revision++;
+  expect(request.reveal(old[0])).toBe(false);
+  expect(() => request.replace(old, 'ash')).toThrow('The search results changed');
+  expect(frame.textBlock.text).toBe('oak specimen');
+  const fresh = matches();
+  expect(request.reveal(fresh[0])).toBe(true);
+  expect(request.replace(fresh, 'ash')).toBe(1);
+  expect(frame.textBlock.text).toBe('ash specimen');
 });

@@ -1,9 +1,8 @@
 import {Directive, ElementRef, inject, input} from '@angular/core';
 
-import type {ProjectFileInput} from '../frontend-runtime/project-validation';
+import type {ProjectFileSelection} from '../frontend-runtime/project-validation';
 
-type Destination = 'project' | 'pages';
-type ProjectFileSelection = ProjectFileInput & {destination: Destination};
+type Destination = ProjectFileSelection['destination'];
 
 @Directive({
   selector: 'input[folioProjectFile]',
@@ -24,7 +23,7 @@ export class FolioProjectFile {
   }
 
   private async readBundle(file: File) {
-    const {maxTemplateBundleBytes, projectFromBundle} = await import('../template-bundle.js');
+    const {maxTemplateBundleBytes, projectFromBundle} = await import('../frontend-runtime/template-bundle');
     if (file.size > maxTemplateBundleBytes) throw Error('The Folio bundle is too large.');
     return projectFromBundle(new Uint8Array(await file.arrayBuffer()));
   }

@@ -163,7 +163,7 @@ export function paintCanvasGuides(surface: HTMLElement, model: ActiveDrawing, ow
   renderRulerMarkers(surface, guides, view, scale, current);
 }
 
-export function paintMarginDraft(surface: HTMLElement, model: Drawing, owner: ScenePage, layout: PageLayout,
+export function paintMarginDraft(surface: HTMLElement, model: Drawing, owner: ScenePage, layout: PageLayout | undefined,
   master: ScenePage | undefined, scale: number) {
   const guide = model.root.querySelector('.layout-guides');
   if (!guide) return;

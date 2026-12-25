@@ -25,6 +25,12 @@ try {
   const sheet = page.getByRole('dialog', {name: 'Edit table data'});
   const cell = name => sheet.getByRole('textbox', {name, exact: true});
   const calculation = name => sheet.getByRole('combobox', {name, exact: true});
+  async function waitForCalculatedCell(name, value) {
+    await page.waitForFunction(({name, value}) => {
+      const input = document.querySelector('#table-cells[open] input[aria-label="' + name + '"]');
+      return input?.value === value;
+    }, {name, value});
+  }
   async function applyTable() {
     await sheet.evaluate(dialog => {
       dialog.dataset.testClosed = 'false';
@@ -75,6 +81,7 @@ try {
   await page.locator('#nav-scroll').getByRole('button', {name: '50% shade specimen', exact: true}).click();
   for (const [length, heading] of [['11', 'under heavier shade'], ['10.4', 'in more than one bay']]) {
     await button('Edit specimen source data').click();
+    await cell('Header 1').waitFor();
     const headers = await sheet.getByRole('textbox', {name: /^Header \d+$/}).all();
     const names = await Promise.all(headers.map(input => input.inputValue()));
     const bayColumn = names.indexOf('Bay') + 1, lengthColumn = names.indexOf('Length cm') + 1;
@@ -151,20 +158,20 @@ try {
   await cell('Header 2').click();
   await calculation('Calculation').selectOption('median');
   await calculation('Calculation source table').selectOption({label: 'Canopy readings'});
-  assert.equal(await cell('Row 1, column 2').inputValue(), '31.4');
+  await waitForCalculatedCell('Row 1, column 2', '31.4');
   await cell('Header 5').click();
   await calculation('Calculation').selectOption('ratio');
   await calculation('Numerator column').selectOption({label: 'Water L/day'});
   await calculation('Denominator column').selectOption({label: 'Harvest kg'});
   await sheet.getByRole('spinbutton', {name: 'Calculation factor', exact: true}).fill('42');
   await sheet.getByRole('spinbutton', {name: 'Calculation factor', exact: true}).press('Tab');
-  assert.equal(await cell('Row 2, column 5').inputValue(), '59');
+  await waitForCalculatedCell('Row 2, column 5', '59');
   await cell('Header 6').click();
   await calculation('Calculation').selectOption('lookup');
   await calculation('Calculation source table').selectOption({label: 'Specimen measurements'});
   await calculation('Lookup key column').selectOption({label: 'Bay'});
   await calculation('Lookup value column').selectOption({label: 'Scorches per 100'});
-  assert.equal(await cell('Row 1, column 6').inputValue(), '22');
+  await waitForCalculatedCell('Row 1, column 6', '22');
   await bindHarvestWording(controls, 7);
   await applyTable();
   await button('Layers').click();

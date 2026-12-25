@@ -1,7 +1,6 @@
 import {Component, ElementRef, inject, signal} from '@angular/core';
 
-type State = {id: string; legend: boolean; assumptions: boolean};
-type Choice = 'legend' | 'assumptions' | 'alternatives' | 'method';
+import type {LeasePresentationEdit, LeasePresentationState as State} from '../frontend-runtime/sample-report-editor';
 
 @Component({
   selector: 'folio-lease-presentation',
@@ -16,10 +15,10 @@ export class FolioLeasePresentation {
     this.state.set((event as CustomEvent<State | null>).detail);
   }
 
-  protected request(choice: Choice, event?: Event) {
+  protected request(choice: LeasePresentationEdit['choice'], event?: Event) {
     const state = this.state();
     if (!state) return;
-    this.element.dispatchEvent(new CustomEvent('folio-lease-presentation', {detail: {
+    this.element.dispatchEvent(new CustomEvent<LeasePresentationEdit>('folio-lease-presentation', {detail: {
       id: state.id, choice, enabled: event ? (event.currentTarget as HTMLInputElement).checked : undefined
     }}));
   }

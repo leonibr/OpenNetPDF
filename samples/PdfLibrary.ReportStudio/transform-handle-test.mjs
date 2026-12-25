@@ -92,6 +92,18 @@ try {
   assert.equal(await number('Scale X (%)'), scaleX);
   expectPoint(await centerOf(grip('se')), corner);
 
+  // Undo while a resize owns pointer capture. Releasing the pointer must not apply that resize.
+  await page.getByRole('region', {name: 'Report canvas'}).focus();
+  const pendingEast = await centerOf(grip('e'));
+  const pendingWest = await centerOf(grip('w'));
+  await dragStart(pendingEast);
+  await page.mouse.move(...advanceAlong(pendingEast, pendingWest, -48), {steps: 6});
+  await page.keyboard.press('Control+z');
+  await page.mouse.up();
+  assert.equal(await number('Scale X (%)'), 100);
+  await page.keyboard.press('Control+Shift+z');
+  assert.equal(await number('Scale X (%)'), scaleX);
+
   await button('Text').click();
   await dragStart([x + 95, y + 330]);
   await page.mouse.move(x + 400, y + 510, {steps: 7});

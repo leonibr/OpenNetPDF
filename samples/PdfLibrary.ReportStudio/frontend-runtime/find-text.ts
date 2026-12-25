@@ -6,7 +6,7 @@ import {textMatches} from './text-matching.js';
 export {textMatches, replaceText} from './text-matching.js';
 
 type Literal = TextOffsets & {source: number};
-type SearchTarget = {entry: SceneLayer; owner: ScenePage; trail: string[]};
+export type SearchTarget = {entry: SceneLayer; owner: ScenePage; trail: string[]};
 type Frame = {entry: SceneLayer; target: SearchTarget; location: string; span: TextOffsets | null | undefined};
 type Story = {thread: string; frames: Frame[]; locked: boolean; source: string | undefined};
 type SearchSource = {

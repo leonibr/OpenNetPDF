@@ -26,6 +26,11 @@ try {
   assert.equal(await command(/Fit selection/).getAttribute('aria-disabled'), 'true');
   await commandSearch.press('Enter');
   assert.equal(await commands.isVisible(), true);
+  await commandSearch.fill('sample reports');
+  await command(/Place leaf specimen.*Sample reports/).waitFor();
+  await command(/Place specimen results.*Sample reports/).waitFor();
+  await command(/Place lease comparison.*Sample reports/).waitFor();
+  assert.equal(await command(/Insert table/).count(), 0);
   await commandSearch.fill('nothing matches this');
   await commands.getByRole('status').filter({hasText: 'No matching commands.'}).waitFor();
   await commandSearch.press('Escape');
@@ -170,8 +175,26 @@ try {
 
   await page.reload();
   await page.locator('#paper text').filter({hasText: 'Studio export proof'}).waitFor();
+  await page.getByRole('button', {name: 'Pages', exact: true}).click();
+  await page.getByRole('button', {name: '1 · Cover', exact: true}).click();
+  await editedTitle.click();
+  const existingTitleWidth = (await editedTitle.boundingBox()).width;
+  const pendingResize = await selectionHandle.boundingBox();
+  const resizeX = pendingResize.x + pendingResize.width / 2;
+  const resizeY = pendingResize.y + pendingResize.height / 2;
+  const originalScale = await page.getByRole('spinbutton', {name: 'Scale X (%)'}).inputValue();
+  await page.mouse.move(resizeX, resizeY);
+  await page.mouse.down();
+  await page.mouse.move(resizeX + 40, resizeY + 20, {steps: 4});
+  assert.ok((await editedTitle.boundingBox()).width > existingTitleWidth, 'Resize is active before switching reports');
+
   await page.locator('#template').selectOption('how-a-leaf-learns-summer');
-  await page.locator('#paper text').filter({hasText: /^learns$/}).waitFor();
+  const leafTitle = page.locator('#paper text').filter({hasText: /^learns$/});
+  await leafTitle.waitFor();
+  await canvas.focus();
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  assert.equal(await leafTitle.count(), 1, 'Cancelling a prior resize keeps the new report active');
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({path: join(out, 'studio-leaf.png')});
   await page.getByRole('button', {name: '3 · Page 3', exact: true}).click();
@@ -193,7 +216,9 @@ try {
   await page.getByRole('status').filter({hasText: /^The Grid at Dusk$/}).waitFor();
   await page.getByRole('button', {name: 'Pages', exact: true}).click();
   await page.getByRole('button', {name: '1 · Cover', exact: true}).click();
-  await page.locator('#paper text').filter({hasText: /^New Grid$/}).waitFor();
+  await editedTitle.click();
+  assert.equal(await page.getByRole('spinbutton', {name: 'Scale X (%)'}).inputValue(), originalScale,
+    'Switching reports discards the uncommitted resize');
 
   await page.getByRole('button', {name: 'New', exact: true}).click();
   const newReport = page.getByRole('dialog', {name: 'New report'});

@@ -1,12 +1,6 @@
 import {Component, ElementRef, inject, signal} from '@angular/core';
 
-type Position = 'above' | 'below';
-type Panel = {kind: 'add' | 'attach' | 'select'; photoId: string; captionId?: string}
-  | {kind: 'caption'; photoId: string; captionId: string; photoName: string;
-    position: Position; gap: number; maxGap: number};
-type Edit = {kind: 'add' | 'attach' | 'select' | 'selectPhoto' | 'detach'}
-  | {kind: 'position'; value: Position}
-  | {kind: 'gap'; value: number};
+import type {CaptionCommand, CaptionEdit as Edit, CaptionPanel as Panel} from '../frontend-runtime/caption-editor';
 
 @Component({
   selector: 'folio-photo-caption',
@@ -24,7 +18,7 @@ export class FolioPhotoCaption {
   protected send(edit: Edit) {
     const panel = this.panel();
     if (!panel) return;
-    this.element.dispatchEvent(new CustomEvent('folio-caption-edit', {
+    this.element.dispatchEvent(new CustomEvent<CaptionCommand>('folio-caption-edit', {
       detail: {photoId: panel.photoId, captionId: panel.captionId, edit}
     }));
   }

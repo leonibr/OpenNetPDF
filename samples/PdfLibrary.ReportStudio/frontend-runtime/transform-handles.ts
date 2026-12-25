@@ -33,6 +33,10 @@ export function selectionGeometry(entry: Placement & Pick<SceneLayer, 'textBlock
   return {frame, box: transformBounds(local, new DOMMatrix(entry.basis)), matrix: itemMatrix({...entry, basis: null})};
 }
 
+export function selectionPivot({box, matrix}: ReturnType<typeof selectionGeometry>, point: Point | null) {
+  return boxPoint(box, point?.x ?? 0, point?.y ?? 0).matrixTransform(matrix);
+}
+
 function resizeFractions(box: Rect, dx: number, dy: number, x: number, y: number, center: boolean, proportional: boolean) {
   const motion = center ? 2 : 1;
   let fx = x ? 1 + motion * x * dx / box.width : 1;

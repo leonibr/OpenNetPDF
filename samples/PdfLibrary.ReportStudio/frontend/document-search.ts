@@ -1,16 +1,9 @@
 import {afterNextRender, Component, computed, ElementRef, inject, Injectable, Injector, signal, viewChild} from '@angular/core';
 import {findMatches, type SearchDocument, type SearchMatch} from '../frontend-runtime/find-text';
+import type {SearchRequest} from '../frontend-runtime/find-session';
 import {FolioIcon} from './icon';
 
 const resultLimit = 120;
-
-type SearchRequest = {
-  toggle: boolean;
-  documents: () => SearchDocument[];
-  reveal: (match: SearchMatch) => void;
-  clear: () => void;
-  replace: (matches: SearchMatch[], value: string) => number;
-};
 
 @Injectable({providedIn: 'root'})
 export class DocumentSearchVisibility {
@@ -137,7 +130,11 @@ export class FolioDocumentSearch {
     this.index.set(index);
     this.error.set('');
     this.positionWindow(index, matches.length);
-    this.request?.reveal(matches[index]);
+    if (this.request?.reveal(matches[index]) === false) {
+      this.refresh();
+      this.error.set('The search results changed. Select a match to show its current location.');
+      return;
+    }
     afterNextRender(() => {
       if (this.visibility.open() && this.index() === index)
         this.results().nativeElement.querySelector('[aria-current="true"]')?.scrollIntoView?.({block: 'nearest'});

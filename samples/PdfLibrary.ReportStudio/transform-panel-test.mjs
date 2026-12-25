@@ -13,11 +13,12 @@ const rect = (name, x, y, width, height, color) => {
   return {...newItem('shape', name, vectorCommands(vector, 792)), x, y, vector};
 };
 const card = rect('Scale sample', 90, 155, 120, 64, '#29677a');
+const affine = {...rect('Sheared sample', 300, 410, 90, 50, '#914c2d'), basis: [1, .3, -.55, 1, 0, 0]};
 const project = {
   title: 'Geometry proof', images: {}, tables: {}, pages: [{
     id: crypto.randomUUID(), name: 'Layout', width: 612, height: 792,
     items: [rect('Layout panel', 54, 106, 504, 530, '#eef4f3'),
-      rect('Accent rule', 54, 95, 504, 3, '#68a99d'), card]
+      rect('Accent rule', 54, 95, 504, 3, '#68a99d'), card, affine]
   }]
 };
 
@@ -44,6 +45,17 @@ try {
   }
   async function coordinates(unit) {
     return Promise.all(['X', 'Y'].map(async axis => Number(await input(axis + ' (' + unit + ')').inputValue())));
+  }
+  async function rotateOnCanvas(pivot, grip) {
+    const marker = await pivot.boundingBox(), handle = await grip.boundingBox();
+    const center = {x: marker.x + marker.width / 2, y: marker.y + marker.height / 2};
+    const start = {x: handle.x + handle.width / 2, y: handle.y + handle.height / 2};
+    const angle = Math.PI / 6, dx = start.x - center.x, dy = start.y - center.y;
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(center.x + Math.cos(angle) * dx - Math.sin(angle) * dy,
+      center.y + Math.sin(angle) * dx + Math.cos(angle) * dy, {steps: 8});
+    await page.mouse.up();
   }
   async function download(name) {
     const pending = page.waitForEvent('download');
@@ -81,15 +93,7 @@ try {
   await units.selectOption('mm');
   assert.deepEqual(await coordinates('mm'), [76.2, 101.6]);
   const before = await mark.boundingBox();
-  const rotation = await handle.boundingBox();
-  const center = {x: before.x + before.width / 2, y: before.y + before.height / 2};
-  const start = {x: rotation.x + rotation.width / 2, y: rotation.y + rotation.height / 2};
-  const angle = Math.PI / 6, dx = start.x - center.x, dy = start.y - center.y;
-  await page.mouse.move(start.x, start.y);
-  await page.mouse.down();
-  await page.mouse.move(center.x + Math.cos(angle) * dx - Math.sin(angle) * dy,
-    center.y + Math.sin(angle) * dx + Math.cos(angle) * dy, {steps: 8});
-  await page.mouse.up();
+  await rotateOnCanvas(mark, handle);
   await waitForRotation(120, 1);
   assert.deepEqual(await coordinates('mm'), [76.2, 101.6]);
   const after = await mark.boundingBox();
@@ -127,8 +131,33 @@ try {
   await set('Rotation (°)', 360);
   await set('Rotation (°)', 400);
   assert.equal(await input('Rotation (°)').inputValue(), '360');
+  await button('Sheared sample').click();
+  await units.selectOption('pt');
+  await region.getByRole('checkbox', {name: 'Keep proportions'}).uncheck();
+  const affinePivot = page.locator('[data-pivot="' + affine.id + '"]');
+  const affineGrip = page.locator('[data-resize="' + affine.id + '"][data-grip="se"]');
+  const screenPoint = locator => locator.evaluate(element => {
+    const {e, f} = element.getScreenCTM();
+    return [e, f];
+  });
+  const fixedPivot = await screenPoint(affinePivot);
+  assert.deepEqual(await coordinates('pt'), [390, 487]);
+  assert.equal(await input('Width (pt)').inputValue(), '117.5');
+  const gripPoint = await screenPoint(affineGrip);
+  assert.ok(fixedPivot.every((value, axis) => Math.abs(value - gripPoint[axis]) < .002));
+  await set('Width (pt)', 150);
+  assert.equal(await input('Width (pt)').inputValue(), '150');
+  assert.deepEqual(await coordinates('pt'), [390, 487]);
+  await set('Rotation (°)', 45);
+  assert.deepEqual(await coordinates('pt'), [390, 487]);
+  await rotateOnCanvas(affinePivot, page.locator('[data-rotate="' + affine.id + '"]'));
+  await waitForRotation(75, 1);
+  assert.deepEqual(await coordinates('pt'), [390, 487]);
+  const finalPivot = await screenPoint(affinePivot);
+  assert.ok(fixedPivot.every((value, axis) => Math.abs(value - finalPivot[axis]) < .002));
+  assert.match((await download('Export PDF')).toString('ascii', 0, 8), /^%PDF-/);
   assert.deepEqual(errors, []);
-  console.log('Object transform verified: pivot coordinates, proportional scale and resizing, mixed units, canvas rotation, undo/redo, reopening, and native PDF.');
+  console.log('Object transform verified: pivot coordinates, proportional scale and resizing, mixed units, canvas rotation, undo/redo, reopening, a shared affine pivot for the inspector and handles, and native PDF.');
 } finally {
   await browser.close();
 }

@@ -27,7 +27,8 @@ type LeaseEdit =
   | {type: 'mapping'; key: 'category' | 'series' | 'subtract' | 'unit'; value: string}
   | {type: 'mapping-number'; key: LeaseMappingNumber; value: number};
 
-export type LeaseInspectorCommand = LeaseEdit | {type: 'summary' | 'open-table' | 'open-lease' | 'detach-lease'};
+export type LeaseInspectorCommand = LeaseEdit
+  | {type: 'summary'} | {type: 'open-table'} | {type: 'open-lease'} | {type: 'detach-lease'};
 
 type Choice = {key: string; label: string};
 

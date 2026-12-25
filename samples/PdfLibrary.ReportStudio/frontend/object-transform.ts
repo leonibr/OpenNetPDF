@@ -2,28 +2,15 @@ import {ChangeDetectorRef, Component, computed, ElementRef, inject, signal} from
 
 import type {LengthProperty, NumericProperty, ObjectEdit} from '../frontend-runtime/object-transform';
 
-type Unit = 'pt' | 'in' | 'cm' | 'mm' | 'px';
+import type {ObjectInspectorEdit, ObjectInspectorState as ObjectState} from '../frontend-runtime/object-inspector';
+import type {Point as Pivot} from '../frontend-runtime/scene-model';
+
+type Unit = keyof ObjectState['units'];
 
 function isLength(key: NumericProperty): key is LengthProperty {
   return key === 'x' || key === 'y' || key === 'width' || key === 'height';
 }
-type ObjectState = {
-  id: string;
-  name: string;
-  locked: boolean;
-  layer?: 'under' | 'over';
-  position: {x: number; y: number};
-  dimensions: {width: number | null; height: number | null} | null;
-  scaleX: number;
-  scaleY: number;
-  rotation: number;
-  scalable: boolean;
-  hasBounds: boolean;
-  conditionHidden: boolean;
-  captionAttached: boolean;
-  units: Record<Unit, number>;
-};
-type Pivot = {x: number; y: number};
+
 @Component({
   selector: 'folio-object-transform',
   templateUrl: './object-transform.html',
@@ -71,7 +58,7 @@ export class FolioObjectTransform {
 
   protected setPivot(pivot: Pivot | null) {
     this.pivot.set(pivot);
-    this.element.dispatchEvent(new CustomEvent('folio-object-pivot', {detail: pivot}));
+    this.element.dispatchEvent(new CustomEvent<Pivot | null>('folio-object-pivot', {detail: pivot}));
   }
 
   protected isPivot(pivot: Pivot) {
@@ -111,6 +98,6 @@ export class FolioObjectTransform {
   protected apply(edit: ObjectEdit) {
     const state = this.state();
     if (!state) return;
-    this.element.dispatchEvent(new CustomEvent('folio-object-edit', {detail: {id: state.id, edit}}));
+    this.element.dispatchEvent(new CustomEvent<ObjectInspectorEdit>('folio-object-edit', {detail: {id: state.id, edit}}));
   }
 }

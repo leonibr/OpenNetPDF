@@ -110,7 +110,14 @@ try {
   await button('Create report').click();
   await button('Pages').click();
   await button('+ Add page').click();
+  await page.waitForFunction(() => {
+    const heading = document.querySelector('#page-label');
+    return heading?.textContent.trim().startsWith('Untitled page') && [...document.querySelectorAll('folio-page-properties label')]
+      .some(label => label.querySelector('span')?.textContent === 'Page name'
+        && label.querySelector('input')?.value === 'Untitled page');
+  });
   await name('Destination');
+  await button('2 · Destination').waitFor();
   await box('Bookmark level').selectOption('1');
   await button('1 · Page 1').click();
   const first = page.getByRole('spinbutton', {name: 'First page number', exact: true});

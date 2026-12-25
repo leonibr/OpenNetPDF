@@ -278,7 +278,7 @@ export class TemplateData {
       const files = connection.prepareBundle(connection.scene, {
         definitions: this.inputs(), tables: this.newTables(), imageKeys: this.imageKeys()
       });
-      const {packTemplateBundle} = await import('../template-bundle.js');
+      const {packTemplateBundle} = await import('../frontend-runtime/template-bundle');
       const bytes = await packTemplateBundle(files);
       connection.download(new Blob([bytes], {type: 'application/zip'}), connection.scene.title, 'bundle');
       this.status.set('Template bundle downloaded.');

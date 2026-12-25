@@ -29,7 +29,7 @@ import type {ColorOverrides, SceneLayer, ScenePage, SharedGraphic, TextStyle} fr
 import type {Table} from './table-model.js';
 import type {TemplateInput} from './template-data.js';
 
-type OutputReport = {
+export type OutputReport = {
   title: string; pages: ScenePage[]; masters: ScenePage[]; graphics: SharedGraphic[];
   tables: Record<string, Table>; images: Record<string, string>; imageNames?: Record<string, string>;
   firstPageNumber?: number; colorOverrides?: ColorOverrides; templateInputs?: TemplateInput[];
@@ -39,7 +39,7 @@ type Target = {scope: 'page' | 'master' | 'graphic'; ownerId?: string; recordKey
 export type IssueKind = 'layout' | 'data' | 'links' | 'report';
 type OutputIssue = {kind: IssueKind; location: string; detail: string; index?: number; pageId?: string;
   entry?: SceneLayer | ScenePage; target?: Target; omittedText?: string; warning?: boolean};
-type LocatedIssue = OutputIssue & {index: number; entry: SceneLayer | ScenePage; target: Target};
+export type LocatedIssue = OutputIssue & {index: number; entry: SceneLayer | ScenePage; target: Target};
 type Assessment<Report> = {output: Report; issues: LocatedIssue[]} | {output: null; issues: OutputIssue[]};
 
 export function defaultRecordRow(report: Pick<OutputReport, 'tables' | 'templateInputs'>, owner: ScenePage) {

@@ -5,7 +5,7 @@ import {applyFrameRect} from './object-transform.js';
 import type {Table, TableColumn} from './table-model.js';
 import {tableColumnLayout} from './tables.js';
 import {fitTextColumns, minimumTextWidth} from './text-layout.js';
-import {boxPoint, resizeArtwork, resizeFrame, resizeGrips, rotateArtwork, selectionGeometry} from './transform-handles.js';
+import {resizeArtwork, resizeFrame, resizeGrips, rotateArtwork, selectionGeometry, selectionPivot} from './transform-handles.js';
 import type {VectorAnchor} from './vector-model.js';
 import {moveAnchor, validPathAnchor, vectorCommands} from './vectors.js';
 
@@ -107,10 +107,8 @@ export function startFrameDrag(entry: SceneLayer | undefined, local: Rect | null
 
 export function startRotationDrag(entry: SceneLayer | undefined, local: Rect | null, pivot: Point | null, start: DOMPointReadOnly) {
   if (!entry || entry.locked || !local) return null;
-  const {box, matrix} = selectionGeometry(entry, local);
   const full = itemMatrix(entry);
-  const center = pivot ? boxPoint(local, pivot.x, pivot.y).matrixTransform(full)
-    : boxPoint(box, 0, 0).matrixTransform(matrix);
+  const center = selectionPivot(selectionGeometry(entry, local), pivot);
   return {type: 'rotate' as const, start, entry, origin: {...entry}, center, localCenter: center.matrixTransform(full.inverse()),
     startAngle: Math.atan2(start.y - center.y, start.x - center.x)};
 }

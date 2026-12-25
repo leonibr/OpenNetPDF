@@ -1,4 +1,5 @@
 import {Directive, ElementRef, inject} from '@angular/core';
+import type {EditorControlEvent} from '../frontend-runtime/editor-commands';
 
 @Directive({
   selector: '[data-action],[data-tool]',
@@ -9,6 +10,6 @@ export class EditorControl {
 
   invoke() {
     const {action, tool} = this.button.dataset;
-    this.button.dispatchEvent(new CustomEvent('folio-editor-control', {bubbles: true, detail: {action, tool}}));
+    this.button.dispatchEvent(new CustomEvent<EditorControlEvent>('folio-editor-control', {bubbles: true, detail: {action, tool}}));
   }
 }

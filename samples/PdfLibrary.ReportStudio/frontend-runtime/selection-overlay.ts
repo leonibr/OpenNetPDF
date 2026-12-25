@@ -6,7 +6,7 @@ import type {Point, Rect, SceneLayer, ScenePage} from './scene-model.js';
 import type {Table} from './table-model.js';
 import {tableColumnLayout} from './tables.js';
 import {textColumns, textFrameBounds} from './text-layout.js';
-import {boxPoint, selectionGeometry, transformBounds} from './transform-handles.js';
+import {selectionGeometry, selectionPivot, transformBounds} from './transform-handles.js';
 import {drawTransformControls} from './transform-overlay.js';
 import type {VectorAnchor} from './vector-model.js';
 import {pathCommands, pathData, transformPoints} from './vectors.js';
@@ -186,7 +186,7 @@ export function paintSelectionOverlay(state: SelectionOverlay) {
     }
     if (controls) {
       if (!state.previewLinks) drawTableDividers(overlay, entry, state.tables);
-      const pivot = inspectorPivot ? boxPoint(local, inspectorPivot.x, inspectorPivot.y).matrixTransform(itemMatrix(entry)) : null;
+      const pivot = inspectorPivot ? selectionPivot(controls, inspectorPivot) : null;
       const handles = drawTransformControls(entry.id, controls, screen, state.canResize(entry), pivot);
       if (handles) overlay.append(handles);
     }

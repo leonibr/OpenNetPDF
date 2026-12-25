@@ -5,7 +5,7 @@ import {describeTemplateData, inputColumns, maxTemplateJsonBytes} from './wwwroo
 import {ensureColumnIds, validTables} from './wwwroot/tables.js';
 import {photoCatalog} from './wwwroot/photo-assets.js';
 import {draftTemplate} from './template-design.mjs';
-import {maxTemplateBundleBytes, projectFromBundle} from './template-bundle.js';
+import {maxTemplateBundleBytes, projectFromBundle} from './wwwroot/template-bundle.js';
 
 export async function readJson(path) {
   const file = await open(path);

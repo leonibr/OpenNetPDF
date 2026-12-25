@@ -1,6 +1,8 @@
 import {Component, ElementRef, inject, signal} from '@angular/core';
 import type {SampleFigureCommand, SampleFigureInspectorState} from '../frontend-runtime/sample-figure-inspector';
 
+import type {SampleFigureLayerEdit} from '../frontend-runtime/sample-report-editor';
+
 @Component({
   selector: 'folio-sample-figure-inspector',
   templateUrl: './sample-figure-inspector.html',
@@ -16,7 +18,7 @@ export class FolioSampleFigureInspector {
 
   protected edit(command: SampleFigureCommand) {
     const state = this.state();
-    if (state) this.element.dispatchEvent(new CustomEvent('folio-sample-figure-edit', {detail: {id: state.id, command}}));
+    if (state) this.element.dispatchEvent(new CustomEvent<SampleFigureLayerEdit>('folio-sample-figure-edit', {detail: {id: state.id, command}}));
   }
 
   protected cell(row: number, column: number, input: HTMLInputElement) {

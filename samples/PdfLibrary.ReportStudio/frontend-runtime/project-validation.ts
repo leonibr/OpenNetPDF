@@ -45,6 +45,7 @@ import type {TemplateInput} from './template-data.js';
 import type {ShapeStyle} from './vector-model.js';
 
 export type ProjectFileInput = {file: File; readBundle?: () => Promise<unknown>};
+export type ProjectFileSelection = ProjectFileInput & {destination: 'project' | 'pages'};
 export type PortableProject = {
   title: string; pages: ScenePage[]; masters?: SharedGraphic[]; graphics?: SharedGraphic[];
   firstPageNumber?: number; images?: Record<string, string>; imageNames?: Record<string, string>;

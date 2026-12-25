@@ -21,7 +21,7 @@ export function resizeGeometry(entry: SceneLayer, local: Rect | null | undefined
   if (!local) return null;
   const {frame, box, matrix} = selectionGeometry(entry, local);
   const lengths = axisLengths(matrix);
-  return {local, frame, box, lengths, dimensions: {
+  return {frame, box, lengths, dimensions: {
     width: box.width > .001 && lengths.width > .000001 ? box.width * lengths.width : 0,
     height: box.height > .001 && lengths.height > .000001 ? box.height * lengths.height : 0
   }};
@@ -31,7 +31,7 @@ type Geometry = NonNullable<ReturnType<typeof resizeGeometry>>;
 type EditPlan = {apply: () => void; message: string; reflow?: boolean};
 
 export function planObjectResize(entry: SceneLayer, geometry: Geometry, axis: keyof Size, value: number, proportional: boolean, pivot: Point) {
-  const {local, frame, box, lengths, dimensions} = geometry;
+  const {frame, box, lengths, dimensions} = geometry;
   if (!dimensions[axis]) return null;
   if (frame) {
     const minimumWidth = entry.tableFrame ? 40 : minimumTextWidth(entry.textBlock?.columns);
@@ -43,7 +43,7 @@ export function planObjectResize(entry: SceneLayer, geometry: Geometry, axis: ke
   const scaleAxis = axis === 'width' ? 'scaleX' : 'scaleY';
   const scale = clamp(value / box[axis], .01, 100);
   const changes = proportional ? proportionalScale(entry, scaleAxis, scale) : {[scaleAxis]: scale};
-  const placement = anchoredTransform(entry, changes, boxPoint(local, pivot.x, pivot.y));
+  const placement = anchoredTransform({...entry, basis: null}, changes, boxPoint(box, pivot.x, pivot.y));
   return {size: box[axis] * Math.abs(changes[scaleAxis]),
     changed: entry.scaleX !== (changes.scaleX ?? entry.scaleX) || entry.scaleY !== (changes.scaleY ?? entry.scaleY),
     reflow: false, apply: () => Object.assign(entry, placement)};
@@ -70,7 +70,9 @@ export function planObjectTransform(entry: SceneLayer, edit: ObjectNumericEdit, 
     const scale = clamp(value / 100, .01, 100);
     changes = proportional ? proportionalScale(entry, key, scale) : {[key]: scale};
   }
-  const anchor = local ? boxPoint(local, pivot?.x ?? 0, pivot?.y ?? 0) : new DOMPoint();
-  const placement = anchoredTransform(entry, changes, anchor);
+  const geometry = local && selectionGeometry(entry, local);
+  const origin = geometry && !geometry.frame ? {...entry, basis: null} : entry;
+  const anchor = geometry ? boxPoint(geometry.box, pivot?.x ?? 0, pivot?.y ?? 0) : new DOMPoint();
+  const placement = anchoredTransform(origin, changes, anchor);
   return {message: 'Object transformed', apply() { Object.assign(entry, placement); }};
 }

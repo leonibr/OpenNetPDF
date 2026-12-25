@@ -3,8 +3,7 @@ import {FolioIcon} from './icon';
 
 import type {PhotoPlacement, ResolutionReport} from '../frontend-runtime/photo-resolution';
 
-type Request = {scene: ResolutionReport; index: number | null;
-  locate: ((owner: ResolutionReport, item: PhotoPlacement) => void) | null};
+import type {PhotoResolutionRequest as Request} from '../frontend-runtime/photo-authoring';
 
 const pageSize = 50;
 const inches = new Intl.NumberFormat(undefined, {maximumFractionDigits: 2});

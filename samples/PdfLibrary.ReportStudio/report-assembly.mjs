@@ -110,6 +110,9 @@ export function assemblyControls(page, output) {
   async function dataField(needle, {table, label, column, row, kind = 'cell', other = '', last = false,
     subtract, firstRow, rowLimit, factor, floorAtZero, format, decimals, comparison, extreme}) {
     const text = properties.getByRole('textbox', {name: 'Text', exact: true});
+    await page.waitForFunction(value =>
+      Array.from(document.querySelectorAll('#properties folio-paragraph-inspector textarea, #properties folio-line-typography textarea'))
+        .some(input => input.checkVisibility() && input.value.includes(value)), needle);
     await text.evaluate((input, {needle, last}) => {
       const start = last ? input.value.lastIndexOf(needle) : input.value.indexOf(needle);
       if (start < 0) throw Error('Cannot find the report value ' + needle);
