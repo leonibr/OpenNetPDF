@@ -1,0 +1,22 @@
+@page "/annotations/ink"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Annotations.InkModel
+@{ ViewData["Title"] = "Ink paths"; }
+<h1>Ink paths</h1>
+<p><strong>Implemented — verification deferred.</strong> Typed native inventory, bounded path capture, authoring/editing, actual appearances and page/import/save lifecycle are integrated. Automated checks cover selected public workflows; independent visual fidelity remains unverified.</p>
+<p>Each authored stroke contains at least two caller-supplied points. Independent paths remain separate. Actual straight segments use round caps and joins with a solid or dashed border, black default, explicit color/transparent color and opacity. The full authored stroke fits Rect. There is no handwriting recognition, smoothing or pressure inference.</p>
+<p>Zero border width means no ink painting, rather than a graphics hairline. Missing/unmatched usable normal AP retains native fallback on unchanged read/copy/save, but any nonidentity scaling refuses that fallback profile. Nonuniform scaling of nonzero scalar border styles remains an explicit hold.</p>
+<ul>
+@foreach (var recipe in AnnotationInkSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Download&amp;recipe=@recipe">PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> · <a href="?handler=Download&amp;recipe=@recipe&amp;asynchronous=false">sync PDF</a></li>
+}
+</ul>
+<p>Native InkList paths, stored border facts and normal/state/rollover/down appearances are separate observations. Source-close and page-lifecycle journeys import repeated page occurrences, close the source/input, then save twice. Reopened snapshots are collected after builder closure. Lifecycle includes reorder, rotation, crop, scaling and unrelated-page removal. Whole replacement/removal preserves other annotation owners; comments and popups remain independent data.</p>
+<ul>
+@foreach (var control in AnnotationInkSample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">diagnostic</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync selection</a></li>
+}
+</ul>
+<p>Controls isolate empty/short paths, geometry/stroke overflow, unsupported authoring border, opacity, locked edits and the point quota. Odd native coordinate counts refuse during Open/OpenAsync. Only exact expected failures are caught; cancellation and unrelated failures propagate. Reports are observations, not assertions of atomicity, rendering or interoperability. Removal is not secure erasure or redaction. Annotation flattening, accessibility and viewer popup UI are not demonstrated.</p>

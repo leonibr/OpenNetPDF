@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>PdfLibrary.Measurements</AssemblyName>
+
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/OpenNetPdf/OpenNetPdf.csproj" />
+    <EmbeddedResource Include="*.cs" LogicalName="measurement-source/%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="OpenNetPdf.Tests.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="OpenNetPdf" />
+  </ItemGroup>
+</Project>

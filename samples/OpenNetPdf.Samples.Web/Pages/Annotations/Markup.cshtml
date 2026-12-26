@@ -1,0 +1,12 @@
+@page "/annotations/markup"
+@using OpenNetPdf.Samples.Web
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model OpenNetPdf.Samples.Web.Pages.Annotations.MarkupModel
+@{ ViewData["Title"] = "Text markup annotations"; }
+<h1>Text markup annotations</h1>
+<p>Highlight, Underline, StrikeOut and Squiggly are implemented — verification deferred. These fixed examples share the annotation inventory and editing API with <a href="/annotations/notes">notes and popups</a>. Each section states its delivered scope. Automated checks cover selected public workflows; independent visual fidelity remains unverified.</p>
+@await Html.PartialAsync("_Highlights")
+@await Html.PartialAsync("_Underlines")
+@await Html.PartialAsync("_StrikeOuts")
+@await Html.PartialAsync("_Squigglies")
+<p>Coordinates and comments are caller supplied. These examples do not locate text, recover semantics or demonstrate annotation flattening, accessibility conformance or secure erasure. Native appearances and metadata remain distinct observations.</p>

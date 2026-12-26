@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>PdfLibrary.Signatures</PackageId>
+    <RootNamespace>OpenNetPdf</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../OpenNetPdf/OpenNetPdf.csproj" /></ItemGroup>
+</Project>

@@ -1,6 +1,6 @@
-# NPdf contributor instructions
+# OpenNetPDF contributor instructions
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md), the documentation for the affected package, and any instructions closer to the files you change. The Folio sample has its own [Angular and ASP.NET Core instructions](samples/PdfLibrary.ReportStudio/AGENTS.md). Use the .NET SDK in [global.json](global.json) and the repository’s existing C# conventions. Consult the official guidance linked below for framework-specific changes and use the documentation for the version the project targets.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md), the documentation for the affected package, and any instructions closer to the files you change. The Folio sample has its own [Angular and ASP.NET Core instructions](samples/OpenNetPdf.Samples.ReportStudio/AGENTS.md). Use the .NET SDK in [global.json](global.json) and the repository’s existing C# conventions. Consult the official guidance linked below for framework-specific changes and use the documentation for the version the project targets.
 
 Apply the relevant rules to each change, including prototypes and samples. When an established project constraint requires a departure from framework guidance, explain the constraint and how you verified the chosen approach in the change summary.
 
@@ -16,7 +16,7 @@ Apply the relevant rules to each change, including prototypes and samples. When 
 
 ## Library changes
 
-- Keep NPdf Core dependency-free. Put application concerns, endpoints, browser automation, and product-specific defaults in the appropriate sample or integration layer.
+- Keep OpenNetPDF Core dependency-free. Put application concerns, endpoints, browser automation, and product-specific defaults in the appropriate sample or integration layer.
 - Preserve source and binary compatibility along with documented defaults, ownership, cancellation, and sync and async behavior. For intentional API changes, follow the public API inventory and XML documentation workflow in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Keep existing parameter names for named callers. When reviewing a public signature change, check overload resolution and the behavior of existing consumer code as well as the API inventory.
 - Document units, defaults, resource ownership, and error behavior on public APIs where callers need them. Use existing public types and conventions so library calls and samples describe the same contract.
@@ -30,7 +30,7 @@ Apply the relevant rules to each change, including prototypes and samples. When 
 
 ## .NET samples
 
-- Show the public NPdf API a consumer would use. Keep sample-specific data access, HTTP behavior, and presentation in the sample. Preserve consumer-facing behavior such as download filenames and content types when changing the implementation.
+- Show the public OpenNetPDF API a consumer would use. Keep sample-specific data access, HTTP behavior, and presentation in the sample. Preserve consumer-facing behavior such as download filenames and content types when changing the implementation.
 - Use asynchronous I/O end to end. Pass the request cancellation token through the data read, PDF operation, and response write where supported. For large downloads, stream in bounded chunks and keep the data source alive until the response finishes or is canceled. Use temporary storage when the workflow needs a complete, validated file before download.
 - For download endpoints, exercise the public route with the real stream provider or a representative integration fixture. Check the filename, content type, byte integrity, and resource cleanup on cancellation when those behaviors are affected.
 - For performance changes, record a baseline and compare using the same input, runtime, and workload. Measure managed allocations and the increase in peak process memory during the operation separately when evaluating streaming or other memory-sensitive changes.
@@ -40,6 +40,6 @@ Apply the relevant rules to each change, including prototypes and samples. When 
 ## Verification
 
 - Build and exercise affected public workflows through their normal entry points. Cover both synchronous and asynchronous public paths when a change affects both. Use small synthetic or properly licensed fixtures and cover the failure or resource boundary when it changes.
-- Run the relevant projects in `tests/` with `dotnet test -c Release <project>`. Use `dotnet test NPDF.slnx -c Release` when changes cross packages or affect shared build settings. Build samples outside the solution directly when they are affected.
+- Run the relevant projects in `tests/` with `dotnet test -c Release <project>`. Use `dotnet test OpenNetPdf.slnx -c Release` when changes cross packages or affect shared build settings. Build samples outside the solution directly when they are affected.
 - Follow the existing release verification for package and public-contract changes. Run a sample or browser check when a change affects how consumers create, view, or receive a PDF.
 - Keep reproducible build and test commands in the affected project’s README. Store generated PDFs, screenshots, and benchmark output under ignored `artifacts/`.

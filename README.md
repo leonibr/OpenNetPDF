@@ -1,24 +1,24 @@
-# NPdf
+# OpenNetPDF
 
-Create, inspect and assemble PDF documents in .NET 10. Core has no NuGet dependencies. Add **NPdf.Layout** for paginated paragraphs and tables.
+Create, inspect and assemble PDF documents in .NET 10. Core has no NuGet dependencies. Add **OpenNetPdf.Layout** for paginated paragraphs and tables.
 
-**0.1.0-alpha.1** is an unpublished preview. See the [supported operations and limits](docs/implementation/examples/r1-guide.md) before choosing it for a workload. The assemblies also contain experimental APIs outside this scope.
+**0.1.0-alpha.1** is an unpublished preview. See the [supported operations and limits](docs/guides/r1-guide.md) before choosing it for a workload. The assemblies also contain experimental APIs outside this scope.
 
 | Install | Import | Start here |
 | --- | --- | --- |
-| NPdf | `NPdf` | [Draw and inspect a page](src/PdfLibrary.Core/Package.md) |
-| NPdf.Layout | `NPdf.Layout` and `NPdf` | [Paragraphs and tables](src/PdfLibrary.Layout/Package.md) |
+| `OpenNetPdf` | `OpenNetPdf` | [Draw and inspect a page](src/OpenNetPdf/Package.md) |
+| `OpenNetPdf.Layout` | `OpenNetPdf.Layout` and `OpenNetPdf` | [Paragraphs and tables](src/OpenNetPdf.Layout/Package.md) |
 
-NPdf.Layout brings in Core automatically. The [API review](docs/public-api-audit.md) maps the proposed preview contract to individual public members.
+OpenNetPdf.Layout brings in Core automatically. The [API review](docs/public-api-audit.md) maps the proposed preview contract to individual public members.
 
 ## Create your first PDF
 
-From the repository root, run `dotnet run --project samples/PdfLibrary.Web` and open the displayed address. The [sample catalog](docs/implementation/examples/README.md) maps each operation to a page.
+From the repository root, run `dotnet run --project samples/OpenNetPdf.Samples.Web` and open the displayed address. The [sample catalog](docs/guides/README.md) maps each operation to a page.
 
-For a local package feed, run `pwsh ./release.ps1` with the SDK in [global.json](global.json). In a .NET 10 console project, install Core with `dotnet add package NPdf --version 0.1.0-alpha.1 --source <absolute-path-to-artifacts/packages>`. Use this as Program.cs to write a single US Letter page and inspect it before saving the file.
+For a local package feed, run `pwsh ./release.ps1` with the SDK in [global.json](global.json). In a .NET 10 console project, install Core with `dotnet add package OpenNetPdf --version 0.1.0-alpha.1 --source <absolute-path-to-artifacts/packages>`. Use this as Program.cs to write a single US Letter page and inspect it before saving the file.
 
 ```csharp
-using NPdf;
+using OpenNetPdf;
 
 var result = CreateAndInspect(CancellationToken.None);
 File.WriteAllBytes("letter.pdf", result.Pdf);
@@ -69,8 +69,8 @@ For literal search, `document.GetPageText(0).FindText("First")` searches content
 
 ## Choose a workflow
 
-- [Import pages](docs/implementation/examples/page-import.md) or [combine, stamp and reopen an invoice](docs/implementation/examples/product-workflow.md).
-- [Lay out paragraphs](docs/implementation/examples/paragraph-layout.md) and [build table reports](docs/implementation/examples/table-reports.md).
-- [Handle untrusted inputs](docs/implementation/examples/r1-guide.md#hostile-input-defaults) with explicit limits. Discard partial output after failures.
+- [Import pages](docs/guides/page-import.md) or [combine, stamp and reopen an invoice](docs/guides/product-workflow.md).
+- [Lay out paragraphs](docs/guides/paragraph-layout.md) and [build table reports](docs/guides/table-reports.md).
+- [Handle untrusted inputs](docs/guides/r1-guide.md#hostile-input-defaults) with explicit limits. Discard partial output after failures.
 
 See [release notes](CHANGELOG.md), [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md), the [MIT license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES).

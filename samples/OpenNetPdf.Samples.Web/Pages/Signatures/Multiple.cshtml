@@ -1,0 +1,18 @@
+@page "/signatures/multiple"
+@model OpenNetPdf.Samples.Web.Pages.Signatures.MultipleModel
+@{ ViewData["Title"] = "Successive approval signatures"; }
+<h1>Successive approval signatures</h1>
+<p>Status: @SignatureMultipleSample.Status. Eight bounded journeys and sixteen controls are authored. No source/key/certificate generation, signing, verification, HTTP request or check has run.</p>
+<p>Default RequireNone keeps refusing an already signed source. PreserveApprovalSignatures explicitly requests one further approval in another existing unsigned field. Every prior required signature must retain supported integrity and complete coverage of its own revision; an older signature does not cover later bytes. No option accepts certification, seed/Lock requirements, arbitrary modifications or a broken earlier signature.</p>
+@foreach (var recipe in SignatureMultipleSample.Recipes) {
+    <p><strong>@recipe</strong>: <a href="?handler=Report&amp;recipe=@recipe">async report</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> · <a href="?handler=Download&amp;recipe=@recipe">final teaching PDF</a>.</p>
+}
+<p>Native and authored sources have two or three real unsigned fields before the first approval. Journeys append in normal or reversed field order, use a qualified field name, preserve the original native widget/AP, exercise nonseekable and LeaveOpen transports, or use distinct request-owned teaching keys. Each stage closes its signing transports before a separate public I58 verification. The final output download is awaited before owned bytes clear.</p>
+<p>Reports include actual ExistingSignatures, prior source/final/field identities, byte ranges, own-revision coverage, signer integrity, later-byte facts and prefix preservation. Trust, revocation, trusted time and permitted-change acceptance remain NotEvaluated. Request-owned self-signed certificates establish no identity trust or PAdES conformance.</p>
+<h2>Refusals and ownership</h2>
+@foreach (var control in SignatureMultipleSample.Controls) {
+    <p><strong>@control</strong>: <a href="?handler=Control&amp;control=@control">async observation</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync observation</a>.</p>
+}
+<p>Controls cover default refusal, actual two-prior ceiling, invalid policy, filled target, genuinely signed partial/unsupported/tampered prior inputs, provider key/size/failure/cancellation, pre-cancellation, output/work bounds and destination prefix/cleanup failures. Independent public verification then observes the retained source, including its actual invalid-prior findings. No expected result replaces a product finding.</p>
+<p>Sources, scratch and each output cap at64KiB, reservation8KiB, with at most three appended approvals and fixed request-owned providers. The existing strict async transport rejects synchronous byte I/O/disposal. Library operations use30-second deadlines within the180-second request. Provider operations are cooperative; no forced deadline or memory/performance result is promised. Fixed allowlists, the shared no-queue admission slot and no-store/nosniff responses accept no uploads, paths, URLs or keys.</p>
+<p><a href="/signatures/sign">First approval</a> · <a href="/security/signature-integrity">CMS integrity</a>. Encrypted signing, new visible artwork, timestamps, certification and modification acceptance retain separate scopes.</p>

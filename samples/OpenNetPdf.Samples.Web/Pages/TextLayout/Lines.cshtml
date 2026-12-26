@@ -1,0 +1,23 @@
+@page "/text-layout/lines"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.TextLayout.LinesModel
+@{ ViewData["Title"] = "Source-linked line candidates"; }
+<h1>Source-linked line candidates</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in TextLayoutProvenanceSample.LineRecipes)
+{
+    <li>@recipe:
+        <a href="?handler=Report&amp;recipe=@recipe">Async source, user space</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync source, user space</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;display=true">Async source, display space</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;display=true&amp;asynchronous=false">Sync source, display space</a></li>
+}
+</ul>
+<p>Reports include original text/glyphs, fragment quads, word associations, line source spans, nullable bounds, baseline angles and direction, plus ambiguity diagnostics. Source-order associations do not assert semantic reading order.</p>
+<p>A lexical word may be referenced by several unlocated line candidates. Each line owns only its own fragment spans; concatenating the full text of referenced words would duplicate source text. Standalone zero-length source anchors remain visible without inventing characters.</p>
+<p>The four geometry inputs declare identical content with page rotations 0, 90, 180 and 270, MediaBox [10,20,310,320] and CropBox [20,30,300,310]. Text matrices declare horizontal rows at (40,260) and (40,230), local vertical text at (260,50), oblique text at (40,180), and two exactly overlapping shows at (40,120). These are input labels, not measured or independently verified results.</p>
+<p>Display coordinates use actual page metadata after source closure. Missing geometry stays unknown; metric quads do not describe exact glyph ink. Overlap/ties and different orientations are heuristic observations, not OCR, layout recovery or an accuracy score.</p>
+<p>Fixed embedded resources, bounded extraction and analysis limits, cancellation and deadlines apply. No uploads, arbitrary paths or network resources are accepted. The embedded ABeeZee font retains its <a href="/fonts/abeezee-OFL.txt">SIL OFL notice</a>.</p>
+<p>No tests, builds, requests, output/browser/render checks or measurements ran.</p>
+<p><a href="/text-layout/words">Word candidates</a> · <a href="/">All feature sections</a></p>

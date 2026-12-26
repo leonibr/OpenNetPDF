@@ -1,0 +1,23 @@
+@using OpenNetPdf.Samples.Web
+<h2>Rich text and unsigned signatures</h2>
+<p>Implemented — verification deferred. These examples author structures only. They do not render rich XML, generate widget appearances or sign a PDF.</p>
+<ul>
+@foreach (var recipe in FormRichAuthoringSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=RichReport&amp;recipe=@recipe">Async save/reopen report</a> ·
+        <a href="?handler=RichReport&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=RichDownload&amp;recipe=@recipe">Download structural PDF</a> ·
+        <a href="?handler=RichDownload&amp;recipe=@recipe&amp;asynchronous=false">Sync download</a></li>
+}
+</ul>
+<p>Rich text retains its original admitted XHTML and default style, including literal font shorthand and RGB color. Plain current/reset values are explicit independent fallbacks. The required XHTML/XFA metadata uses the selected PDF 1.7 profile; these are inert strings, not XFA execution. The registered Full ABeeZee font supplies the existing basic DA encoding; a rich font-family name does not fetch a font or guarantee appearance.</p>
+<p>Signature examples include positive-area widgets on two pages, a zero-area widget and a widgetless field. SigFlags is derived with SignaturesExist set and AppendOnly clear. Fields contain no signature value, certificate, lock, seed constraints or AP. A signature placeholder is not a cryptographic signature. Zero area is itself invisible and needs no extra visibility flag.</p>
+<p>Each recipe authors a form, reads its snapshot, saves twice, closes the builder, reopens both outputs and closes their readers before returning detached snapshots. Reports make no equality, rendering, viewer compatibility or release-readiness assertion.</p>
+<ul>
+@foreach (var control in FormRichAuthoringSample.Controls)
+{
+    <li><a href="?handler=RichControl&amp;control=@control">@control refusal</a> ·
+        <a href="?handler=RichControl&amp;control=@control&amp;asynchronous=false">Sync source</a></li>
+}
+</ul>
+<p>Controls isolate malformed XML, unsupported formatting, URI attributes, DTD declarations, rich/password combinations and invalid signature flags/rectangles. A valid initial form is established outside each narrow failure catch. Inputs are fixed examples; no user password or other secret is accepted. Finite text, node, depth, field/widget, owner work/storage, output and deadline limits apply. No tests, builds, runtime requests, output or rendering checks ran.</p>

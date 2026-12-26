@@ -1,0 +1,24 @@
+@page "/attachments/extract"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Attachments.ExtractModel
+@{ ViewData["Title"] = "Explicit attachment extraction"; }
+<h1>Explicit attachment extraction</h1>
+<p>@AttachmentExtractionSample.Status</p>
+<p>Choose a fixed original input. Each run opens its PDF and copies the embedded file into an explicit, nonseekable caller stream. JSON reports are consumed after the document and source close. Byte downloads always use attachment-payload.bin and application/octet-stream; embedded filenames and MIME declarations remain inert.</p>
+<ul>
+@foreach (var recipe in AttachmentExtractionSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Run&amp;recipe=@recipe&amp;asynchronous=true">Async report</a> · <a href="?handler=Run&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> · <a href="?handler=Run&amp;recipe=@recipe&amp;output=bytes">Decoded file download</a></li>
+}
+</ul>
+<p>Examples include text, all 256 byte values, an empty file, an inert ZIP and ordinary Flate compression with declared Size and MD5 metadata. ZIP bytes are returned as one file; members are never expanded. A valid checksum is an integrity observation, without a trust or malware assessment.</p>
+<p>Core extraction must enforce decoded/intermediate byte, compression ratio, unique-payload aggregate, lifetime, storage, work and cancellation limits. The sample separately caps input at 64 KiB and output at 128 KiB. Copy writes at the caller stream's current position, leaves it open and can leave partial output on failure; this sample discards failed output.</p>
+<p>Fixed refusal consumers:</p>
+<ul>
+@foreach (var control in AttachmentExtractionSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control&amp;asynchronous=true">@control async</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">@control sync</a></li>
+}
+</ul>
+<p>Size/checksum controls accept only the intended PDF-023 malformed copy diagnostic. The ratio control accepts only PDF-080 for MaxAttachmentCompressionRatio. The lifetime control copies the same 42-byte text twice through one document with a 63-byte lifetime cap, and accepts only MaxLifetimeAttachmentDecodedBytes on the second attempt. Cancellation uses an explicit pre-canceled token. Unexpected success and unrelated failures propagate. No requests, comparisons, tests, builds, rendering or measurements have been run to verify these consumers.</p>
+<p><a href="/attachments">All attachment workflows</a> · <a href="/attachments/inspect">Metadata inventory</a></p>

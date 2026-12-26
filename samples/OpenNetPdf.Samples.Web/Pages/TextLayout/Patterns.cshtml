@@ -1,0 +1,25 @@
+@page "/text-layout/patterns"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.TextLayout.PatternsModel
+@{ ViewData["Title"] = "Bounded source-linked pattern search"; }
+<h1>Bounded source-linked pattern search</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in TextPatternSample.Recipes)
+{
+    <li>@recipe.Id (<code>@recipe.Pattern</code>): <a href="?handler=Report&amp;recipe=@recipe.Id">Async source</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe.Id&amp;asynchronous=false">Sync source</a></li>
+}
+</ul>
+<p>This is an explicitly selected regular-language grammar, not System.Text.RegularExpressions compatibility. Reports retain exact UTF16 source spans/text, original glyph/quad associations and partial-fragment flags. Matching consumes Unicode scalars and chooses leftmost start then longest accepted end, producing nonoverlapping matches. Nullable matches advance one scalar and may include the final end position once.</p>
+<p>Fixed recipes cover alternation, absolute anchors, classes, ASCII escapes, Arabic/CJK, a non-BMP scalar, combining text, ActualText and repeated Forms. Unlocated text stays unlocated. Pattern matches may cut an indivisible source fragment; the flag reports this without expanding or rewriting the match. Geometry remains extraction default user space.</p>
+<ul>
+@foreach (var control in TextPatternSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Grammar/depth/state/work limits apply before partial results escape. The selected scanner bound is O(S*N*N) full-search work and O(S+N) scanner storage; exact source closure, glyph association and output add their own explicitly charged costs. No linear-time or measured CPU/memory claim is made. Controls remain unexecuted, with setup outside narrow catches.</p>
+<p>Input closes before matching. Fixed resources and finite pattern/text/glyph/match/work/storage/deadline caps apply. No arbitrary user pattern, upload, filesystem or network resource is accepted here. Font-containing recipes retain the <a href="/fonts/abeezee-OFL.txt">ABeeZee SIL OFL notice</a>.</p>
+<p>No tests, builds, requests, output/browser/render checks or compatibility/performance measurements ran.</p>
+<p><a href="/text-layout/provenance">Source provenance</a> · <a href="/">All features</a></p>

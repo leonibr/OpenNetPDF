@@ -1,0 +1,22 @@
+@using OpenNetPdf.Samples.Web
+<h2>Multiline, comb and explicit international fonts</h2>
+<p>Fixed-size layout, comb and restricted auto-size have automated behavior coverage. Rendering and visual fidelity remain unverified.</p>
+<ul>
+@foreach (var recipe in FormTextLayoutSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=LayoutReport&amp;recipe=@recipe">Async I/O report</a> ·
+        <a href="?handler=LayoutReport&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=LayoutDownload&amp;recipe=@recipe">PDF</a></li>
+}
+</ul>
+<p>Fixed-size recipes retain mandatory separators and whitespace, wrap at legal Unicode17 opportunities, and reshape at actual line boundaries. No grapheme or joining context is split just to force a fit. Entire content must fit; static AP generation does not implement interactive scrolling. Comb is an explicit LTR/nonjoining profile. The single-line auto-size recipe uses a proven monotonic fixed plan and bounded 1/64-point search with shared limits. Multiline/contextual/fallback auto-size remains a required future extension and currently refuses explicitly.</p>
+<p>Arabic uses an explicit Latin primary and licensed Arabic fallback for complete joining contexts. Japanese, simplified Chinese and Korean use explicitly registered licensed Subset fonts with limited named coverage rather than universal CJK support. The Korean fixture retains supported Unicode names; the original typography assets remain available separately. File-select text is never opened/submitted. The password recipe only clears an empty value; default/history retention remains separate.</p>
+<p><a href="/typography">Typography sources and profile limitations</a> · <a href="/fonts/abeezee-OFL.txt">ABeeZee license</a></p>
+<ul>
+@foreach (var control in FormTextLayoutSample.Controls)
+{
+    <li><a href="?handler=LayoutControl&amp;control=@control">@control refusal</a> ·
+        <a href="?handler=LayoutControl&amp;control=@control&amp;asynchronous=false">Sync I/O source</a></li>
+}
+</ul>
+<p>Controls distinguish pending multiline/contextual auto-size from supported fixed-size wrapping, reject joining-context comb, and isolate fixed-size overflow. Valid setup precedes the exact FillForm catch. No approximation is described as the largest fitting size, and no before/after equality is asserted.</p>

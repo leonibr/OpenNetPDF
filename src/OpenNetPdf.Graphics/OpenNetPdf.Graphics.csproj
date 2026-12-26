@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>PdfLibrary.Graphics</PackageId>
+    <RootNamespace>OpenNetPdf</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OpenNetPdf/OpenNetPdf.csproj" />
+    <InternalsVisibleTo Include="OpenNetPdf.Rendering" />
+    <InternalsVisibleTo Include="OpenNetPdf.Svg.Export" />
+    <InternalsVisibleTo Include="OpenNetPdf.Redaction" />
+  </ItemGroup>
+</Project>

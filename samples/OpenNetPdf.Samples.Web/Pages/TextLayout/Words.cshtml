@@ -1,0 +1,22 @@
+@page "/text-layout/words"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.TextLayout.WordsModel
+@{ ViewData["Title"] = "Source-linked word candidates"; }
+<h1>Source-linked word candidates</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in TextLayoutProvenanceSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Async source, user space</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync source, user space</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;display=true">Async source, display space</a></li>
+}
+</ul>
+<p>Reports retain the original source text, fragments, word source spans and glyph occurrence indices. Candidate text is copied from source spans without guessed spaces, reshaping or bidi reversal. Literal delimiters and inferred geometric gaps remain distinct, with diagnostics rather than an accuracy score.</p>
+<p>The language input is unlocated ActualText containing Latin, Arabic, Han, Japanese, Korean and format controls. It demonstrates classification without fonts or metric geometry; it does not demonstrate shaping, dictionary segmentation or rendered appearance. CJK candidates follow the selected grapheme policy. Missing geometry cannot force a spatial word split.</p>
+<p>Zero-length mappings remain in Fragments but never create empty words or delimit adjoining text. Format controls retain their exact source characters in an adjacent candidate without crossing delimiters or proven spatial boundaries. A ligature or other indivisible mapping is not split to manufacture a word boundary.</p>
+<p>The other original inputs expose actual metric quads, repeated Forms, explicit spacing, Unicode mappings and ActualText associations. Reports are unexecuted observations without coordinate or string comparisons. Reading order and linguistic recovery are separate outcomes; the sample requests only Words explicitly.</p>
+<p>Reader and stream close before pure analysis. Fixed selectors/resources, input/text/glyph/fragment/word/issue limits, work, storage and deadlines remain bounded. No uploads, host paths or network access are used. Font-containing inputs retain the <a href="/fonts/abeezee-OFL.txt">ABeeZee SIL OFL notice</a>.</p>
+<p><a href="?handler=Control">One-word cap refusal, async source</a> · <a href="?handler=Control&amp;asynchronous=false">Sync source</a>. Setup is outside the narrow MaxWords diagnostic catch; unexpected success, unrelated errors and cancellation propagate.</p>
+<p>No tests, builds, requests, output validation, browser/render checks or measurements ran. No correctness, universal segmentation or release claim follows.</p>
+<p><a href="/text-layout/provenance">Fragments and provenance</a> · <a href="/">All feature sections</a></p>

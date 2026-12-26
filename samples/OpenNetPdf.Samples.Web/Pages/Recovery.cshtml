@@ -1,0 +1,44 @@
+@page "/features/PDF-005/recovery"
+@model OpenNetPdf.Samples.Web.Pages.RecoveryModel
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Explicit audited PDF recovery</title></head>
+<body><main><h1>Explicit audited PDF recovery</h1>
+<p><strong>Implemented; verification deferred.</strong> These I24-01–03 consumers follow the integrated recovery contract. No build, execution, output inspection, rendering or performance measurement has run.</p>
+<p><a href="/">All features</a> · <a href="/features/PDF-004/revisions">Strict incremental revisions</a> · <a href="/features/PDF-020">Ordinary page import</a></p>
+<p>Recovery is an explicit, named interpretation of a narrow damaged format. It is not original conformance, intended meaning, authenticity or signature validation. Strict Open/OpenAsync never automatically retries recovery. Vector presets have two pages with inherited geometry; page 0 contains drawing and page 1 has rotation 90. Empty extracted text does not establish blankness. The separate r1-text preset reuses the independently authored one-page H A! fixture with embedded <a href="/fonts/abeezee-OFL.txt">SIL OFL ABeeZee</a>, changes only its final startxref operand, and searches for A. JSON includes SearchQuery, the page recovery report and match recovery reports after disposal. This is authored demo behavior, not executed verification.</p>
+<table><caption>Fixed strict/recovered pairs and refusals; JSON only</caption><thead><tr><th>Preset</th><th>Purpose</th><th>Sync</th><th>Async</th><th>Explicit scratch</th></tr></thead><tbody>
+@foreach (var item in new[] {
+    ("clean-r1", "Clean source, explicitly request R1: zero repairs, ordinary import allowed"),
+    ("clean-r2", "Clean source, explicitly request R2: zero repairs, ordinary import allowed"),
+    ("r1", "Final startxref operand is actual xref +1; R1 records one operand span"),
+    ("r1-text", "Licensed H A! text: R1, lazy extraction and A match recovery reports"),
+    ("r1-plus64", "Actual xref is declared offset +64, inclusive radius boundary"),
+    ("r1-minus64", "Actual xref is declared offset -64, inclusive radius boundary"),
+    ("r2", "One in-use row has nine offset digits and CR LF, exactly 19 bytes"),
+    ("r2-multiple", "Two independent 19-byte rows; a separate audit record for each"),
+    ("r1-too-far", "Actual xref is 65 bytes away: expected 422, radius never widened"),
+    ("r2-eight-digits", "Eight offset digits is unapproved damage: expected 422"),
+    ("combined", "Wrong startxref plus 19-byte row: R1 cannot chain R2; expected 422"),
+    ("history", "Damaged latest operand on a revision chain: unsupported; expected 422"),
+    ("signature", "Synthetic reachable signature field/value: policy refusal, expected 422"),
+    ("indeterminate", "Unknown Catalog extension: UnsupportedFeature/PDF-006 capability refusal, expected 422") })
+{
+    <tr><td>@item.Item1</td><td>@item.Item2</td>
+    @foreach (var workflow in new[] { "sync", "async", "scratch" })
+    {
+        <td><a href="?handler=Describe&amp;preset=@item.Item1&amp;workflow=@workflow">@workflow JSON</a></td>
+    }
+    </tr>
+}
+</tbody></table>
+<h2>Audit and downstream use</h2>
+<p>Each recipe first attempts strict Open on its original bytes, then separately calls OpenRecovered with exactly one requested case. JSON distinguishes the strict outcome from explicit recovery, applied record spans and declared/interpreted values, logical scanned-byte/candidate counts, page geometry/Info and bounded lazy page extraction. Repeated extraction uses the retained interpretation. The detached report remains available after reader and scratch disposal and is carried by PdfPageText; FindText results carry it too. These fixed vector pages produce no search matches, so their empty match list is not evidence for nonempty match provenance.</p>
+<p>Applied repairs make the reader inspection/extraction only. The demo calls ordinary ImportPages or ImportPagesAsync into a target already holding one page, catches only UnsupportedFeature/PDF-005 in that actual import operation, and reports the retained target page count. Zero-repair explicit recovery remains ordinarily importable. No repaired-file output, import override, acknowledgement switch or hidden revision-writer fallback exists. No source bytes are changed; JSON compares the bounded original array after disposal. This comparison is demo behavior, not independent verification.</p>
+<p>R1 examines only the inclusive ±64 neighborhood of an otherwise valid unsigned final startxref operand. R2 permits only nine offset digits, space, five generation digits, space, n, CR LF; numeric offsets remain physical original positions. Free rows and all other defects are outside that repair. Single primary classic-xref PDF-1.7 damaged candidates only: no Prev, hybrid/xref streams, object streams, indirect stream Length, history recovery or invented object graph. Lexical anchoring, complete supported graph validation and uniqueness are required; a plausible keyword in a comment/string/stream is insufficient. No candidate or more than one admissible interpretation refuses; limits cannot be treated as uniqueness.</p>
+<p>The signature preset uses synthetic empty signature contents: it asserts no valid cryptography. A detected signature or incomplete candidate-aware structural signature inspection refuses with SignatureImpactRequiresPolicy/PDF-005 before publishing a repaired reader. The historically named indeterminate preset instead contains an unknown Catalog extension: it refuses earlier with UnsupportedFeature/PDF-006 in OpenRecovered/OpenRecoveredAsync, without a recovery failure reason. This is an extension capability boundary, not the signature-policy demonstration. No password/decryption bypass, ByteRange/CMS validation, network trust lookup or signed override is offered. Unknown forms, actions, annotations, encryption and unsupported semantics retain their strict boundaries.</p>
+<h2>Ownership, async and limits</h2>
+<p>Sync uses the synchronous reader/extraction/import APIs. Async uses awaited Open/OpenRecovered, lazy GetPageTextAsync and ImportPagesAsync with a wrapper that throws on every synchronous source-byte read. Seek/Position/Length metadata remains permitted. Scratch additionally presents a nonseekable async-only source and explicitly chooses the existing sample memory scratch provider with a full 64 KiB finite grant. Strict and recovered calls are separate operations/leases; each spools once and retains its own lease through its reader disposal. Caller-owned read-only original bytes remain available until the whole recipe ends. No hidden file, filesystem provider or new provider policy is introduced.</p>
+<p>Each source fits one nonexpanding 64 KiB fixture slab. The fixture builder is disposed before parsing. At consumer time, a source array plus an equal-sized comparison copy, optional 64 KiB scratch grant (sample logical reservation ≤67,648 bytes), detached bounded reports/text and framework JSON allocations overlap Core state. Reader and import target each have 16 MiB logical accounted-storage limits; they may overlap during import. These limits are not measured managed/process peaks. No response PDF slab or arbitrary upload exists.</p>
+<p>Reader limits include eight pages, 64 indirect objects, 16 direct nesting levels, 32 reference traversal levels, 4 KiB tokens, 128 collection entries, 4 KiB content per stream, 32 KiB lifetime content, 64 operators per page, graphics depth eight, 4,000,000 work units per operation and 16,000,000 lifetime units. Recovery adds 65,536 examined scan bytes, 16 candidates and eight repair records. Open/recovery/extraction/search/import deadlines are finite (15 seconds). Recovery uses one deadline/budget for its strict attempt, all candidates, inspection, publication and cleanup; this sample does not reset that internal budget. The endpoint's separate strict comparison call is not part of that recovery operation.</p>
+<p>RequestAborted, awaited owned cleanup, no-store and nosniff are explicit. Only known fixed recovery refusals return safe 422 fields; unexpected failures, I/O faults and cancellation propagate. Raw PDF bytes, exception text, filenames/paths and source strings are not used as failure diagnostics. No request-time native renderer runs. Exact offsets/audit/uniqueness, false anchors, signatures/history, quota/fault/mutation/cancellation/ownership paths, nonempty text-match provenance, async/scratch/HTTP parity, corpus behavior and resource/performance evidence remain deferred.</p>
+</main></body></html>

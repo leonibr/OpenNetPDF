@@ -1,0 +1,29 @@
+@page "/annotations/shapes"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Annotations.ShapesModel
+@{ViewData["Title"]="Square and Circle annotations";}
+<h1>Square and Circle annotations</h1>
+<p>Implemented — verification deferred. Square paints a rectangle inset by half its border width; Circle paints an ellipse using four cubic arcs. Neither subtype requires equal Rect dimensions. Canonical outlines use solid or dashed borders, black by default, with transparent interiors unless an explicit interior color is supplied. Normal blending applies the requested opacity.</p>
+<p>Width zero means no border. It never produces a graphics-state hairline; an explicit interior fill can still paint. Empty outline color also paints no outline. The generated shape and complete stroke fit Rect. Comments and inert rich comments remain independent metadata, not painted captions.</p>
+@foreach(var shape in AnnotationShapesSample.Shapes)
+{
+    <section id="@shape">
+    <h2>@shape</h2>
+    <ul>
+    @foreach(var recipe in AnnotationShapesSample.Recipes)
+    {
+        <li>@recipe: <a href="?handler=Report&amp;shape=@shape&amp;recipe=@recipe">report</a> · <a href="?handler=Download&amp;shape=@shape&amp;recipe=@recipe">PDF</a> · <a href="?handler=Report&amp;shape=@shape&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+    }
+    </ul>
+    <h3>Refusal controls</h3>
+    <ul>
+    @foreach(var control in AnnotationShapesSample.Controls)
+    {
+        <li>@control: <a href="?handler=Control&amp;shape=@shape&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;shape=@shape&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+    }
+    </ul>
+    </section>
+}
+<p>Native RD is the standard four stored rectangle differences in left, top, right, bottom order. Values must describe a positive inner rectangle. Native BE admits the closed solid/no-effect profile: HasBorderEffect distinguishes an absent dictionary from an empty one; missing S and I remain absent rather than becoming invented defaults. Stored I with solid BE is retained as an ignored fact. Cloudy and unknown effects, measurement and external-data profiles refuse before publication.</p>
+<p>Native appearance streams, inactive states, unmatched AS and resources stay independent of metadata. Their presence is not a fidelity claim. Source-close recipes import repeated pages with independent annotation ownership; page edits reorder, rotate, crop, scale and remove pages. Whole replacement selects a complete canonical same-subtype design; remove includes an owned popup. Native fallback permits the settled uniform transform and explicitly holds nonuniform scaling.</p>
+<p>Reports expose detached observations before/after edits and after reopening two saves with the sources and builders closed. Indices are current-sequence or snapshot-local. Locked/reply/group/tagged editing holds remain binding. Automated checks cover selected public workflows; independent visual fidelity remains unverified. Removal is not redaction or secure erasure; old bytes and snapshots can retain annotation data.</p>

@@ -1,0 +1,23 @@
+@page "/layers"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Layers.IndexModel
+@{ ViewData["Title"] = "Optional-content layer inventory"; }
+<h1>Optional-content layer inventory</h1>
+<p>@LayerInventorySample.Status</p>
+<p><a href="?handler=Inspect">Async inventory</a> · <a href="?handler=Inspect&amp;asynchronous=false">Sync inventory</a></p>
+<p>The fixed original input has two groups with the same display name, an indirect membership with policy and visibility expression, default and alternate configurations, Order folders, radio/locked hints and usage metadata. Inventory retains distinct identities and is consumed after the source closes. Future native metadata stays inert; the public projection does not display every native key.</p>
+<p>This section does not evaluate visibility, extract text or render pixels. Hidden content remains inspectable data. Layer visibility is not redaction or secure erasure. No scripts, actions, files, links or external resources are opened.</p>
+<p>Three usage applications show an omitted group list, an explicitly empty list and one named group. The first two both describe no affected groups; omission never expands to every catalog group. Inventory reports their metadata without applying visibility recommendations.</p>
+<ul>
+@foreach (var control in LayerInventorySample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control async</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">@control sync</a></li>
+}
+</ul>
+<p>Fixed controls cover a missing required group name and the valid two-group input under a one-group cap. Only the intended malformed or quota diagnostic is accepted; unexpected success and unrelated errors propagate. Inputs, graph nodes/depth/text, storage, work and deadlines have finite limits.</p>
+<p>No tests, builds, requests, output/browser/render checks or measurements have run.</p>
+<p><a href="/layers/evaluate">Visibility-decision recipes</a> cover policies, explicit environment and graph-bound states; implemented with verification deferred.</p>
+<p><a href="/layers/create">Layer authoring recipes</a> cover page, Form and pattern markers; implemented, verification deferred.</p>
+<p><a href="/layers/extract">Logical text extraction recipes</a> cover explicit visibility states, hidden operators and ActualText boundaries; implemented, verification deferred.</p>
+<p><a href="/layers/objects">Object membership recipes</a> combine image/Form/link bindings with nested markers; implemented, verification deferred.</p>
+<p><a href="/">All feature sections</a></p>

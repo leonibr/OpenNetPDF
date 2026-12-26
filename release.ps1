@@ -8,14 +8,14 @@ function Invoke-DotNetStep {
 $feed = Join-Path $PSScriptRoot 'artifacts/packages'
 $consumer = Join-Path $PSScriptRoot 'artifacts/consumer'
 if ((Test-Path $feed) -or (Test-Path $consumer)) { throw 'Use a fresh checkout or move the previous artifacts directory.' }
-Invoke-DotNetStep restore NPDF.slnx --locked-mode
-Invoke-DotNetStep build NPDF.slnx -c Release --no-restore -warnaserror
-Invoke-DotNetStep run --project tools/ApiReview -c Release
+Invoke-DotNetStep restore OpenNetPdf.slnx --locked-mode
+Invoke-DotNetStep build OpenNetPdf.slnx -c Release --no-restore -warnaserror
+Invoke-DotNetStep run --project tools/OpenNetPdf.Tools.ApiReview -c Release
 foreach ($suite in 'Core','Web') {
-    Invoke-DotNetStep test "tests/PdfLibrary.$suite.Tests" -c Release --no-build --logger "trx;LogFileName=$suite.trx" --results-directory artifacts/results
+    Invoke-DotNetStep test "tests/OpenNetPdf.Tests.$suite" -c Release --no-build --logger "trx;LogFileName=$suite.trx" --results-directory artifacts/results
 }
-foreach ($library in 'Core','Layout') {
-    Invoke-DotNetStep pack "src/PdfLibrary.$library" -c Release --no-build -o $feed
+foreach ($project in 'OpenNetPdf','OpenNetPdf.Layout') {
+    Invoke-DotNetStep pack "src/$project" -c Release --no-build -o $feed
 }
 # Compile each published example independently. Layout should resolve Core transitively.
 function Invoke-PackageExample {
@@ -28,7 +28,7 @@ function Invoke-PackageExample {
 }
 
 $root = $PSScriptRoot
-foreach ($package in 'NPdf','NPdf.Layout') {
+foreach ($package in 'OpenNetPdf','OpenNetPdf.Layout') {
     $project = Join-Path $consumer "$package.Consumer"
     Invoke-DotNetStep new console --no-restore -o $project -f net10.0
     Push-Location $project
@@ -45,12 +45,17 @@ foreach ($package in 'NPdf','NPdf.Layout') {
         [void]$xml.DocumentElement.AppendChild($references)
         $xml.Save($path)
         Invoke-DotNetStep restore --source $feed --packages "$consumer/cache"
-        $library = if ($package -eq 'NPdf') { 'Core' } else { 'Layout' }
         $installed = "$consumer/cache/$($package.ToLowerInvariant())/0.1.0-alpha.1"
-        $documentation = "$installed/lib/net10.0/PdfLibrary.$library.xml"
+        $binary = "$installed/lib/net10.0/$package.dll"
+        if ([System.Reflection.AssemblyName]::GetAssemblyName($binary).Name -cne $package) {
+            throw "Unexpected library assembly name in $package"
+        }
+        $documentation = "$installed/lib/net10.0/$package.xml"
         [xml]$docs = Get-Content $documentation -Raw
-        if (!$docs.doc.members.member) { throw "Missing IntelliSense documentation in $package" }
-        if ($library -eq 'Core') {
+        if ($docs.doc.assembly.name -cne $package -or !$docs.doc.members.member) {
+            throw "Missing or mismatched IntelliSense documentation in $package"
+        }
+        if ($package -eq 'OpenNetPdf') {
             Invoke-PackageExample "$root/README.md" 0 letter.pdf
             Invoke-PackageExample "$installed/Package.md" 0 drawing.pdf
         } else {

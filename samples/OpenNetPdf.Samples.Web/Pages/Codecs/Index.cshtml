@@ -1,0 +1,14 @@
+@page "/images/codecs"
+@using OpenNetPdf.Samples.Web
+@{ ViewData["Title"] = "Image codecs and raw samples"; }
+<h1>Image codecs and raw samples</h1>
+<p><a href="/images/codecs/journey">Mixed codec, alpha, globals and edit/revision journey</a> — implemented; verification deferred.</p>
+<p><strong>@CodecSample.Status</strong></p>
+<p>Baseline/progressive JPEG,1-D/mixed/Group4 fax, selected TIFF raw/PackBits/LZW/fax, embedded JBIG2 MMR and selected lossless/lossy/alpha JP2 are integrated with verification deferred.</p>
+<ul>
+@foreach (var recipe in CodecSample.Recipes)
+{
+<li><a href="/images/codecs/@recipe">@recipe</a></li>
+}
+</ul>
+<p>These fixed consumers exercise managed asset decoding, raw sample output, native PDF saving and copied-resource lifecycles, including JBIG2 arithmetic/refinement, symbol/text globals and pattern/halftone inputs. The combined journey also composes groups, patterns, alpha, geometry changes, removal and typed revisions. They do not implement page rendering or prove standards conformance.</p>

@@ -1,0 +1,36 @@
+@page "/render/paths"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Render.PathsModel
+@{ ViewData["Title"] = "Managed paths and glyph rendering"; }
+<h1>Managed paths and glyph rendering</h1>
+<p>Implemented — verification deferred. Twelve fixed sources demonstrate the connected path and embedded simple TrueType glyph renderer. No handler, render, browser, build, test, pixel comparison or performance check has run.</p>
+<p>Select a source and render its pixels onto the canvas. Reports render separately; only one sample operation runs at a time, with no waiting queue. An overlapping request receives HTTP 429. Options, PDF inputs and resource limits are fixed on the server.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach (var recipe in RasterPathsSample.Recipes)
+{
+    <option value="@recipe">@recipe</option>
+}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px" aria-label="Rendered PDF pixels"></canvas>
+<ul>
+@foreach (var recipe in RasterPathsSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Sources cover fill rules, caps/joins/dashes, clipping, cubic curves, anisotropic transforms, nonzero page origins and crop boxes, source and additional rotation, transparent backgrounds and supplied glyphs. The combined source paints both paths and text. The embedded <a href="/fonts/abeezee-OFL.txt">ABeeZee font is licensed under the SIL Open Font License</a>; no system fonts or downloads are used.</p>
+<p>The thin-flat-fill source includes zero-width/height rectangles, a very thin rectangle, collinear boundaries, closed/repeated coincident points and a lone move. The degenerate-strokes source includes open/closed round caps, a butt-cap point and oriented square/round zero-dash marks at endpoints. These are fixed observations without an asserted pixel oracle.</p>
+<p>The document closes before successful pixel access. The returned image owns its bytes; the raw endpoint copies one row at a time and disposes it after the awaited response writes. Its copy work allowance is finite. Cancellation or a failed response can leave a partial byte stream; the canvas requires exactly the reported dimensions and byte length before display.</p>
+<p>Four narrow refusal consumers acquire a valid fixed source before attempting width, pixel or output-byte limits, or entry with a pre-cancelled token. They do not run automatically.</p>
+<ul>
+@foreach (var control in RasterPathsSample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>This page demonstrates Gray/RGB paths and unhinted simple embedded TrueType fills. <a href="/render/images">Images and masks</a>, <a href="/render/color">calibrated color</a>, <a href="/render/icc">ICC/tint, defaults and Indexed Matte conversion</a>, <a href="/render/text">composite metrics, all eight text modes and explicit font binding</a> and <a href="/render/png">sync/async RGBA/RGB PNG output</a> are also implemented with verification deferred. Form invocations, inline images, shading, transparency, patterns, layer policies and visible appearances require later integration. Singular stroke/image transforms explicitly refuse. Unsupported visible paint must fail, never return a successful image with missing content. Raw RGBA downloads do not themselves contain a PNG.</p>
+<script src="~/js/raster-paths.js" defer></script>

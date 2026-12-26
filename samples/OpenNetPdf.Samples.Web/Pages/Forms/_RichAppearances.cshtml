@@ -1,0 +1,19 @@
+@using OpenNetPdf.Samples.Web
+<h2>Rich styles, push captions and unsigned boxes</h2>
+<p>The selected profiles have automated behavior coverage. Rendering and visual fidelity remain unverified.</p>
+<p>Literal rich text retains its exact RV/DS and matching plain value. Explicit licensed Sans and Text font derivatives provide actual regular, bold and italic faces within their fixed ASCII repertoire. Color, alignment, decoration and baseline examples do not use synthetic styling or installed fonts. Missing bold-italic faces refuse.</p>
+<ul>
+@foreach(var recipe in FormRichAppearanceSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=RichReport&amp;recipe=@recipe">Async I/O report</a> · <a href="?handler=RichReport&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> · <a href="?handler=RichDownload&amp;recipe=@recipe">PDF</a></li>
+}
+</ul>
+<p>Pushbuttons have normal, rollover and down captions without actions. Unsigned signatures are neutral empty boxes or invisible zero-area appearances, with no signer, certificate, validity badge or signing claim. Widgetless fields need no AP. Native rich replacement is an explicit visual redesign after source-close import.</p>
+<ul>
+@foreach(var control in FormRichAppearanceSample.Controls)
+{
+    <li><a href="?handler=RichControl&amp;control=@control">@control refusal</a> · <a href="?handler=RichControl&amp;control=@control&amp;asynchronous=false">Sync I/O source</a></li>
+}
+</ul>
+<p>Rich auto-sizing and rendering outside the literal style profile refuse. Automated tests check matching rich/plain data, captions, unsigned fields and selected refusal controls through the public handlers. Snapshots and save lengths alone do not establish visual fidelity.</p>
+<p><a href="/fonts/sourcesans-LICENSE.txt">Source Sans license</a> · <a href="/fonts/abeezee-OFL.txt">ABeeZee license</a></p>

@@ -1,9 +1,11 @@
 # Contributing
 
 Start with the [repository contributor instructions](AGENTS.md). The Folio sample has separate
-[Angular and ASP.NET Core instructions](samples/PdfLibrary.ReportStudio/AGENTS.md).
+[Angular and ASP.NET Core instructions](samples/OpenNetPdf.Samples.ReportStudio/AGENTS.md).
 
-Use the .NET SDK pinned in global.json and PowerShell 7. Run `pwsh ./release.ps1` from a clean checkout. It restores locked dependencies, builds NPDF.slnx, runs both test suites, packs Core and Layout and runs console examples using only the generated feed. It does not publish. Use an empty artifacts directory for each run.
+See the [repository naming map](docs/naming.md) for project paths and package names.
+
+Use the .NET SDK pinned in global.json and PowerShell 7. Run `pwsh ./release.ps1` from a clean checkout. It restores locked dependencies, builds OpenNetPdf.slnx, runs both test suites, packs Core and Layout and runs console examples using only the generated feed. It does not publish. Use an empty artifacts directory for each run.
 
 Exercise public behavior with small licensed or synthetic fixtures. Cover failure and resource limits, preserve sync and async behavior, and update the shared Web sample and relevant guide. Keep Core dependency-free. Call out public API changes explicitly.
 
@@ -11,18 +13,18 @@ The test report lists skipped measurement and tagged structure cases separately.
 
 ## Review public API changes
 
-After a Release build, run `dotnet run --project tools/ApiReview -c Release` at the
+After a Release build, run `dotnet run --project tools/OpenNetPdf.Tools.ApiReview -c Release` at the
 repository root. The tool reads both package assemblies with the pinned SDK's Roslyn
 libraries. A removed signature prints with `-` and an added signature with `+`.
 The release check fails for either, for duplicate entries or for missing classifications.
 
-For an intentional change, use `dotnet run --project tools/ApiReview -c Release -- --list`
+For an intentional change, use `dotnet run --project tools/OpenNetPdf.Tools.ApiReview -c Release -- --list`
 to write unclassified signatures under `artifacts/`. Edit only the affected entries
-in `api/PdfLibrary.Core.txt` or `api/PdfLibrary.Layout.txt`. Keep overloads under their
+in `api-baselines/OpenNetPdf.txt` or `api-baselines/OpenNetPdf.Layout.txt`. Keep overloads under their
 declaring type and assign each entry S, E or I according to the
 [public API review](docs/public-api-audit.md). Explain changes to support status and
 consumer migration in the review. Update the corresponding XML member IDs and summaries
-in `src/PdfLibrary.Core/PdfLibrary.Core.xml` or `src/PdfLibrary.Layout/PdfLibrary.Layout.xml`
+in `src/OpenNetPdf/OpenNetPdf.xml` or `src/OpenNetPdf.Layout/OpenNetPdf.Layout.xml`
 for supported APIs, then rerun the check.
 
 The release script treats build warnings as errors. It installs each local package in

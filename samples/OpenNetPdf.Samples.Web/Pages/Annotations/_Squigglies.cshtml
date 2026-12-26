@@ -1,0 +1,30 @@
+@using OpenNetPdf.Samples.Web
+<section>
+    <h2>Squiggly annotations</h2>
+    <p><strong>Implemented — verification deferred.</strong> These fixed recipes use actual Squiggly native admission, authoring, replacement, removal and page/import/save lifecycle integration. Automated checks cover selected public workflows; independent visual fidelity remains unverified.</p>
+    <p>Native missing/unmatched usable normal AP retains its unchanged viewer fallback. Any nonidentity ScaleContent refuses that fallback profile, including uniform scaling; stored border values do not establish unknown viewer stroke construction.</p>
+    <p>Canonical authored quads are counterclockwise and convex. Each zigzag follows P1→P2, starting at offset zero and alternating offset A,0 along the right normal every wavelength/2. The final segment is shortened with its phase interpolated. Butt caps and bevel joins bound its complete stroke within Rect. Black is the default. Amplitude and wavelength must be positive; generated coordinates, rectangle fit and resource limits apply. A very small wavelength can exhaust the point quota before vertex allocation. The partial-wave recipe uses wavelength seven. Color, transparent color and opacity describe actual generated painting; popup comments remain independent data.</p>
+    <ul>
+    @foreach (var recipe in AnnotationSquigglySample.Recipes)
+    {
+        <li>@recipe:
+            <a href="/annotations/markup?handler=SquigglyReport&amp;recipe=@recipe&amp;asynchronous=true">async report</a> ·
+            <a href="/annotations/markup?handler=SquigglyDownload&amp;recipe=@recipe&amp;asynchronous=true">PDF</a> ·
+            <a href="/annotations/markup?handler=SquigglyReport&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> ·
+            <a href="/annotations/markup?handler=SquigglyDownload&amp;recipe=@recipe&amp;asynchronous=false">sync PDF</a>
+        </li>
+    }
+    </ul>
+    <p>Native-order uses original producer-order QuadPoints and real N state dictionaries plus R/D appearances; the report preserves their raw order without inferring a baseline or claiming visual equivalence. Source-close and page-lifecycle import repeated page occurrences, close their source/input, then save twice. Reopened snapshots are collected after builder closure. Page-lifecycle includes reorder, rotation, crop, uniform scaling and removal of an unrelated blank page.</p>
+    <p>Whole replacement selects new canonical geometry, metadata and normal appearance. Removing the parent removes its owned popup. Indices belong to each current sequence or detached snapshot; they are not durable editing handles. Snapshots expose optional native metadata without inventing native StrokeWidth, amplitude or wavelength from AP contents.</p>
+    <ul>
+    @foreach (var control in AnnotationSquigglySample.Controls)
+    {
+        <li>@control:
+            <a href="/annotations/markup?handler=SquigglyControl&amp;control=@control&amp;asynchronous=true">diagnostic</a> ·
+            <a href="/annotations/markup?handler=SquigglyControl&amp;control=@control&amp;asynchronous=false">sync selection</a>
+        </li>
+    }
+    </ul>
+    <p>Controls cover clockwise/empty/outside quads, stroke overflow, zero width/amplitude/wavelength, waveform overflow, invalid opacity, locked removal, the point quota before expansion allocation and malformed native seven-coordinate QuadPoints rejected during Open. Only exact expected failures are caught; valid setup precedes each catch. Reports are observations, not automated assertions. This does not demonstrate text recognition, annotation flattening, accessibility remediation, viewer popup rendering or secure erasure.</p>
+</section>

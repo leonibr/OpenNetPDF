@@ -1,7 +1,7 @@
-# NPdf public API review
+# OpenNetPDF public API review
 
 This is the proposed support boundary for the unpublished 0.1.0-alpha.1 packages.
-The [Core inventory](../api/PdfLibrary.Core.txt) and [Layout inventory](../api/PdfLibrary.Layout.txt)
+The [Core inventory](../api-baselines/OpenNetPdf.txt) and [Layout inventory](../api-baselines/OpenNetPdf.Layout.txt)
 classify each public type and declared public member. Review individual overloads and
 option properties before relying on them. A supported type can contain experimental members.
 
@@ -12,20 +12,22 @@ option properties before relying on them. A supported type can contain experimen
 | I · Implementation-only | 0 | 2 | 0 | 0 |
 | Total | 434 | 3,627 | 54 | 611 |
 
-- **Supported** covers the [preview workflows and limits](implementation/examples/r1-guide.md). The preview can still change before a stable release.
+- **Supported** covers the [preview workflows and limits](guides/r1-guide.md). The preview can still change before a stable release.
 - **Experimental** APIs are callable and subject to change. Keep them out of the default examples. This includes recovery, advanced flow layout and tagged structure editing.
 - **Implementation-only** covers `PdfException.ResourceLimit` and `PdfException.UnsupportedFeature`. Other assemblies use these factories to report Core errors. Consumer code should catch `PdfException` and read its properties. Both factories remain public pending review.
 
 ## Namespace migration
 
-Install `NPdf` and use `using NPdf;`. For paragraphs or tables install `NPdf.Layout`
-and add `using NPdf.Layout;`. Layout references Core transitively.
+Install `OpenNetPdf` and use `using OpenNetPdf;`. For paragraphs or tables install `OpenNetPdf.Layout`
+and add `using OpenNetPdf.Layout;`. Layout references Core transitively.
 
-Earlier project consumers must replace `PdfLibrary` and `PdfLibrary.Layout` imports,
-update fully qualified names, including reflection strings, and recompile. This breaks
-source and binary compatibility. Project paths, assembly names (`PdfLibrary.Core.dll`
-and `PdfLibrary.Layout.dll`) and exception data keys are unchanged. The namespace move
-preserves the types, members and parameter names.
+Replace package references to `NPdf` and `NPdf.Layout` with `OpenNetPdf` and
+`OpenNetPdf.Layout`. Update imports, fully qualified names and reflection strings to
+the new namespaces, then recompile. This is a source and binary breaking change.
+The library assemblies are now `OpenNetPdf.dll` and `OpenNetPdf.Layout.dll`. Update any
+direct DLL references and assembly-name lookups. Type names, members, parameter
+names and exception data keys are preserved. See the [repository naming map](naming.md) for the
+new project paths.
 
 ## Recommended boundary for the first release
 
@@ -36,7 +38,7 @@ preserves the types, members and parameter names.
 | Create and draw | `PdfDocumentBuilder.Create`, `AddPage`, `PdfPageBuilder.DrawText`, `DrawImage`, path and paint methods | Use supported TrueType, JPEG and PNG profiles. Check individual options in the inventory. |
 | Assemble | `ImportPages`, `ReorderPages`, `RemovePage`, `ResizePage`, `AddTextStamp` | The simple removal overload is supported. Overloads that also manage navigation or structure are experimental. |
 | Save | `Save`, `SaveAsync`, `PdfSaveReport` | Set `MaxOutputBytes` to bound output. Discard partial output on failure. |
-| Paginate | `PdfParagraphLayout` and `PdfTableReportLayout` planning and emission | Use `NPdf.Layout.PdfTableCell` for authoring. The extraction type `NPdf.PdfTableCell` is experimental. |
+| Paginate | `PdfParagraphLayout` and `PdfTableReportLayout` planning and emission | Use `OpenNetPdf.Layout.PdfTableCell` for authoring. The extraction type `OpenNetPdf.PdfTableCell` is experimental. |
 
 Keep the current classifications for `0.1.0-alpha.1`. The supported surface
 covers opening, creating and assembling a document and, with Layout, planning and
@@ -85,7 +87,7 @@ Constructors, enum values and generated public record members count separately.
 Inherited and protected members are excluded. The check detects signature drift.
 Behavioral compatibility and independent PDF interoperability require separate review.
 
-The [Core](../src/PdfLibrary.Core/Package.md) and [Layout](../src/PdfLibrary.Layout/Package.md)
+The [Core](../src/OpenNetPdf/Package.md) and [Layout](../src/OpenNetPdf.Layout/Package.md)
 quickstarts run against locally packed dependencies. XML documentation covers supported
 types and members except generated record helpers such as equality, cloning and
 deconstruction. See [contributing](../CONTRIBUTING.md#review-public-api-changes) for the review process.
