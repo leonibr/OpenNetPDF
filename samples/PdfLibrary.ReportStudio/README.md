@@ -5,6 +5,13 @@ editable scenes with selectable text, photos, vector objects, and watermarks. Th
 through NPdf Core. It also saves and opens editable `.folio.json` projects.
 See the [contributor instructions](AGENTS.md) for Angular, ASP.NET Core, NPdf, and verification guidance.
 
+## Project layout
+
+- `angular/` contains the editor components and their Vitest specs.
+- `runtime/` contains shared TypeScript for editing, layout, and export.
+- `tests/browser/` contains the Playwright workflows.
+- `scripts/reports/` contains the sample assembly and template preparation scripts. The `legacy/` subfolder contains upgrades for older sample projects.
+
 ## Run locally
 
 From the repository root, prepare the assets, generate the seed scenes, and launch the studio.
@@ -24,7 +31,7 @@ dotnet run --project samples/PdfLibrary.ReportStudio -c Release -- \
   --scenes "$PWD/artifacts/report-studio"
 ```
 
-The build compiles strict TypeScript browser modules from `frontend-runtime/` into `wwwroot/`
+The build compiles strict TypeScript browser modules from `runtime/` into `wwwroot/`
 and writes the Angular interface to `wwwroot/folio-app`. Edit the TypeScript sources for these
 modules and rebuild with `npm run build`. The npm setup copies the browser
 proof renderer and its license into the local web assets. Folio includes a local subset of Lucide icons with their license in
@@ -533,7 +540,7 @@ Print at 100% to preserve the physical scale.
 ## Verify
 
 Run the Angular and shared TypeScript unit tests with Vitest through the Angular CLI.
-Place `.spec.ts` or `.test.ts` files next to the code in `frontend/` or `frontend-runtime/`.
+Place `.spec.ts` or `.test.ts` files next to the code in `angular/` or `runtime/`.
 The unit tests use jsdom and can run without the ASP.NET Core host.
 
 ```sh
@@ -545,100 +552,100 @@ path via `PLAYWRIGHT_MODULE`, a browser binary via `CHROMIUM_BINARY`, and a serv
 `STUDIO_URL`. With a running studio, use:
 
 ```sh
-node samples/PdfLibrary.ReportStudio/browser-test.mjs
-node samples/PdfLibrary.ReportStudio/text-flow-test.mjs
-node samples/PdfLibrary.ReportStudio/text-fit-test.mjs
-node samples/PdfLibrary.ReportStudio/paragraph-breaks-test.mjs
-node samples/PdfLibrary.ReportStudio/contents-test.mjs
-node samples/PdfLibrary.ReportStudio/data-text-test.mjs
-node samples/PdfLibrary.ReportStudio/field-format-test.mjs
-node samples/PdfLibrary.ReportStudio/text-style-test.mjs
-node samples/PdfLibrary.ReportStudio/paragraph-style-test.mjs
-node samples/PdfLibrary.ReportStudio/running-heads-test.mjs
-node samples/PdfLibrary.ReportStudio/unicode-test.mjs
-node samples/PdfLibrary.ReportStudio/table-test.mjs
-node samples/PdfLibrary.ReportStudio/table-calculation-test.mjs
-node samples/PdfLibrary.ReportStudio/table-print-view-test.mjs
-node samples/PdfLibrary.ReportStudio/table-highlights-test.mjs
-node samples/PdfLibrary.ReportStudio/table-column-format-test.mjs
-node samples/PdfLibrary.ReportStudio/stacked-chart-test.mjs
-node samples/PdfLibrary.ReportStudio/linked-chart-test.mjs
-node samples/PdfLibrary.ReportStudio/line-annotation-test.mjs
-node samples/PdfLibrary.ReportStudio/chart-scale-test.mjs
-node samples/PdfLibrary.ReportStudio/chart-mcp-test.mjs
-node samples/PdfLibrary.ReportStudio/chart-group-mcp-test.mjs
-node samples/PdfLibrary.ReportStudio/lease-mcp-test.mjs
-node samples/PdfLibrary.ReportStudio/reading-order-test.mjs
-node samples/PdfLibrary.ReportStudio/proof-comparison-test.mjs
-node samples/PdfLibrary.ReportStudio/font-test.mjs
-node samples/PdfLibrary.ReportStudio/vector-test.mjs
-node samples/PdfLibrary.ReportStudio/master-test.mjs
-node samples/PdfLibrary.ReportStudio/page-layout-test.mjs
-node samples/PdfLibrary.ReportStudio/page-import-test.mjs
-node samples/PdfLibrary.ReportStudio/navigation-test.mjs
-node samples/PdfLibrary.ReportStudio/graphic-test.mjs
-node samples/PdfLibrary.ReportStudio/graphic-slots-test.mjs
-node samples/PdfLibrary.ReportStudio/graphic-template-test.mjs
-node samples/PdfLibrary.ReportStudio/graphic-slot-data-test.mjs
-node samples/PdfLibrary.ReportStudio/gradient-test.mjs
-node samples/PdfLibrary.ReportStudio/shadow-test.mjs
-node samples/PdfLibrary.ReportStudio/line-editor-test.mjs
-node samples/PdfLibrary.ReportStudio/mark-chart-test.mjs
-node samples/PdfLibrary.ReportStudio/stacked-mark-test.mjs
-node samples/PdfLibrary.ReportStudio/dispatch-link-test.mjs
-node samples/PdfLibrary.ReportStudio/reserve-study-test.mjs
-node samples/PdfLibrary.ReportStudio/reserve-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/leaf-specimen-test.mjs
-node samples/PdfLibrary.ReportStudio/specimen-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/layer-order-test.mjs
-node samples/PdfLibrary.ReportStudio/group-edit-test.mjs
-node samples/PdfLibrary.ReportStudio/alignment-guide-test.mjs
-node samples/PdfLibrary.ReportStudio/column-grid-test.mjs
-node samples/PdfLibrary.ReportStudio/baseline-grid-test.mjs
-node samples/PdfLibrary.ReportStudio/arrange-test.mjs
-node samples/PdfLibrary.ReportStudio/repeat-grid-test.mjs
-node samples/PdfLibrary.ReportStudio/text-wrap-test.mjs
-node samples/PdfLibrary.ReportStudio/text-columns-test.mjs
-node samples/PdfLibrary.ReportStudio/transform-handle-test.mjs
-node samples/PdfLibrary.ReportStudio/transform-panel-test.mjs
-node samples/PdfLibrary.ReportStudio/find-text-test.mjs
-node samples/PdfLibrary.ReportStudio/print-proof-test.mjs
-node samples/PdfLibrary.ReportStudio/local-pdf-test.mjs
-node samples/PdfLibrary.ReportStudio/pdf-reference-color-test.mjs
-node samples/PdfLibrary.ReportStudio/pdf-text-import-test.mjs
-node samples/PdfLibrary.ReportStudio/pdf-photo-import-test.mjs
-node samples/PdfLibrary.ReportStudio/pdf-vector-import-test.mjs
-node samples/PdfLibrary.ReportStudio/svg-import-test.mjs
-node samples/PdfLibrary.ReportStudio/proof-notes-test.mjs
-node samples/PdfLibrary.ReportStudio/preflight-test.mjs
-node samples/PdfLibrary.ReportStudio/template-preflight-test.mjs
-node samples/PdfLibrary.ReportStudio/page-organizer-test.mjs
-node samples/PdfLibrary.ReportStudio/report-colors-test.mjs
-node samples/PdfLibrary.ReportStudio/facing-pages-test.mjs
-node samples/PdfLibrary.ReportStudio/frame-flow-test.mjs
-node samples/PdfLibrary.ReportStudio/photo-library-test.mjs
-node samples/PdfLibrary.ReportStudio/project-versions-test.mjs
-node samples/PdfLibrary.ReportStudio/canvas-navigation-test.mjs
-node samples/PdfLibrary.ReportStudio/photo-crop-edit-test.mjs
-node samples/PdfLibrary.ReportStudio/photo-caption-test.mjs
-node samples/PdfLibrary.ReportStudio/photo-swap-test.mjs
-node samples/PdfLibrary.ReportStudio/match-size-test.mjs
-node samples/PdfLibrary.ReportStudio/watermark-placement-test.mjs
-node samples/PdfLibrary.ReportStudio/stroke-test.mjs
-node samples/PdfLibrary.ReportStudio/shape-style-test.mjs
-node samples/PdfLibrary.ReportStudio/vector-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/photo-resolution-test.mjs
-node samples/PdfLibrary.ReportStudio/print-photo-test.mjs
-node samples/PdfLibrary.ReportStudio/template-data-test.mjs
-node samples/PdfLibrary.ReportStudio/named-values-test.mjs
-node samples/PdfLibrary.ReportStudio/template-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/template-pagination-test.mjs
-node samples/PdfLibrary.ReportStudio/conditional-page-test.mjs
-node samples/PdfLibrary.ReportStudio/repeat-pages-test.mjs
-node samples/PdfLibrary.ReportStudio/template-images-test.mjs
-node samples/PdfLibrary.ReportStudio/record-photo-test.mjs
-node samples/PdfLibrary.ReportStudio/transparent-photo-test.mjs
-node samples/PdfLibrary.ReportStudio/navigator-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/browser-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/text-flow-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/text-fit-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/paragraph-breaks-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/contents-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/data-text-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/field-format-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/text-style-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/paragraph-style-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/running-heads-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/unicode-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/table-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/table-calculation-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/table-print-view-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/table-highlights-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/table-column-format-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/stacked-chart-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/linked-chart-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/line-annotation-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/chart-scale-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/chart-mcp-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/chart-group-mcp-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/lease-mcp-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/reading-order-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/proof-comparison-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/font-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/vector-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/master-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/page-layout-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/page-import-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/navigation-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/graphic-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/graphic-slots-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/graphic-template-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/graphic-slot-data-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/gradient-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/shadow-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/line-editor-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/mark-chart-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/stacked-mark-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/dispatch-link-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/reserve-study-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/reserve-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/leaf-specimen-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/specimen-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/layer-order-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/group-edit-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/alignment-guide-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/column-grid-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/baseline-grid-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/arrange-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/repeat-grid-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/text-wrap-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/text-columns-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/transform-handle-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/transform-panel-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/find-text-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/print-proof-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/local-pdf-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/pdf-reference-color-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/pdf-text-import-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/pdf-photo-import-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/pdf-vector-import-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/svg-import-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/proof-notes-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/preflight-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/template-preflight-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/page-organizer-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/report-colors-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/facing-pages-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/frame-flow-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/photo-library-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/project-versions-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/canvas-navigation-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/photo-crop-edit-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/photo-caption-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/photo-swap-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/match-size-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/watermark-placement-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/stroke-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/shape-style-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/vector-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/photo-resolution-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/print-photo-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/template-data-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/named-values-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/template-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/template-pagination-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/conditional-page-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/repeat-pages-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/template-images-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/record-photo-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/transparent-photo-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/navigator-test.mjs
 ```
 
 ### Measure editor and export performance
@@ -648,7 +655,7 @@ root. It measures the three-page project and a 30-page document that shares the 
 and artwork across ten copies of its layout.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/report-performance.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/report-performance.mjs \
   artifacts/report-studio/rebuilt-sample-templates/the-grid-at-dusk.folio.json \
   artifacts/report-studio/editor-performance/current
 ```
@@ -666,11 +673,11 @@ directory to keep previous proof files out of the assembly.
 
 ```sh
 export STUDIO_TEST_OUTPUT="$(mktemp -d)"
-node samples/PdfLibrary.ReportStudio/reserve-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/assemble-grid-report.mjs
-node samples/PdfLibrary.ReportStudio/specimen-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/line-annotation-test.mjs
-node samples/PdfLibrary.ReportStudio/assemble-leaf-report.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/reserve-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/scripts/reports/assemble-grid-report.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/specimen-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/line-annotation-test.mjs
+node samples/PdfLibrary.ReportStudio/scripts/reports/assemble-leaf-report.mjs
 ```
 
 The component scripts create the lease and dispatch pages, specimen plate, and canopy chart
@@ -707,16 +714,16 @@ harvest table as the analysis page. The three source rows use the labels **Open 
 columns, including calculated columns.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/specimen-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/line-annotation-test.mjs
-node samples/PdfLibrary.ReportStudio/assemble-leaf-report.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/specimen-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/line-annotation-test.mjs
+node samples/PdfLibrary.ReportStudio/scripts/reports/assemble-leaf-report.mjs
 ```
 
 To update the canopy chart and linked narrative in an older assembled Leaf project, run the
 following with the Studio host running.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/refine-leaf-analysis.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/reports/legacy/refine-leaf-analysis.mjs \
   path/to/older-how-a-leaf-learns-summer.folio.json \
   artifacts/report-studio/how-a-leaf-learns-summer.pdf \
   artifacts/report-studio/refined-leaf-analysis
@@ -727,7 +734,7 @@ command with the Studio host running. It keeps the report data and compares the
 export with the reference PDF.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/refine-leaf-cover.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/reports/legacy/refine-leaf-cover.mjs \
   path/to/older-how-a-leaf-learns-summer.folio.json \
   artifacts/report-studio/how-a-leaf-learns-summer.pdf \
   artifacts/report-studio/how-a-leaf-learns-summer.json \
@@ -738,7 +745,7 @@ To update the shading and tapered centerlines in an earlier assembled Leaf proje
 following with the Studio host running.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/refine-leaf-illustration.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/reports/legacy/refine-leaf-illustration.mjs \
   path/to/older-how-a-leaf-learns-summer.folio.json \
   artifacts/report-studio/how-a-leaf-learns-summer.pdf \
   artifacts/report-studio/how-a-leaf-learns-summer.json \
@@ -771,8 +778,8 @@ the methodology follows the number of calm evenings and trial days.
 All three pages have individually positioned translucent report watermarks.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/reserve-authoring-test.mjs
-node samples/PdfLibrary.ReportStudio/assemble-grid-report.mjs
+node samples/PdfLibrary.ReportStudio/tests/browser/reserve-authoring-test.mjs
+node samples/PdfLibrary.ReportStudio/scripts/reports/assemble-grid-report.mjs
 ```
 
 To refine the live dispatch plot in an existing tagged Grid project, run the following with the
@@ -780,7 +787,7 @@ Studio host running. The script checks the revised page against the PDF referenc
 that the cover and lease page render identically to the previous export.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/refine-grid-dispatch.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/reports/legacy/refine-grid-dispatch.mjs \
   path/to/older-the-grid-at-dusk.folio.json \
   artifacts/report-studio/the-grid-at-dusk.pdf \
   artifacts/report-studio/fixed-grid-dispatch
@@ -791,7 +798,7 @@ through the editor. It saves the revised project and PDF and measures the cover 
 reference PDF. It also checks that the two interior pages have identical rendered pixels.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/refine-grid-cover.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/reports/legacy/refine-grid-cover.mjs \
   path/to/older-the-grid-at-dusk.folio.json \
   artifacts/report-studio/the-grid-at-dusk.pdf \
   artifacts/report-studio/stacked-grid-cover
@@ -828,7 +835,7 @@ To author reading order for the two assembled sample projects and verify all pag
 their untagged exports, run the following command with the Studio host running.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/tag-sample-reports.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/reports/tag-sample-reports.mjs \
   artifacts/report-studio/the-grid-at-dusk-assembled-in-folio.folio.json \
   artifacts/report-studio/how-a-leaf-learns-summer-assembled-in-folio.folio.json \
   artifacts/report-studio/tagged-samples
@@ -850,18 +857,6 @@ Expand **Used by** under an input to find its chart, table, text, and visibility
 across the report, including placements that use the input through a calculated column.
 Choose a placement to go to it on the canvas. Reopen **Template data** in the same report
 to continue editing the draft inputs and trial JSON.
-
-The *After the Sun Goes Down* visual sample starts with the recovered cover and builds the
-remaining pages through the editor. With the Studio host running, run the following with
-`STUDIO_ARTIFACTS` pointing to the folder containing
-`after-sunset-cover-visual-rebuild.folio.json` and
-`mcp-after-sunset-final/{design.json,august.data.json,september.data.json}`. The default is
-`artifacts/report-studio`. The script saves the editable project, template bundle, and both PDF editions under
-`after-sunset-visual`, then compares Print Proof with the MCP export from the bundle.
-
-```sh
-node samples/PdfLibrary.ReportStudio/assemble-after-sunset.mjs
-```
 
 Select an independent text frame and enable **Shrink text to fit** in Properties. Set the
 minimum base size to control how much the designer can shrink type on a data-rich page.
@@ -1010,7 +1005,7 @@ numeric and photo trials. The photo trial uses a different library asset to exer
 replacement. The numeric trial uses the original report photography.
 
 ```sh
-node samples/PdfLibrary.ReportStudio/prepare-sample-templates.mjs \
+node samples/PdfLibrary.ReportStudio/scripts/reports/prepare-sample-templates.mjs \
   artifacts/report-studio/the-grid-at-dusk-assembled-in-folio.folio.json \
   artifacts/report-studio/how-a-leaf-learns-summer-assembled-in-folio.folio.json \
   artifacts/report-studio/sample-templates

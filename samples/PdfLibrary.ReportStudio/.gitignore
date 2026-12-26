@@ -4,7 +4,7 @@
 .angular/
 wwwroot/folio-app/
 
-# Compiled browser modules from frontend-runtime.
+# Compiled browser modules from runtime.
 /wwwroot/studio.js
 /wwwroot/template-bundle.js
 /wwwroot/record-photo-inputs.js

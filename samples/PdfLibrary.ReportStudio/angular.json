@@ -5,14 +5,14 @@
     "folio": {
       "projectType": "application",
       "root": "",
-      "sourceRoot": "frontend",
+      "sourceRoot": "angular",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "browser": "frontend/main.ts",
+            "browser": "angular/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "index": "frontend/index.html",
+            "index": "angular/index.html",
             "outputPath": {"base": "wwwroot/folio-app", "browser": "", "media": "media"},
             "deployUrl": "/folio-app/",
             "outputHashing": "all",
@@ -24,7 +24,7 @@
           "options": {
             "buildTarget": "folio:build",
             "runner": "vitest",
-            "include": ["**/*.spec.ts", "**/*.test.ts", "../frontend-runtime/**/*.spec.ts", "../frontend-runtime/**/*.test.ts"]
+            "include": ["**/*.spec.ts", "**/*.test.ts", "../runtime/**/*.spec.ts", "../runtime/**/*.test.ts"]
           }
         }
       }

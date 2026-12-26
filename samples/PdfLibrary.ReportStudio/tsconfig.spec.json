@@ -4,5 +4,5 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"]
   },
   "files": [],
-  "include": ["frontend/**/*.spec.ts", "frontend/**/*.test.ts", "frontend-runtime/**/*.spec.ts", "frontend-runtime/**/*.test.ts"]
+  "include": ["angular/**/*.spec.ts", "angular/**/*.test.ts", "runtime/**/*.spec.ts", "runtime/**/*.test.ts"]
 }

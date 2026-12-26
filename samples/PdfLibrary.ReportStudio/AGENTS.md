@@ -5,8 +5,8 @@ Follow the [repository instructions](../../AGENTS.md) and the [Folio README](REA
 ## Angular
 
 - Use the supported stable Angular version pinned by the sample and the matching supported Node.js and TypeScript versions. Prefer stable framework APIs for new work. When upgrading, target the latest stable release and follow the official update guide, applying major-version migrations in order. Keep framework and build packages compatible and update the lockfile with dependency changes.
-- Add UI under `frontend/` as small standalone components or directives. Write browser
-  controllers outside Angular in strict TypeScript under `frontend-runtime/`. Run the package
+- Add UI under `angular/` as small standalone components or directives. Write browser
+  controllers outside Angular in strict TypeScript under `runtime/`. Run the package
   build to compile both. Keep generated JavaScript out of source changes. Keep typed inputs and events, local signals for view state, and computed values for derived state. Keep TypeScript strict mode and `strictTemplates` enabled. Use Angular control flow with stable identifiers for repeated rows and keep business logic in shared modules.
 - Type the values that cross the Angular, scene, and API boundaries. Validate imported and server-provided data before using it as editor state. Keep application state in typed models and handle asynchronous results against the document or selection that requested them.
 - Organize UI code by feature. Keep templates focused on display and user interaction, and put nontrivial logic in typed code that can be tested independently. Use the existing Angular services for shared dependencies. Keep browser API and transport details behind the existing integration boundaries.
@@ -36,7 +36,7 @@ Follow the [repository instructions](../../AGENTS.md) and the [Folio README](REA
 ## Verification
 
 Use Vitest for Angular and shared TypeScript unit tests. Place specs next to the code in
-`frontend/` or `frontend-runtime/`, import the test APIs from `vitest`, and run
+`angular/` or `runtime/`, import the test APIs from `vitest`, and run
 `npm test --prefix samples/PdfLibrary.ReportStudio` from the repository root.
 Use Angular TestBed for component behavior.
 

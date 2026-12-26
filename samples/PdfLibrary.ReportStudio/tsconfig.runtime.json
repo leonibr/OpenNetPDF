@@ -7,9 +7,9 @@
     "types": [],
     "strict": true,
     "noEmitOnError": true,
-    "rootDir": "frontend-runtime",
+    "rootDir": "runtime",
     "outDir": "wwwroot"
   },
-  "include": ["frontend-runtime/**/*.ts"],
-  "exclude": ["frontend-runtime/**/*.spec.ts", "frontend-runtime/**/*.test.ts"]
+  "include": ["runtime/**/*.ts"],
+  "exclude": ["runtime/**/*.spec.ts", "runtime/**/*.test.ts"]
 }
