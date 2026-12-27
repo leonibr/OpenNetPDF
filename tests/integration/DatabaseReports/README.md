@@ -120,3 +120,21 @@ See [the combined comparison](../DocumentComparison/README.md) for the
 two-page GemBox fixture and larger matched trials. The [cold start
 harness](../DatabaseReports.ColdStart/README.md) measures process launch
 through save separately.
+
+## Ranked comparison PDF
+
+After the complete [matched comparison](../DocumentComparison/README.md)
+including the PDFsharp excerpt and SQLite transport, run from the repository
+root with the same Playwright installation.
+
+```sh
+node tests/integration/DatabaseReports/comparison.mjs
+```
+
+Append the optional path to the native package lab
+results.md to include its separate comparison. The generator reads
+artifacts/combined/results.md and writes artifacts/combined/comparison.pdf.
+Each table sorts by its first metric. Rank uses the displayed precision and
+counts strictly lower results in that column. Missing and rejected cells
+have no rank. Browser checks verify the displayed ranks, highlights and
+page bounds before printing.
