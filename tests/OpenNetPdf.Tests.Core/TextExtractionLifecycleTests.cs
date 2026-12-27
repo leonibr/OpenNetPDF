@@ -2,6 +2,11 @@ using Xunit;
 
 namespace OpenNetPdf.Tests.Core;
 
+// Exercise real deadlines without competing with other test classes during document open.
+[CollectionDefinition(DisableParallelization = true)]
+public sealed class ExtractionDeadlineCollection;
+
+[Collection<ExtractionDeadlineCollection>]
 public sealed class TextExtractionLifecycleTests
 {
     [Fact]
