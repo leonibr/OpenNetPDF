@@ -17,7 +17,7 @@ internal static class Adapters
 
     internal static Adapter Select(string key) => key switch
     {
-        "npdf" => new("OpenNetPDF", "e0adfec baseline or experiment build", "Repository build", OpenNpdf, CreateNpdf),
+        "npdf" => new("OpenNetPDF", typeof(PdfDocument).Assembly.GetName().Version!.ToString(), "MIT", OpenNpdf, CreateNpdf),
         "pdfpig" => new("PdfPig", "0.1.16", "Apache-2.0", OpenPig, CreatePig),
         "pdfsharp" => new("PDFsharp", "6.2.4", "MIT", OpenSharp, CreateSharp),
         "itext" => new("iText", "9.8.2", "AGPL / commercial", OpenIText, CreateIText),
@@ -37,13 +37,12 @@ internal static class Adapters
                 MaxAttachmentAggregateEncodedBytes = limit, MaxAttachmentDecodedBytes = limit, MaxAttachmentAggregateBytes = limit,
                 MaxWorkPerOperation = 100_000_000 }
             : new PdfOpenOptions { MaxWorkPerOperation = 100_000_000 };
-        if (Environment.GetEnvironmentVariable("STRICT") == "1")
-        {
-            using var full = PdfDocument.Open(source, options);
-            return full.PageCount;
-        }
-        var document = PdfDocument.Preview.Open(source, options);
-        return document.PageCount;
+#if !PACKAGE_BENCHMARK
+        if (Environment.GetEnvironmentVariable("STRICT") != "1")
+            return PdfDocument.Preview.Open(source, options).PageCount;
+#endif
+        using var full = PdfDocument.Open(source, options);
+        return full.PageCount;
     }
 
     private static int OpenPig(string path)

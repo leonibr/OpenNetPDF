@@ -46,8 +46,9 @@ Set BASELINE_RUNNER to the archived strict DotNetPdfBenchmark.dll built
 against e0adfec and COMPACT to its 2-page create-npdf.pdf. REPORT is
 the original 3-page August PDF, and LARGE is sqlite-500mb.pdf with a
 500,000,000-byte total length. EXCERPT can point to a 2-page PDFsharp
-import of pages 1 and 2 of August. That import produced an unsupported
-feature for both strict readers in this run. The separate 2-page image
+import of pages 1 and 2 of August. The original reader rejected the date and
+text metadata on this import. The current strict reader accepts the excerpt.
+The separate 2-page image
 fixture ships in this repository. Specify an available logical CPU.
 All input paths and the old executable are local, with no network access
 required by the timed workloads.
@@ -70,3 +71,8 @@ The vector outputs are checked independently for two pages with 100
 subpaths each. Each adapter uses its own default compression and metadata.
 Managed allocation counters exclude native heap usage. Chromium saves run
 against a fresh local worker and include browser scheduling overhead.
+
+## First preview package comparison
+
+For the standalone two-page public-package run, use the [release benchmark instructions](../../../docs/benchmarks/README.md).
+The package build excludes the internal preview adapter and restores the locked peer set against a local Core archive.
