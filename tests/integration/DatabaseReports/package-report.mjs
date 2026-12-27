@@ -15,12 +15,17 @@ const groups = [
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const runtime = JSON.parse(read('npdf-create.json')).Runtime;
 const subtitle = 'OpenNetPDF ' + version + ' · ' + runtime + ' · Linux x64';
-const rule = "Rows follow median time from lowest to highest. Equal values share rank within each column.";;
+const rule = 'Rows follow median time from lowest to highest. Equal values share rank within each column.';
 const limitations = 'Readers defer different amounts of validation. OpenNetPDF uses full open. Managed allocation excludes native heaps, including PDFium’s native work. These small documents do not predict performance on large reports.';
 const methods = 'Each adapter runs in its own process on one logical CPU. Compact opens and creation use 5 warmups and 31 timed calls. Image opens use 2 warmups and 7 timed calls. The shared host can affect small differences.';
 const env = read('environment.txt');
 let markdown = ['# Two-page PDF benchmarks', subtitle, rule, limitations, methods, env];
 const pages = [];
+function median(item, metric) {
+  const values = item.Samples.map(s => s[metric]).sort((a,b) => a-b);
+  assert(values.every(n => Number.isFinite(n) && n >= 0));
+  return values[Math.floor(values.length/2)];
+}
 for (const [key, title, description, count] of groups) {
   const paths = engines.filter(id => key !== 'create' || id !== 'pdfium');
   const rows = paths.map(id => {
@@ -29,12 +34,7 @@ for (const [key, title, description, count] of groups) {
     assert.equal(item.Error, null, item.Name + ' failed: ' + item.Error);
     assert.equal(item.Samples.length, count);
     assert.equal(item.Workload, {compact:'open-compact', illustrated:'open-report', create:'create'}[key]);
-    function median(metric) {
-      const values = item.Samples.map(s => s[metric]).sort((a,b) => a-b);
-      assert(values.every(n => Number.isFinite(n) && n >= 0));
-      return values[Math.floor(count/2)];
-    }
-    const metrics = [Number(median('Ms').toFixed(3)), median('AllocatedBytes')];
+    const metrics = [Number(median(item, 'Ms').toFixed(3)), median(item, 'AllocatedBytes')];
     if (key === 'create') metrics.push(item.Bytes);
     return {name:item.Name, version:id === 'npdf' ? version : item.Version, metrics};
   }).sort((a,b) => a.metrics[0] - b.metrics[0]);
@@ -56,12 +56,38 @@ for (const [key, title, description, count] of groups) {
     : limitations;
   const result = 'Fastest median time: '+rows[0].name+' at '+rows[0].metrics[0].toFixed(3)+' ms.';
   markdown.push('## '+title, description, result, table.join('\n'), note);
-  pages.push('<section><header>OPENNETPDF &nbsp; / &nbsp; BENCHMARKS <b>0'+(pages.length+1)+' &nbsp; / &nbsp; 03</b></header>'+
+  pages.push('<section><header>OPENNETPDF &nbsp; / &nbsp; BENCHMARKS <b>0'+(pages.length+1)+' &nbsp; / &nbsp; 04</b></header>'+
     '<h1>'+title+'</h1><p>'+description+'</p><h2>'+escape(result)+'</h2>'+
     '<p><strong>#1 &nbsp; Lowest</strong> '+rule+'</p><div><table><thead><tr>'+
     header.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+
     '</tbody></table></div><aside>'+note+'</aside><p>'+methods+'</p><p>'+escape(env)+'</p><footer>'+escape(subtitle)+'</footer></section>');
 }
+// The three workflows perform different amounts of work. Keep these timings unranked.
+const modeTitle = 'OpenNetPDF · Deferred validation';
+const explanation = 'Preview reads the page tree and geometry. Content errors can surface later. Preview + validate includes the initial preview and a full second pass on the same stream.';
+const guidance = 'Use preview for page counts and layout. Open directly when you already need a full document. Each row is an independent measurement.';
+const headers = ['Input', 'Workflow', 'Median · ms', 'Managed · B'];
+const modes = [];
+for (const [key, , , count] of groups.slice(0, 2)) {
+  const direct = JSON.parse(read('npdf-' + key + '.json'));
+  for (const [id, label] of [['npdf', 'Full open'], ['preview', 'Preview'], ['promote', 'Preview + validate']]) {
+    const item = JSON.parse(read(id + '-' + key + '.json'));
+    for (const field of ['Runtime', 'Version', 'Fixture', 'Bytes', 'Workload'])
+      assert.equal(item[field], direct[field]);
+    assert.equal(item.Error, null);
+    assert.equal(item.Samples.length, count);
+    modes.push([key === 'compact' ? 'Vector' : 'Image', label,
+      median(item, 'Ms').toFixed(3), median(item, 'AllocatedBytes').toLocaleString('en-US')]);
+  }
+}
+const modeTable = '<table><thead><tr>' + headers.map(h => '<th scope="col">' + h + '</th>').join('') +
+  '</tr></thead><tbody>' + modes.map(row => '<tr><th scope="row">' + row[0] + '</th>' +
+    row.slice(1).map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+pages.push('<section class="modes"><header>OPENNETPDF &nbsp; / &nbsp; BENCHMARKS <b>04 &nbsp; / &nbsp; 04</b></header>' +
+  '<h1>' + modeTitle + '</h1><p>' + explanation + '</p><div>' + modeTable + '</div><aside>' + guidance +
+  '</aside><p>' + methods + '</p><p>' + escape(env) + '</p><footer>' + escape(subtitle) + '</footer></section>');
+markdown.push('## ' + modeTitle, explanation, [headers, ['---','---','---:','---:'], ...modes]
+  .map(row => '| ' + row.join(' | ') + ' |').join('\n'), guidance);
 markdown.push('## SHA-256', '~~~\n'+read('package.sha256')+'  OpenNetPdf.'+version+'.nupkg\n'+read('fixtures.sha256')+'\n~~~');
 const style = `@page{size:1100px 1030px;margin:0}
 *{box-sizing:border-box}body{font:17px/1.45 system-ui,sans-serif;margin:0;color:#15344a;background:#eef3f7}
@@ -87,6 +113,7 @@ try {
     for (const section of document.querySelectorAll('section')) {
       if (section.scrollHeight > section.clientHeight || section.querySelector('table').offsetWidth > section.querySelector('div').clientWidth)
         throw Error('Overflow on '+section.querySelector('h1').innerText);
+      if (section.classList.contains('modes')) continue;
       const rows = [...section.querySelectorAll('tbody tr')];
       for (let i=2; i<rows[0].cells.length; i++) {
         const cells = rows.map(row=>row.cells[i]);

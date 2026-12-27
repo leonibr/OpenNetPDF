@@ -35,3 +35,18 @@ contracts, not measured memory/CPU costs or independently verified pixels.
 I47-01 is **implemented — verification deferred**. This package exposes no public
 canvas API. See [the rendering guide](../../docs/guides/rendering.md)
 for supported source semantics, limits, demos and deferred measurements.
+
+Boundary winding tests retain candidates for one pixel row, including edges
+that touch either endpoint. Implicit text knockout groups can reuse one cleared
+buffer set under the same parent. Its storage stays charged while idle and is
+released when another group needs the slot, the parent closes or the canvas
+is disposed. See the [rendering trials](../../tests/integration/LazyContent/README.md#rendering-work-trials).
+
+The image sampler resolves compact JPEG planes through one-based row and
+column maps after computing the original source coordinates. A zero entry
+marks an unused coordinate. Matte recovery keeps the original texel coordinates.
+
+Normal blending can use a direct path for normalized three-channel color.
+Translucent solid spans require full coverage and an initialized opaque backdrop.
+Masks, knockout groups, partial coverage and other blend modes retain per-pixel
+composition. See the [entropy and transparency trials](../../tests/integration/LazyContent/README.md#jpeg-entropy-and-transparency-trials).

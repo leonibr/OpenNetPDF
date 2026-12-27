@@ -49,7 +49,7 @@ public sealed partial class PdfDocument : IDisposable
     }
 
     private static PdfDocument OpenCore(Stream source, PdfOpenOptions limits, CancellationToken cancellationToken,
-        PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null, bool preview = false)
+        PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null, bool preview = false, PdfLazyDocument? lazy = null)
     {
         var operation = recoveryOptions is null ? "Open" : "OpenRecovered";
         var started = securityOpening?.Started ?? System.Diagnostics.Stopwatch.GetTimestamp();
@@ -62,6 +62,7 @@ public sealed partial class PdfDocument : IDisposable
             if (!source.CanRead) throw new ArgumentException("Source must be readable.", nameof(source));
             if (!source.CanSeek)
             {
+                if (preview) throw new ArgumentException("Preview requires a seekable stream.", nameof(source));
                 if (limits.ScratchFactory is null) throw new PdfException("UnsupportedFeature", operation, featureId: "PDF-001");
                 return OpenWithScratch(source, limits, cancellationToken, started, recoveryOptions, securityOpening);
             }
@@ -72,14 +73,21 @@ public sealed partial class PdfDocument : IDisposable
                 throw new PdfException("ResourceLimitExceeded", operation, "MaxInputBytes", "PDF-080");
             if (limits.MaxAccountedStorageBytes < 20_480)
                 throw new PdfException("ResourceLimitExceeded", operation, "MaxAccountedStorageBytes", "PDF-080");
-            budget = new ReaderBudget(limits, source, length, cancellationToken, started, operationName: operation) { FilePreview = preview && source.GetType() == typeof(FileStream) };
+            budget = new ReaderBudget(limits, source, length, cancellationToken, started, operationName: operation) { FilePreview = lazy is null && preview && source.GetType() == typeof(FileStream) };
             if (securityOpening is not null) budget.AttachSecurityOpening(securityOpening);
             RecoveryInterpretation? interpretation = null;
             (PdfPageGeometry[] Pages, PdfDocumentInfo? Info, long InfoStorage) parsed;
             if (recoveryOptions is null)
             {
-                var parser = new BlankPageParser(budget, structuralSourceAdmission: true) { GeometryOnly = preview };
+                var parser = new BlankPageParser(budget, structuralSourceAdmission: true) { LazyPages = lazy is not null, GeometryOnly = preview };
                 parsed = parser.Parse();
+                if (lazy is not null)
+                {
+                    budget.Check();
+                    var owner = new PdfDocument(source, true, budget, [], null) { lazyIndex = parser };
+                    lazy.Attach(owner, parser);
+                    return owner;
+                }
                 if (limits.SanitizationSource || limits.SanitizationActions || limits.SanitizationMetadata) parser.ClearSanitizationState();
             }
             else
@@ -139,10 +147,7 @@ public sealed partial class PdfDocument : IDisposable
             if (pageIndex < 0 || pageIndex >= pages.Length) throw new ArgumentOutOfRangeException(nameof(pageIndex));
             budget.Begin(cancellationToken, "GetPageInfo");
             budget.Work(1); // Visit the already-validated leaf metadata.
-            var geometry = pages[pageIndex];
-            return new PdfPageInfo(pageIndex, geometry.MediaBox) { CropBox = geometry.ExplicitCropBox,
-                Rotation = geometry.Rotation, BleedBox = geometry.ExplicitBleedBox,
-                TrimBox = geometry.ExplicitTrimBox, ArtBox = geometry.ExplicitArtBox, CompatibilityReport = geometry.CompatibilityReport };
+            return pages[pageIndex].ToPageInfo(pageIndex);
         }
         finally { Exit(); }
     }
@@ -154,7 +159,7 @@ public sealed partial class PdfDocument : IDisposable
         try
         {
             ObjectDisposedException.ThrowIf(disposed, this);
-            if (pageIndex < 0 || pageIndex >= pages.Length) throw new ArgumentOutOfRangeException(nameof(pageIndex));
+            if (pageIndex < 0 || pageIndex >= (lazyIndex?.LazyPageCount ?? pages.Length)) throw new ArgumentOutOfRangeException(nameof(pageIndex));
             var limits = CopyTextOptions(options ?? new());
             budget.Begin(cancellationToken, "GetPageText", limits.Deadline);
             var retained = budget.StorageCheckpoint;
@@ -164,9 +169,10 @@ public sealed partial class PdfDocument : IDisposable
             {
                 budget.Storage(16_384);
                 parser = new BlankPageParser(budget, asyncOperation: "GetPageText") { Recovery = recovery is { Records.Length: > 0 } ? recovery : null, ReuseUnicodeFontMetadata = true };
+                parser.LazySource = lazyIndex;
                 parser.SelectTextPage(pageIndex, limits, optionalContentIdentity);
                 var parsed = parser.Parse();
-                if (parsed.Pages.Length != pages.Length || !SamePageGeometry(parsed.Pages[pageIndex], pages[pageIndex])) throw budget.Malformed();
+                CheckExecutedPage(parsed.Pages, pageIndex);
                 if (RecoveryReport is not null) budget.Storage(128);
                 return parser.FinishText().WithRecovery(RecoveryReport);
             }

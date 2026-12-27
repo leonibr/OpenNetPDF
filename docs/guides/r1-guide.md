@@ -57,6 +57,65 @@ inspection, malformed input and the input quota. These fixed recipes accept no
 arbitrary uploaded PDF. Demonstrating a refusal is not evidence that arbitrary
 uploads are safe.
 
+## Experimental on-demand page geometry
+
+For a viewer that needs only a few pages, open a stable, readable, seekable stream at position zero with the default `LeaveOpen = true`. The caller owns the stream. Keep it open and unchanged for the entire workflow.
+
+```csharp
+await using var source = File.OpenRead(path);
+using var reader = await PdfDocument.OpenLazyAsync(source, cancellationToken: token);
+var last = await reader.GetPageInfoAsync(reader.PageCount - 1, token);
+Console.WriteLine(last.MediaBox);
+await using var document = await reader.ValidateAsync(cancellationToken: token);
+```
+
+Pair `OpenLazy` with `GetPageInfo` for synchronous reads. Use zero-based indices. The reader loads the cross-reference index, catalog and root page dictionary up front. It trusts the declared count provisionally, assumes nonempty branches and skips subtrees by their counts. A flat tree with one page per child permits direct indexing. Mixed trees may require reading preceding child dictionaries. Object streams and read buffers may include neighboring data. Boxes and rotation are resolved on demand.
+
+Each lookup has its own work counter and deadline. Resolved objects remain charged to the session's storage and lifetime budgets. Repeated access to the last page reuses its geometry. Dispose the reader promptly. Operations are sequential. A wrong access mode or overlap raises `InvalidOperationException`. An invalid index or pre-cancelled request leaves the session usable. A failure during lookup, including cancellation, retires the reader.
+
+`Validate` or `ValidateAsync` consumes the session, frees its index and starts a fresh strict open under the same limits. Supply the password again for encrypted files. Counts, inherited geometry and page identity are provisional until validation. A malformed or empty subtree may give an incorrect preview or a deferred error. Use the full document for authoritative results. If every page is needed, the detached preview avoids retaining parser state.
+
+### Extract or render one page
+
+`PdfLazyDocument.GetPageText` and `GetPageTextAsync` return detached text and glyphs. Rendering requires the separate OpenNetPdf.Rendering project. Call `PdfRasterizer.RenderLazy` or `RenderLazyAsync` and dispose the result to release the pixels. The preview package feed currently ships Core and Layout only.
+
+```csharp
+await using var source = File.OpenRead(path);
+using var reader = await PdfDocument.OpenLazyAsync(source, cancellationToken: token);
+var text = await reader.GetPageTextAsync(0, cancellationToken: token);
+using var image = await PdfRasterizer.RenderLazyAsync(reader, 0,
+    new PdfRenderOptions { Dpi = 96 }, token);
+Console.WriteLine($"{text.Text.Length} characters, {image.Width} by {image.Height} pixels");
+```
+
+The session resolves page geometry first and runs the selected page through the existing content interpreter with fresh decoder state. Both phases share lifetime limits. Text and rendering have their own operation limits. A second extraction or render processes content again. Match the I/O mode used at open, await each operation and keep the stream exclusively available to the session.
+
+This experimental path declines encrypted documents, structure trees and AcroForm catalogs. Rendering also declines pages with annotations because visible appearances depend on navigation processing. For these cases use strict open or consume the session with `ValidateAsync` before using the regular APIs. The normal font, color and resource limitations still apply. Errors on other pages can remain undetected until validation. Do not use a successful single-page operation to certify a file.
+
+## Preview page geometry
+
+Use `OpenPreview` or `OpenPreviewAsync` for a page picker or layout estimate. The reader visits the cross-reference index, catalog and page tree, including inherited geometry. It reads the geometry of **all** pages. It defers checks such as image decoding, page content and other catalog features. A preview can therefore succeed for a file that fails full open. Use `Open` or `OpenAsync` directly when content is always required.
+
+```csharp
+await using var source = File.OpenRead(path);
+var preview = await PdfDocument.OpenPreviewAsync(source,
+    new PdfOpenOptions { MaxPages = 500 }, cancellationToken);
+Console.WriteLine(preview.PageCount);
+Console.WriteLine(preview.GetPageInfo(0).Rotation);
+
+if (needContent)
+{
+    await using var document = await preview.ValidateAsync(cancellationToken: cancellationToken);
+    var text = await document.GetPageTextAsync(0, cancellationToken: cancellationToken);
+    Console.WriteLine(text.Text);
+}
+```
+
+- Supply a caller-owned readable, seekable stream at position zero. Nonseekable inputs and `LeaveOpen = false` raise `ArgumentException`. Keep its bytes unchanged, keep the stream open and avoid concurrent access through document disposal. The preview itself needs no disposal.
+- Page indexes start at zero. Geometry and page count remain accessible without I/O after closing the source. Preview gives no content, compatibility or security assurance.
+- `Validate` and `ValidateAsync` rewind the stream and run the normal strict reader. Each pass has its own deadline and counters with the same configured limits. For encrypted files supply the password again during validation. The preview retains no password.
+- A token cancelled before validation leaves the attempt available. Once validation starts, success, cancellation or failure consumes the attempt. Any concurrent or later attempt raises `InvalidOperationException`. Handle deferred `PdfException` and I/O failures just as for a direct open.
+
 ## Capability and limitation matrix
 
 | R1 row | Selected public behavior / obligation | Shared Web journey and details | Principal boundary |

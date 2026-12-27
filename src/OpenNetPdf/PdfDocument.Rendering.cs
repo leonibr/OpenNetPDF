@@ -14,7 +14,7 @@ public sealed partial class PdfDocument
         try
         {
             ObjectDisposedException.ThrowIf(disposed,this);
-            if((uint)pageIndex>=(uint)pages.Length)throw new ArgumentOutOfRangeException(nameof(pageIndex));
+            if((uint)pageIndex>=(uint)(lazyIndex?.LazyPageCount ?? pages.Length))throw new ArgumentOutOfRangeException(nameof(pageIndex));
             budget.Begin(token,operation,deadline);
             if(optionalState is not null&&(!ReferenceEquals(optionalContentIdentity,optionalState.IdentityToken)||optionalState.Event!=PdfOptionalContentEvent.View))
                 throw new ArgumentException("A rendering layer state must belong to this document and use View.","options");
@@ -32,12 +32,13 @@ public sealed partial class PdfDocument
                 for(int j=0;j<i;j++){renderer.Work(1);if(asset.SourceObjectNumber==bindings[j].SourceFont.SourceObjectNumber&&asset.SourceGeneration==bindings[j].SourceFont.SourceGeneration)throw new ArgumentException("Duplicate source font binding.","options");}}
             initialStorage=budget.TotalStorage;renderer.Reserve(initialStorage);initialReserved=true;
             budget.AttachOwnedBudget(renderer.Work,Storage,renderer.Decoded);attached=true;
-            budget.Storage(20480);parser=new BlankPageParser(budget,asynchronous,operation,fixedHeadersReserved:true,structuralSourceAdmission:true);
+            budget.Storage(20480);parser=new BlankPageParser(budget,asynchronous,operation,fixedHeadersReserved:true,structuralSourceAdmission:true) { ReuseUnicodeFontMetadata = true };
+            parser.LazySource = lazyIndex;
             parser.SelectRenderingPage(pageIndex,sink,renderer,bindings);
             parser.SelectRenderingOptionalContent(optionalContentIdentity!,optionalState);
             parser.SelectRenderingAppearances(includeAppearances,appearanceExcluded,additionalRotation);
             var parsed=asynchronous?await parser.ParseAsync().ConfigureAwait(false):parser.Parse();
-            if(parsed.Pages.Length!=pages.Length||!SamePageGeometry(parsed.Pages[pageIndex],pages[pageIndex]))throw budget.Malformed();
+            CheckExecutedPage(parsed.Pages, pageIndex);
             parsed=default;parser.FinishRenderingExecution();
             if(asynchronous)await parser.ClearAsyncParsingAsync(null).ConfigureAwait(false);else parser.ClearAsyncParsing();
             parser.ClearRendering();parser=null;budget.Check();renderer.Check();sink.CompletePage();

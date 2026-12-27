@@ -172,7 +172,27 @@
       "opennetpdf": {
         "type": "Project"
       },
+      "PdfLibrary.Graphics": {
+        "type": "Project",
+        "dependencies": {
+          "OpenNetPdf": "[0.1.0-alpha.1, )"
+        }
+      },
       "PdfLibrary.Measurements": {
+        "type": "Project",
+        "dependencies": {
+          "OpenNetPdf": "[0.1.0-alpha.1, )"
+        }
+      },
+      "PdfLibrary.Rendering": {
+        "type": "Project",
+        "dependencies": {
+          "OpenNetPdf": "[0.1.0-alpha.1, )",
+          "PdfLibrary.Graphics": "[1.0.0, )",
+          "PdfLibrary.Text": "[1.0.0, )"
+        }
+      },
+      "PdfLibrary.Text": {
         "type": "Project",
         "dependencies": {
           "OpenNetPdf": "[0.1.0-alpha.1, )"

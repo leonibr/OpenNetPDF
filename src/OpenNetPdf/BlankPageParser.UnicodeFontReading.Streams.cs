@@ -31,6 +31,28 @@ internal sealed partial class BlankPageParser
                     allowThreeUpstream: true, allowActualNativeCount: true, allowChainPrediction: true,
                     allowChainPng: true, opaqueImport: true).ConfigureAwait(false);
             else sync = new ContentLease(this, reference, opaqueImport: true);
+            bool raw = renderingFont && budget.Security is null && (asynchronous
+                ? asyncLease is { Chain: null, Flate: null, Hex: null, Base85: null, SecurityWindow: null }
+                : sync!.Cursor is null);
+            if (raw)
+            {
+                long size = asynchronous ? asyncLease!.Length : sync!.Length;
+                if (size == 0) throw budget.Malformed();
+                if (size > maximum) throw budget.Limit(limit);
+                var charge = UnicodeFontArrayStorage((int)size);
+                budget.Storage(charge);
+                retained = charge;
+                bool direct = CanReadRenderRange(asynchronous);
+                Charge(direct ? size : 2L * size);
+                bytes = direct ? GC.AllocateUninitializedArray<byte>((int)size) : new byte[(int)size];
+                if (direct)
+                {
+                    await ReadRenderRange(asynchronous ? asyncLease!.Start : sync!.Start, bytes, asynchronous).ConfigureAwait(false);
+                    length = bytes.Length;
+                    if (asynchronous) asyncLease!.Consumed = size;
+                    else sync!.MarkRawRangeRead();
+                }
+            }
             while (true)
             {
                 var next = asynchronous ? await ByteAsync().ConfigureAwait(false) : sync!.ReadByte();

@@ -76,9 +76,16 @@ internal sealed partial class BlankPageParser
             }
             if(decoder is null||decoder.Width!=data.Width||decoder.Height!=data.Height||decoder.Components!=data.Components
                 ||decoder.Precision!=data.Precision||decoder.HasAlpha&&spec?.Kind!=PdfImageKind.Jpeg2000)throw budget.Malformed(origin);
+            PdfRenderSampleGrid? grid = null;
             if(pixels)
             {
-            int sampleBytes=checked(data.RowBytes*data.Height);
+            if (role == 0 && decoder is JpegDecoder jpeg && SelectJpegSamples(data) is { } selected)
+            {
+                jpeg.SelectSamples(selected);
+                grid = selected;
+            }
+            int stride = grid is null ? data.RowBytes : checked(grid.Width * data.Components);
+            int sampleBytes = checked(stride * (grid?.Height ?? data.Height));
             data.Reserve(96L+sampleBytes);budget.Work(2L*sampleBytes,origin);data.Samples=new byte[sampleBytes];
             if(decoder.HasAlpha)
             {
@@ -88,7 +95,9 @@ internal sealed partial class BlankPageParser
             }
             for(int row=0;row<data.Height;row++)
             {
-                context.Check();var output=data.Samples.AsSpan(row*data.RowBytes,data.RowBytes);
+                context.Check();
+                int target = grid is null ? row : grid.Rows[row] - 1;
+                var output = target < 0 ? Span<byte>.Empty : data.Samples.AsSpan(target * stride, stride);
                 if(rowScratch is not null)
                 {
                     if(!decoder.ReadRow(rowScratch))throw context.Malformed();
@@ -143,7 +152,7 @@ internal sealed partial class BlankPageParser
                 }
             }
             if(pixels){data.Reserve(256);data.Plane=new(data.Width,data.Height,data.Components,data.Precision,data.RowBytes,data.Samples,data.Decode,
-                data.Stencil,data.Interpolate,data.ColorKey,data.Matte,data.Mask?.Plane,new(identity.Object,identity.Generation,origin)){ColorSpace=data.ColorSpace,RenderingIntent=data.Intent};
+                data.Stencil,data.Interpolate,data.ColorKey,data.Matte,data.Mask?.Plane,new(identity.Object,identity.Generation,origin)){ColorSpace=data.ColorSpace,RenderingIntent=data.Intent,Grid=grid};
             }
             if(role==0)budget.AdmitImage(identity.Object,identity.Generation,origin);else budget.AdmitImageMask(identity.Object,identity.Generation,origin);
             budget.Check();transferred=true;return data;

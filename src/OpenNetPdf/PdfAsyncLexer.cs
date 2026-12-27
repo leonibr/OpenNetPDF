@@ -10,6 +10,20 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
     private readonly Stack<PdfLexer.Token> pending = new(3);
     private long bufferStart = -1;
     private int bufferCount;
+    private bool replayBuffers;
+    // Only the reader holding the session guard can borrow this raw input block.
+    internal PdfAsyncLexer? PageSource { private get; set; }
+
+    // Replay alternates between frame boundaries and the content cursor. Split
+    // the existing rental only when this access pattern actually occurs.
+    internal void UseReplayBuffers()
+    {
+        if (replayBuffers) return;
+        replayBuffers = true;
+        bufferCount = Math.Min(bufferCount, 2048);
+    }
+    private long previousStart = -1;
+    private int previousCount, slot;
     private bool filling;
     private long position;
     internal PdfSecurityStreamWindow? SecurityWindow;
@@ -38,6 +52,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
             buffer = null;
             ArrayPool<byte>.Shared.Return(retired, clearArray: true);
         }
+        PageSource = null;
         pending.Clear(); bufferStart = -1; bufferCount = 0;
     }
 
@@ -51,7 +66,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         budget.ScanByte(offset);
         budget.Work(1, offset);
         if (offset >= bufferStart && offset < bufferStart + bufferCount)
-            return ValueTask.FromResult((int)buffer![(int)(offset - bufferStart)]);
+            return ValueTask.FromResult((int)buffer![slot + (int)(offset - bufferStart)]);
         if (filling) throw new InvalidOperationException("Overlapping source refill.");
         budget.Storage(2560, offset); // 2048 refill plus512 live helper continuation.
         filling = true;
@@ -73,7 +88,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         int count = Math.Min(destination.Length, bufferCount - start);
         if (count < 8) return 0;
         if (!budget.TryWorkWithinLimits(2L * count, offset)) return 0;
-        buffer!.AsSpan(start, count).CopyTo(destination);
+        buffer!.AsSpan(slot + start, count).CopyTo(destination);
         return count;
     }
 
@@ -82,7 +97,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         if (destination.Length < 2 || !CanUseBufferedRange(position)) return 0;
         int start = (int)(position - bufferStart);
         int maximum = (int)Math.Min(End - position, Math.Min(destination.Length, bufferCount - start));
-        var data = buffer!.AsSpan(start, maximum);
+        var data = buffer!.AsSpan(slot + start, maximum);
         int count = 0;
         while (count < data.Length && !White(data[count]) && !Delimiter(data[count])) count++;
         // Each character incurs three byte visits and one character copy.
@@ -97,16 +112,32 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         try
         {
             budget.Check(offset);
-            var start = offset / 4096 * 4096;
+            int block = replayBuffers ? 2048 : 4096;
+            var start = offset / block * block;
+            if (replayBuffers)
+            {
+                (previousStart, bufferStart) = (bufferStart, previousStart);
+                (previousCount, bufferCount) = (bufferCount, previousCount);
+                slot = block - slot;
+                if (offset >= bufferStart && offset < bufferStart + bufferCount)
+                    return buffer![slot + (int)(offset - bufferStart)];
+            }
+            if (PageSource is { } source && source.bufferStart == start && offset < start + source.bufferCount)
+            {
+                bufferStart = start;
+                bufferCount = Math.Min(block, source.bufferCount);
+                source.buffer!.AsSpan(source.slot, bufferCount).CopyTo(buffer!.AsSpan(slot));
+                return buffer![slot + (int)(offset - start)];
+            }
             bufferStart = -1; bufferCount = 0;
             budget.Source.Seek(start, SeekOrigin.Begin);
             budget.Check(start);
-            var desired = (int)Math.Min(4096, budget.Length - start);
+            var desired = (int)Math.Min(block, budget.Length - start);
             var filled = 0;
             while (filled < desired)
             {
                 budget.Check(start + filled);
-                var count = await budget.Source.ReadAsync(buffer!.AsMemory(filled, desired - filled), budget.Token).ConfigureAwait(false);
+                var count = await budget.Source.ReadAsync(buffer!.AsMemory(slot + filled, desired - filled), budget.Token).ConfigureAwait(false);
                 budget.Check(start + filled);
                 if (count < 0 || count > desired - filled) throw new IOException("Source returned an invalid read count.");
                 if (count == 0) throw budget.Malformed(start + filled);
@@ -114,7 +145,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
             }
             budget.Check(offset);
             bufferStart = start; bufferCount = filled;
-            return buffer![(int)(offset - start)];
+            return buffer![slot + (int)(offset - start)];
         }
         finally { filling = false; budget.ReleaseStorage(2560); }
     }

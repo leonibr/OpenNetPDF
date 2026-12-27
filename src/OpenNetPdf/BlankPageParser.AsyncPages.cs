@@ -23,6 +23,19 @@ internal sealed partial class BlankPageParser
         while (current is not null)
         {
             budget.Work(1); // Child/completion visit.
+            if (LazySource is { } selection)
+            {
+                if (current.Kids is null)
+                {
+                    if (current.Depth != selection.lazyPath!.Count + 1) throw budget.Malformed();
+                    budget.ReleaseStorage(512L * current.Depth);
+                    break;
+                }
+                if (current.Depth > selection.lazyPath!.Count) throw budget.Malformed();
+                var selected = selection.lazyPath[current.Depth - 1];
+                current = await VisitAsync(selected, checked(current.Depth + 1), current).ConfigureAwait(false);
+                continue;
+            }
             if (current.Kids is not null && current.NextChild < current.Kids.Items.Count)
             {
                 var child = current.Kids.Items[current.NextChild++];
@@ -52,7 +65,9 @@ internal sealed partial class BlankPageParser
             if (reference.Object == catalogObject || visited.Contains(reference.Object)) throw budget.Malformed();
             budget.Storage(256);
             visited.Add(reference.Object);
-            var node = RequireDictionary(await ResolveAsync(reference, depth).ConfigureAwait(false));
+            var node = LazySource is { } retained
+                ? RequireDictionary(retained.resolved[reference.Object])
+                : RequireDictionary(await ResolveAsync(reference, depth).ConfigureAwait(false));
             if (parent is null)
             {
                 if (TryGet(node, "Parent", out var rootParent) && rootParent is not Null) throw budget.Malformed();
@@ -162,29 +177,30 @@ internal sealed partial class BlankPageParser
                     sourceInertOptionalContent = false;
                     ResetAsyncTextProgram(); ResetColorResources(); ResetPatternResources(); ResetTransparencyResourceGraph(); patternDecodedDataBytes = 0;
                     TryGet(node, "Contents", out var contents);
-                    BeginInlineSourcePage(count, contents);
+                    int pageNumber = SelectedPage ?? count;
+                    BeginInlineSourcePage(pageNumber, contents);
                     SeedCatalogOutputIntentProfiles();
                     resourceScope.Current = resourceScope.Root = await ReadAsyncTextResources(resourceValue).ConfigureAwait(false);
                     PdfPageTransparencyGroup? groupMetadata = null;
                     if (TryGet(node, "Group", out var pageGroup)) groupMetadata = await ReadPageTransparencyGroupAsync(pageGroup, TryAsyncEntry(reference.Object, out var pageEntry) ? pageEntry.Offset : 0).ConfigureAwait(false);
                     transparencyInvocations = maskTextDepth = 0;
-                    extractCurrentPage = extractionPage == count;
-                    AssetBeginPage(count, pageGroup);
+                    extractCurrentPage = extractionPage == pageNumber;
+                    AssetBeginPage(pageNumber, pageGroup);
                     ResetAsyncTextProgram();
                     var geometry = ReadPageGeometry(node, boxValue, cropValue, rotationValue) with { SourceTransparencyGroup = groupMetadata };
-                    await ProjectImportedPageAsync(count, reference, depth, parent, catalogObject, node,
+                    await ProjectImportedPageAsync(pageNumber, reference, depth, parent, catalogObject, node,
                         resourceValue, geometry, resourceScope.Current).ConfigureAwait(false);
                     boxes[count++] = geometry;
-                    RenderingBeginPage(count-1,geometry,resourceScope.Current,groupMetadata is not null?pageGroup:null);
+                    RenderingBeginPage(pageNumber,geometry,resourceScope.Current,groupMetadata is not null?pageGroup:null);
                     if (contents is not null and not Null)
-                    { structureWitnessPage = count - 1; await ReadAsyncTextProgram(contents, resourceScope.Current, resourceScope.Root).ConfigureAwait(false); }
+                    { structureWitnessPage = pageNumber; await ReadAsyncTextProgram(contents, resourceScope.Current, resourceScope.Root).ConfigureAwait(false); }
                     structureWitnessPage = null;
                     if(renderingCurrent)FinishRenderingExecution();
-                    if (sourceStructure is { } structured) CompleteSourceStructurePage(structured, count - 1);
+                    if (sourceStructure is { } structured) CompleteSourceStructurePage(structured, pageNumber);
                     await ValidateQueuedTransparencyResourcesAsync().ConfigureAwait(false);
                     await PreflightEditionResources(resourceValue, contents, true).ConfigureAwait(false);
-                    boxes[count - 1] = boxes[count - 1] with { CompatibilityReport = FinishCompatibility(count - 1) };
-                    FinishImportedPage(count - 1, boxes[count - 1].CompatibilityReport);
+                    boxes[count - 1] = boxes[count - 1] with { CompatibilityReport = FinishCompatibility(pageNumber) };
+                    FinishImportedPage(pageNumber, boxes[count - 1].CompatibilityReport);
                     renderingCurrent=false;
                 }
                 finally

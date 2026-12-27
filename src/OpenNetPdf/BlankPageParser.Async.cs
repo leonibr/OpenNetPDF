@@ -89,6 +89,8 @@ internal sealed partial class BlankPageParser
         var input = asyncLexer;
         try
         {
+            if (LazySource is { } source)
+                return (await ReadSelectedPageAsync(source, true).ConfigureAwait(false), null, 0);
             await ReadEditionHeaderAsync().ConfigureAwait(false);
             eof = await input.FindBackwardAsync("%%EOF", budget.Length).ConfigureAwait(false);
             input.Position = eof + 5; input.End = budget.Length;
@@ -159,6 +161,13 @@ internal sealed partial class BlankPageParser
             if (GeometryOnly)
             {
                 RequireName(catalog, "Type", "Catalog");
+                if (LazyPages)
+                {
+                    lazyCatalog = root;
+                    var pageRoot = RequiredReference(catalog, "Pages");
+                    StartLazyPages(pageRoot, await ResolveAsync(pageRoot, 1).ConfigureAwait(false));
+                    return ([], null, 0);
+                }
                 return (await ReadPagesAsync(RequiredReference(catalog, "Pages"), root.Object).ConfigureAwait(false), null, 0);
             }
             AdmitEdition(catalog);

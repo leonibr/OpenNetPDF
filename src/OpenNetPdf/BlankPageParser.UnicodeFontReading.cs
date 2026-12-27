@@ -2,7 +2,7 @@ namespace OpenNetPdf;
 
 internal sealed partial class BlankPageParser
 {
-    // Reader-owned, already admitted metadata. No program alias or validation
+    // Reader-owned, already admitted metadata. No validation
     // engine survives admission. The surrounding parser owns its retained charge,
     // just as it owns TextFont.Map and CidWidths until its storage checkpoint ends.
     private sealed record UnicodeCidFont(byte[] CidToGid, int GlyphCount, bool LegacyProfile,
@@ -161,11 +161,20 @@ internal sealed partial class BlankPageParser
             if (!double.IsFinite(defaultWidth)) throw budget.Malformed();
             foreach (var pair in unicode)
             { budget.Work(1); if (pair.Key >= map.Length / 2) throw budget.Malformed(); }
-            // The map transfers without a copy; program and all validation scratch
-            // are dropped first. No CID equality with cmap(scalar) is asserted.
+            // The map transfers without a copy. During rendering, hand the admitted
+            // program to the next matching resource without a second stream read.
             budget.Check(); budget.Storage(128);
             var result = new UnicodeCidFont(map, glyphCount, legacyProfile, legacySubset, allowedLow, allowedHigh);
             if (budget.Security is not null) budget.OwnSecurityPlaintext(map);
+            if (RenderingObserving && budget.Security is null && FindRenderingFont(font) is null)
+            {
+                ClearPendingFont();
+                pendingFontReference = programReference;
+                pendingFontStorage = programStorage;
+                pendingFontBytes = program;
+                program = null;
+                programStorage = 0;
+            }
             map = null; mapStorage = 0;
             return result;
         }

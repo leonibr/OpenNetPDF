@@ -36,11 +36,11 @@ dotnet build "$b" -c Release -p:BenchmarkPackage="$version" --no-restore
 worker=$b/bin/Release/net10.0/DocumentComparison.dll
 cmp "$archive" "$cache/opennetpdf/$version/opennetpdf.$version.nupkg"
 images=tests/fixtures/I08/mupdf-default-images.pdf
-for lib in npdf pdfium pdfpig pdfsharp itext aspose gembox spire; do
+for lib in npdf preview promote pdfium pdfpig pdfsharp itext aspose gembox spire; do
     measure() {
         taskset -c "$BENCH_CPU" dotnet "$worker" "$lib" "$1" "$2" "$3" "$out/$lib-$4.json"
     }
-    if [[ $lib != pdfium ]]; then
+    if [[ $lib != pdfium && $lib != preview && $lib != promote ]]; then
         measure create "$images" 2 create
         dotnet "$worker" verify "$out/$lib-create.pdf"
     fi

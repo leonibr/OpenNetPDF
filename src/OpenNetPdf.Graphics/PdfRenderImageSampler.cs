@@ -35,7 +35,7 @@ internal readonly struct PdfRenderImageSampler(IPdfRenderBudget budget,PdfRender
         if (plane.Width <= 0 || plane.Height <= 0 || plane.Components is <1 or >16
             || plane.Precision is < 1 or > 16 || plane.IsStencil && (plane.Precision != 1 || plane.Components != 1)
             || mask && plane.Components != 1 || plane.RowBytes != (long)plane.Width * plane.Components * bytes
-            || (long)plane.RowBytes * plane.Height != plane.Samples.Length || plane.Decode.Length != 2 * plane.Components)
+            || (plane.Grid is { } grid ? (long)grid.Width * grid.Height * plane.Components : (long)plane.RowBytes * plane.Height) != plane.Samples.Length || plane.Decode.Length != 2 * plane.Components)
             throw budget.Unsupported("I47-image-sample-profile", plane.Source);
         foreach (double value in plane.Decode.Span)
         { budget.Work(1); if (!double.IsFinite(value)) throw budget.Unsupported("I47-image-decode-profile", plane.Source); }
@@ -104,7 +104,15 @@ internal readonly struct PdfRenderImageSampler(IPdfRenderBudget budget,PdfRender
     internal ImageSample ImageTexel(PdfRenderImagePlane plane, int x, int y, PdfRenderImagePlane? matteMask = null)
     {
         int bytes = plane.Precision <= 8 ? 1 : 2, maximum = (1 << plane.Precision) - 1;
-        int at = y * plane.RowBytes + x * plane.Components * bytes;
+        int at;
+        if (plane.Grid is { } grid)
+        {
+            budget.Work(4);
+            int column = grid.Columns[x] - 1, row = grid.Rows[y] - 1;
+            if (column < 0 || row < 0) throw new InvalidOperationException("Missing JPEG sample.");
+            at = (row * grid.Width + column) * plane.Components;
+        }
+        else at = y * plane.RowBytes + x * plane.Components * bytes;
         budget.Work(4); bool transparent = !plane.ColorKey.IsEmpty;
         Span<int> raw = stackalloc int[16];
         for (int channel = 0; channel < plane.Components; channel++)

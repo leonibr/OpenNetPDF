@@ -13,11 +13,9 @@ worker=$b/bin/Release/net10.0/DocumentComparison.dll
 for lib in baseline strict preview pdfium pdfpig pdfsharp itext aspose gembox spire; do
     exe=$worker
     key=$lib
-    export STRICT=0
     case "$lib" in
         baseline) exe=$BASELINE_RUNNER; key=npdf ;;
-        strict) export STRICT=1; key=npdf ;;
-        preview) key=npdf ;;
+        strict) key=npdf ;;
     esac
     measure() {
         taskset -c "${BENCH_CPU:-0}" dotnet "$exe" "$key" "$1" "$2" "$3" "$out/$lib-$4.json"

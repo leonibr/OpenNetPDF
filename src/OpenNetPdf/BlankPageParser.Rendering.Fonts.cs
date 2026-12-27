@@ -4,12 +4,24 @@ namespace OpenNetPdf;
 
 internal sealed partial class BlankPageParser
 {
+    private Reference? pendingFontReference;
+    private byte[]? pendingFontBytes;
+    private long pendingFontStorage;
+
+    private void ClearPendingFont()
+    {
+        if (pendingFontBytes is null) return;
+        System.Array.Clear(pendingFontBytes);
+        pendingFontBytes = null;
+        budget.ReleaseStorage(pendingFontStorage);
+    }
+
     private sealed record RenderingFontResource(Dictionary Identity,PdfRenderTrueTypeProgram Program,byte[] Bytes,ushort[]? SimpleGlyphs);
     private readonly List<RenderingFontResource> renderingFonts=new();
     private RenderingFontResource? FindRenderingFont(Dictionary selected)
     {foreach(var item in renderingFonts){budget.Work(1);if(ReferenceEquals(item.Identity,selected))return item;}return null;}
     private void ClearRenderingFonts()
-    {foreach(var font in renderingFonts){System.Array.Clear(font.Bytes);if(font.SimpleGlyphs is { } simple)System.Array.Clear(simple);}renderingFonts.Clear();}
+    {ClearPendingFont();foreach(var font in renderingFonts){System.Array.Clear(font.Bytes);if(font.SimpleGlyphs is { } simple)System.Array.Clear(simple);}renderingFonts.Clear();}
     private RenderingFontResource LoadRenderingFont(Dictionary selected,TextFont font,long origin)
     {
         var pending=LoadRenderingFontCore(selected,font,origin,false);
@@ -46,8 +58,14 @@ internal sealed partial class BlankPageParser
         Reference? program=null;Dictionary? programDictionary=null;
         bool embedded=false;
         budget.Storage(96,origin);b.Work(3);
-        foreach(string key in new[]{"FontFile","FontFile2","FontFile3"})
-            if(await Get(descriptor,key).ConfigureAwait(false) is not null)embedded=true;
+        // Font programs are streams. Check the descriptor references here and
+        // let the stream reader below admit the selected header and body.
+        foreach (string key in new[] { "FontFile", "FontFile2", "FontFile3" })
+        {
+            if (!TryGet(descriptor, key, out var candidate) || candidate is Null) continue;
+            if (embedded || candidate is not Reference) throw budget.Malformed(origin);
+            embedded = true;
+        }
         if(bound.HasValue&&embedded)throw new ArgumentException("An embedded font cannot be replaced by a render binding.","options");
         if(!bound.HasValue)
         {
@@ -60,7 +78,8 @@ internal sealed partial class BlankPageParser
             foreach(var field in programDictionary.Items){b.Work(1);if(!Matches(field.Key,"Length")&&!Matches(field.Key,"Length1")&&!Matches(field.Key,"Filter")&&!Matches(field.Key,"DecodeParms"))throw b.Unsupported("I47-font-program",source);}
         }
         int allowance=(int)Math.Min(33554432L,bound is { } supplied?supplied.Program.Length:b.RemainingFontProgramBytes);
-        if(allowance<=0)throw b.Limit("MaxFontProgramBytes");
+        bool reuse = program is not null && program == pendingFontReference && pendingFontBytes is not null;
+        if(!reuse && allowance<=0)throw b.Limit("MaxFontProgramBytes");
         long storage=0;byte[]? bytes=null;ushort[]? simpleGlyphs=null;bool retained=false;
         try
         {
@@ -69,6 +88,13 @@ internal sealed partial class BlankPageParser
                 int boundLength=binding.Program.Length;if(boundLength>allowance)throw b.Limit("MaxFontProgramBytes");
                 budget.Storage(96L+boundLength,origin);storage=96L+boundLength;b.Work(2L*boundLength);bytes=new byte[boundLength];
                 for(int at=0;at<boundLength;at+=1024){int n=Math.Min(1024,boundLength-at);b.Work(n);binding.Program.Span.Slice(at,n).CopyTo(bytes.AsSpan(at,n));}
+            }
+            else if (reuse)
+            {
+                bytes = pendingFontBytes!;
+                storage = pendingFontStorage;
+                pendingFontBytes = null;
+                allowance = bytes.Length;
             }
             else bytes=await ReadUnicodeFontBytes(program!,allowance,"MaxFontProgramBytes",asynchronous,n=>storage=n).ConfigureAwait(false);
             if(programDictionary is not null&&await Get(programDictionary,"Length1").ConfigureAwait(false) is { } declared

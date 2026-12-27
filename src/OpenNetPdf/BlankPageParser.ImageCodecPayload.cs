@@ -152,6 +152,19 @@ internal sealed partial class BlankPageParser
         try
         {
             lease = new ContentLease(this, reference, patternResource: true, terminalImagePayload: terminal, imageCodecGlobals: !terminal);
+            if (terminal && decodedByte is null && useImageLimit && maximumBytes is null &&
+                lease.Cursor is null &&
+                lease.Length is > 0 and <= int.MaxValue && lease.Length <= ImageCodecEncodedLimit && CanReadRenderRange(false))
+            {
+                length = (int)lease.Length;
+                budget.Storage(ImageCodecArrayStorage(length), origin);
+                held = ImageCodecArrayStorage(length);
+                bytes = GC.AllocateUninitializedArray<byte>(length);
+                var read = ReadRenderRange(lease.Start, bytes, false);
+                if (!read.IsCompleted) throw new InvalidOperationException("Synchronous image read suspended.");
+                read.GetAwaiter().GetResult();
+                lease.MarkRawRangeRead();
+            }
             while (true)
             {
                 var next = lease.ReadByte(); if (next < 0) break;
@@ -196,6 +209,18 @@ internal sealed partial class BlankPageParser
                 allowTwoNative: true, allowTwoUpstream: true, allowThreeNative: true, allowThreeUpstream: true,
                 allowActualNativeCount: true, allowChainPrediction: true, allowChainPng: true,
                 patternResource: true, terminalImagePayload: terminal, imageCodecGlobals: !terminal).ConfigureAwait(false);
+            if (terminal && decodedByte is null && useImageLimit && maximumBytes is null &&
+                retain && lease is { Chain: null, Flate: null, Hex: null, Base85: null, SecurityWindow: null } &&
+                lease.Length is > 0 and <= int.MaxValue && lease.Length <= ImageCodecEncodedLimit && CanReadRenderRange(true))
+            {
+                length = (int)lease.Length;
+                budget.Storage(ImageCodecArrayStorage(length), origin);
+                held = ImageCodecArrayStorage(length);
+                bytes = GC.AllocateUninitializedArray<byte>(length);
+                capacity = length;
+                await ReadRenderRange(lease.Start, bytes, true).ConfigureAwait(false);
+                lease.Consumed = length;
+            }
             while (true)
             {
                 var next = await Byte().ConfigureAwait(false); if (next < 0) break;

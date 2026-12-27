@@ -257,6 +257,18 @@ internal sealed partial class BlankPageParser
                 if (lease.Start != start || lease.Length != length || lease.FrameEnd != frameEnd
                     || !current.SameReplayHeader(header!, lease.ReplayHeader!, start)
                     || formMode && !current.SameAsyncFormMetadata(header!, lease.ReplayHeader!, start)) throw current.budget.Malformed(start);
+                // An unfiltered member has a one-to-one byte offset and no decoder
+                // state. Its prefix was already consumed before suspension.
+                if (fetched > 0 && lease is { SecurityWindow: null, Hex: null, Base85: null, Flate: null, Chain: null }
+                    && current.asyncLexer!.SecurityWindow is null && current.budget.SecurityDictionaryStart is null
+                    && current.budget.AssetEncoded is null && current.budget.ActiveRecoveryScan is null)
+                {
+                    if ((ulong)fetched > (ulong)length) throw current.budget.Malformed(start);
+                    current.budget.Work(1, start);
+                    current.asyncLexer.UseReplayBuffers();
+                    lease.Consumed = fetched;
+                    return;
+                }
                 for (long skipped = 0; skipped < fetched; skipped++)
                 {
                     current.budget.Work(1, start);

@@ -28,4 +28,4 @@ for supported APIs, then rerun the check.
 
 The release script treats build warnings as errors. It installs each local package in
 a separate console project, checks for IntelliSense XML and runs the repository
-quickstart and the three package examples. Keep each example independently executable.
+quickstart and the four package examples. The preview example reads drawing.pdf from the preceding Core example.

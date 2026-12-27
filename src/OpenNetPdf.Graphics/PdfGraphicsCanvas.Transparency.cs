@@ -29,8 +29,33 @@ internal sealed partial class PdfGraphicsCanvas
         internal readonly bool DeferredBackdrop;
         internal bool[] Ready=[];
         internal readonly PdfRenderCompositeState Invocation;
-        internal readonly PdfRenderingIntent Intent;
-        internal readonly PdfRenderSource Source;
+        internal PdfRenderingIntent Intent;
+        internal PdfRenderSource Source;
+        internal bool TextGroup;
+        internal int First = int.MaxValue, End;
+        internal void Touch(int pixel)
+        {
+            First = Math.Min(First, pixel);
+            End = Math.Max(End, pixel + 1);
+        }
+        internal void ResetText()
+        {
+            // Include any backdrop-only visits made while closing nested groups.
+            for (int at = First; at < End;)
+            {
+                int count = Math.Min(256, End - at);
+                int stride = Components + 1;
+                budget.Work((2 * stride + 3) * count);
+                Array.Clear(Pixels, at * stride, count * stride);
+                Array.Clear(Initial, at * stride, count * stride);
+                Array.Clear(Alpha, at, count);
+                Array.Clear(Shape, at, count);
+                Array.Clear(Ready, at, count);
+                at += count;
+            }
+            First = int.MaxValue;
+            End = 0;
+        }
         internal readonly PdfRenderSoftMask? Mask;
         internal float[] Pixels,Initial=[],Shape=[],Alpha=[];
         internal ReadOnlyMemory<float> InvocationShape;
@@ -70,7 +95,7 @@ internal sealed partial class PdfGraphicsCanvas
     private sealed record FormScope(RenderBuffer<Vertex> Path,PdfRenderPoint Current,PdfRenderPoint Start,
         bool HasCurrent,bool AfterClose,bool PendingClip,bool PendingEvenOdd,bool InsideText,ClipPlane? TextClip,
         bool Composite,bool TextKnockout,FormScope? Parent);
-    private CompositeFrame? composite;
+    private CompositeFrame? composite, spareText;
     private FormScope? formScopes;
     private MaskPlane? masks;
     private PdfRenderCompositeState compositeState=PdfRenderCompositeState.Initial;
@@ -87,15 +112,26 @@ internal sealed partial class PdfGraphicsCanvas
     }
     private CompositeFrame Frame=>composite??=new(pixels,budget);
     private void BeginComposite(PdfRenderColorSpace? space,bool isolated,bool knockout,
-        PdfRenderCompositeState invocation,PdfRenderSoftMask? mask,PdfRenderSource origin,bool parentless=false,bool chargeInvocation=true)
+        PdfRenderCompositeState invocation,PdfRenderSoftMask? mask,PdfRenderSource origin,bool parentless=false,bool chargeInvocation=true,bool textGroup=false)
     {
         if(compositeDepth>=budget.MaxGroupDepth)throw budget.Limit("MaxGroupDepth");
         if(chargeInvocation)budget.ResourceInvocation(0);
         var parent=Frame;
         // Nonisolated ordinary groups inherit their parent's actual space.
         var target=isolated||parentless?space??parent.Space:parent.Space;
+        if (textGroup && spareText is { } spare && ReferenceEquals(spare.Parent, parent))
+        {
+            spareText = null;
+            spare.Source = origin;
+            spare.Intent = colorIntent;
+            composite = spare;
+            compositeDepth++;
+            return;
+        }
+        spareText?.Dispose();
+        spareText = null;
         var next=new CompositeFrame(parent,target,knockout,!isolated,
-            checked(width*height),invocation,colorIntent,origin,mask,budget);
+            checked(width*height),invocation,colorIntent,origin,mask,budget) { TextGroup = textGroup };
         try
         {
             if(mask is {Luminosity:true}&&!isolated)
@@ -156,6 +192,7 @@ internal sealed partial class PdfGraphicsCanvas
             var frame=selected;
             for(int hop=0;hop<level;hop++){budget.Work(1);frame=frame.Parent!;}
             if(!frame.DeferredBackdrop||frame.Ready[pixel])continue;
+            if (frame.TextGroup) frame.Touch(pixel);
             var parent=frame.Parent!;int n=frame.Components,pn=parent.Components;
             var backdrop=parent.Knockout?parent.Initial:parent.Pixels;
             double alpha=backdrop.Length==0?0:backdrop[pixel*(pn+1)+pn];
@@ -202,10 +239,19 @@ internal sealed partial class PdfGraphicsCanvas
             Span<double> channels=stackalloc double[4];Span<double> converted=stackalloc double[4];
             // All calculations use the completed frame until each parent pixel
             // is ready; no child data borrows mutable parent output here.
-            for(int p=0;p<width*height;p++)
+            int end = completed.TextGroup ? completed.End : width * height;
+            for(int p=completed.TextGroup ? completed.First : 0; p<end; p++)
             {
+                if (completed.Shape[p] == 0)
+                {
+                    int count = Math.Min(256, end - p);
+                    int next = completed.Shape.AsSpan(p, count).IndexOfAnyExcept(0f);
+                    int skipped = next < 0 ? count : next;
+                    budget.Work(skipped);
+                    p += skipped - 1;
+                    continue;
+                }
                 budget.Work(12+n);double alpha=completed.Alpha[p],shape=completed.Shape[p];
-                if(shape==0)continue;
                 for(int i=0;i<n;i++)
                 {
                     double initial=completed.Initial.Length==0?0:completed.Initial[p*(n+1)+i];
@@ -217,7 +263,19 @@ internal sealed partial class PdfGraphicsCanvas
                 CompositePixel(p,converted[..pn],shape,alpha,completed.Invocation,false,completed.Source,target:parent);
             }
         }
-        composite=parent;compositeDepth--;completed.Dispose();
+        if (ReferenceEquals(spareText?.Parent, completed))
+        {
+            spareText.Dispose();
+            spareText = null;
+        }
+        if (completed.TextGroup && spareText is null)
+        {
+            completed.ResetText();
+            spareText = completed;
+        }
+        else completed.Dispose();
+        composite = parent;
+        compositeDepth--;
     }
     private double MaskValue(PdfRenderSoftMask? mask,int pixel)
     {
@@ -226,12 +284,15 @@ internal sealed partial class PdfGraphicsCanvas
         {budget.Work(1);if(entry.Definition.Identity==mask.Identity)return entry.Values[pixel];}
         throw budget.Unsupported("UnexecutedRenderSoftMask",mask.Source);
     }
+    private static bool UnitChannel(double value) => value is >= 0 and <= 1;
+
     private void CompositePixel(int pixel,ReadOnlySpan<double> color,double shape,double alpha,
         PdfRenderCompositeState state,bool stroke,PdfRenderSource origin,double additionalMask=1,CompositeFrame? target=null)
     {
         var frame=target??Frame;int n=frame.Components,at=pixel*(n+1);double opacity=(stroke?state.Stroke:state.Fill)*MaskValue(state.Mask,pixel)*additionalMask;
-        budget.Work(32+8L*n);double fs=shape*(state.AlphaIsShape?opacity:1),a=alpha*opacity;
+        budget.Work(16);double fs=shape*(state.AlphaIsShape?opacity:1),a=alpha*opacity;
         if(fs==0)return;
+        if (frame.TextGroup) frame.Touch(pixel);
         if(a==0&&!frame.Knockout)
         {
             if(frame.Parent is not null)frame.Shape[pixel]=(float)Math.Clamp(fs+(1-fs)*frame.Shape[pixel],0,1);
@@ -241,13 +302,30 @@ internal sealed partial class PdfGraphicsCanvas
         Span<double> backdrop=stackalloc double[4],blend=stackalloc double[4];
         var initial=frame.Knockout?frame.Initial:frame.Pixels;
         double ab=initial.Length==0?0:initial[at+n];
-        for(int i=0;i<n;i++)backdrop[i]=ab>0?Math.Clamp(initial[at+i]/ab,0,1):0;
-        PdfBlendFunctions.Blend(state.Blend,backdrop[..n],color,blend[..n],n==4,budget,origin);
+        // Additive Normal returns the source channels. Keep the original
+        // arithmetic for partial backdrops to preserve the rounding order.
+        bool normal = state.Blend == PdfBlendMode.Normal && n == 3 && color.Length == 3 &&
+            UnitChannel(color[0]) && UnitChannel(color[1]) && UnitChannel(color[2]);
+        if (normal && a == 1 && fs == 1 && (ab == 0 || ab == 1))
+        {
+            frame.Pixels[at] = (float)color[0];
+            frame.Pixels[at + 1] = (float)color[1];
+            frame.Pixels[at + 2] = (float)color[2];
+            frame.Pixels[at + 3] = 1;
+            if (frame.Parent is not null) frame.Shape[pixel] = frame.Alpha[pixel] = 1;
+            return;
+        }
+        budget.Work(16 + 8L * n);
+        if (!normal)
+        {
+            for(int i=0;i<n;i++)backdrop[i]=ab>0?Math.Clamp(initial[at+i]/ab,0,1):0;
+            PdfBlendFunctions.Blend(state.Blend,backdrop[..n],color,blend[..n],n==4,budget,origin);
+        }
         double previous=frame.Pixels[at+n];
         for(int i=0;i<n;i++)
         {
             double baseColor=frame.Knockout?(1-fs)*frame.Pixels[at+i]+(fs-a)*(initial.Length==0?0:initial[at+i]):(1-a)*frame.Pixels[at+i];
-            frame.Pixels[at+i]=(float)Math.Clamp(Finite(baseColor+a*((1-ab)*color[i]+ab*blend[i])),0,1);
+            frame.Pixels[at+i]=(float)Math.Clamp(Finite(baseColor+a*((1-ab)*color[i]+ab*(normal ? color[i] : blend[i]))),0,1);
         }
         frame.Pixels[at+n]=(float)Math.Clamp(Finite(frame.Knockout?(1-fs)*previous+(fs-a)*ab+a:(1-a)*previous+a),0,1);
         if(frame.Parent is not null)
@@ -308,6 +386,49 @@ internal sealed partial class PdfGraphicsCanvas
         Span<double> channels=stackalloc double[4];for(int i=0;i<Frame.Components;i++)channels[i]=paint.Values[i];
         CompositePixel(pixel,channels[..Frame.Components],coverage*paint.Shape,coverage*paint.Shape,compositeState,stroke,source,paint.Alpha);
     }
+    // Full coverage across a solid Normal span has a constant source and
+    // opacity. Only initialized backdrops with unit alpha can use this path.
+    private int CompositeSolidSpan(int row, int x, ref NativePaint paint, bool ignoreClip)
+    {
+        var frame = Frame;
+        if (frame.Components != 3 || frame.Knockout || frame.AlphaOnly ||
+            compositeState.Blend != PdfBlendMode.Normal || compositeState.Mask is not null ||
+            compositeState.AlphaIsShape || paint.NoPaint || paint.Shape != 1 || paint.Alpha != 1 ||
+            paint.SourceSpace is not null || paint.Shading is not null || paint.Mesh is not null ||
+            paint.Tiling is not null) return 0;
+        double a = paintingStroke ? compositeState.Stroke : compositeState.Fill;
+        if (a <= 0 || a >= 1 || !UnitChannel(paint.Values[0]) ||
+            !UnitChannel(paint.Values[1]) || !UnitChannel(paint.Values[2])) return 0;
+        int count = 0;
+        int limit = Math.Min(32, width - x);
+        while (count < limit)
+        {
+            int p = row + x + count;
+            if (rowMask[x + count] != ushort.MaxValue ||
+                (!ignoreClip && clip is not null && clip.Samples[p] != ushort.MaxValue) ||
+                (frame.DeferredBackdrop && !frame.Ready[p]) || frame.Pixels[4 * p + 3] != 1) break;
+            count++;
+        }
+        budget.Work(12 + 5 * (count + 1));
+        if (count == 0) return 0;
+        budget.Work(20 * count);
+        double keep = 1 - a;
+        double red = a * paint.Values[0], green = a * paint.Values[1], blue = a * paint.Values[2];
+        for (int p = row + x; p < row + x + count; p++)
+        {
+            int at = p * 4;
+            frame.Pixels[at] = (float)(keep * frame.Pixels[at] + red);
+            frame.Pixels[at + 1] = (float)(keep * frame.Pixels[at + 1] + green);
+            frame.Pixels[at + 2] = (float)(keep * frame.Pixels[at + 2] + blue);
+            if (frame.Parent is not null)
+            {
+                frame.Shape[p] = 1;
+                frame.Alpha[p] = (float)(a + keep * frame.Alpha[p]);
+            }
+        }
+        return count;
+    }
+
     public void BeginForm(PdfRenderGroup group,PdfRenderSoftMask? mask,PdfRenderCompositeState invocation)
     {
         Active(group.Source);if(formScopeDepth>=budget.MaxResourceDepth)throw budget.Limit("MaxResourceDepth");
@@ -348,6 +469,7 @@ internal sealed partial class PdfGraphicsCanvas
     }
     private void DisposeTransparency()
     {
+        spareText?.Dispose(); spareText = null;
         while(composite?.Parent is { } parent){var old=composite;composite=parent;old.Dispose();}composite=null;
         while(masks is { } mask){masks=mask.Next;Array.Clear(mask.Values);budget.Release(mask.Storage);}
         while(formScopes is { } form){formScopes=form.Parent;form.Path.Dispose();form.TextClip?.Dispose();budget.Release(512);}

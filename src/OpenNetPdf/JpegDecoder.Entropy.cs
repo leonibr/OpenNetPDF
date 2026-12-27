@@ -45,11 +45,54 @@ internal sealed partial class JpegDecoder
                 if (kind == 0 ? value > 11 : (value & 15) > 10) throw budget.Malformed(origin);
                 table.Values[i] = (byte)value;
             }
+            // Keep the scalar path for small streams and tight scratch budgets.
+            if (input.Length >= 4096 && budget.Limits.MaxImageCodecScratchBytes >= 65536) BuildPrefixes(table);
+        }
+    }
+
+    private void BuildPrefixes(Huffman table)
+    {
+        // Tables can be redefined between progressive scans. Clear unused
+        // prefixes too, so a miss always takes the canonical decoder.
+        if (table.Prefix.Length == 0) table.Prefix = Ints(256);
+        else { budget.Work(256); table.Prefix.AsSpan().Clear(); }
+        budget.Work(32);
+        for (int bits = 1; bits <= 8; bits++)
+        {
+            int length = 1 << (8 - bits);
+            for (int code = table.Min[bits]; code <= table.Max[bits]; code++)
+            {
+                budget.Work(length + 5);
+                int value = table.Values[table.Start[bits] + code - table.Min[bits]];
+                table.Prefix.AsSpan(code * length, length).Fill((bits << 8) | value);
+            }
         }
     }
 
     private int HuffmanValue(Huffman table)
     {
+        if (table.Prefix.Length != 0)
+        {
+            budget.Work(5);
+            if (entropyBits == 0) LoadEntropyByte();
+            int missing = 8 - entropyBits;
+            int prefix = (entropyByte << missing) & 255;
+            // Peek only. Never consume a marker, padding or a stuffed FF.
+            bool peek = missing != 0 && at < input.Length && input.Span[at] != 255;
+            if (peek) prefix |= input.Span[at] >> entropyBits;
+            int entry = table.Prefix[prefix];
+            int bits = entry >> 8;
+            if (bits != 0 && (bits <= entropyBits || peek))
+            {
+                if (bits > entropyBits)
+                {
+                    bits -= entropyBits;
+                    LoadEntropyByte();
+                }
+                entropyBits -= bits;
+                return entry & 255;
+            }
+        }
         var code = 0;
         for (var bits = 1; bits <= 16; bits++)
         {
@@ -61,15 +104,17 @@ internal sealed partial class JpegDecoder
         throw budget.Malformed(at);
     }
 
+    private void LoadEntropyByte()
+    {
+        entropyByte = Byte();
+        if (entropyByte == 255 && Byte() != 0) throw budget.Malformed(at - 2);
+        entropyBits = 8;
+    }
+
     private int Bit()
     {
         budget.Work(1);
-        if (entropyBits == 0)
-        {
-            entropyByte = Byte();
-            if (entropyByte == 255 && Byte() != 0) throw budget.Malformed(at - 2);
-            entropyBits = 8;
-        }
+        if (entropyBits == 0) LoadEntropyByte();
         entropyBits--;
         return (entropyByte >> entropyBits) & 1;
     }
@@ -77,7 +122,16 @@ internal sealed partial class JpegDecoder
     private int Bits(int count)
     {
         var result = 0;
-        for (var i = 0; i < count; i++) result = (result << 1) | Bit();
+        if (count == 0) return 0;
+        budget.Work(count);
+        while (count > 0)
+        {
+            if (entropyBits == 0) LoadEntropyByte();
+            int take = Math.Min(count, entropyBits);
+            entropyBits -= take;
+            result = (result << take) | ((entropyByte >> entropyBits) & ((1 << take) - 1));
+            count -= take;
+        }
         return result;
     }
 
@@ -166,9 +220,8 @@ internal sealed partial class JpegDecoder
             for (var vy = 0; vy < c.V && strip * c.V + vy < c.BlockRows; vy++)
                 for (var x = 0; x < c.BlockColumns; x++)
                 {
-                    BeforeMcu(); budget.Work(64); block.Clear();
-                    DecodeBlock(c, block, 0);
-                    InverseDct(block, c, x * 8, vy * 8);
+                    BeforeMcu();
+                    DecodeStreamingBlock(c, block, 0, x, vy);
                     AfterMcu();
                 }
         }
@@ -183,14 +236,31 @@ internal sealed partial class JpegDecoder
                     for (var vy = 0; vy < c.V; vy++)
                         for (var hx = 0; hx < c.H; hx++)
                         {
-                            budget.Work(64); block.Clear();
-                            DecodeBlock(c, block, i);
-                            InverseDct(block, c, (mx * c.H + hx) * 8, vy * 8);
+                            DecodeStreamingBlock(c, block, i, mx * c.H + hx, vy);
                         }
                 }
                 AfterMcu();
             }
         }
+    }
+
+    private void DecodeStreamingBlock(Component c, Span<int> block, int selector, int x, int y)
+    {
+        // Sequential entropy decoding writes coefficients without reading them.
+        // Omitted blocks still update predictors and undergo all syntax checks.
+        if (grid is not null)
+        {
+            budget.Work(6);
+            if (c.Columns[x] == 0 || c.Rows[stripIndex * c.V + y] == 0)
+            {
+                DecodeBlock(c, block, selector);
+                return;
+            }
+        }
+        budget.Work(64);
+        block.Clear();
+        DecodeBlock(c, block, selector);
+        InverseDct(block, c, x * 8, y * 8);
     }
 
     private void DecodeBlock(Component c, Span<int> block, int selector)
@@ -344,7 +414,7 @@ internal sealed partial class JpegDecoder
 
     private sealed class Huffman
     {
-        internal int[] Min = [], Max = [], Start = [];
+        internal int[] Prefix = [], Min = [], Max = [], Start = [];
         internal byte[] Values = [];
     }
 }

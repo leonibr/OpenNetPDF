@@ -87,6 +87,11 @@ internal sealed partial class PdfGraphicsCanvas
                     continue;
                 }
                 if (samples == 0) continue;
+                if (samples == ushort.MaxValue)
+                {
+                    int count = CompositeSolidSpan(row, x, ref color, ignoreCurrentClip);
+                    if (count > 0) { x += count - 1; continue; }
+                }
                 budget.Work(24);
                 var coverage = System.Numerics.BitOperations.PopCount((uint)samples) / 16d;
                 CompositePaintPixel(row+x,ref color,coverage,paintingStroke,samples);
@@ -107,6 +112,24 @@ internal sealed partial class PdfGraphicsCanvas
         // Samples on a left boundary are inside; right boundaries are outside.
         var first = (int)Math.Clamp(Math.Ceiling(Math.Max(0, left) * 4 - .5), 0, width * 4L);
         var end = (int)Math.Clamp(Math.Ceiling(Math.Min(width, right) * 4 - .5), 0, width * 4L);
+        // Combine four adjacent subpixel samples into one row-mask update.
+        if (end - first >= 4)
+        {
+            while ((first & 3) != 0)
+            {
+                budget.Work(1);
+                rowMask[first >> 2] |= (ushort)(1 << (sampleY * 4 + (first & 3)));
+                first++;
+            }
+            ushort mask = (ushort)(15 << (sampleY * 4));
+            while (end - first >= 4)
+            {
+                int count = Math.Min(512, (end - first) >> 2);
+                budget.Work(count);
+                for (int i = 0; i < count; i++) rowMask[(first >> 2) + i] |= mask;
+                first += count * 4;
+            }
+        }
         for (var sampleX = first; sampleX < end; sampleX++)
         {
             budget.Work(1);

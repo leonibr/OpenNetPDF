@@ -17,7 +17,9 @@ internal static class Adapters
 
     internal static Adapter Select(string key) => key switch
     {
-        "npdf" => new("OpenNetPDF", typeof(PdfDocument).Assembly.GetName().Version!.ToString(), "MIT", OpenNpdf, CreateNpdf),
+        "npdf" => new("OpenNetPDF", typeof(PdfDocument).Assembly.GetName().Version!.ToString(), "MIT", path => OpenNpdf(path, Mode.Strict), CreateNpdf),
+        "preview" => new("OpenNetPDF preview", typeof(PdfDocument).Assembly.GetName().Version!.ToString(), "MIT", path => OpenNpdf(path, Mode.Preview), null),
+        "promote" => new("OpenNetPDF preview + validate", typeof(PdfDocument).Assembly.GetName().Version!.ToString(), "MIT", path => OpenNpdf(path, Mode.Promote), null),
         "pdfpig" => new("PdfPig", "0.1.16", "Apache-2.0", OpenPig, CreatePig),
         "pdfsharp" => new("PDFsharp", "6.2.4", "MIT", OpenSharp, CreateSharp),
         "itext" => new("iText", "9.8.2", "AGPL / commercial", OpenIText, CreateIText),
@@ -28,7 +30,9 @@ internal static class Adapters
         _ => throw new ArgumentException("Unknown adapter.", nameof(key))
     };
 
-    private static int OpenNpdf(string path)
+    private enum Mode { Strict, Preview, Promote }
+
+    private static int OpenNpdf(string path, Mode mode)
     {
         using var source = File.OpenRead(path);
         const long limit = 512L * 1024 * 1024;
@@ -37,10 +41,14 @@ internal static class Adapters
                 MaxAttachmentAggregateEncodedBytes = limit, MaxAttachmentDecodedBytes = limit, MaxAttachmentAggregateBytes = limit,
                 MaxWorkPerOperation = 100_000_000 }
             : new PdfOpenOptions { MaxWorkPerOperation = 100_000_000 };
-#if !PACKAGE_BENCHMARK
-        if (Environment.GetEnvironmentVariable("STRICT") != "1")
-            return PdfDocument.Preview.Open(source, options).PageCount;
-#endif
+        if (mode != Mode.Strict)
+        {
+            var preview = PdfDocument.OpenPreview(source, options);
+            if (mode == Mode.Preview) return preview.PageCount;
+            using var validated = preview.Validate();
+            if (validated.PageCount != preview.PageCount) throw new InvalidDataException("Page count changed.");
+            return validated.PageCount;
+        }
         using var full = PdfDocument.Open(source, options);
         return full.PageCount;
     }

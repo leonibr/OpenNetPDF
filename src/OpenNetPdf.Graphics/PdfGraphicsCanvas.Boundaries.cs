@@ -6,8 +6,34 @@ internal sealed partial class PdfGraphicsCanvas
         => Finite(Finite(along.X - origin.X) * Finite(point.Y - origin.Y)
             - Finite(along.Y - origin.Y) * Finite(point.X - origin.X));
 
+    private RenderBuffer<Edge>? rowEdges;
+    private double edgeRow;
+
+    // Include both endpoints: symbolic perturbation can put a point on
+    // either side of a vertex at an exact integer Y.
+    private ReadOnlySpan<Edge> EdgesNear(double y)
+    {
+        var all = edges!.Span;
+        if (all.Length < 8) return all;
+        double row = Math.Floor(y);
+        if (row != edgeRow)
+        {
+            rowEdges ??= new(budget, 32);
+            rowEdges.Clear();
+            foreach (var edge in all)
+            {
+                budget.Work(4);
+                if (Math.Max(edge.From.Y, edge.To.Y) >= row && Math.Min(edge.From.Y, edge.To.Y) <= row + 1)
+                    rowEdges.Add(edge);
+            }
+            edgeRow = row;
+        }
+        return rowEdges!.Span;
+    }
+
     private void CollectBoundaryCoverage(bool evenOdd)
     {
+        edgeRow = double.NaN;
         boundaryHits!.Clear();
         foreach (var point in pointFills!.Span)
         {
@@ -130,7 +156,7 @@ internal sealed partial class PdfGraphicsCanvas
         // Winding at P + epsilon*D, represented symbolically. No arbitrary
         // tolerance can jump over a valid very thin region or across a hole.
         var winding = 0;
-        foreach (var edge in edges!.Span)
+        foreach (var edge in EdgesNear(point.Y))
         {
             budget.Work(64);
             var fromY = CompareNear(point.Y, direction.Y, edge.From.Y);

@@ -31,7 +31,7 @@ public sealed partial class PdfDocument
             return await OpenClassicAsync(source, limits, token, recoveryOptions, securityOpening).ConfigureAwait(false);
     }
 
-    private static async Task<PdfDocument> OpenClassicAsync(Stream source, PdfOpenOptions limits, CancellationToken token, PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null, bool preview = false)
+    private static async Task<PdfDocument> OpenClassicAsync(Stream source, PdfOpenOptions limits, CancellationToken token, PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null, bool preview = false, PdfLazyDocument? lazy = null)
     {
         var operation = recoveryOptions is null ? "OpenAsync" : "OpenRecoveredAsync";
         RecoveryInterpretation? interpretation = null;
@@ -51,6 +51,7 @@ public sealed partial class PdfDocument
             if (!source.CanRead) throw new ArgumentException("Source must be readable.", nameof(source));
             if (!source.CanSeek)
             {
+                if (preview) throw new ArgumentException("Preview requires a seekable stream.", nameof(source));
                 if (limits.AsyncScratchFactory is null) throw new PdfException("UnsupportedFeature", operation, featureId: "PDF-001");
                 var opening = OpenWithScratchAsync(source, limits, token, started, recoveryOptions, securityOpening);
                 scratchTransferred = true; // Returned core owns failure cleanup as well as successful transfer.
@@ -71,11 +72,20 @@ public sealed partial class PdfDocument
             {
                 parser = new BlankPageParser(budget, asynchronous: true,structuralSourceAdmission:true)
                 {
-                    GeometryOnly = preview,
-                    RecycleAsyncSyntax = securityOpening is null && !limits.SanitizationSource
+                    LazyPages = lazy is not null, GeometryOnly = preview,
+                    RecycleAsyncSyntax = lazy is null && securityOpening is null && !limits.SanitizationSource
                         && !limits.SanitizationActions && !limits.SanitizationMetadata
                 };
                 parsed = await parser.ParseAsync().ConfigureAwait(false);
+                if (lazy is not null)
+                {
+                    budget.Check();
+                    var owner = new PdfDocument(source, true, budget, [], null) { lazyIndex = parser };
+                    lazy.Attach(owner, parser);
+                    parser = null;
+                    published = true;
+                    return owner;
+                }
                 await parser.ClearAsyncParsingAsync().ConfigureAwait(false);
                 if (limits.SanitizationSource || limits.SanitizationActions || limits.SanitizationMetadata) parser.ClearSanitizationState();
                 parser = null;

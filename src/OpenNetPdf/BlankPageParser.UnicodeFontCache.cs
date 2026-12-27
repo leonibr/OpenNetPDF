@@ -2,7 +2,7 @@ namespace OpenNetPdf;
 
 internal sealed partial class BlankPageParser
 {
-    // Ordinary extraction/import opts in here. Appearance admission also reuses
+    // Ordinary extraction, rendering and import opts in here. Appearance admission also reuses
     // validated fonts in an exact lexical scope, subject to the exclusions below.
     internal bool ReuseUnicodeFontMetadata { get; init; }
     private UnicodeFontMetadataEntry? unicodeFontMetadata;
@@ -19,7 +19,7 @@ internal sealed partial class BlankPageParser
 
     private bool CanReuseUnicodeFontMetadata(Dictionary? scope)
         => (ReuseUnicodeFontMetadata || formAppearanceContext is not null || annotationGeometryObserver is not null)
-            && scope is not null && renderingBudget is null
+            && scope is not null
             && assetPage < 0 && redactionOperation is null && budget.Security is null
             && !budget.SanitizationSource && !budget.SanitizationActions && !budget.SanitizationMetadata
             && !sanitizationMetadataSelected && !sanitizationAttachmentsSelected

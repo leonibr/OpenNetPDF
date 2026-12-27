@@ -9,6 +9,9 @@ internal sealed record PdfRenderImagePlane(int Width,int Height,int Components,i
     bool IsStencil,bool Interpolate,ReadOnlyMemory<int> ColorKey,ReadOnlyMemory<double> Matte,
     PdfRenderImagePlane? Mask,PdfRenderSource Source)
 {
+    // Width, Height and RowBytes describe the source. With a grid, Samples
+    // stores only the selected 8-bit JPEG texels in compact row-major order.
+    internal PdfRenderSampleGrid? Grid { get; init; }
     internal PdfRenderColorSpace? ColorSpace { get; init; }
     internal PdfRenderingIntent? RenderingIntent { get; init; }
 }

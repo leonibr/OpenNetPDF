@@ -112,3 +112,29 @@ unmatched normal appearances refuse with `I48-appearance-required`; no field V,
 first state, regenerated artwork or host font is substituted. Actual appearance
 programs retain existing font/codec/color/numeric profiles, and all verification
 remains deferred.
+
+## Experimental single-page rendering
+
+Use [RenderLazy and RenderLazyAsync](../../docs/guides/r1-guide.md#extract-or-render-one-page)
+with a matching synchronous or asynchronous lazy reader. They preserve the original
+zero-based page index and require a stable caller-owned stream. The selected page
+must have no annotations. Encrypted, tagged-structure and AcroForm documents
+require full open. Dispose the returned pixels. See the
+[benchmark and test commands](../../tests/integration/LazyContent/README.md).
+
+### Measuring page work
+
+Reader and renderer budgets both apply. Check `PdfException.LimitName` to distinguish
+reader `MaxWorkPerOperation` and `MaxLifetimeWork` from renderer `MaxWork`.
+The latter also covers subsequent pixel copies. A smaller output area can reduce
+compositing costs. Some image transforms still require full decoding.
+Validated embedded font metadata can be reused in the same resource scope during
+a render. Font programs and text compositing buffers are released when the operation ends.
+See the [rendering trials](../../tests/integration/LazyContent/README.md#rendering-work-trials)
+for reproducible per-page measurements.
+
+For axis-aligned JPEG XObjects on a smaller device grid, rendering selects
+the original texels that nearest-neighbour or bilinear sampling can reach.
+Full input validation and logical decoded-byte limits still apply. The
+[reader and JPEG trials](../../tests/integration/LazyContent/README.md#reader-work-and-resolution-aware-jpeg-trials)
+show where default limits still prevent a thumbnail.

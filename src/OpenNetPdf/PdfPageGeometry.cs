@@ -11,4 +11,14 @@ internal sealed record PdfPageGeometry(PdfPageBox MediaBox, PdfPageBox? Explicit
     internal CopiedPdfValue? ImportedTransparencyGroup { get; init; }
     internal PdfCompatibilityReport? CompatibilityReport { get; init; }
     internal PdfPageBox CropBox => ExplicitCropBox ?? MediaBox;
+
+    internal PdfPageInfo ToPageInfo(int pageIndex) => new(pageIndex, MediaBox)
+    {
+        CropBox = ExplicitCropBox,
+        Rotation = Rotation,
+        BleedBox = ExplicitBleedBox,
+        TrimBox = ExplicitTrimBox,
+        ArtBox = ExplicitArtBox,
+        CompatibilityReport = CompatibilityReport
+    };
 }

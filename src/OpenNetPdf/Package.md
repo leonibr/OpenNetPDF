@@ -27,6 +27,24 @@ using (var document = PdfDocument.Open(buffer, new() { MaxInputBytes = 4096, Max
 File.WriteAllBytes("drawing.pdf", buffer.ToArray());
 ```
 
+## Preview page layout before opening content
+
+Run this example alongside the drawing from the first example. Preview reads the page tree and geometry. Use a direct `OpenAsync` when you already need a fully opened document.
+
+```csharp
+using OpenNetPdf;
+
+await using var source = File.OpenRead("drawing.pdf");
+var preview = await PdfDocument.OpenPreviewAsync(source);
+Console.WriteLine($"{preview.PageCount} pages, first box {preview.GetPageInfo(0).MediaBox}");
+
+// Only do this when content is needed. Errors in deferred content can surface here.
+await using var document = await preview.ValidateAsync();
+if (document.PageCount != preview.PageCount) throw new InvalidDataException();
+```
+
+Keep the caller-owned readable, seekable stream at position zero initially and its bytes unchanged until the document is disposed. Preview requires `LeaveOpen = true` (the default). Validation rewinds the source and runs the full reader once with fresh counters under the original limits. Supply any password again. The synchronous pair is `OpenPreview` and `Validate`.
+
 ## Choose the operation and limits
 
 - Read with `PdfDocument.Open` or `OpenAsync`. Keep the source stable until disposal. For a nonseekable input supply the matching scratch factory and a scratch limit. Streams stay open by default.

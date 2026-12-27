@@ -217,7 +217,7 @@ internal sealed partial class PdfGraphicsCanvas : IPdfRenderCanvas
         Active(source);if(insideText)throw budget.Unsupported("NestedRenderTextObject",source);
         insideText=true;
         textKnockoutGroup=compositeState.TextKnockout;
-        if(textKnockoutGroup)BeginComposite(Frame.Space,false,true,PdfRenderCompositeState.Initial,null,source);
+        if(textKnockoutGroup)BeginComposite(Frame.Space,false,true,PdfRenderCompositeState.Initial,null,source,textGroup:true);
     }
     public void EndText(PdfRenderSource source)
     {
@@ -297,6 +297,7 @@ internal sealed partial class PdfGraphicsCanvas : IPdfRenderCanvas
         clip?.Dispose(); clip = null;textClip?.Dispose();textClip=null; ReleaseDash(cleanup: true);
         path?.Dispose(); path = null; edges?.Dispose(); edges = null;
         boundaries?.Dispose(); boundaries = null; pointFills?.Dispose(); pointFills = null;
+        rowEdges?.Dispose(); rowEdges = null;
         boundaryHits?.Dispose(); boundaryHits = null;
         crossings?.Dispose(); crossings = null; states?.Dispose(); states = null;
         Array.Clear(pixels); pixels = []; Array.Clear(rowMask); rowMask = [];

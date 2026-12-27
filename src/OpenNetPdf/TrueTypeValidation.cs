@@ -75,6 +75,10 @@ public sealed partial class PdfDocumentBuilder
                         (ulong)oldBegin < (ulong)begin + bytes) throw Malformed(entry + 8);
                 }
             }
+            // Keep the contribution of each complete, aligned table word.
+            // Partial words, gaps and directory bytes still need a separate visit.
+            bool combine = ExternalWork is not null && count <= 64 && operation is "Render" or "RenderAsync";
+            uint contribution = 0;
             var adjustment = 0;
             for (var i = 0; i < count; i++)
             {
@@ -87,14 +91,32 @@ public sealed partial class PdfDocumentBuilder
                 for (var at = 0; at < bytes; at += 4)
                 {
                     var word = PaddedWord(begin + at, Math.Min(4, bytes - at));
+                    if (combine && bytes - at >= 4) contribution = unchecked(contribution + word);
                     if (head && at == 8) word = 0;
                     sum = unchecked(sum + word);
                 }
                 if (sum != UInt32(entry + 4)) throw Malformed(entry + 4);
             }
-            uint whole = 0;
-            for (var at = 0; at < length; at += 4)
-                whole = unchecked(whole + PaddedWord(at, Math.Min(4, length - at)));
+            uint whole = contribution;
+            for (int next = 0; next < length;)
+            {
+                int gapEnd = length, resume = length;
+                if (combine)
+                {
+                    for (int i = 0; i < count; i++)
+                    {
+                        int begin = (int)UInt32(20 + 16 * i);
+                        if (begin < next || begin >= gapEnd) continue;
+                        int aligned = (int)UInt32(24 + 16 * i) & ~3;
+                        if (aligned == 0) continue;
+                        gapEnd = begin;
+                        resume = begin + aligned;
+                    }
+                }
+                for (int at = next; at < gapEnd; at += 4)
+                    whole = unchecked(whole + PaddedWord(at, Math.Min(4, gapEnd - at)));
+                next = resume;
+            }
             if (whole != 0xb1b0afba) throw Malformed(adjustment);
             if (IsCff) { CffDirectory(count); return; }
             for (var i = 0; i < count; i++)

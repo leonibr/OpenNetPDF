@@ -9,7 +9,7 @@ public sealed partial class PdfDocument
         try
         {
             ObjectDisposedException.ThrowIf(disposed, this);
-            if (pageIndex < 0 || pageIndex >= pages.Length) throw new ArgumentOutOfRangeException(nameof(pageIndex));
+            if (pageIndex < 0 || pageIndex >= (lazyIndex?.LazyPageCount ?? pages.Length)) throw new ArgumentOutOfRangeException(nameof(pageIndex));
             var limits = CopyTextOptions(options ?? new());
             return GetPageTextCoreAsync(pageIndex, limits, cancellationToken);
         }
@@ -38,9 +38,10 @@ public sealed partial class PdfDocument
                     RecycleAsyncSyntax = recovery is null && budget.Security is null && !budget.SanitizationSource
                         && !budget.SanitizationActions && !budget.SanitizationMetadata
                 };
+                parser.LazySource = lazyIndex;
                 parser.SelectTextPage(pageIndex, limits, optionalContentIdentity);
                 parsed = await parser.ParseAsync().ConfigureAwait(false);
-                if (parsed.Pages.Length != pages.Length || !SamePageGeometry(parsed.Pages[pageIndex], pages[pageIndex])) throw budget.Malformed();
+                CheckExecutedPage(parsed.Pages, pageIndex);
                 parsed = default;
                 if (RecoveryReport is not null) budget.Storage(128);
                 candidate = parser.FinishText().WithRecovery(RecoveryReport);

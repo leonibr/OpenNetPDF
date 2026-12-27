@@ -128,6 +128,12 @@ internal sealed partial class BlankPageParser
     private (PdfPageGeometry[] Pages, PdfDocumentInfo? Info, long InfoStorage) ParseCore(bool revisionEnvelope)
     {
         retainRevisionSections = revisionEnvelope;
+        if (LazySource is { } source)
+        {
+            var selection = ReadSelectedPageAsync(source, false);
+            if (!selection.IsCompleted) throw new InvalidOperationException("Synchronous page execution suspended.");
+            return (selection.GetAwaiter().GetResult(), null, 0);
+        }
         ReadEditionHeader();
         eof = lexer.FindBackward("%%EOF", budget.Length);
         lexer.Position = eof + 5;
@@ -207,6 +213,13 @@ internal sealed partial class BlankPageParser
         if (GeometryOnly)
         {
             RequireName(catalog, "Type", "Catalog");
+            if (LazyPages)
+            {
+                lazyCatalog = rootRef;
+                var pageRoot = RequiredReference(catalog, "Pages");
+                StartLazyPages(pageRoot, Resolve(pageRoot, 1));
+                return ([], null, 0);
+            }
             return (ReadPages(RequiredReference(catalog, "Pages"), rootRef.Object), null, 0);
         }
         AdmitEdition(catalog);
@@ -374,6 +387,19 @@ internal sealed partial class BlankPageParser
         while (current is not null)
         {
             budget.Work(1); // Child/completion visit.
+            if (LazySource is { } selection)
+            {
+                if (current.Kids is null)
+                {
+                    if (current.Depth != selection.lazyPath!.Count + 1) throw budget.Malformed();
+                    budget.ReleaseStorage(512L * current.Depth);
+                    break;
+                }
+                if (current.Depth > selection.lazyPath!.Count) throw budget.Malformed();
+                var selected = selection.lazyPath[current.Depth - 1];
+                current = Visit(selected, checked(current.Depth + 1), current);
+                continue;
+            }
             if (current.Kids is not null && current.NextChild < current.Kids.Items.Count)
             {
                 var child = current.Kids.Items[current.NextChild++];
@@ -400,7 +426,9 @@ internal sealed partial class BlankPageParser
             if (reference.Object == catalogObject || visited.Contains(reference.Object)) throw budget.Malformed();
             budget.Storage(256);
             visited.Add(reference.Object);
-            var node = RequireDictionary(Resolve(reference, depth));
+            var node = LazySource is { } retained
+                ? RequireDictionary(retained.resolved[reference.Object])
+                : RequireDictionary(Resolve(reference, depth));
             if (parent is null)
             {
                 if (TryGet(node, "Parent", out var rootParent) && rootParent is not Null) throw budget.Malformed();
@@ -509,31 +537,32 @@ internal sealed partial class BlankPageParser
                 sourceInertOptionalContent = false;
                 ClearSourceMarkerState(textProgram); textProgram = null; ResetColorResources(); ResetPatternResources(); ResetTransparencyResourceGraph(); patternDecodedDataBytes = 0;
                 TryGet(node, "Contents", out var contents);
-                BeginInlineSourcePage(count, contents);
+                int pageNumber = SelectedPage ?? count;
+                BeginInlineSourcePage(pageNumber, contents);
                 SeedCatalogOutputIntentProfiles();
                 if (importSelection is not null)
-                    ProjectBlankPage(count, reference, depth, parent, catalogObject, node,
+                    ProjectBlankPage(pageNumber, reference, depth, parent, catalogObject, node,
                         resourceValue, ReadPageGeometry(node, boxValue, cropValue, rotationValue));
                 boxes[count++] = ReadPageBox(node, boxValue, cropValue, resourceValue, rotationValue);
                 rootTextResources = textResources = ReadTextResources(resourceValue);
                 if (TryGet(node, "Group", out var pageGroup)) boxes[count - 1] = boxes[count - 1] with { SourceTransparencyGroup = ReadPageTransparencyGroup(pageGroup, index[reference.Object].Offset) };
                 transparencyInvocations = maskTextDepth = 0;
-                extractCurrentPage = count - 1 == extractionPage;
-                AssetBeginPage(count - 1, pageGroup);
-                RenderingBeginPage(count-1,boxes[count-1],textResources,TryGet(node,"Group",out var renderingGroup)?renderingGroup:null);
+                extractCurrentPage = pageNumber == extractionPage;
+                AssetBeginPage(pageNumber, pageGroup);
+                RenderingBeginPage(pageNumber,boxes[count-1],textResources,TryGet(node,"Group",out var renderingGroup)?renderingGroup:null);
                 ClearSourceMarkerState(textProgram); textProgram = null;
                 if (contents is not null and not Null)
-                { structureWitnessPage = count - 1; ReadContents(contents); }
+                { structureWitnessPage = pageNumber; ReadContents(contents); }
                 structureWitnessPage = null;
-                if (sourceStructure is { } structured) CompleteSourceStructurePage(structured, count - 1);
+                if (sourceStructure is { } structured) CompleteSourceStructurePage(structured, pageNumber);
                 var editionPreflight = PreflightEditionResources(resourceValue, contents, false);
                 if (!editionPreflight.IsCompleted) throw new InvalidOperationException("Synchronous edition preflight suspended.");
                 editionPreflight.GetAwaiter().GetResult();
                 FinishTextProgram();
                 if(renderingCurrent)FinishRenderingExecution();
                 ValidateQueuedTransparencyResources();
-                boxes[count - 1] = boxes[count - 1] with { CompatibilityReport = FinishCompatibility(count - 1) };
-                FinishImportedPage(count - 1, boxes[count - 1].CompatibilityReport);
+                boxes[count - 1] = boxes[count - 1] with { CompatibilityReport = FinishCompatibility(pageNumber) };
+                FinishImportedPage(pageNumber, boxes[count - 1].CompatibilityReport);
                 renderingCurrent=false;
             }
             budget.Storage(512); // Reserve active explicit frame before allocation.

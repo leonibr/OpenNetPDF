@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/OpenNetPdf.Rendering/OpenNetPdf.Rendering.csproj" />
+    <None Include="../../fixtures/I12/simple-truetype-basic.pdf" Link="simple-truetype-basic.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

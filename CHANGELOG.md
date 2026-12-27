@@ -8,6 +8,8 @@ update fully qualified names and reflection strings, and recompile. The library 
 are now `OpenNetPdf.dll` and `OpenNetPdf.Layout.dll`. Update any direct DLL references
 or assembly-name lookups. See the [naming map](docs/naming.md) for project locations.
 
+Use `PdfDocument.OpenPreview` or `OpenPreviewAsync` for page count and layout on a seekable stream. [Validate later](docs/guides/r1-guide.md#preview-page-geometry) to obtain a full document. Existing opens keep their strict behavior.
+
 The first preview targets .NET 10. Core supports selected PDF reading, writing, text extraction, image embedding, vector drawing and page assembly workflows. Layout adds paragraph and table pagination.
 
 Document information now accepts PDFDocEncoding text and preserves supported creation and modification dates. This includes the creator, producer and creation date in the PDFsharp two-page comparison file.

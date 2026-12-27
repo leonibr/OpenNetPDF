@@ -2,7 +2,8 @@ namespace OpenNetPdf;
 
 // Original managed implementation of ITU T.81 Annexes B, C, F and G.
 // Caller owns encoded input and its storage charge for the complete cursor lifetime.
-// No caller I/O occurs here. ReadRow writes one tight canonical Gray8/RGB8 row.
+// No caller I/O occurs here. ReadRow writes canonical Gray8/RGB8 samples.
+// Only the rasterizer can request a compact subset of a row.
 internal sealed partial class JpegDecoder : IImageRowDecoder
 {
     private readonly ImageCodecBudget budget;
@@ -77,50 +78,109 @@ internal sealed partial class JpegDecoder : IImageRowDecoder
         }
     }
 
+    private PdfRenderSampleGrid? grid;
+    private int stripIndex;
+
+    internal void SelectSamples(PdfRenderSampleGrid selected)
+    {
+        grid = selected;
+        for (int i = 0; i < Components; i++)
+        {
+            var c = components[i]!;
+            c.Columns = Masks(selected.Columns, c.PaddedColumns, c.H, maxH);
+            c.Rows = Masks(selected.Rows, c.PaddedRows, c.V, maxV);
+        }
+
+        byte[] Masks(int[] map, int blocks, int factor, int maximum)
+        {
+            var masks = Bytes(blocks);
+            for (int i = 0; i < map.Length; i++)
+            {
+                if ((i & 127) == 0) budget.Work(6 * Math.Min(128, map.Length - i));
+                if (map[i] == 0) continue;
+                int sample = i * factor / maximum;
+                masks[sample >> 3] |= (byte)(1 << (sample & 7));
+            }
+            return masks;
+        }
+    }
+
     public bool ReadRow(Span<byte> destination)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
         budget.Check();
-        if (destination.Length != RowBytes) throw new ArgumentException("A complete JPEG row is required.", nameof(destination));
+        bool skip = grid is not null && row < Height && grid.Rows[row] == 0;
+        int expected = grid is null ? RowBytes : skip ? 0 : grid.Width * Components;
+        if (destination.Length != expected) throw new ArgumentException("A complete JPEG row is required.", nameof(destination));
         if (row == Height) { Complete(); return false; }
         var strip = row / (8 * maxV);
         if (loadedStrip != strip)
         {
+            stripIndex = strip;
             if (streaming) DecodeStreamingStrip(strip);
             else LoadRetainedStrip(strip);
             loadedStrip = strip;
         }
-        for (var x = 0; x < Width; x++)
+        // Sparse rendering still consumes every entropy block and charges
+        // logical decoded bytes for the full resolution, even for skipped rows.
+        if (grid is not null)
         {
             budget.Work(1);
-            var first = Sample(components[0]!, x, row);
+            budget.Produced(RowBytes);
+        }
+        if (!skip) WriteRow(destination);
+        row++;
+        if (row == Height) Complete();
+        return true;
+    }
+
+    private void WriteRow(Span<byte> destination)
+    {
+        Span<int> offsets = stackalloc int[3];
+        budget.Work(3 * Components);
+        for (int i = 0; i < Components; i++)
+        {
+            var c = components[i]!;
+            offsets[i] = (row * c.V / maxV - loadedStrip * c.V * 8) * c.Stride;
+        }
+        // Ordinary full rows preserve per-pixel decoded-byte accounting.
+        int perPixel = 1 + 2 * Components + (Components == 3 && transform == 1 ? 9 : 0);
+        for (int x = 0; x < Width; x++)
+        {
+            int target = x;
+            if (grid is not null)
+            {
+                if ((x & 63) == 0) budget.Work(Math.Min(64, Width - x));
+                if (grid.Columns[x] == 0) continue;
+                target = grid.Columns[x] - 1;
+                budget.Work(perPixel);
+            }
+            else if ((x & 63) == 0) budget.Work(Math.Min(64, Width - x) * perPixel);
+            var first = Sample(components[0]!, offsets[0], x);
             if (Components == 1)
             {
-                budget.Produced(1); destination[x] = first;
+                if (grid is null) budget.Produced(1);
+                destination[target] = first;
                 continue;
             }
-            var second = Sample(components[1]!, x, row);
-            var third = Sample(components[2]!, x, row);
+            var second = Sample(components[1]!, offsets[1], x);
+            var third = Sample(components[2]!, offsets[2], x);
             if (transform == 1)
             {
                 // Fixed-point JPEG YCbCr inverse, nearest integer with ties toward +infinity.
                 var cb = second - 128; var cr = third - 128;
-                budget.Work(9);
                 var r = first + ((91881 * cr + 32768) >> 16);
                 var g = first + ((-22554 * cb - 46802 * cr + 32768) >> 16);
                 var b = first + ((116130 * cb + 32768) >> 16);
-                budget.Produced(3);
-                destination[3 * x] = Clamp(r); destination[3 * x + 1] = Clamp(g); destination[3 * x + 2] = Clamp(b);
+                if (grid is null) budget.Produced(3);
+                destination[3 * target] = Clamp(r); destination[3 * target + 1] = Clamp(g); destination[3 * target + 2] = Clamp(b);
             }
             else
             {
-                budget.Produced(3);
-                destination[3 * x] = first; destination[3 * x + 1] = second; destination[3 * x + 2] = third;
+                if (grid is null) budget.Produced(3);
+                destination[3 * target] = first; destination[3 * target + 1] = second; destination[3 * target + 2] = third;
             }
         }
-        row++;
-        if (row == Height) Complete();
-        return true;
     }
 
     public void Complete()
@@ -142,7 +202,7 @@ internal sealed partial class JpegDecoder : IImageRowDecoder
         if (disposed) return;
         disposed = true;
         // Drop payload references before returning the owning operation's accounting lease.
-        input = default; components = []; tables = []; quantization = []; quantizationDefined = [];
+        input = default; grid = null; components = []; tables = []; quantization = []; quantizationDefined = [];
         scanComponents = []; scanDc = []; scanAc = [];
         var released = storage; storage = 0;
         budget.Release(released);
@@ -356,15 +416,9 @@ internal sealed partial class JpegDecoder : IImageRowDecoder
         retained = true;
     }
 
-    private byte Sample(Component c, int x, int y)
-    {
-        budget.Work(3);
-        // Nearest-neighbour, top-left anchored rational expansion handles factors 1..4,
-        // including non-divisors of the maximum. No inferred color-management operation.
-        var sx = x * c.H / maxH;
-        var sy = y * c.V / maxV - loadedStrip * c.V * 8;
-        return c.Strip[sy * c.Stride + sx];
-    }
+    // Top-left anchored rational expansion, including non-divisors of maxH.
+    private byte Sample(Component c, int offset, int x) =>
+        c.Strip[offset + x * c.H / maxH];
 
     private int Byte()
     {
@@ -508,7 +562,7 @@ internal sealed partial class JpegDecoder : IImageRowDecoder
         internal int PaddedColumns, PaddedRows, Stride, Predictor;
         internal bool QuantizationLatched, SequentialDone;
         internal int[] History = [], Quantization = [], Coefficients = [];
-        internal byte[] Strip = [];
+        internal byte[] Strip = [], Columns = [], Rows = [];
     }
 
     private static ReadOnlySpan<byte> ZigZag =>

@@ -19,6 +19,10 @@ node "$p/package-report.mjs"
 
 Open `artifacts/preview-benchmark/index.html` or `comparison.pdf`. The accessible text tables in `results.md` include SHA-256 hashes for the package and inputs. Only these three files are intended for the release gallery. The same directory also contains raw measurements, validation outputs and an isolated package cache. Keep those local.
 
+## Deferred validation
+
+The fourth page reports `OpenPreview` and `OpenPreview` followed immediately by `Validate`. Compare these separately from the full-reader rankings. A preview checks the page tree and geometry while deferring content checks. Immediate validation adds a second pass. The raw `preview-*.json` and `promote-*.json` measurements are in the same output directory as the full reader results.
+
 ## Read the numbers
 
 - **Open** includes opening a document, getting the page count and disposing the reader. The inputs are OpenNetPDF’s vector output and the [two-page image fixture](../../tests/fixtures/I08/mupdf-default-images.pdf). Readers differ in validation and deferred parsing. OpenNetPDF uses the public full reader. No rendering time is included.

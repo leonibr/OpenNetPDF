@@ -23,34 +23,106 @@ internal sealed partial class JpegDecoder
     // Coefficient rows and intermediate samples are never retained as full images.
     private void InverseDct(ReadOnlySpan<int> coefficients, Component component, int x, int y)
     {
+        int columns = 255, rows = 255;
+        if (grid is not null)
+        {
+            budget.Work(6);
+            columns = component.Columns[x >> 3];
+            rows = component.Rows[stripIndex * component.V + (y >> 3)];
+            if (columns == 0 || rows == 0) return;
+        }
         budget.Work(64);
+        // Constant blocks still require both rounding steps.
+        if (coefficients[1..64].IndexOfAnyExcept(0) < 0)
+        {
+            budget.Work(72);
+            long dc = ((long)coefficients[0] * component.Quantization[0] * Basis[0] + 8192) >> 14;
+            byte value = ToSample(dc * Basis[0]);
+            for (int line = 0; line < 8; line++)
+                component.Strip.AsSpan((y + line) * component.Stride + x, 8).Fill(value);
+            return;
+        }
         Span<long> intermediate = stackalloc long[64];
-        for (var v = 0; v < 8; v++)
-            for (var column = 0; column < 8; column++)
+        Span<long> frequencies = stackalloc long[8];
+        Span<long> samples = stackalloc long[8];
+        for (int v = 0; v < 8; v++)
+        {
+            budget.Work(24);
+            for (int u = 0; u < 8; u++)
             {
-                long sum = 0;
-                for (var u = 0; u < 8; u++)
-                {
-                    budget.Work(4);
-                    var k = v * 8 + u;
-                    sum += (long)coefficients[k] * component.Quantization[k] * Basis[u * 8 + column];
-                }
-                intermediate[v * 8 + column] = (sum + 8192) >> 14;
+                int k = v * 8 + u;
+                frequencies[u] = (long)coefficients[k] * component.Quantization[k];
             }
-        for (var line = 0; line < 8; line++)
-            for (var column = 0; column < 8; column++)
+            TransformLine(frequencies, samples);
+            for (int column = 0; column < 8; column++)
+                intermediate[column * 8 + v] = (samples[column] + 8192) >> 14;
+        }
+        for (int column = 0; column < 8; column++)
+        {
+            if ((columns & (1 << column)) == 0) continue;
+            var lineInput = intermediate.Slice(column * 8, 8);
+            if (System.Numerics.BitOperations.PopCount((uint)rows) <= 2)
             {
-                long sum = 0;
-                for (var v = 0; v < 8; v++)
-                {
-                    budget.Work(3);
-                    sum += intermediate[v * 8 + column] * Basis[v * 8 + line];
-                }
-                var value = ((sum + 32768) >> 16) + 128;
-                budget.Work(1);
-                component.Strip[(y + line) * component.Stride + x + column] = (byte)Math.Clamp(value, 0L, 255L);
+                WriteSelectedLines(lineInput, component, x + column, y, rows);
+                continue;
             }
+            TransformLine(lineInput, samples);
+            budget.Work(8);
+            for (int line = 0; line < 8; line++)
+                component.Strip[(y + line) * component.Stride + x + column] = ToSample(samples[line]);
+        }
     }
+
+    // For one or two vertical taps a direct dot product avoids the
+    // intermediate even/odd sums. Keep both integer rounding stages.
+    private void WriteSelectedLines(ReadOnlySpan<long> input, Component component, int x, int y, int rows)
+    {
+        while (rows != 0)
+        {
+            budget.Work(28);
+            int line = System.Numerics.BitOperations.TrailingZeroCount((uint)rows);
+            rows &= rows - 1;
+            long sum = 0;
+            for (int i = 0; i < 8; i++) sum += input[i] * Basis[i * 8 + line];
+            component.Strip[(y + line) * component.Stride + x] = ToSample(sum);
+        }
+    }
+
+    // Mirrored basis entries are equal at even frequencies and negated at odd
+    // frequencies. Combine the two halves before rounding, including negative ties.
+    private void TransformLine(ReadOnlySpan<long> frequencies, Span<long> samples)
+    {
+        budget.Work(24);
+        long dc = frequencies[0] * Basis[0];
+        if (frequencies[1..].IndexOfAnyExcept(0L) < 0)
+        {
+            samples.Fill(dc);
+            return;
+        }
+        Span<long> even = samples[..4], odd = samples[4..];
+        even.Fill(dc);
+        odd.Clear();
+        budget.Work(16);
+        for (int i = 1; i < 8; i++)
+        {
+            long amplitude = frequencies[i];
+            if (amplitude == 0) continue;
+            budget.Work(12);
+            var sums = (i & 1) == 0 ? even : odd;
+            for (int j = 0; j < 4; j++)
+                sums[j] += amplitude * Basis[i * 8 + j];
+        }
+        for (int j = 0; j < 4; j++)
+        {
+            long difference = even[j] - odd[j];
+            even[j] += odd[j];
+            odd[j] = difference;
+        }
+        odd.Reverse();
+    }
+
+    private static byte ToSample(long sum) =>
+        (byte)Math.Clamp(((sum + 32768) >> 16) + 128, 0L, 255L);
 
     private static ReadOnlySpan<short> Basis =>
     [

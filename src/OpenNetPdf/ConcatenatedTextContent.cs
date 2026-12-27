@@ -213,6 +213,8 @@ internal sealed partial class BlankPageParser
         private void Admit(long amount) { owner.budget.Check(Start); owner.budget.Storage(amount, Start); storage += amount; }
 
         internal long SourceDecodedPosition=>Cursor?.SourceDecodedPosition??consumed;
+        internal void MarkRawRangeRead() => consumed = Length;
+
         internal int CopyBufferedFontBytes(Span<byte> destination)
         {
             if (Cursor is not null || consumed >= Length) return 0;

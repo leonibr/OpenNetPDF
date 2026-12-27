@@ -13,6 +13,8 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" PrivateAssets="all" />
     <PackageReference Include="PdfPig" PrivateAssets="all" />
     <ProjectReference Include="../../src/OpenNetPdf/OpenNetPdf.csproj" />
+    <ProjectReference Include="../../src/OpenNetPdf.Rendering/OpenNetPdf.Rendering.csproj" />
+    <Compile Include="../integration/LazyContent/ContentFixture.cs" Link="ContentFixture.cs" />
     <ProjectReference Include="../../tools/OpenNetPdf.Tools.Measurements/OpenNetPdf.Tools.Measurements.csproj" />
     <None Include="../fixtures/I00/blank-letter.pdf" Link="Fixtures/blank-letter.pdf" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../fixtures/I00/wrong-startxref.pdf" Link="Fixtures/wrong-startxref.pdf" CopyToOutputDirectory="PreserveNewest" />

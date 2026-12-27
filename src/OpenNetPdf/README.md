@@ -59,7 +59,15 @@ raw/Flate/predictor/JPEG decoders and releases them after the renderer callback.
 Structural Open/Render admit native stencils, keys, explicit/soft masks and
 applicable Matte without widening other consumers' closed preservation/edit
 profiles. Source and canonical decoded production both count toward limits.
-No image/render/output check has run; see the shared rendering guide above.
+
+For JPEG inputs of at least 4 KiB with a codec scratch limit of at least 64 KiB,
+the decoder builds an eight-bit prefix table for each Huffman table in use.
+Each lookup table adds 1,024 bytes of entries plus array overhead to accounted
+scratch. Longer codes and ambiguous prefixes use the canonical decoder.
+Lookahead stops before an FF byte so normal stuffing, padding and restart
+checks still apply. The [rendering benchmark](../../tests/integration/LazyContent/README.md#jpeg-entropy-and-transparency-trials)
+covers both decoding and compositing.
+The benchmark covers selected gallery inputs. Broader image conformance is tracked in the shared rendering guide.
 
 I47-04A retains actual calibrated/default/Indexed source descriptors and bounded
 parameter/lookup payloads through guarded painting, with sync/async reacquisition
@@ -1064,20 +1072,29 @@ resource limits, ownership, report semantics and refusal behavior are documented
 the [Sanitization package README](../OpenNetPdf.Sanitization/README.md). The shared
 Web sample demonstrates this package at /features/PDF-054.
 
-## Experimental page preview
+## Page preview and deferred validation
 
-This worktree includes an internal `PdfDocument.Preview` prototype. Normal
-`Open` and `OpenAsync` still perform full admission. Preview reads the cross-reference
-index, authenticates the source and walks the page tree. It exposes only page
-count and media boxes. Content, resources, tagging and catalog features can
-still fail validation. Treat preview data as provisional.
+For sparse page access, the experimental [on-demand page reader](../../docs/guides/r1-guide.md#experimental-on-demand-page-geometry)
+retains the index until disposal or validation. Pair `OpenLazyAsync` with
+`GetPageInfoAsync`, or `OpenLazy` with `GetPageInfo`. Page counts and geometry
+are provisional until a strict open succeeds. The same reader can
+[extract page text](../../docs/guides/r1-guide.md#extract-or-render-one-page)
+with `GetPageText` or `GetPageTextAsync`. See the
+[page content benchmark](../../tests/integration/LazyContent/README.md) for measurements and test commands.
 
-Keep the caller-owned seekable stream open and unchanged from position zero
-through validation and use of the resulting document. Use `LeaveOpen = true`.
-Preview and full admission each use their own reader budgets. Calling
-`Validate` or `ValidateAsync` rewinds the source and runs full admission once.
-After a validation failure, discard the preview. For an immediate full read,
-use the normal document entry points directly.
+Use [PdfDocument.OpenPreview or OpenPreviewAsync](../../docs/guides/r1-guide.md#preview-page-geometry)
+to inspect page count, boxes and rotation. The reader checks the index,
+authenticates the source and walks the complete page tree. The resulting
+`PdfDocumentPreview` exposes detached page geometry through `GetPageInfo`.
+Content, resources, tagging and catalog features can still fail validation.
+
+Keep the caller-owned readable, seekable stream open and unchanged from position
+zero through validation and use of the resulting document. Use `LeaveOpen = true`.
+The preview keeps no password. Supply credentials again if needed.
+`Validate` or `ValidateAsync` rewinds the stream and runs a full open with the
+same limits and fresh counters. Cancellation before the attempt leaves it
+available. Once validation starts, even a failure consumes the attempt.
+Use `Open` or `OpenAsync` directly when the full document is always needed.
 
 Run these commands from the repository root with the pinned SDK.
 
@@ -1087,7 +1104,7 @@ dotnet test tests/OpenNetPdf.Tests.Core -c Release --filter FullyQualifiedName~D
 dotnet test OpenNetPdf.slnx -c Release
 ```
 
-For repeated preview reads this branch requests optimized JIT compilation for
+For repeated preview reads Core requests optimized JIT compilation for
 frequently used reader methods. That adds first-call compilation cost to
 applications using those paths. The synchronous preview for an exact
 `FileStream` uses a dedicated operation budget. It checks cancellation and

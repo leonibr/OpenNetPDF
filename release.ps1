@@ -17,7 +17,7 @@ foreach ($suite in 'Core','Web') {
 foreach ($project in 'OpenNetPdf','OpenNetPdf.Layout') {
     Invoke-DotNetStep pack "src/$project" -c Release --no-build -o $feed
 }
-# Compile each published example independently. Layout should resolve Core transitively.
+# Compile each example separately. The preview reads the preceding drawing. Layout resolves Core transitively.
 function Invoke-PackageExample {
     param([string]$Markdown, [int]$Index, [string]$Output)
     $blocks = [regex]::Matches((Get-Content $Markdown -Raw), '(?s)```csharp\s+(.*?)```')
@@ -74,6 +74,7 @@ foreach ($package in 'OpenNetPdf','OpenNetPdf.Layout') {
         if ($package -eq 'OpenNetPdf') {
             Invoke-PackageExample "$root/README.md" 0 letter.pdf
             Invoke-PackageExample "$installed/Package.md" 0 drawing.pdf
+            Invoke-PackageExample "$installed/Package.md" 1 drawing.pdf
         } else {
             Copy-Item "$root/tests/fixtures/I11/ABeeZee-Regular.ttf" licensed-font.ttf
             Invoke-PackageExample "$installed/Package.md" 0 paragraphs.pdf

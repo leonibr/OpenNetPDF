@@ -2,8 +2,8 @@
 
 These integration projects are non-packable. Normal builds preserve strict
 open behavior and exclude the experimental report writer. The separate
-comparison build enables the internal writer and preview adapters. Public
-OpenNetPDF API coverage is unchanged. Use the repository SDK, Linux x64,
+comparison build enables the internal writer. Both builds use the public
+preview API. Use the repository SDK, Linux x64,
 Python 3, Node, Chromium and the .NET 10.0.14 Native AOT toolchain.
 
 ## Database reports
@@ -75,4 +75,4 @@ against a fresh local worker and include browser scheduling overhead.
 ## First preview package comparison
 
 For the standalone two-page public-package run, use the [release benchmark instructions](../../../docs/benchmarks/README.md).
-The package build excludes the internal preview adapter and restores the locked peer set against a local Core archive.
+The package build restores the locked peer set against a local Core archive. The `npdf` adapter always uses full open. The `preview` adapter measures page count through OpenPreview. The `promote` adapter includes both preview and full validation. Each adapter runs in its own process on the same files. Only the full reader enters the cross-library tables.

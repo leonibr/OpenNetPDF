@@ -7,6 +7,36 @@ public static class PdfRasterizer
     public static Task<PdfRenderedPage> RenderAsync(PdfDocument document,int pageIndex,PdfRenderOptions? options=null,CancellationToken cancellationToken=default)
         =>RenderCore(document,pageIndex,options,true,cancellationToken).AsTask();
 
+    /// <summary>
+    /// Renders a zero-based page of an experimental OpenLazy reader. Dispose the returned pixels.
+    /// Keep the caller-owned source stable. Unsupported document features or exceeded limits can raise
+    /// PdfException. Pages with annotations require a strict open to resolve appearance streams.
+    /// </summary>
+    public static PdfRenderedPage RenderLazy(PdfLazyDocument document, int pageIndex, PdfRenderOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        var pending = document.BeginContentAsync(pageIndex, false, cancellationToken);
+        if (!pending.IsCompleted) throw new InvalidOperationException("Synchronous page selection suspended.");
+        var owner = pending.GetAwaiter().GetResult();
+        try { return Render(owner, pageIndex, options, cancellationToken); }
+        finally { document.EndContent(); }
+    }
+
+    /// <summary>
+    /// Renders a zero-based page of an experimental OpenLazyAsync reader. Dispose the returned pixels.
+    /// Keep the caller-owned source stable. Unsupported document features or exceeded limits can raise
+    /// PdfException. Pages with annotations require a strict open to resolve appearance streams.
+    /// </summary>
+    public static async Task<PdfRenderedPage> RenderLazyAsync(PdfLazyDocument document, int pageIndex,
+        PdfRenderOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        var owner = await document.BeginContentAsync(pageIndex, true, cancellationToken).ConfigureAwait(false);
+        try { return await RenderAsync(owner, pageIndex, options, cancellationToken).ConfigureAwait(false); }
+        finally { document.EndContent(); }
+    }
+
     private static async ValueTask<PdfRenderedPage> RenderCore(PdfDocument document,int pageIndex,PdfRenderOptions? options,bool asynchronous,CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(document);token.ThrowIfCancellationRequested();
@@ -50,7 +80,7 @@ public static class PdfRasterizer
         }
     }
 
-    internal sealed class RenderingSink(RenderOptionsSnapshot options,IPdfRenderBudget budget,int page,PdfRenderLimits limits,bool svgRaster=false):IPdfPageExecutionSink,IDisposable
+    internal sealed class RenderingSink(RenderOptionsSnapshot options,IPdfRenderBudget budget,int page,PdfRenderLimits limits,bool svgRaster=false):IPdfPageExecutionSink,IPdfRasterViewport,IDisposable
     {
         private PdfGraphicsCanvas? canvas;
         private byte[]? pixels;
@@ -59,6 +89,8 @@ public static class PdfRasterizer
         private bool completed;
         private readonly Dictionary<(PdfRenderReason Reason,long? Object,int? Generation),(PdfRenderSource Source,long Count)> diagnostics=new();
         internal int DiagnosticCount=>diagnostics.Count;
+        public (int Width, int Height, PdfRenderMatrix Transform) Viewport =>
+            (frame!.Width, frame.Height, frame.PageToDevice);
         private PdfGraphicsCanvas Canvas=>canvas??throw new InvalidOperationException("No live render page exists.");
         public void BeginPage(PdfPageInfo source)
         {
