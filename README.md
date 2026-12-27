@@ -29,7 +29,7 @@ Set-Content artifacts/first-chart/Directory.Packages.props '<Project />'
 dotnet add artifacts/first-chart package OpenNetPdf --version 0.1.0-alpha.1 --source "$PWD/artifacts/packages"
 ```
 
-Replace `artifacts/first-chart/Program.cs` with this example and run `dotnet run --project artifacts/first-chart` from the repository root. Open `letter.pdf` in your PDF viewer. Each bar is a closed path on a US Letter page. Coordinates are in points measured from the bottom left.
+Replace `artifacts/first-chart/Program.cs` with this example and run `dotnet run --no-restore` from `artifacts/first-chart`. Open `letter.pdf` in your PDF viewer. Each bar is a closed path on a US Letter page. Coordinates are in points measured from the bottom left.
 
 ```csharp
 using OpenNetPdf;

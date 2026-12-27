@@ -37,6 +37,7 @@ def consumer(work, output, name, package, feed, files, arguments=()):
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -80,9 +81,8 @@ Find the generated PDFs in this directory.
     with ZipFile(output / f"{name}.zip", "w", ZIP_DEFLATED) as archive:
         for path in sorted(directory.iterdir()):
             archive.write(path, path.name)
-    # Simulate an independent application without inheriting central versions.
-    for filename in ("Directory.Build.props", "Directory.Packages.props"):
-        (directory / filename).write_text("<Project />")
+    # Use only the .NET SDK defaults and the files in the downloadable project.
+    (directory / "Directory.Build.props").write_text("<Project />")
     run(directory, "dotnet", "restore", "--source", feed, "--packages", work / "cache")
     run(directory, "dotnet", "run", "-c", "Release", "--no-restore", "--", *arguments)
     for path in directory.glob("*.pdf"):
@@ -93,7 +93,7 @@ def card(output, stem, title, description, sample, package):
     path = output / (stem + ".pdf")
     with pymupdf.open(path) as pdf:
         count = len(pdf)
-        if sample == "Reports" and count != 3 or stem == "statement" and count < 2:
+        if (sample == "Reports" and count != 3) or (stem == "statement" and count < 2):
             raise ValueError(f"Unexpected page count for {stem}")
         if stem in ("letter", "invoice") and count != 1:
             raise ValueError(f"Expected one page for {stem}")
@@ -140,7 +140,11 @@ def build(feed, benchmark):
         if benchmark:
             directory = artifacts / "preview-benchmark"
             expected = (directory / "package.sha256").read_text().strip()
-            if hashlib.sha256((feed / f"OpenNetPdf.{version}.nupkg").read_bytes()).hexdigest() != expected:
+            archive = feed / f"OpenNetPdf.{version}.nupkg"
+            manifest = (directory / "results.md").read_text(encoding="utf8").splitlines()
+            if f"{expected}  {archive.name}" not in manifest:
+                raise ValueError("Regenerate the benchmark report for the latest package run.")
+            if hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
                 raise ValueError("The benchmark and gallery need the same Core package.")
             (output / "benchmark").mkdir()
             for filename in ("index.html", "comparison.pdf", "results.md"):
@@ -155,9 +159,15 @@ def build(feed, benchmark):
         for family in ("lato", "ibmplexmono", "spectral"):
             shutil.copy(assets / "fonts" / f"{family}-OFL.txt", output)
         destination = artifacts / "gallery"
+        backup = work / "previous"
         if destination.exists():
-            destination.rename(work / "previous")
-        output.rename(destination)
+            destination.rename(backup)
+        try:
+            output.rename(destination)
+        except OSError:
+            if backup.exists():
+                backup.rename(destination)
+            raise
         print(destination / "index.html")
 
 
