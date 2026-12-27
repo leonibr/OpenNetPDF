@@ -31,7 +31,7 @@ public sealed partial class PdfDocument
             return await OpenClassicAsync(source, limits, token, recoveryOptions, securityOpening).ConfigureAwait(false);
     }
 
-    private static async Task<PdfDocument> OpenClassicAsync(Stream source, PdfOpenOptions limits, CancellationToken token, PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null)
+    private static async Task<PdfDocument> OpenClassicAsync(Stream source, PdfOpenOptions limits, CancellationToken token, PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null, bool preview = false)
     {
         var operation = recoveryOptions is null ? "OpenAsync" : "OpenRecoveredAsync";
         RecoveryInterpretation? interpretation = null;
@@ -71,6 +71,7 @@ public sealed partial class PdfDocument
             {
                 parser = new BlankPageParser(budget, asynchronous: true,structuralSourceAdmission:true)
                 {
+                    GeometryOnly = preview,
                     RecycleAsyncSyntax = securityOpening is null && !limits.SanitizationSource
                         && !limits.SanitizationActions && !limits.SanitizationMetadata
                 };
@@ -85,6 +86,7 @@ public sealed partial class PdfDocument
                 parsed = (recovered.Pages, recovered.Info, recovered.InfoStorage); interpretation = recovered.Interpretation;
             }
             budget.ReleaseStorage(4096); rootReserved = false;
+            if (source.GetType() == typeof(FileStream)) budget.Check();
             budget.ReleaseParsingStorage(768L * parsed.Pages.Length + parsed.InfoStorage + (interpretation?.Storage ?? 0));
             var document = new PdfDocument(source, limits.LeaveOpen, budget, parsed.Pages, parsed.Info) { recovery = interpretation };
             parsed = default;

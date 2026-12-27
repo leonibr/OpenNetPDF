@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+
 namespace OpenNetPdf;
 
 // CPU-only admission for the Unicode static-glyf profile. The caller owns and
@@ -97,18 +99,10 @@ internal sealed partial class UnicodeTrueTypeValidation : IDisposable
                 0x76686561 or 0x766d7478 or 0x42415345 or 0x6b65726e or 0x53544154 or 0x564f5247 or 0x44534947))
                 throw Unsupported(entry);
             if (tag == 0x44534947 && limits.EmbeddingMode == PdfFontEmbeddingMode.Subset) throw Unsupported(entry);
-            uint sum = 0;
-            for (var at = 0; at < bytes; at += 4)
-            {
-                var word = PaddedWord((int)begin + at, (int)Math.Min(4L, (long)bytes - at));
-                if (tag == 0x68656164 && at == 8) word = 0;
-                sum = unchecked(sum + word);
-            }
+            var sum = Checksum((int)begin, (int)bytes, tag == 0x68656164 ? 8 : -1);
             if (sum != UInt32(entry + 4)) throw Malformed(entry + 4);
         }
-        uint whole = 0;
-        for (var at = 0; at < length; at += 4)
-            whole = unchecked(whole + PaddedWord(at, Math.Min(4, length - at)));
+        var whole = Checksum(0, length);
         if (whole != 0xb1b0afba) throw Malformed(Table(0x68656164).Begin + 8);
         // Directory order is by tag, independently of physical table order. Check
         // all bytes between extents as sfnt padding, without an uncharged sort or
@@ -221,8 +215,38 @@ internal sealed partial class UnicodeTrueTypeValidation : IDisposable
         if (Signed(at + 2) > Signed(at + 6)) throw Malformed(at + 2);
     }
     private int Signed(int at) => unchecked((short)UInt16(at));
-    private uint PaddedWord(int at, int bytes)
-    { Visit(at, bytes); uint value = 0; for (var i = 0; i < 4; i++) value = (value << 8) | (i < bytes ? data[at + i] : 0u); return value; }
+    private uint Checksum(int begin, int bytes, int zeroWord = -1)
+    {
+        // Check and charge each bounded chunk before reading the owned font bytes.
+        uint sum = 0;
+        for (var offset = 0; offset < bytes;)
+        {
+            int size = Math.Min(1024, bytes - offset);
+            int position = begin + offset;
+            Visit(position, size);
+            var chunk = data.AsSpan(position, size);
+            int aligned = size & ~3;
+            for (var at = 0; at < aligned; at += 4)
+                sum = unchecked(sum + BinaryPrimitives.ReadUInt32BigEndian(chunk[at..]));
+
+            if (aligned != size)
+            {
+                uint last = 0;
+                for (int at = aligned; at < size; at++)
+                    last |= (uint)chunk[at] << (24 - 8 * (at - aligned));
+                sum = unchecked(sum + last);
+            }
+            offset += size;
+        }
+        if (zeroWord >= 0 && zeroWord < bytes)
+        {
+            uint adjustment = 0;
+            for (int at = 0; at < Math.Min(4, bytes - zeroWord); at++)
+                adjustment |= (uint)data[begin + zeroWord + at] << (24 - 8 * at);
+            sum = unchecked(sum - adjustment);
+        }
+        return sum;
+    }
     private ushort UInt16(int at)
     { Visit(at, 2); return (ushort)((data[at] << 8) | data[at + 1]); }
     private uint UInt32(int at)

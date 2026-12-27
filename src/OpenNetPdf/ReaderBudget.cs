@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Diagnostics;
 
 namespace OpenNetPdf;
@@ -25,6 +26,8 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
     internal long Length { get; private set; } = length;
     private bool preparingScratch = preparingScratch;
     private readonly long scratchOwnerStorage = preparingScratch ? 2048 : 0;
+    internal bool FilePreview { get; init; }
+    private int previewChecks;
     private long lifetimeWork;
     private long operationWork;
     private long revisionWorkLimit = long.MaxValue, revisionStorageLimit = long.MaxValue;
@@ -121,12 +124,34 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
         Security?.RequireOperation(operationName);
     }
 
+    private int fileChecksRemaining;
+
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    internal void CheckBuffered(long? offset = null)
+    {
+        // Ordinary files have no user callbacks. Poll length at bounded intervals
+        // during CPU work, and unconditionally around refills and at publication.
+        if (Source.GetType() == typeof(FileStream) && operation is "Open" or "OpenAsync")
+        {
+            if (fileChecksRemaining > 0)
+            {
+                fileChecksRemaining--;
+                CheckCompletion(offset);
+                return;
+            }
+            fileChecksRemaining = 1023;
+        }
+        Check(offset);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal void Check(long? offset = null)
     {
         CheckCompletion(offset);
         if (!preparingScratch && Source.Length != Length) throw Malformed(offset);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal void CheckCompletion(long? offset = null)
     {
         token.ThrowIfCancellationRequested();
@@ -134,9 +159,22 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
         ImportOperation?.Check(offset);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal void Work(long amount, long? offset = null)
     {
-        Check(offset);
+        if (FilePreview)
+        {
+            token.ThrowIfCancellationRequested();
+            // Preview has its own reader budget. Sample the clock during bounded
+            // parsing work and perform full checks around I/O and before publication.
+            if ((previewChecks++ & 63) == 0) CheckBuffered(offset);
+            if (amount > Limits.MaxWorkPerOperation - operationWork) throw Limit("MaxWorkPerOperation", offset);
+            if (amount > Limits.MaxLifetimeWork - lifetimeWork) throw Limit("MaxLifetimeWork", offset);
+            operationWork += amount;
+            lifetimeWork += amount;
+            return;
+        }
+        CheckBuffered(offset);
         if (signingOperationLimits is { } signing && amount > signing.Work - operationWork) throw Limit("MaxSigningWork", offset);
         if (amount > Math.Min(Limits.MaxWorkPerOperation, revisionWorkLimit) - operationWork) throw Limit("MaxWorkPerOperation", offset);
         if (amount > Limits.MaxLifetimeWork - lifetimeWork) throw Limit("MaxLifetimeWork", offset);
@@ -149,7 +187,8 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
         lifetimeWork += amount;
     }
 
-    internal bool TryWorkWithinLimits(long amount, long offset)
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    internal bool TryWorkWithinLimits(long amount, long? offset)
     {
         if (ownedWork is not null) return false;
         try { Work(amount, offset); return true; }
@@ -158,6 +197,7 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
         { return false; }
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal void Storage(long amount, long? offset = null)
     {
         if (ImportOperation is not null) Check(offset);
@@ -191,6 +231,7 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
     }
     // The private signing scratch is intentionally extended, without starting a
     // new operation or resetting its work/storage/deadline/security ownership.
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal void BeginSignatureStaging() { Check(); preparingScratch = true; }
     internal void CompleteSignatureStaging(long stagedLength)
     { Length = stagedLength; preparingScratch = false; Check(); }

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 namespace OpenNetPdf;
 
 internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
@@ -10,7 +11,7 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
     public bool HasSourceOffsets => SecurityWindow is null;
     internal readonly record struct Token(string Text, long Offset, long? SourceObject = null, int? SourceGeneration = null);
     private readonly ReaderBudget budget;
-    private readonly byte[] buffer = new byte[4096]; // Covered by reserved 16 KiB workspace.
+    private readonly byte[] buffer; // Covered by reserved 16 KiB workspace.
     private long bufferStart = -1;
     private int bufferCount;
     private long position;
@@ -29,8 +30,28 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
         set { if (value < 0 || value > budget.Length) throw budget.Malformed(value); position = value; pending.Clear(); }
     }
 
-    internal PdfLexer(ReaderBudget budget) { this.budget = budget; End = budget.Length; }
+    // Synchronous file previews never suspend. Detach the thread-local buffer
+    // while in use and clear it on both success and failure.
+    [ThreadStatic] private static byte[]? availablePreviewBuffer;
+    internal PdfLexer(ReaderBudget budget)
+    {
+        this.budget = budget;
+        End = budget.Length;
+        if (budget.FilePreview && availablePreviewBuffer is { } bytes)
+        {
+            availablePreviewBuffer = null;
+            buffer = bytes;
+        }
+        else buffer = new byte[4096];
+    }
 
+    internal void ReleasePreviewBuffer()
+    {
+        Array.Clear(buffer);
+        availablePreviewBuffer = buffer;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal int At(long offset)
     {
         if (offset < 0 || offset >= budget.Length) return -1;
@@ -44,6 +65,10 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
         {
             budget.Check(offset);
             var start = offset / buffer.Length * buffer.Length;
+            // Fill the last window backwards from EOF so the trailer and its
+            // preceding cross-reference rows can share a single read.
+            if (budget.OperationName == "Open" && budget.Source.GetType() == typeof(FileStream) &&
+                budget.Length - start < buffer.Length) start = Math.Max(0, budget.Length - buffer.Length);
             bufferCount = 0;
             budget.Source.Seek(start, SeekOrigin.Begin);
             var desired = (int)Math.Min(buffer.Length, budget.Length - start);
@@ -85,9 +110,19 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
         throw budget.Malformed(); // A missing marker has no known source-byte location.
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal void Read(Span<byte> bytes)
     {
         if (position > End - bytes.Length) throw budget.Malformed(position);
+        // One classic cross-reference row, wholly inside the current raw buffer.
+        // Fall back to byte reads near a budget limit for exact diagnostics.
+        if (bytes.Length == 20 && budget.OperationName == "Open" && CanUseBufferedRange(position) &&
+            position - bufferStart <= bufferCount - bytes.Length && budget.TryWorkWithinLimits(bytes.Length, position))
+        {
+            buffer.AsSpan((int)(position - bufferStart), bytes.Length).CopyTo(bytes);
+            position += bytes.Length;
+            return;
+        }
         foreach (ref var value in bytes) value = (byte)At(position++);
     }
 
@@ -102,6 +137,7 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
 
     internal Token Peek() { var token = Next(); Push(token); return token; }
     internal void Push(Token token) => pending.Push(token);
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal Token Next()
     {
         var token = NextCore();
@@ -109,6 +145,7 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
             if (window.TryRead(token.Offset, out _)) return token with { Offset = window.Start };
         return token;
     }
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private Token NextCore()
     {
         if (pending.TryPop(out var saved)) return saved;
@@ -118,19 +155,47 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
         budget.Work(1, offset); // Recognized token.
         budget.Storage(64, offset);
         var first = (char)At(position++);
-        if (first is '[' or ']' or '(' or ')') return new(first.ToString(), offset);
+        if (first is '[' or ']' or '(' or ')') return new(PdfSyntaxAtoms.Delimiter(first), offset);
         if (first is '<' or '>')
         {
-            if (position < End && At(position) == first) { position++; return new(new string(first, 2), offset); }
-            return new(first.ToString(), offset);
+            if (position < End && At(position) == first) { position++; return new(first == '<' ? "<<" : ">>", offset); }
+            return new(PdfSyntaxAtoms.Delimiter(first), offset);
         }
-        var firstChunk = AllocateChunk(Math.Min(32, budget.Limits.MaxTokenBytes), offset);
+        int capacity = Math.Min(32, budget.Limits.MaxTokenBytes);
+        budget.CheckBuffered(offset);
+        budget.Storage(64 + capacity * 2L, offset);
+        var firstChunk = shortTokenChunk ?? new TokenChunk(new char[capacity]);
+        shortTokenChunk = null;
+        try { return ReadToken(first, offset, firstChunk); }
+        finally
+        {
+            firstChunk.Characters.AsSpan(0, firstChunk.Count).Clear();
+            firstChunk.Count = 0;
+            firstChunk.Next = null;
+            shortTokenChunk = firstChunk;
+        }
+    }
+
+    private TokenChunk? shortTokenChunk;
+
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    private Token ReadToken(char first, long offset, TokenChunk firstChunk)
+    {
         var current = firstChunk;
         budget.Work(1, offset);
         current.Characters[current.Count++] = first;
         var length = 1;
-        while (position < End && !White(At(position)) && !Delimiter(At(position)))
+        while (position < End)
         {
+            int room = Math.Min(current.Characters.Length - current.Count, budget.Limits.MaxTokenBytes - length);
+            int copied = CopyBufferedTokenTail(current.Characters.AsSpan(current.Count, room), offset);
+            if (copied > 0)
+            {
+                current.Count += copied;
+                length += copied;
+                continue;
+            }
+            if (White(At(position)) || Delimiter(At(position))) break;
             if (length >= budget.Limits.MaxTokenBytes) throw budget.Limit("MaxTokenBytes", offset);
             if (current.Count == current.Characters.Length)
             {
@@ -142,8 +207,14 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
             current.Characters[current.Count++] = character;
             length++;
         }
-        budget.Check(offset);
+        budget.CheckBuffered(offset);
         budget.Storage(24 + length * 2L, offset);
+        if (firstChunk.Next is null && PdfSyntaxAtoms.TryGet(firstChunk.Characters.AsSpan(0, length), out var known))
+        {
+            budget.Work(length, offset);
+            budget.CheckBuffered(offset);
+            return new(known!, offset);
+        }
         var text = string.Create(length, (Chunks: firstChunk, Budget: budget, Offset: offset),
             static (destination, state) =>
             {
@@ -152,11 +223,57 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
                 {
                     state.Budget.Work(chunk.Count, state.Offset);
                     chunk.Characters.AsSpan(0, chunk.Count).CopyTo(destination.Slice(written, chunk.Count));
-                    state.Budget.Check(state.Offset);
+                    state.Budget.CheckBuffered(state.Offset);
                     written += chunk.Count;
                 }
             });
         return new(text, offset);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    private bool CanUseBufferedRange(long offset)
+        => SecurityWindow is null && budget.SecurityDictionaryStart is null &&
+            budget.AssetEncoded is null && budget.ActiveRecoveryScan is null &&
+            offset >= bufferStart && offset < bufferStart + bufferCount &&
+            (budget.Source.GetType() == typeof(MemoryStream) || budget.Source.GetType() == typeof(FileStream));
+
+    internal int SkipBufferedJpegData(long offset, int remaining)
+    {
+        if (remaining < 8 || budget.OperationName != "Open" || !CanUseBufferedRange(offset)) return 0;
+        int start = (int)(offset - bufferStart);
+        int size = Math.Min(1024, Math.Min(remaining, bufferCount - start));
+        int marker = buffer.AsSpan(start, size).IndexOf((byte)0xff);
+        int count = marker < 0 ? size : marker;
+        // Retain both the JPEG byte charge and the source visit. Fall back
+        // near a limit so the byte reader reports the precise failing offset.
+        return count >= 8 && budget.TryWorkWithinLimits(2L * count, offset) ? count : 0;
+    }
+
+    internal int CopyBufferedFontBytes(long offset, Span<byte> destination)
+    {
+        if (!CanUseBufferedRange(offset)) return 0;
+        int start = (int)(offset - bufferStart);
+        int count = Math.Min(destination.Length, bufferCount - start);
+        // Each raw byte incurs the lease read, lexer visit and destination write.
+        if (count < 8 || !budget.TryWorkWithinLimits(3L * count, offset)) return 0;
+        buffer.AsSpan(start, count).CopyTo(destination);
+        return count;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+    private int CopyBufferedTokenTail(Span<char> destination, long origin)
+    {
+        if (destination.Length < 2 || !CanUseBufferedRange(position)) return 0;
+        int start = (int)(position - bufferStart);
+        int maximum = (int)Math.Min(End - position, Math.Min(destination.Length, bufferCount - start));
+        var data = buffer.AsSpan(start, maximum);
+        int count = 0;
+        while (count < data.Length && !White(data[count]) && !Delimiter(data[count])) count++;
+        // Match the work of the three byte visits and character copy per byte.
+        if (count < 2 || !budget.TryWorkWithinLimits(4L * count, origin)) return 0;
+        for (int i = 0; i < count; i++) destination[i] = (char)data[i];
+        position += count;
+        return count;
     }
 
     internal byte[] ReadLiteralText(long offset) => ReadText(offset, hex: false);
@@ -186,11 +303,12 @@ internal sealed class PdfLexer : IVectorTokenCursor, IObjectTextInput
 
     private TokenChunk AllocateChunk(int capacity, long offset)
     {
-        budget.Check(offset);
+        budget.CheckBuffered(offset);
         budget.Storage(64 + capacity * 2L, offset); // Node/array headers and actual capacity.
         return new(new char[capacity]);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private void SkipTrivia()
     {
         while (position < End)

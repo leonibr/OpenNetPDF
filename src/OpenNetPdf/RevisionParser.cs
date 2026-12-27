@@ -53,6 +53,8 @@ internal sealed partial class BlankPageParser
                 throw budget.Limit("MaxIndirectObjects", lexer.Position);
             physicalRows += count;
             lexer.LineEnd();
+            // Consecutive object numbers cannot collide within a new table.
+            bool emptyAtStart = entries.Count == 0;
             for (long i = 0; i < count; i++)
             {
                 var number = first + i;
@@ -66,7 +68,7 @@ internal sealed partial class BlankPageParser
                 for (var digit = 0; digit < 10; digit++) target = target * 10 + Digit(bytes[digit], offset + digit);
                 var generation = 0;
                 for (var digit = 11; digit < 16; digit++) generation = generation * 10 + Digit(bytes[digit], offset + digit);
-                if (generation > 65535 || entries.ContainsKey(number)) throw budget.Malformed(offset);
+                if (generation > 65535 || (!emptyAtStart && entries.ContainsKey(number))) throw budget.Malformed(offset);
                 var inUse = bytes[17] == (byte)'n';
                 if (inUse && (target >= lexer.End || target <= 0)) throw budget.Malformed(offset);
                 budget.Work(1, offset);

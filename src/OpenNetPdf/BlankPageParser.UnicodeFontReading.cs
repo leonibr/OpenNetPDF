@@ -135,7 +135,7 @@ internal sealed partial class BlankPageParser
                 validation = UnicodeTrueTypeValidation.Validate(program, program.Length,
                     new PdfFontOptions { MaxInputBytes = 33_554_432, MaxSubsetBytes = 33_554_432 },
                     budget.OperationName, amount => budget.Work(amount), amount => budget.Storage(amount),
-                    amount => budget.ReleaseStorage(amount), () => budget.Check());
+                    amount => budget.ReleaseStorage(amount), () => budget.CheckBuffered());
                 var facts = validation.Facts;
                 PdfDocumentBuilder.ValidateUnicodeReaderIdentity(baseName.Bytes, facts,
                     amount => budget.Work(amount), budget.OperationName);

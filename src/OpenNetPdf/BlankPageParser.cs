@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Globalization;
 
 namespace OpenNetPdf;
@@ -88,6 +89,14 @@ internal sealed partial class BlankPageParser
     }
     private sealed record TextSource(long? Object, int? Generation, long? Anchor, bool Mixed);
 
+    internal bool GeometryOnly { get; init; }
+
+    private Frame PreviewLeaf(Reference reference, int depth, Frame? parent)
+    {
+        budget.Storage(512);
+        return new Frame(reference, depth, parent, null, 1, null, null, null, null) { Descendants = 1 };
+    }
+
     internal BlankPageParser(ReaderBudget budget, bool asynchronous = false, string? asyncOperation = null,
         bool fixedHeadersReserved = false,bool structuralSourceAdmission = false)
     {
@@ -108,6 +117,7 @@ internal sealed partial class BlankPageParser
         try { return ParseCore(revisionEnvelope); }
         finally
         {
+            if (budget.FilePreview) lexer.ReleasePreviewBuffer();
             ClearSourceMarkerState(textProgram);
             // Import completion still needs the admitted graph and native bindings.
             // Its owning operation clears them after FinishImportCopy, also on failure.
@@ -194,6 +204,11 @@ internal sealed partial class BlankPageParser
         }
 
         var catalog = RequireDictionary(Resolve(rootRef, 0));
+        if (GeometryOnly)
+        {
+            RequireName(catalog, "Type", "Catalog");
+            return (ReadPages(RequiredReference(catalog, "Pages"), rootRef.Object), null, 0);
+        }
         AdmitEdition(catalog);
         RefuseUnknownExtensions(catalog);
         RequireRedactionCatalogProfile(catalog);
@@ -325,6 +340,7 @@ internal sealed partial class BlankPageParser
         internal long Descendants;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private PdfPageGeometry[] ReadPages(Reference root, long catalogObject)
     {
         var visited = new SortedSet<long>(); // Fixed headers covered by parser/workspace reservation.
@@ -450,7 +466,7 @@ internal sealed partial class BlankPageParser
                     Allowed(node, "Type", "Parent", "MediaBox", "CropBox", "Resources", "Rotate", "Contents", "BleedBox", "TrimBox", "ArtBox", "Group", "Annots", "AF", "AFRelationship", "StructParents", "StructParent", "AA");
                 else
                     Allowed(node, "Type", "Parent", "MediaBox", "CropBox", "Resources", "Rotate", "Contents", "BleedBox", "TrimBox", "ArtBox", "Group", "Annots", "AF", "AFRelationship", "StructParents", "StructParent");
-                if (sourceStructure is null) RequireNoRootStructureParent(node);
+                if (!GeometryOnly && sourceStructure is null) RequireNoRootStructureParent(node);
                 if (TryGet(node, "Annots", out var annotations) && annotations is not Null) sourcePageAnnotations = true;
                 if (count >= budget.Limits.MaxPages) throw budget.Limit("MaxPages");
                 budget.Storage(768); // Detached geometry/boxes and amortized array old/new capacity.
@@ -460,6 +476,11 @@ internal sealed partial class BlankPageParser
                     var grown = new PdfPageGeometry[capacity];
                     for (var i = 0; i < count; i++) { budget.Work(1); grown[i] = boxes[i]; }
                     boxes = grown;
+                }
+                if (GeometryOnly)
+                {
+                    boxes[count++] = ReadPageGeometry(node, boxValue, cropValue, rotationValue);
+                    return PreviewLeaf(reference, depth, parent);
                 }
                 sourceInertOptionalContent = false;
                 ClearSourceMarkerState(textProgram); textProgram = null; ResetColorResources(); ResetPatternResources(); ResetTransparencyResourceGraph(); patternDecodedDataBytes = 0;
@@ -505,6 +526,7 @@ internal sealed partial class BlankPageParser
         return ReadPageGeometry(node, boxValue, cropValue, rotation);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private PdfPageGeometry ReadPageGeometry(Dictionary node, Value? boxValue, Value? cropValue, Value? rotation)
     {
         var degrees = 0;
@@ -541,6 +563,7 @@ internal sealed partial class BlankPageParser
         }
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private Value Resolve(Reference reference, int depth, bool allowStreamHeader = false)
     {
         budget.Work(2); // Reference edge and object resolution, including cache hits.
@@ -576,6 +599,7 @@ internal sealed partial class BlankPageParser
         finally { resolving.Remove(reference.Object); lexer.End = savedObjectEnd; lexer.Position = saved; }
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private Value ReadValue(int depth)
     {
         var decrypt = depth == 0 && securityObjectPending && objectCursor is null &&
@@ -591,6 +615,7 @@ internal sealed partial class BlankPageParser
         finally { if (decrypt) securityOrdinaryValueDepth--; }
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private Value ReadValueCore(int depth)
     {
         var token = ObjectNext();
@@ -598,12 +623,13 @@ internal sealed partial class BlankPageParser
         {
             if (depth >= budget.Limits.MaxDirectNesting) throw budget.Limit("MaxDirectNesting", token.Offset);
             budget.Storage(128, token.Offset);
-            var dictionary = new SortedDictionary<byte[], Value>(new ByteComparer(budget));
+            var comparer = GeometryOnly ? (syntaxComparer ??= new ByteComparer(budget)) : new ByteComparer(budget);
+            var dictionary = new SortedDictionary<byte[], Value>(comparer);
             HashSet<byte[]>? escapedKeys = null;
             while (ObjectPeek().Text != ">>")
             {
                 if (dictionary.Count >= budget.Limits.MaxCollectionEntries) throw budget.Limit("MaxCollectionEntries", ObjectPosition);
-                var key = ReadName(ObjectNext());
+                var key = ReadName(ObjectNext(), reuseKnownName: GeometryOnly);
                 if (dictionary.ContainsKey(key.Bytes)) throw budget.Malformed(ObjectPosition);
                 if (key.Escaped)
                 {
@@ -642,7 +668,7 @@ internal sealed partial class BlankPageParser
             ObjectExpect("]");
             return new Array(values);
         }
-        if (token.Text.StartsWith('/')) return ReadName(token);
+        if (token.Text.StartsWith('/')) return ReadName(token, reuseKnownName: GeometryOnly);
         if (token.Text == "null") { budget.Storage(32); return new Null(); }
         if (token.Text is "<" or "(")
         {
@@ -689,6 +715,7 @@ internal sealed partial class BlankPageParser
         return numeric;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private Name ReadName(PdfLexer.Token token, long? decodedAnchor = null, bool reuseKnownName = false)
     {
         if (reuseKnownName && FindBuiltInName(token, decodedAnchor) is { } known) return known;
@@ -696,6 +723,7 @@ internal sealed partial class BlankPageParser
         return new Name(bytes) { Escaped = escaped };
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private (byte[] Bytes, bool Escaped) ReadNameBytes(PdfLexer.Token token, long? decodedAnchor = null, bool reuseKnownName = false)
     {
         if (reuseKnownName && FindBuiltInName(token, decodedAnchor) is { } known) return (known.Bytes, false);
@@ -744,6 +772,7 @@ internal sealed partial class BlankPageParser
         return known;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private Number ReadNumber(PdfLexer.Token token, long? decodedAnchor = null)
     {
         var text = token.Text;
@@ -844,11 +873,13 @@ internal sealed partial class BlankPageParser
         return result;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private long Unsigned(PdfLexer.Token token, long? decodedAnchor = null)
     {
         if (!IsUnsignedInteger(token.Text) || !TryInteger(token, out var value, decodedAnchor)) throw budget.Malformed(token.Offset);
         return value;
     }
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private bool IsUnsignedInteger(string text)
     {
         if (text.Length == 0) return false;
@@ -863,6 +894,7 @@ internal sealed partial class BlankPageParser
         }
         return true;
     }
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private bool TryInteger(PdfLexer.Token token, out long value, long? decodedAnchor = null)
     {
         value = 0;
@@ -894,6 +926,7 @@ internal sealed partial class BlankPageParser
     private Dictionary RequireDictionary(Value value) => value as Dictionary ?? throw budget.Malformed();
     private Value Required(Dictionary dictionary, string key)
         => TryGet(dictionary, key, out var value) && value is not Null ? value : throw budget.Malformed();
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private bool TryGet(Dictionary dictionary, string key, out Value value)
     {
         // Small fixed ASCII contract keys; no source-controlled allocation in lookup.
@@ -923,9 +956,11 @@ internal sealed partial class BlankPageParser
             "Dests", "Names", "Outlines", "PageLabels", "OpenAction", "AA", "URI", "Collection", "AF",
             "AFRelationship", "OCProperties", "AcroForm", "Perms", "StructTreeRoot", "MarkInfo", "Lang");
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private void Allowed(Dictionary dictionary, params string[] keys)
         => Allowed(dictionary, false, keys);
 
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private void Allowed(Dictionary dictionary, bool allowCatalogProducerInfo, params string[] keys)
     {
         foreach (var pair in dictionary.Items)
@@ -950,8 +985,18 @@ internal sealed partial class BlankPageParser
             throw budget.Unsupported();
         }
     }
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private bool Matches(byte[] bytes, string expected)
     {
+        if (GeometryOnly && expected.Length <= 64)
+        {
+            int matched = 0;
+            while (matched < Math.Min(bytes.Length, expected.Length) && bytes[matched] == expected[matched]) matched++;
+            // One charge per matching byte plus the mismatch or length check.
+            // Replay individually if either work limit could be hit.
+            if (budget.TryWorkWithinLimits(matched + 1, null))
+                return matched == expected.Length && matched == bytes.Length;
+        }
         for (var i = 0; i < Math.Min(bytes.Length, expected.Length); i++)
         {
             budget.Work(1);
@@ -966,6 +1011,7 @@ internal sealed partial class BlankPageParser
             : value is >= 'A' and <= 'F' ? value - 'A' + 10 : throw budget.Malformed(offset);
     private sealed class ByteComparer(ReaderBudget budget) : IComparer<byte[]>
     {
+        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public int Compare(byte[]? left, byte[]? right)
         {
             var leftLength = left?.Length ?? 0;

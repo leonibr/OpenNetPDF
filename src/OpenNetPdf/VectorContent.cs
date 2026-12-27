@@ -234,6 +234,10 @@ public sealed partial class PdfDocumentBuilder
 
     private static int Scalar(decimal value, Span<char> target)
     {
+        if (value.Scale == 0 && value is >= int.MinValue and <= int.MaxValue &&
+            ((int)value).TryFormat(target, out int digits, provider: CultureInfo.InvariantCulture))
+            return digits;
+
         if (!value.TryFormat(target[..32], out var written, "0.######", CultureInfo.InvariantCulture))
             throw new InvalidOperationException("Scalar formatting capacity exceeded.");
         return written;

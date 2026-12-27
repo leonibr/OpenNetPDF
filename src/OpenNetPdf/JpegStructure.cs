@@ -16,12 +16,13 @@ internal static class JpegStructure
         return reader.Read();
     }
 
-    internal static JpegHeader Read(int length, Func<int, int> readAt, JpegStructureLimits limits, Action<long> charge)
+    internal static JpegHeader Read(int length, Func<int, int> readAt, JpegStructureLimits limits, Action<long> charge,
+        Func<int, int, int>? skipEntropy = null)
     {
         charge(20);
         Span<byte> state = stackalloc byte[20]; state.Clear();
         charge(1);
-        var reader = new Reader(length, readAt, limits, charge, state);
+        var reader = new Reader(length, readAt, limits, charge, state) { SkipEntropy = skipEntropy };
         return reader.Read();
     }
 
@@ -169,11 +170,14 @@ internal static class JpegStructure
             covered += count;
         }
 
+        internal Func<int, int, int>? SkipEntropy { get; init; }
+
         private void Entropy()
         {
             var expectedRestart = 0;
             while (true)
             {
+                if (SkipEntropy is not null) at += SkipEntropy(at, length - at);
                 var origin = at;
                 if (Byte() != 0xFF) continue;
                 var marker = Byte(); var fill = false;

@@ -3,7 +3,7 @@ namespace OpenNetPdf;
 internal sealed partial class BlankPageParser
 {
     private PdfAsyncLexer? asyncLexer;
-    private ByteComparer? asyncSyntaxComparer;
+    private ByteComparer? syntaxComparer;
     private const int CompactDictionaryLimit = 16;
     internal void ClearAsyncParsing()
     {
@@ -156,6 +156,11 @@ internal sealed partial class BlankPageParser
                 return ([], null, 0);
             }
             var catalog = RequireDictionary(await ResolveAsync(root, 0).ConfigureAwait(false));
+            if (GeometryOnly)
+            {
+                RequireName(catalog, "Type", "Catalog");
+                return (await ReadPagesAsync(RequiredReference(catalog, "Pages"), root.Object).ConfigureAwait(false), null, 0);
+            }
             AdmitEdition(catalog);
             RefuseUnknownExtensions(catalog);
         RequireRedactionCatalogProfile(catalog);
@@ -345,7 +350,7 @@ internal sealed partial class BlankPageParser
                 if (depth >= budget.Limits.MaxDirectNesting) throw budget.Limit("MaxDirectNesting", token.Offset);
                 budget.Storage(128, token.Offset);
                 budget.Storage(8, token.Offset); // Retained key reference, before map allocation.
-                var comparer = asyncSyntaxComparer ??= new ByteComparer(budget);
+                var comparer = syntaxComparer ??= new ByteComparer(budget);
                 var compact = RecycleAsyncSyntax ? CompactSyntaxMap.Rent(comparer) : new CompactSyntaxMap(comparer, pooled: false);
                 if (RecycleAsyncSyntax) TrackSyntaxRental(compact);
                 SortedDictionary<byte[], Value>? tree = null;

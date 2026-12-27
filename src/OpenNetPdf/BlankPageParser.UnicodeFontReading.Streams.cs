@@ -50,6 +50,8 @@ internal sealed partial class BlankPageParser
                     bytes = grown; budget.ReleaseStorage(old); retained -= old;
                 }
                 bytes[length++] = (byte)next;
+                if (!asynchronous && budget.OperationName == "Open" && !clearOwned && length < bytes.Length)
+                    length += sync!.CopyBufferedFontBytes(bytes.AsSpan(length, Math.Min(1024, bytes.Length - length)));
             }
             if (asynchronous) { await asyncLease!.SealAsync().ConfigureAwait(false); asyncLease = null; }
             else { sync!.Close(null, seal: true); sync = null; }

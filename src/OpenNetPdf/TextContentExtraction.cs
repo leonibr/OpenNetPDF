@@ -204,10 +204,15 @@ internal sealed partial class BlankPageParser
             SourceUncoloredOperator(state, token.Text, token.Offset);
             Reference? invokedForm = null; var maskInvocation = false;
             SourceTransparency? patternMaskCaller = null;
-            renderingTextInvocation=new(selected,font,size,characterSpacing,wordSpacing,horizontalScale,rise,leading,renderingMode,ctm,transparency,state.PatternPaint);
-            var rendering=RenderingOperator(token.Text,operands,count,ctm,transparency,textResources,reference,token.Offset,false);
-            if(!rendering.IsCompleted)throw new InvalidOperationException("Synchronous render dispatch suspended.");
-            rendering.GetAwaiter().GetResult();
+            if (RenderingObserving)
+            {
+                renderingTextInvocation = new(selected, font, size, characterSpacing, wordSpacing, horizontalScale,
+                    rise, leading, renderingMode, ctm, transparency, state.PatternPaint);
+                var rendering = RenderingOperator(token.Text, operands, count, ctm, transparency,
+                    textResources, reference, token.Offset, false);
+                if (!rendering.IsCompleted) throw new InvalidOperationException("Synchronous render dispatch suspended.");
+                rendering.GetAwaiter().GetResult();
+            }
             switch (token.Text)
             {
                 case "BDC":

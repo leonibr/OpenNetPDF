@@ -49,7 +49,7 @@ public sealed partial class PdfDocument : IDisposable
     }
 
     private static PdfDocument OpenCore(Stream source, PdfOpenOptions limits, CancellationToken cancellationToken,
-        PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null)
+        PdfRecoveryOptions? recoveryOptions = null, PdfSecurityOpening? securityOpening = null, bool preview = false)
     {
         var operation = recoveryOptions is null ? "Open" : "OpenRecovered";
         var started = securityOpening?.Started ?? System.Diagnostics.Stopwatch.GetTimestamp();
@@ -72,13 +72,13 @@ public sealed partial class PdfDocument : IDisposable
                 throw new PdfException("ResourceLimitExceeded", operation, "MaxInputBytes", "PDF-080");
             if (limits.MaxAccountedStorageBytes < 20_480)
                 throw new PdfException("ResourceLimitExceeded", operation, "MaxAccountedStorageBytes", "PDF-080");
-            budget = new ReaderBudget(limits, source, length, cancellationToken, started, operationName: operation);
+            budget = new ReaderBudget(limits, source, length, cancellationToken, started, operationName: operation) { FilePreview = preview && source.GetType() == typeof(FileStream) };
             if (securityOpening is not null) budget.AttachSecurityOpening(securityOpening);
             RecoveryInterpretation? interpretation = null;
             (PdfPageGeometry[] Pages, PdfDocumentInfo? Info, long InfoStorage) parsed;
             if (recoveryOptions is null)
             {
-                var parser = new BlankPageParser(budget, structuralSourceAdmission: true);
+                var parser = new BlankPageParser(budget, structuralSourceAdmission: true) { GeometryOnly = preview };
                 parsed = parser.Parse();
                 if (limits.SanitizationSource || limits.SanitizationActions || limits.SanitizationMetadata) parser.ClearSanitizationState();
             }
@@ -89,6 +89,7 @@ public sealed partial class PdfDocument : IDisposable
                 interpretation = recovered.Interpretation;
             }
             // The parsing graph/workspace does not escape; keep only detached structural metadata.
+            if (source.GetType() == typeof(FileStream)) budget.Check();
             budget.ReleaseParsingStorage(768L * parsed.Pages.Length + parsed.InfoStorage + (interpretation?.Storage ?? 0));
             return new PdfDocument(source, limits.LeaveOpen, budget, parsed.Pages, parsed.Info) { recovery = interpretation };
         }

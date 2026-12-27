@@ -13,7 +13,15 @@
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(DatabaseReportExperiment)' == 'true'">
+    <OutputPath>bin/$(Configuration)/database/</OutputPath>
+    <IntermediateOutputPath>obj/$(Configuration)/database/</IntermediateOutputPath>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="DatabaseReports" Condition="'$(DatabaseReportExperiment)' == 'true'" />
+    <InternalsVisibleTo Include="DocumentComparison" Condition="'$(DatabaseReportExperiment)' == 'true'" />
+    <Compile Remove="PdfDocumentBuilder.ForwardText.cs;ManagedReportDeflater.cs" Condition="'$(DatabaseReportExperiment)' != 'true'" />
     <InternalsVisibleTo Include="OpenNetPdf.Tests.Core" />
     <None Update="Package.md" Pack="true" PackagePath="" />
     <None Update="$(AssemblyName).xml" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="lib/$(TargetFramework)" />

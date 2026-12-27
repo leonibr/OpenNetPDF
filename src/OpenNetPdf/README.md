@@ -1054,3 +1054,47 @@ primitives; Core does not depend on PdfLibrary.Sanitization. Policy coverage,
 resource limits, ownership, report semantics and refusal behavior are documented in
 the [Sanitization package README](../OpenNetPdf.Sanitization/README.md). The shared
 Web sample demonstrates this package at /features/PDF-054.
+
+## Experimental page preview
+
+This worktree includes an internal `PdfDocument.Preview` prototype. Normal
+`Open` and `OpenAsync` still perform full admission. Preview reads the cross-reference
+index, authenticates the source and walks the page tree. It exposes only page
+count and media boxes. Content, resources, tagging and catalog features can
+still fail validation. Treat preview data as provisional.
+
+Keep the caller-owned seekable stream open and unchanged from position zero
+through validation and use of the resulting document. Use `LeaveOpen = true`.
+Preview and full admission each use their own reader budgets. Calling
+`Validate` or `ValidateAsync` rewinds the source and runs full admission once.
+After a validation failure, discard the preview. For an immediate full read,
+use the normal document entry points directly.
+
+Run these commands from the repository root with the pinned SDK.
+
+```sh
+dotnet build src/OpenNetPdf -c Release
+dotnet test tests/OpenNetPdf.Tests.Core -c Release --filter FullyQualifiedName~DocumentPreviewTests
+dotnet test OpenNetPdf.slnx -c Release
+```
+
+For repeated preview reads this branch requests optimized JIT compilation for
+frequently used reader methods. That adds first-call compilation cost to
+applications using those paths. The synchronous preview for an exact
+`FileStream` uses a dedicated operation budget. It checks cancellation and
+work quotas on each charge, samples the deadline every 64 charges, and
+checks the source and deadline around I/O and before publishing the
+preview. Custom streams and asynchronous opens retain the general checks.
+The preview still traverses the complete page tree.
+
+Each thread that performs synchronous file previews can retain one 4 KiB
+lexer buffer. The parser clears the buffer after success or failure and
+removes it from the thread-local slot while a preview is using it.
+
+## Experimental forward-only text output
+
+The [SQLite report experiment](../../tests/integration/DatabaseReports/README.md)
+uses a separate non-packable Core build with the internal forward text writer
+enabled. Its fixed ASCII paragraph layout and font template are experimental.
+Build and exercise it using the linked integration instructions. Normal Core
+builds exclude the prototype and its test assembly access.

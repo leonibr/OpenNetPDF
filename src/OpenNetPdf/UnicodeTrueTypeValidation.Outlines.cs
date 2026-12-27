@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+
 namespace OpenNetPdf;
 
 internal sealed partial class UnicodeTrueTypeValidation
@@ -189,12 +191,11 @@ internal sealed partial class UnicodeTrueTypeValidation
                     for (var i = 0; i <= repeat; i++) flags[count++] = flag;
                 }
                 var coordinateBytes = 0;
-                foreach (var flag in flags)
+                for (var start = 0; start < flags.Length; start += 128)
                 {
-                    checkpoint();
-                    ChargeValidation(1);
-                    coordinateBytes += (flag & 2) != 0 ? 1 : (flag & 16) != 0 ? 0 : 2;
-                    coordinateBytes += (flag & 4) != 0 ? 1 : (flag & 32) != 0 ? 0 : 2;
+                    var chunk = flags.AsSpan(start, Math.Min(128, flags.Length - start));
+                    ChargeValidation(chunk.Length);
+                    coordinateBytes += CoordinateBytes(chunk, 2, 16) + CoordinateBytes(chunk, 4, 32);
                 }
                 if (coordinateBytes > end - cursor) throw Malformed(cursor);
                 var x = CoordinateAxis(flags, true, ref cursor, end);
@@ -216,25 +217,39 @@ internal sealed partial class UnicodeTrueTypeValidation
         {
             var value = 0; var minimum = int.MaxValue; var maximum = int.MinValue;
             var shortBit = x ? 2 : 4; var sameBit = x ? 16 : 32;
-            foreach (var flag in flags)
+            for (var start = 0; start < flags.Length; start += 128)
             {
-                checkpoint();
-                ChargeValidation(1);
-                var delta = 0;
-                if ((flag & shortBit) != 0)
+                var chunk = flags.AsSpan(start, Math.Min(128, flags.Length - start));
+                ChargeValidation(chunk.Length);
+                int bytes = CoordinateBytes(chunk, shortBit, sameBit);
+                if (bytes > end - cursor) throw Malformed(cursor);
+                Visit(cursor, bytes);
+                foreach (var flag in chunk)
                 {
-                    delta = GlyphByte(ref cursor, end);
-                    if ((flag & sameBit) == 0) delta = -delta;
+                    var delta = 0;
+                    if ((flag & shortBit) != 0)
+                    {
+                        delta = data[cursor++];
+                        if ((flag & sameBit) == 0) delta = -delta;
+                    }
+                    else if ((flag & sameBit) == 0)
+                    {
+                        delta = BinaryPrimitives.ReadInt16BigEndian(data.AsSpan(cursor));
+                        cursor += 2;
+                    }
+                    value = checked(value + delta);
+                    minimum = Math.Min(minimum, value); maximum = Math.Max(maximum, value);
                 }
-                else if ((flag & sameBit) == 0)
-                {
-                    if (end - cursor < 2) throw Malformed(cursor);
-                    delta = unchecked((short)UInt16(cursor)); cursor += 2;
-                }
-                value = checked(value + delta);
-                minimum = Math.Min(minimum, value); maximum = Math.Max(maximum, value);
             }
             return (minimum, maximum);
+        }
+
+        private static int CoordinateBytes(ReadOnlySpan<byte> flags, int shortBit, int sameBit)
+        {
+            int bytes = 0;
+            foreach (var flag in flags)
+                bytes += (flag & shortBit) != 0 ? 1 : (flag & sameBit) != 0 ? 0 : 2;
+            return bytes;
         }
 
         private byte GlyphByte(ref int cursor, int end)

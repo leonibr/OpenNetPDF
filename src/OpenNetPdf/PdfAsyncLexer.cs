@@ -189,7 +189,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
     private TokenChunk? shortTokenChunk;
     private TokenChunk AllocateChunk(int capacity, long offset)
     {
-        budget.Check(offset); budget.Storage(64 + capacity * 2L, offset);
+        budget.CheckBuffered(offset); budget.Storage(64 + capacity * 2L, offset);
         return new(new char[capacity]);
     }
 
@@ -213,7 +213,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
                 return new(PdfSyntaxAtoms.Delimiter(first), offset);
             }
             var capacity = Math.Min(32, budget.Limits.MaxTokenBytes);
-            budget.Check(offset); budget.Storage(64 + capacity * 2L, offset);
+            budget.CheckBuffered(offset); budget.Storage(64 + capacity * 2L, offset);
             firstChunk = shortTokenChunk ?? new TokenChunk(new char[capacity]);
             shortTokenChunk = null;
             current = firstChunk;
@@ -239,11 +239,11 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
                 var character = (char)await AtAsync(position++).ConfigureAwait(false);
                 budget.Work(1, offset); current.Characters[current.Count++] = character; length++;
             }
-            budget.Check(offset); budget.Storage(24 + length * 2L, offset);
+            budget.CheckBuffered(offset); budget.Storage(24 + length * 2L, offset);
             if (firstChunk.Next is null && PdfSyntaxAtoms.TryGet(firstChunk.Characters.AsSpan(0, length), out var known))
             {
                 budget.Work(length, offset);
-                budget.Check(offset);
+                budget.CheckBuffered(offset);
                 return new(known!, offset);
             }
             var text = string.Create(length, (Chunks: firstChunk, Budget: budget, Offset: offset), static (destination, state) =>
@@ -253,7 +253,7 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
                 {
                     state.Budget.Work(chunk.Count, state.Offset);
                     chunk.Characters.AsSpan(0, chunk.Count).CopyTo(destination.Slice(written, chunk.Count));
-                    state.Budget.Check(state.Offset); written += chunk.Count;
+                    state.Budget.CheckBuffered(state.Offset); written += chunk.Count;
                 }
             });
             return new(text, offset);

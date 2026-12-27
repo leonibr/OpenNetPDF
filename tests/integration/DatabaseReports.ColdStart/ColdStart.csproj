@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>DatabaseReports</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion>
+    <IsPackable>false</IsPackable>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true'">packages.aot.lock.json</NuGetLockFilePath>
+    <NuGetLockFilePath Condition="'$(PublishReadyToRun)' == 'true' and '$(PublishAot)' != 'true'">packages.r2r.lock.json</NuGetLockFilePath>
+    <EnableRequestDelegateGenerator>true</EnableRequestDelegateGenerator>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <Compile Include="../DatabaseReports/StreamingReport.cs" Link="StreamingReport.cs" />
+    <!-- The non-packable experiment assembly is built once for all publish modes. -->
+    <Reference Include="OpenNetPdf">
+      <HintPath>../../../src/OpenNetPdf/bin/$(Configuration)/database/net10.0/OpenNetPdf.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

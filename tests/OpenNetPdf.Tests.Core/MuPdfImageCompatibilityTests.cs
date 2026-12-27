@@ -4,6 +4,27 @@ namespace OpenNetPdf.Tests.Core;
 
 public sealed class MuPdfImageCompatibilityTests
 {
+    [Fact]
+    public async Task MissingJpegEndMarkerReportsSameOffsetForBufferedAndAsyncOpen()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var bytes = await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, "Fixtures", "mupdf-default-images.pdf"), token);
+        var end = bytes.AsSpan().IndexOf((ReadOnlySpan<byte>)[0xff, 0xd9]);
+        Assert.True(end >= 0);
+        bytes[end] = 0;
+
+        using var buffered = new MemoryStream(bytes);
+        using var asynchronous = new MemoryStream(bytes);
+        var error = Assert.Throws<PdfException>(() => PdfDocument.Open(buffered, cancellationToken: token));
+        var reference = await Assert.ThrowsAsync<PdfException>(async () =>
+        {
+            using var document = await PdfDocument.OpenAsync(asynchronous, cancellationToken: token);
+        });
+        Assert.Equal("MalformedInput", error.Code);
+        Assert.Equal(reference.Code, error.Code);
+        Assert.Equal(reference.SourceOffset, error.SourceOffset);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

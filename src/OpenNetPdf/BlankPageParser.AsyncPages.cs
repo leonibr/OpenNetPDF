@@ -138,7 +138,7 @@ internal sealed partial class BlankPageParser
                     Allowed(node, "Type", "Parent", "MediaBox", "CropBox", "Resources", "Rotate", "Contents", "BleedBox", "TrimBox", "ArtBox", "Group", "Annots", "AF", "AFRelationship", "StructParents", "StructParent", "AA");
                 else
                     Allowed(node, "Type", "Parent", "MediaBox", "CropBox", "Resources", "Rotate", "Contents", "BleedBox", "TrimBox", "ArtBox", "Group", "Annots", "AF", "AFRelationship", "StructParents", "StructParent");
-                if (sourceStructure is null) await RequireNoRootStructureParentAsync(node).ConfigureAwait(false);
+                if (!GeometryOnly && sourceStructure is null) await RequireNoRootStructureParentAsync(node).ConfigureAwait(false);
                 if (TryGet(node, "Annots", out var annotations) && annotations is not Null) sourcePageAnnotations = true;
                 if (count >= budget.Limits.MaxPages) throw budget.Limit("MaxPages");
                 budget.Storage(768); // Detached geometry/boxes and amortized array old/new capacity.
@@ -148,6 +148,11 @@ internal sealed partial class BlankPageParser
                     var grown = new PdfPageGeometry[capacity];
                     for (var i = 0; i < count; i++) { budget.Work(1); grown[i] = boxes[i]; }
                     boxes = grown;
+                }
+                if (GeometryOnly)
+                {
+                    boxes[count++] = ReadPageGeometry(node, boxValue, cropValue, rotationValue);
+                    return PreviewLeaf(reference, depth, parent);
                 }
                 budget.Work(3); // Effective required fields/rotation visits, as the synchronous admission seam.
                 var savedCurrent = resourceScope!.Current;

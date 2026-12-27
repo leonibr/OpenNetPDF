@@ -74,7 +74,8 @@ internal sealed partial class BlankPageParser
         var limits = new JpegStructureLimits(budget.Limits.MaxImageDimension, budget.Limits.MaxImagePixels, budget.Limits.MaxImageMarkers);
         // Fixed callbacks/parser state are covered by the existing charged header lease. No payload array.
         JpegHeader header;
-        try { header = JpegStructure.Read((int)length, at => lexer.At(start + at), limits, amount => budget.Work(amount, start)); }
+        try { header = JpegStructure.Read((int)length, at => lexer.At(start + at), limits, amount => budget.Work(amount, start),
+            (at, remaining) => lexer.SkipBufferedJpegData(start + at, remaining)); }
         catch (PdfException failure) when (failure.FeatureId == "PDF-014")
         {
             var offset = start + (failure.SourceOffset ?? 0);
