@@ -1,6 +1,6 @@
 # OpenNetPDF contributor instructions
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md), the documentation for the affected package, and any instructions closer to the files you change. The Folio sample has its own [Angular and ASP.NET Core instructions](samples/OpenNetPdf.Samples.ReportStudio/AGENTS.md). Use the .NET SDK in [global.json](global.json) and the repository’s existing C# conventions. Consult the official guidance linked below for framework-specific changes and use the documentation for the version the project targets.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md), the documentation for the affected package, and any instructions closer to the files you change. Use the .NET SDK in [global.json](global.json) and the repository’s existing C# conventions. Consult the official guidance linked below for framework-specific changes and use the documentation for the version the project targets.
 
 Apply the relevant rules to each change, including prototypes and samples. When an established project constraint requires a departure from framework guidance, explain the constraint and how you verified the chosen approach in the change summary.
 

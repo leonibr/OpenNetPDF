@@ -1,8 +1,0 @@
-{
-  "extends": "./tsconfig.app.json",
-  "compilerOptions": {
-    "lib": ["ES2023", "DOM", "DOM.Iterable"]
-  },
-  "files": [],
-  "include": ["angular/**/*.spec.ts", "angular/**/*.test.ts", "runtime/**/*.spec.ts", "runtime/**/*.test.ts"]
-}

@@ -1,7 +1,6 @@
 # Contributing
 
-Start with the [repository contributor instructions](AGENTS.md). The Folio sample has separate
-[Angular and ASP.NET Core instructions](samples/OpenNetPdf.Samples.ReportStudio/AGENTS.md).
+Start with the [repository contributor instructions](AGENTS.md). Folio Report Studio is maintained in its own repository. Keep the library and its samples independent of the Studio checkout.
 
 See the [repository naming map](docs/naming.md) for project paths and package names.
 
