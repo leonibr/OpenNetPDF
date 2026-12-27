@@ -46,6 +46,22 @@ foreach ($package in 'OpenNetPdf','OpenNetPdf.Layout') {
         $xml.Save($path)
         Invoke-DotNetStep restore --source $feed --packages "$consumer/cache"
         $installed = "$consumer/cache/$($package.ToLowerInvariant())/0.1.0-alpha.1"
+        [xml]$manifest = Get-Content "$installed/$($package.ToLowerInvariant()).nuspec" -Raw
+        $meta = $manifest.package.metadata
+        if ($meta.id -cne $package -or $meta.version -ne '0.1.0-alpha.1' -or
+            !$meta.projectUrl -or !$meta.repository.url -or !$meta.repository.commit -or
+            !$meta.tags -or !$meta.releaseNotes -or $meta.readme -cne 'Package.md' -or
+            $meta.icon -cne 'opennetpdf.png' -or !(Test-Path "$installed/$($meta.icon)")) {
+            throw "Missing release metadata or branding in $package"
+        }
+        $dependencies = @($meta.dependencies.group.dependency | Where-Object { $_ })
+        if ($package -eq 'OpenNetPdf' -and $dependencies.Count -ne 0) {
+            throw 'Core must remain dependency-free'
+        }
+        if ($package -eq 'OpenNetPdf.Layout' -and ($dependencies.Count -ne 1 -or
+            $dependencies[0].id -cne 'OpenNetPdf' -or $dependencies[0].version -ne $meta.version)) {
+            throw 'Layout must reference the matching Core preview'
+        }
         $binary = "$installed/lib/net10.0/$package.dll"
         if ([System.Reflection.AssemblyName]::GetAssemblyName($binary).Name -cne $package) {
             throw "Unexpected library assembly name in $package"

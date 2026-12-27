@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <PackageProjectUrl>https://github.com/leonibr/NPDF</PackageProjectUrl>
+    <RepositoryUrl>$(PackageProjectUrl).git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageIcon>opennetpdf.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../docs/brand/opennetpdf.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
