@@ -18,6 +18,9 @@
     <Project Path="tests/OpenNetPdf.Tests.Core/OpenNetPdf.Tests.Core.csproj" />
     <Project Path="tests/OpenNetPdf.Tests.Web/OpenNetPdf.Tests.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/integration/">
+    <Project Path="tests/integration/OpenNetPdf.Tests.SqliteBrowserDownload/OpenNetPdf.Tests.SqliteBrowserDownload.csproj" />
+  </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/OpenNetPdf.Tools.Measurements/OpenNetPdf.Tools.Measurements.csproj" />
   </Folder>

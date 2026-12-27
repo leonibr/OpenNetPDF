@@ -29,6 +29,51 @@
     <None Include="../fixtures/I11/font-literals.json" Link="Fixtures/font-literals.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../fixtures/I12/*.pdf" Link="Fixtures/I12/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../fixtures/I66/*.pdf" Link="Fixtures/I66/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Keep inputs for quarantined tests, Web samples and fixture generators in the repository. -->
+    <None Remove="../fixtures/I02/encrypted-rc4-raw.pdf;
+                  ../fixtures/I06/measurement-expansion-read.pdf;
+                  ../fixtures/I06/measurement-incompressible-read.pdf;
+                  ../fixtures/I06/measurement-png-mixed-dense.pdf;
+                  ../fixtures/I06/measurement-tiff-dense.pdf;
+                  ../fixtures/I07/measurement-a85-dense.pdf;
+                  ../fixtures/I07/measurement-hex-dense.pdf;
+                  ../fixtures/I07/measurement-hex-flate-flate-dense.pdf;
+                  ../fixtures/I07/measurement-intermediate-limit.pdf;
+                  ../fixtures/I07/measurement-plain-dense.pdf;
+                  ../fixtures/I08/measurement-classic-1000.pdf;
+                  ../fixtures/I08/measurement-classic-small.pdf;
+                  ../fixtures/I08/measurement-flate-1000.pdf;
+                  ../fixtures/I08/measurement-flate-small.pdf;
+                  ../fixtures/I08/measurement-xref-1000.pdf;
+                  ../fixtures/I08/measurement-xref-small.pdf;
+                  ../fixtures/I09/object-index-refusal.pdf;
+                  ../fixtures/I09/object-measurement-flate-1000.pdf;
+                  ../fixtures/I09/object-measurement-flate-small.pdf;
+                  ../fixtures/I09/object-measurement-object-1000.pdf;
+                  ../fixtures/I09/object-measurement-object-small.pdf;
+                  ../fixtures/I09/object-measurement-ordinary-1000.pdf;
+                  ../fixtures/I09/object-measurement-ordinary-small.pdf;
+                  ../fixtures/I10/classic-info-original.pdf;
+                  ../fixtures/I10/classic-page-original.pdf;
+                  ../fixtures/I10/revision-measurement-hybrid-deep.pdf;
+                  ../fixtures/I10/revision-measurement-hybrid-small.pdf;
+                  ../fixtures/I10/revision-measurement-ordinary-deep.pdf;
+                  ../fixtures/I10/revision-measurement-ordinary-small.pdf;
+                  ../fixtures/I10/revision-measurement-revision-deep.pdf;
+                  ../fixtures/I10/revision-measurement-revision-small.pdf;
+                  ../fixtures/I10/stream-info-original.pdf;
+                  ../fixtures/I12/extraction-form-repeated.pdf;
+                  ../fixtures/I12/extraction-identity-long.pdf;
+                  ../fixtures/I12/extraction-simple-long.pdf;
+                  ../fixtures/I12/literal-rollback-two-pages.pdf;
+                  ../fixtures/I12/literal-rotated-metric.pdf;
+                  ../fixtures/I66/structure-duplicate-element-id.pdf;
+                  ../fixtures/I66/structure-duplicate-identifiers.pdf;
+                  ../fixtures/I66/structure-duplicate-idtree-key-unsafe.pdf;
+                  ../fixtures/I66/tagged-form-ambiguous-mcr.pdf;
+                  ../fixtures/I66/tagged-form-duplicate-mcr.pdf;
+                  ../fixtures/I66/tagged-form-nested-tagged-parent.pdf;
+                  ../fixtures/I66/tagged-form-nested.pdf" />
     <None Include="../../samples/OpenNetPdf.Samples.Web/Fixtures/I15/rgba.png" Link="Fixtures/R1Png/rgba.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/OpenNetPdf.Samples.Web/Fixtures/I15/gray-paeth.png" Link="Fixtures/R1Png/gray-paeth.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../samples/OpenNetPdf.Samples.Web/Fixtures/I15/bad-crc.png" Link="Fixtures/R1Png/bad-crc.png" CopyToOutputDirectory="PreserveNewest" />
