@@ -904,11 +904,13 @@ S public sealed class OpenNetPdf.PdfDocumentInfo : System.IEquatable<OpenNetPdf.
 S public OpenNetPdf.PdfDocumentInfo.PdfDocumentInfo()
 S public OpenNetPdf.PdfDocumentInfo OpenNetPdf.PdfDocumentInfo.<Clone>$()
 S public string? OpenNetPdf.PdfDocumentInfo.Author { get; init; }
+S public string? OpenNetPdf.PdfDocumentInfo.CreationDate { get; init; }
 S public string? OpenNetPdf.PdfDocumentInfo.Creator { get; init; }
 S public bool OpenNetPdf.PdfDocumentInfo.Equals(OpenNetPdf.PdfDocumentInfo? other)
 S public override bool OpenNetPdf.PdfDocumentInfo.Equals(object? obj)
 S public override int OpenNetPdf.PdfDocumentInfo.GetHashCode()
 S public string? OpenNetPdf.PdfDocumentInfo.Keywords { get; init; }
+S public string? OpenNetPdf.PdfDocumentInfo.ModificationDate { get; init; }
 S public string? OpenNetPdf.PdfDocumentInfo.Producer { get; init; }
 S public string? OpenNetPdf.PdfDocumentInfo.Subject { get; init; }
 S public string? OpenNetPdf.PdfDocumentInfo.Title { get; init; }

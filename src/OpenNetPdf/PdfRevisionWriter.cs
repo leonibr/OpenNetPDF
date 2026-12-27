@@ -309,7 +309,18 @@ public static partial class PdfRevisionWriter
             var keywords = original.Keywords; var creator = original.Creator; var producer = original.Producer;
             long bytes = 0;
             Validate(title); Validate(author); Validate(subject); Validate(keywords); Validate(creator); Validate(producer);
-            budget.Storage(1024 + bytes); info = new() { Title = title, Author = author, Subject = subject, Keywords = keywords, Creator = creator, Producer = producer };
+            ValidateDate(original.CreationDate);
+            ValidateDate(original.ModificationDate);
+            void ValidateDate(string? date)
+            {
+                if (date is null) return;
+                if (!AttachmentMetadataData.ValidDate(date, amount => budget.Work(amount)))
+                    throw new ArgumentException("Invalid PDF date.", nameof(changes));
+                bytes += date.Length;
+                if (bytes > budget.Limits.MaxDocumentInfoBytes) throw budget.Limit("MaxDocumentInfoBytes");
+            }
+            budget.Storage(1024 + bytes); info = new() { Title = title, Author = author, Subject = subject, Keywords = keywords, Creator = creator, Producer = producer,
+                  CreationDate = original.CreationDate, ModificationDate = original.ModificationDate };
             void Validate(string? value)
             {
                 if (value is null) return;

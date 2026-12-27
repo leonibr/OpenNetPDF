@@ -192,6 +192,7 @@ public sealed partial class PdfDocumentBuilder
             InfoText("Title", documentInfo.Title); InfoText("Author", documentInfo.Author);
             InfoText("Subject", documentInfo.Subject); InfoText("Keywords", documentInfo.Keywords);
             InfoText("Creator", documentInfo.Creator); InfoText("Producer", documentInfo.Producer);
+            InfoText("CreationDate", documentInfo.CreationDate, true); InfoText("ModDate", documentInfo.ModificationDate, true);
             Write(" >>\nendobj\n");
         }
         contentObject = pageCount + 3 + (documentInfo is null ? 0 : 1);
@@ -325,10 +326,10 @@ public sealed partial class PdfDocumentBuilder
         }
         void Write(ReadOnlySpan<char> text, int visits = 0)
         { if (visits != 0) charge(visits); emit(text); }
-        void InfoText(string key, string? value)
+        void InfoText(string key, string? value, bool ascii = false)
         {
             if (value is null) return;
-            emit(" /"); emit(key); emit(" "); EmitNavigationText(value, false, emit, charge);
+            emit(" /"); emit(key); emit(" "); EmitNavigationText(value, ascii, emit, charge);
         }
     }
 }

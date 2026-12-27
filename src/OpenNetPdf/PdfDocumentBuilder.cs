@@ -235,6 +235,16 @@ public sealed partial class PdfDocumentBuilder : IDisposable
             long bytes = 0;
             long retained = info is null ? 0 : 256;
             Validate(title); Validate(author); Validate(subject); Validate(keywords); Validate(creator); Validate(producer);
+            ValidateDate(info?.CreationDate);
+            ValidateDate(info?.ModificationDate);
+            void ValidateDate(string? date)
+            {
+                if (date is null) return;
+                if (!AttachmentMetadataData.ValidDate(date, amount => ChargeWork(amount, ref work, "SetDocumentInfo")))
+                    throw new ArgumentException("Invalid PDF date.", nameof(info));
+                bytes += date.Length;
+                retained += 128L + 2L * date.Length;
+            }
             if (bytes > options.MaxDocumentInfoBytes)
                 throw new PdfException("ResourceLimitExceeded", "SetDocumentInfo", "MaxDocumentInfoBytes", "PDF-080");
             RequireCapacity(options.MaxIndirectObjects, 2L + pageCount + (info is null ? 0 : 1) + (contentPageCount + usedFontObjectCount + usedImageObjectCount) + copiedObjectCount + ScaleObjectCount, "MaxIndirectObjects", "SetDocumentInfo");
@@ -244,7 +254,8 @@ public sealed partial class PdfDocumentBuilder : IDisposable
             try
             {
                 next = info is null ? null : new PdfDocumentInfo
-                { Title = title, Author = author, Subject = subject, Keywords = keywords, Creator = creator, Producer = producer };
+                { Title = title, Author = author, Subject = subject, Keywords = keywords, Creator = creator, Producer = producer,
+                  CreationDate = info?.CreationDate, ModificationDate = info?.ModificationDate };
             }
             catch { liveStorage -= retained; throw; }
             documentInfo = next;
@@ -634,6 +645,7 @@ public sealed partial class PdfDocumentBuilder : IDisposable
                 {
                     MeasureInfo(info.Title);MeasureInfo(info.Author);MeasureInfo(info.Subject);
                     MeasureInfo(info.Keywords);MeasureInfo(info.Creator);MeasureInfo(info.Producer);
+                    MeasureInfo(info.CreationDate, true); MeasureInfo(info.ModificationDate, true);
                 }
                 for(int page=0;page<pageCount;page++)
                 {
@@ -642,8 +654,8 @@ public sealed partial class PdfDocumentBuilder : IDisposable
                         protectedOutput.MeasureValue(content.Bytes,true);
                 }
                 saveEncryptionCounting=false;
-                void MeasureInfo(string? text)
-                {if(text is not null){protectedOutput.Work(8);protectedOutput.MeasureValue(checked(2L+2L*text.Length),false);}}
+                void MeasureInfo(string? text, bool ascii = false)
+                {if(text is not null){protectedOutput.Work(8);protectedOutput.MeasureValue(ascii ? text.Length : checked(2L+2L*text.Length),false);}}
             }
             if (linearizationBudget is not null)
             {

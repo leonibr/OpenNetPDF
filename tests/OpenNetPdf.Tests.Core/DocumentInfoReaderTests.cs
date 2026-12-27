@@ -157,7 +157,6 @@ public sealed class DocumentInfoReaderTests
     [InlineData("odd-payload.pdf", "MalformedInput", "PDF-006")]
     [InlineData("unpaired-high.pdf", "MalformedInput", "PDF-006")]
     [InlineData("unpaired-low.pdf", "MalformedInput", "PDF-006")]
-    [InlineData("non-utf16.pdf", "UnsupportedFeature", "PDF-006")]
     [InlineData("language-escape.pdf", "UnsupportedFeature", "PDF-006")]
     [InlineData("unknown-info-field.pdf", "UnsupportedFeature", "PDF-022")]
     public void RefusesIndependentMalformedOrUnsupportedInfo(string fixture, string code, string feature)

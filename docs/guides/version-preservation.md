@@ -77,10 +77,10 @@ does not authorize ignoring malformed lexical or known semantic behavior.
 
 `InspectDocumentInfo` / `InspectDocumentInfoAsync` return detached
 `PdfDocumentInfoInspection.Version`, `DocumentInfo` and `HasMetadataStream`.
-They inspect the latest six Info fields without interpreting page content.
+They inspect six text fields and the two optional PDF dates without interpreting page content.
 Ordinary PDF2 Open/import/rewrite/revision remain outside this selected surface.
 
-The UTF-8 source independently specifies Title `Hello 😀`, Author `AM`, empty
+The `info-bare` preset demonstrates ordinary PDFDocEncoding text. The UTF-8 source independently specifies Title `Hello 😀`, Author `AM`, empty
 Subject, Keywords `漢`, Creator `Sample`, and Producer `Library`. It uses both
 literal octal bytes and hexadecimal framing, each with UTF-8 BOM. A separate
 `info-utf8-literal` recipe places both the supplementary title and BOM-only empty
@@ -91,7 +91,7 @@ without reading XML/XMP or deciding precedence. Returned facts are consumed only
 after the static operation, source and scratch ownership have ended.
 
 Exact refusal recipes cover overlong, surrogate, truncated and >U+10FFFF UTF-8;
-language escape controls in UTF-8 and UTF-16BE; bare encoding and UTF-16LE;
+language escape controls in UTF-8 and UTF-16BE; undefined PDFDocEncoding bytes and UTF-16LE;
 UTF-8 under PDF1.7; unsupported Info fields; and unknown developer extensions.
 No replacement characters, implicit promotion, stripping or general PDF2 writer.
 

@@ -48,7 +48,7 @@
     <li><a href="?handler=Refusal&amp;preset=recovered&amp;workflow=scratch">Named repaired PDF1.7 source import refusal</a></li>
 </ul>
 <h2>PDF2.0 UTF-8 Info inspection</h2>
-<p>A separate read-only inspection returns six Info fields without ordinary PDF2 Open, page interpretation or editing. UTF-8 BOM strings include literal and hex framing, an empty subject, Han text and a supplementary emoji (“Hello 😀”, eight UTF-16 code units). UTF-16BE remains explicit. Metadata stream presence is reported without XML/XMP decoding or metadata precedence.</p>
+<p>A separate read-only inspection returns six Info text fields and two optional dates without ordinary PDF2 Open, page interpretation or editing. UTF-8 BOM strings include literal and hex framing, an empty subject, Han text and a supplementary emoji (“Hello 😀”, eight UTF-16 code units). UTF-16BE remains explicit. Metadata stream presence is reported without XML/XMP decoding or metadata precedence.</p>
 <table>
     <thead><tr><th>Fixed Info source</th><th>Detached facts or exact refusal</th></tr></thead>
     <tbody>
@@ -58,5 +58,5 @@
     }
     </tbody>
 </table>
-<p>Strict scalar refusals include overlong, surrogate, truncated and out-of-range UTF-8. Language escapes, bare encoding, UTF-16LE, UTF-8 in a PDF1.7 declaration, unsupported Info fields and developer extensions are unsupported profiles. No replacement characters, promotion, stripping or hidden fallback. Returned immutable facts are accessed after source/spool cleanup.</p>
+<p>Strict scalar refusals include overlong, surrogate, truncated and out-of-range UTF-8. Language escapes, undefined PDFDocEncoding bytes, UTF-16LE, UTF-8 in a PDF1.7 declaration, unsupported Info fields and developer extensions are unsupported profiles. No replacement characters, promotion, stripping or hidden fallback. Returned immutable facts are accessed after source/spool cleanup.</p>
 <p>All requests use RequestAborted, no-store/nosniff and fixed allowlisted presets. Sources fit 64KiB slabs; output slabs cap at 1MiB, at most eight pages, explicit 64KiB memory scratch, 32MiB accounted storage per owner, 20-second operation and 120-second recipe deadlines. Async adapters reject synchronous byte reads/writes; ordinary positioning metadata is allowed. Logical allowances are not measured CPU or memory. No uploads, arbitrary edition expressions, PDF2 writer or native renderer.</p>

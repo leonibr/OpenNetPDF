@@ -145,7 +145,7 @@ internal static partial class VersionSample
         "info-truncated" => "<< /Title <EFBBBFF09F98> >>",
         "info-too-high" => "<< /Title <EFBBBFF4908080> >>",
         "info-utf16le" => "<< /Title <FFFE4100> >>",
-        "info-bare" => "<< /Title (Plain unsupported encoding) >>",
+        "info-bare" => "<< /Title (Plain PDFDocEncoding) >>",
         "info-utf8-in-17" => "<< /Title <EFBBBF4869> >>",
         "info-field" => "<< /Title <EFBBBF41> /Trapped /False >>",
         _ => "<< /Title <EFBBBF41> >>"

@@ -69,6 +69,8 @@
     <member name="T:OpenNetPdf.PdfDocumentBuilder"><summary>Owns pages, fonts and images for a new document. Serialize operations and dispose after saving.</summary></member>
     <member name="M:OpenNetPdf.PdfDocumentInfo.#ctor"><summary>Creates a new PdfDocumentInfo.</summary></member>
     <member name="P:OpenNetPdf.PdfDocumentInfo.Author"><summary>Name of the document author.</summary></member>
+    <member name="P:OpenNetPdf.PdfDocumentInfo.CreationDate"><summary>Optional PDF creation date in D: format. Preserves supplied precision and time zone. Null omits the field.</summary></member>
+    <member name="P:OpenNetPdf.PdfDocumentInfo.ModificationDate"><summary>Optional PDF modification date in D: format. Preserves supplied precision and time zone. Null omits the field.</summary></member>
     <member name="P:OpenNetPdf.PdfDocumentInfo.Creator"><summary>Application that created the original content.</summary></member>
     <member name="P:OpenNetPdf.PdfDocumentInfo.Keywords"><summary>Keywords recorded in the Info dictionary.</summary></member>
     <member name="P:OpenNetPdf.PdfDocumentInfo.Producer"><summary>Application that produced the PDF.</summary></member>

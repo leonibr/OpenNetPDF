@@ -38,7 +38,7 @@ using (var reader = PdfDocument.Open(source, new PdfOpenOptions
 }
 cancellationToken.ThrowIfCancellationRequested();
 // info and pages are detached values; the reader is now disposed.</code></pre>
-<p>No uploads, paths or document settings are accepted. XMP, custom metadata and date fields remain planned. No fields are added automatically.</p>
+<p>No uploads, paths or document settings are accepted. Optional CreationDate and ModificationDate accept PDF dates such as <code>D:20261227030857Z</code>. XMP is stored separately. No fields are added automatically.</p>
 <p>Offline examples use fixed inputs. They do not establish performance or general rendering compatibility.</p>
 <p><a href="/features/PDF-001">Read page geometry and inheritance</a> · <a href="/">All feature sections</a></p>
 </main></body></html>

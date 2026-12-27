@@ -151,12 +151,7 @@ public sealed partial class PdfDocumentBuilder
                 var length = AppendNumber(writer.Characters!, 0, 3L + savedPages);
                 length = Append(writer.Characters!, length, " 0 obj\n<<");
                 await WritePreparedAsync(writer, PrepareAsyncWrite(writer, writer.Characters.AsSpan(0, length), 1)).ConfigureAwait(false);
-                await WriteAsyncInfoField(writer, "Title", info.Title).ConfigureAwait(false);
-                await WriteAsyncInfoField(writer, "Author", info.Author).ConfigureAwait(false);
-                await WriteAsyncInfoField(writer, "Subject", info.Subject).ConfigureAwait(false);
-                await WriteAsyncInfoField(writer, "Keywords", info.Keywords).ConfigureAwait(false);
-                await WriteAsyncInfoField(writer, "Creator", info.Creator).ConfigureAwait(false);
-                await WriteAsyncInfoField(writer, "Producer", info.Producer).ConfigureAwait(false);
+                await WriteAsyncInfoFields(writer, info).ConfigureAwait(false);
                 await WriteAsyncLiteral(writer, " >>\nendobj\n").ConfigureAwait(false);
             }
             contentObject = firstContent;

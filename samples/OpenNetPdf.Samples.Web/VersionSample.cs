@@ -319,15 +319,22 @@ internal static partial class VersionSample
         }
         catch (PdfException error) when (error.Operation == (workflow == "sync" ? "InspectDocumentInfo" : "InspectDocumentInfoAsync")
             && error.FeatureId == "PDF-006" && error.Code == (preset is "info-overlong" or "info-surrogate" or "info-truncated" or "info-too-high" ? "MalformedInput" : "UnsupportedFeature")
-            && preset is not "info-utf8" and not "info-utf8-literal" and not "info-utf16" and not "info-metadata")
+            && preset is not "info-utf8" and not "info-utf8-literal" and not "info-utf16" and not "info-metadata" and not "info-bare")
         { token.ThrowIfCancellationRequested(); return new(null, Error(error, preset, workflow), true); }
         // Access facts only after static inspection/source/spool ownership has ended.
         token.ThrowIfCancellationRequested();
         return new(null, new { status = Status, preset, workflow, version = Facts(result.Version), result.DocumentInfo, result.HasMetadataStream,
-            literalExpected = new { title = "Hello 😀", author = "AM", subject = preset == "info-utf16" ? null : "",
-                keywords = preset == "info-utf16" ? null : "漢", creator = preset == "info-utf16" ? null : "Sample", producer = preset == "info-utf16" ? null : "Library" },
+            literalExpected = new PdfDocumentInfo
+            {
+                Title = preset == "info-bare" ? "Plain PDFDocEncoding" : "Hello 😀",
+                Author = preset == "info-bare" ? null : "AM",
+                Subject = preset is "info-utf16" or "info-bare" ? null : "",
+                Keywords = preset is "info-utf16" or "info-bare" ? null : "漢",
+                Creator = preset is "info-utf16" or "info-bare" ? null : "Sample",
+                Producer = preset is "info-utf16" or "info-bare" ? null : "Library"
+            },
             titleUtf16CodeUnits = result.DocumentInfo?.Title?.Length,
-            scope = "Narrow latest six-field Info inspection; supplementary scalars use two UTF-16 units. Metadata stream presence is reported without XML/XMP decoding or precedence. General PDF2 Open/import/rewrite/append remains unsupported; no PDF2 writer.", limits = Envelope() });
+            scope = "Document Info inspection. supplementary scalars use two UTF-16 units. Metadata stream presence is reported without XML/XMP decoding or precedence. General PDF2 Open/import/rewrite/append remains unsupported; no PDF2 writer.", limits = Envelope() });
     }
 
     private sealed class AsyncInput(Stream source) : Stream

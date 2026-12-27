@@ -271,18 +271,20 @@ internal sealed partial class BlankPageParser
             if (pair.Value is Null) continue;
             var key = pair.Key;
             if (!Matches(key, "Title") && !Matches(key, "Author") && !Matches(key, "Subject")
-                && !Matches(key, "Keywords") && !Matches(key, "Creator") && !Matches(key, "Producer"))
+                && !Matches(key, "Keywords") && !Matches(key, "Creator") && !Matches(key, "Producer")
+                && !Matches(key, "CreationDate") && !Matches(key, "ModDate"))
                 throw new PdfException("UnsupportedFeature", metadataOperation, featureId: "PDF-022");
         }
         budget.Storage(256);
         long storage = 256;
         long aggregate = 0, decodedAggregate = 0;
         var info = new PdfDocumentInfo { Title = Field("Title"), Author = Field("Author"), Subject = Field("Subject"),
-            Keywords = Field("Keywords"), Creator = Field("Creator"), Producer = Field("Producer") };
+            Keywords = Field("Keywords"), Creator = Field("Creator"), Producer = Field("Producer"),
+            CreationDate = Field("CreationDate", true), ModificationDate = Field("ModDate", true) };
         retained = storage;
         return info;
 
-        string? Field(string key)
+        string? Field(string key, bool date = false)
         {
             budget.Work(1);
             if (!TryGet(dictionary, key, out var value) || value is Null) return null;
@@ -292,8 +294,30 @@ internal sealed partial class BlankPageParser
             if (aggregate > budget.Limits.MaxDocumentInfoBytes) throw budget.Limit("MaxDocumentInfoBytes");
             var utf8 = VersionInfo?.EffectiveVersion == new PdfVersion(2, 0)
                 && bytes.Length >= 3 && bytes[0] == 0xef && bytes[1] == 0xbb && bytes[2] == 0xbf;
+            bool utf16 = bytes.Length >= 2 && bytes[0] == 0xfe && bytes[1] == 0xff;
+            if (date || (!utf16 && !utf8))
+            {
+                // PDF dates are ASCII strings. Text without a Unicode marker uses PDFDocEncoding.
+                if (date && (bytes.Length is < 6 or > 23 || !bytes.AsSpan().StartsWith("D:"u8)))
+                    throw new PdfException("UnsupportedFeature", metadataOperation, featureId: "PDF-022");
+                if (!utf8 && bytes.AsSpan().StartsWith("\uFEFF"u8)) throw EditionUnsupported();
+                decodedAggregate = checked(decodedAggregate + 2L * bytes.Length);
+                if (decodedAggregate > budget.Limits.MaxDocumentInfoBytes) throw budget.Limit("MaxDocumentInfoBytes");
+                var cost = 128L + 2L * bytes.Length;
+                budget.Storage(cost);
+                storage += cost;
+                var decoded = string.Create(bytes.Length, (Owner: this, Bytes: bytes), static (span, state) =>
+                {
+                    for (int i = 0; i < span.Length; i++)
+                    {
+                        state.Owner.budget.Work(2);
+                        if (!PdfDocEncodingData.TryDecode(state.Bytes[i], out span[i])) throw state.Owner.EditionUnsupported();
+                    }
+                });
+                if (date && !AttachmentMetadataData.ValidDate(decoded, amount => budget.Work(amount))) throw budget.Malformed();
+                return decoded;
+            }
             var start = utf8 ? 3 : 2;
-            if (!utf8 && (bytes.Length < 2 || bytes[0] != 0xfe || bytes[1] != 0xff)) throw EditionUnsupported();
             var units = 0;
             for (var cursor = start; cursor < bytes.Length;)
             {

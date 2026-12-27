@@ -324,19 +324,28 @@ and imported geometry have their own documented bounds. See
 [page editing](../../docs/guides/page-editing.md) and
 [page import](../../docs/guides/page-import.md).
 
-Info supports Title, Author, Subject, Keywords, Creator and Producer. Null Info means
-absent; a non-null all-null value means a present empty dictionary. Null fields are
-omitted; empty strings remain explicitly empty. No fields are supplied automatically.
-The writer emits uppercase UTF-16BE hex with a BOM; the reader also accepts PDF literal
-string escapes and hexadecimal whitespace/padding. Other text encodings, language
-escapes, dates, custom fields and XMP are refused rather than silently discarded.
+Info supports Title, Author, Subject, Keywords, Creator, Producer, CreationDate
+and ModificationDate. Null Info means absent. A non-null all-null value means
+a present empty dictionary. Null fields are omitted. Empty text stays empty.
+The writer emits text in UTF-16BE with a BOM. The reader also accepts
+PDFDocEncoding and the supported PDF 2.0 inspection path accepts UTF-8 with a BOM.
+Undefined byte values, language escapes and custom fields remain unsupported.
+
+Dates are optional ASCII PDF date strings, such as `D:20261227030857+00'00'`
+or `D:202612`. The modification field uses the PDF key `/ModDate`. The writer
+does not supply defaults or convert time zones. Invalid date syntax raises
+`ArgumentException` on the setter. To copy Info when building a new document,
+pass `source.GetDocumentInfo(token)` to `builder.SetDocumentInfo`. Page import
+does not copy document metadata. XMP remains a separate store.
+
 The page reader tolerates a direct catalog `/Info` dictionary containing just a
 `/Producer` string, as emitted by MuPDF. The trailer `/Info` entry supplies the
 metadata returned by `GetDocumentInfo`.
 
-MaxDocumentInfoBytes counts the two-byte BOM plus two bytes per UTF-16 code unit for
-each present field. Title AΩ😀 therefore costs10 bytes (four code units), including
-its supplementary pair. Work, storage, token, collection, traversal and output quotas
+On write, MaxDocumentInfoBytes counts the two-byte BOM plus two bytes per
+UTF-16 code unit for each text field and one byte per date character.
+Title AΩ😀 therefore costs 10 bytes. On read, the limit applies separately
+to encoded bytes and decoded UTF-16 storage across all fields. Work, storage, token, collection, traversal and output quotas
 also apply. Invalid setter Unicode raises ArgumentException(info); reader malformed
 values raise PdfException(MalformedInput). Inspect Code, FeatureId, Operation and
 LimitName for public failures; exception messages do not contain PDF text.

@@ -542,12 +542,7 @@ public sealed partial class PdfDocumentBuilder : IAsyncDisposable
                     var infoLength = AppendNumber(writer.Characters!, 0, 3L + savedPageCount);
                     infoLength = Append(writer.Characters!, infoLength, " 0 obj\n<<");
                     await WritePreparedAsync(writer, PrepareAsyncWrite(writer, writer.Characters.AsSpan(0, infoLength), 1)).ConfigureAwait(false);
-                    await WriteAsyncInfoField(writer, "Title", savedInfo.Title).ConfigureAwait(false);
-                    await WriteAsyncInfoField(writer, "Author", savedInfo.Author).ConfigureAwait(false);
-                    await WriteAsyncInfoField(writer, "Subject", savedInfo.Subject).ConfigureAwait(false);
-                    await WriteAsyncInfoField(writer, "Keywords", savedInfo.Keywords).ConfigureAwait(false);
-                    await WriteAsyncInfoField(writer, "Creator", savedInfo.Creator).ConfigureAwait(false);
-                    await WriteAsyncInfoField(writer, "Producer", savedInfo.Producer).ConfigureAwait(false);
+                    await WriteAsyncInfoFields(writer, savedInfo).ConfigureAwait(false);
                     await WritePreparedAsync(writer, PrepareAsyncWrite(writer, " >>\nendobj\n")).ConfigureAwait(false);
                 }
                 var xrefOffset = writer.BytesWritten;
@@ -695,6 +690,26 @@ public sealed partial class PdfDocumentBuilder : IAsyncDisposable
         length = Append(buffer, length, " 0 R >>\nstartxref\n");
         length = AppendNumber(buffer, length, offset);
         return Append(buffer, length, "\n%%EOF\n");
+    }
+
+    private static async ValueTask WriteAsyncInfoFields(BlankAsyncWriter writer, PdfDocumentInfo info)
+    {
+        await WriteAsyncInfoField(writer, "Title", info.Title).ConfigureAwait(false);
+        await WriteAsyncInfoField(writer, "Author", info.Author).ConfigureAwait(false);
+        await WriteAsyncInfoField(writer, "Subject", info.Subject).ConfigureAwait(false);
+        await WriteAsyncInfoField(writer, "Keywords", info.Keywords).ConfigureAwait(false);
+        await WriteAsyncInfoField(writer, "Creator", info.Creator).ConfigureAwait(false);
+        await WriteAsyncInfoField(writer, "Producer", info.Producer).ConfigureAwait(false);
+        if (info.CreationDate is { } created)
+        {
+            await WriteAsyncLiteral(writer, " /CreationDate ").ConfigureAwait(false);
+            await writer.Owner.WriteNavigationTextAsync(created, true, writer).ConfigureAwait(false);
+        }
+        if (info.ModificationDate is { } modified)
+        {
+            await WriteAsyncLiteral(writer, " /ModDate ").ConfigureAwait(false);
+            await writer.Owner.WriteNavigationTextAsync(modified, true, writer).ConfigureAwait(false);
+        }
     }
 
     private static async ValueTask WriteAsyncInfoField(BlankAsyncWriter writer, string key, string? value)

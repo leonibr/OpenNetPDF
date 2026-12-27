@@ -661,7 +661,8 @@ internal sealed partial class BlankPageParser
     {
         if (first is null || second is null) return first is null && second is null;
         return Equal(first.Title, second.Title) && Equal(first.Author, second.Author) && Equal(first.Subject, second.Subject)
-            && Equal(first.Keywords, second.Keywords) && Equal(first.Creator, second.Creator) && Equal(first.Producer, second.Producer);
+            && Equal(first.Keywords, second.Keywords) && Equal(first.Creator, second.Creator) && Equal(first.Producer, second.Producer)
+            && Equal(first.CreationDate, second.CreationDate) && Equal(first.ModificationDate, second.ModificationDate);
         bool Equal(string? left, string? right)
         {
             budget.Work(1);
@@ -677,13 +678,20 @@ internal sealed partial class BlankPageParser
         budget.Storage(512); var items = new SortedDictionary<byte[], Value>(new ByteComparer(budget));
         Add("Title", info.Title); Add("Author", info.Author); Add("Subject", info.Subject);
         Add("Keywords", info.Keywords); Add("Creator", info.Creator); Add("Producer", info.Producer);
+        Add("CreationDate", info.CreationDate, true); Add("ModDate", info.ModificationDate, true);
         return new(items);
-        void Add(string key, string? text)
+        void Add(string key, string? text, bool ascii = false)
         {
             if (text is null) return;
-            var count = checked(2L + 2L * text.Length);
+            var count = ascii ? text.Length : checked(2L + 2L * text.Length);
             if (count > budget.Limits.MaxTokenBytes) throw budget.Limit("MaxTokenBytes");
             budget.Storage(192 + key.Length + count);
+            if (ascii)
+            {
+                budget.Work(count);
+                items.Add(System.Text.Encoding.ASCII.GetBytes(key), new Text(System.Text.Encoding.ASCII.GetBytes(text)));
+                return;
+            }
             var bytes = new byte[(int)count]; bytes[0] = 254; bytes[1] = 255;
             for (var i = 0; i < text.Length; i++)
             { budget.Work(2); bytes[2 + 2 * i] = (byte)(text[i] >> 8); bytes[3 + 2 * i] = (byte)text[i]; }

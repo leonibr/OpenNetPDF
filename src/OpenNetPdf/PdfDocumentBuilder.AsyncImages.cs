@@ -170,7 +170,8 @@ public sealed partial class PdfDocumentBuilder
             {
                 MeasureInfo(info.Title);MeasureInfo(info.Author);MeasureInfo(info.Subject);
                 MeasureInfo(info.Keywords);MeasureInfo(info.Creator);MeasureInfo(info.Producer);
-                void MeasureInfo(string? text){if(text is not null){protectedOutput.Work(8);protectedOutput.MeasureValue(checked(2L+2L*text.Length),false);}}
+                MeasureInfo(info.CreationDate, true); MeasureInfo(info.ModificationDate, true);
+                void MeasureInfo(string? text, bool ascii = false){if(text is not null){protectedOutput.Work(8);protectedOutput.MeasureValue(ascii ? text.Length : checked(2L+2L*text.Length),false);}}
             }
             // Count actual page stream extents even when no optimization census
             // was requested. Counting never generates ciphertext or random IVs.
