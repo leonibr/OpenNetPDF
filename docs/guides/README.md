@@ -2,6 +2,15 @@
 
 Start with the [preview guide](r1-guide.md) for supported operations and resource limits. Use the [Web sample](../../samples/OpenNetPdf.Samples.Web/README.md) to explore fixed examples. This catalog also includes experimental features outside the preview.
 
+## Common tasks
+
+- [Create your first chart](../../README.md#draw-your-first-chart) and [download complete examples](../gallery/README.md).
+- [Read and assemble pages](page-import.md) or [stamp and reopen an invoice](product-workflow.md).
+- [Paginate paragraphs](paragraph-layout.md) or [build a table with repeated headings](table-reports.md).
+- [Choose resource limits](r1-guide.md#hostile-input-defaults) and [check package contents](distribution.md).
+
+## Full catalog including experimental features
+
 | Start here | Guide | Shared sample route |
 | --- | --- | --- |
 | Portable managed Flate/PNG, resource limits and actual execution coverage | [Codec portability](codec-hosts.md) | `/features/PDF-002`; `/features/PDF-014/png#codec-hosts` |
