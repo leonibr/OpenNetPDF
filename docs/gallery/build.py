@@ -52,8 +52,8 @@ def consumer(work, output, name, package, feed, files, arguments=()):
         (directory / "Program.cs").write_text(quickstart(), encoding="utf8")
     instructions = f"""# OpenNetPDF {name} sample
 
-Use a .NET 10 SDK. After {version} is published, run these commands from
-the extracted project directory. To try a local preview, replace the restore
+Use a .NET 10 SDK. Run these commands from the extracted project directory
+to restore version {version} from NuGet.org. For a local feed, replace the restore
 command with `dotnet restore --source "/absolute/path/to/packages"`, pointing
 to the folder containing the two preview .nupkg files.
 

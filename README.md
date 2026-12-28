@@ -7,7 +7,7 @@ Create, inspect and assemble PDFs in C# on **.NET 10**. Draw vector graphics, em
 [![Build and test](https://github.com/leonibr/OpenNetPDF/actions/workflows/ci.yml/badge.svg)](https://github.com/leonibr/OpenNetPDF/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-13685c)](LICENSE)
 
-**0.1.0-alpha.1 · Unpublished preview** &nbsp; [Sample gallery](docs/gallery/README.md) · [Supported operations and limits](docs/guides/r1-guide.md) · [Benchmarks](docs/benchmarks/README.md)
+**0.1.0-alpha.1 · Preview** &nbsp; [Sample gallery](https://leonibr.github.io/OpenNetPDF/examples/) · [Supported operations and limits](docs/guides/r1-guide.md) · [Benchmarks](docs/benchmarks/README.md)
 
 ## Pick a package
 
@@ -22,9 +22,9 @@ Layout includes Core transitively. The [API review](docs/public-api-audit.md) di
 
 Use the **.NET 10 SDK**. Choose a package source, then create your first PDF with the example below.
 
-### From NuGet.org after publication
+### From NuGet.org
 
-`0.1.0-alpha.1` is currently unpublished. Once it is available on NuGet.org, run:
+`0.1.0-alpha.1` is available for [Core](https://www.nuget.org/packages/OpenNetPdf/0.1.0-alpha.1) and [Layout](https://www.nuget.org/packages/OpenNetPdf.Layout/0.1.0-alpha.1). To create your first PDF, run:
 
 ```sh
 dotnet new console -n FirstChart -f net10.0 --no-restore
