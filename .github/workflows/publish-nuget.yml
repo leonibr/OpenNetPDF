@@ -1,0 +1,142 @@
+name: Publish NuGet packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      ci_run_id:
+        description: Successful Build and test run ID with the verified NuGet candidate
+        required: true
+        type: string
+      publish:
+        description: Publish to NuGet.org. Leave unchecked to verify the candidate only.
+        default: false
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: nuget-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the selected CI artifact
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the source CI run
+        id: ci
+        shell: bash
+        env:
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+          PUBLISH: ${{ inputs.publish }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$CI_RUN_ID" =~ ^[0-9]+$ ]]
+          if [[ "$PUBLISH" == true && "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Publishing must be dispatched from main."
+            exit 1
+          fi
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID")
+          commit=$(jq -er --arg repository "$GITHUB_REPOSITORY" '
+            select(.path == ".github/workflows/ci.yml" and .conclusion == "success"
+              and .status == "completed" and .head_repository.full_name == $repository
+              and (.event == "push" or .event == "workflow_dispatch")
+              and (.head_branch == "main" or .head_branch == "release/first-preview"))
+            | .head_sha | select(test("^[0-9a-f]{40}$"))' <<< "$run")
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nuget-candidate-${{ steps.ci.outputs.commit }}
+          run-id: ${{ inputs.ci_run_id }}
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Verify packages and release tag
+        id: package
+        shell: bash
+        env:
+          COMMIT: ${{ steps.ci.outputs.commit }}
+          PUBLISH: ${{ inputs.publish }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 .github/scripts/verify-nuget-candidate.py candidate "$COMMIT")
+          if [[ "$PUBLISH" == true ]]; then
+            tag_commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/v$version" --jq .sha)
+            if [[ "$tag_commit" != "$COMMIT" ]]; then
+              echo "::error::The release tag must point to the verified CI commit."
+              exit 1
+            fi
+            git merge-base --is-ancestor "$COMMIT" "$GITHUB_SHA"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Verified OpenNetPdf and OpenNetPdf.Layout $version from $COMMIT." >> "$GITHUB_STEP_SUMMARY"
+      - name: Hand off the verified packages
+        if: inputs.publish
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-nuget-release
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish the verified packages
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: verify
+    environment: nuget
+    permissions:
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-nuget-release
+          path: candidate
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validate publishing configuration
+        shell: bash
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: |
+          if [[ -z "$NUGET_USER" ]]; then
+            echo "::error::Set NUGET_USER in the nuget environment to the NuGet.org profile name."
+            exit 1
+          fi
+          (cd candidate && sha256sum -c SHA256SUMS)
+      - name: Sign in to NuGet.org
+        id: nuget
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish Core, then Layout
+        shell: bash
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          for package in OpenNetPdf OpenNetPdf.Layout; do
+            dotnet nuget push "candidate/$package.$VERSION.nupkg" \
+              --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+            id=${package,,}
+            url="https://api.nuget.org/v3-flatcontainer/$id/$VERSION/$id.$VERSION.nupkg"
+            if ! curl --fail --silent --show-error --output /dev/null --max-time 20 \
+                --retry 45 --retry-delay 10 --retry-all-errors --retry-max-time 480 "$url"; then
+              echo "::error::$package was uploaded but is not yet available for restore. Check NuGet.org before retrying."
+              exit 1
+            fi
+          done
