@@ -1,0 +1,27 @@
+@page "/patterns"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Patterns.IndexModel
+@{ ViewData["Title"] = "Native patterns and gradients"; }
+<h1>Native patterns and gradients</h1>
+<p><strong>@PatternSample.Status</strong></p>
+<p>I32-01..11 are integrated, including the scope-preserving copy/edit/revision journey. Verification remains deferred.</p>
+<p>Fixed public API recipes author PDF-native resources and read structural page text. Each child offers synchronous and genuine asynchronous byte I/O, a PDF download and an escaped JSON report. No function evaluator, renderer or pixel simulation runs here.</p>
+<table>
+<thead><tr><th>Ticket</th><th>Recipe</th><th>Selected behavior</th></tr></thead>
+<tbody>
+<tr><td>I32-01</td><td><a href="/patterns/tiling">Colored tiling</a></td><td>All three TilingTypes, Bounds, negative step, Matrix, fill/stroke, q/Q and font/image/group/mask closure</td></tr>
+<tr><td>I32-02</td><td><a href="/patterns/uncolored">Uncolored tiling</a></td><td>One color-free cell selected with Gray or RGB; transitive color-free group and forbidden color setter</td></tr>
+<tr><td>I32-03</td><td><a href="/patterns/axial">Axial gradients</a></td><td>Native exponential functions, direct sh versus shading pattern, clip, Background and independent extension flags</td></tr>
+<tr><td>I32-04</td><td><a href="/patterns/radial">Radial gradients</a></td><td>Moving/concentric, expanding/contracting and zero radii, extensions and outer affine Matrix</td></tr>
+<tr><td>I32-05</td><td><a href="/patterns/stops">Multiple stops and composition</a></td><td>Four stops, mapped Domain, native stitching, shared children and reversed Encode</td></tr>
+<tr><td>I32-06</td><td><a href="/patterns/function">Sampled and function-based shading</a></td><td>Packed four-bit samples, Orders 1/3, one/two inputs and distinct shading/pattern matrices</td></tr>
+<tr><td>I32-07</td><td><a href="/patterns/mesh-free">Free-form Gouraud</a></td><td>Type 4 complete triangle/continuation flags, direct colors and native function parameters</td></tr>
+<tr><td>I32-08</td><td><a href="/patterns/mesh-lattice">Lattice Gouraud</a></td><td>Type 5, complete rows of three vertices, distinct row topology</td></tr>
+<tr><td>I32-09</td><td><a href="/patterns/patch-coons">Coons patches</a></td><td>Type 6 boundary controls, native continuation and shared corner colors</td></tr>
+<tr><td>I32-10</td><td><a href="/patterns/patch-tensor">Tensor-product patches</a></td><td>Type 7 interior controls and distinct continuation payload</td></tr>
+<tr><td>I32-11</td><td><a href="/patterns/journey">Copy, edit and revision journey</a></td><td>Every shading type, closure sharing/collisions, source close, opaque stamps, scale, rotation, removal, rewrite and typed revision</td></tr>
+</tbody></table>
+<p>Pattern-cell and mask text are decorative resource text and should be suppressed from page extraction; text painted on a page with a pattern remains page text. Structural extraction does not establish visual visibility or secure removal.</p>
+<p>Gray/RGB device colors only. Component-function arrays are an admitted source-reader/copy profile; the exact public authoring API does not expose function arrays. Calculator functions, other color models, higher dimensions and stencil image authoring remain explicit extensions. An ordinary sampled image must never be mislabeled a stencil.</p>
+<p>Each recipe uses at most eight pages and one MiB output, fixed owned buffers, bounded functions/meshes/resources/work/storage and cancellation/deadlines. There are no uploads, user paths, URIs, arbitrary function/mesh inputs or runtime corpus generation. A PDF consumer may spend substantial work painting tiny tiles or meshes; these structural quotas are not renderer budgets.</p>
+<p>Automated tests, compilation, rendering, output checks, performance measurement and eventual acceptance remain deferred. Integrated sources do not establish runtime correctness.</p>

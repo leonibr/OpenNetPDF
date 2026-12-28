@@ -1,0 +1,22 @@
+@using OpenNetPdf.Samples.Web
+<section id="object-associations">
+<h2>Whole-object structure associations</h2>
+<p><strong>Implemented — verification deferred.</strong> These fixed consumers use actual annotation and image/Form OBJR/scalar ParentTree authoring, native inventory, canonical import and save. No build, request, output check or rendering has run.</p>
+<p>Place the object before associating it. The caller supplies the element's meaning and a Figure description; the library does not infer these from images, comments, URI targets or form values. A physical object has one scalar owner. Its repeated renderings on one page share one object reference; another rendering page needs another reference to that same owner. Caller page-list order becomes logical K order.</p>
+<ul>
+@foreach (var recipe in StructureObjectsSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=ObjectReport&amp;recipe=@recipe">report</a> · <a href="?handler=ObjectDownload&amp;recipe=@recipe">PDF</a> · <a href="?handler=ObjectReport&amp;recipe=@recipe&amp;asynchronous=false">sync report</a> · <a href="?handler=ObjectDownload&amp;recipe=@recipe&amp;asynchronous=false">sync PDF</a></li>
+}
+</ul>
+<p>Recipes select current Annots indices for a note, inert link and widget, plus actual images, completed transparency groups and nested image rendering. Multi-page coverage is explicit. Original native inputs combine page MCIDs with image/Form and annotation references. Repeated import clones semantic object identities per occurrence, while safe immutable payloads may share storage. Source-close and page-lifecycle journeys save twice and reopen both outputs after builders close.</p>
+<p>Snapshot ObjectIndex is a dense local identity, not an output object number or editing handle. Stored element Pg remains separate from effective reference pages. Widget structure snapshots grant no field-value access. Reports are detached observations without equality, rollback, visual-fidelity or accessibility assertions.</p>
+<ul>
+@foreach (var control in StructureObjectsSample.Controls)
+{
+    <li>@control: <a href="?handler=ObjectControl&amp;control=@control">diagnostic</a> · <a href="?handler=ObjectControl&amp;control=@control&amp;asynchronous=false">sync selection</a></li>
+}
+</ul>
+<p>Controls isolate wrong owner/role/page-list, duplicate association, adding a new rendering page, protected page removal, object-item quota, scalar inverse contradictions, extra rendering, overlapping ownership, duplicate object references, component cuts and ID collisions. Valid setup precedes narrow mutation/import catches. Unexpected failures and cancellation propagate; supported-profile preparation is not swallowed as an expected refusal.</p>
+<p>Associated objects cannot be silently replaced, retired, retargeted or moved into another rendering domain. Tagged form/annotation and associated-content editing holds remain. Live copied aliases and retained pattern/mask uses can impose an explicit authoring-domain hold. Stream MCIDs, broader assembly, reassignment/pruning, attributes and complete semantic editing remain separate required scope. Stored MarkInfo flags establish no PDF/UA or accessibility result.</p>
+</section>

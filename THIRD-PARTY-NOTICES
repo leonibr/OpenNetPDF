@@ -1,4 +1,4 @@
-NPDF THIRD-PARTY NOTICES
+OpenNetPDF THIRD-PARTY NOTICES
 
 The first-party library is MIT licensed; see LICENSE. Included third-party
 material retains the terms reproduced below. These notices do not claim
@@ -20,7 +20,7 @@ Sample/test OFL fonts are not included in the Core or Layout library packages.
 Their original OFL notices remain with the font assets in the repository/sample.
 
 
-===== src/PdfLibrary.Core/ADOBE-STANDARD-LATIN-LICENSE.txt =====
+===== src/OpenNetPdf/ADOBE-STANDARD-LATIN-LICENSE.txt =====
 
 Copyright 2002-2019 Adobe (http://www.adobe.com/).
 
@@ -52,7 +52,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-===== src/PdfLibrary.Core/Fonts/FONTTOOLS-LICENSE.txt =====
+===== src/OpenNetPdf/Fonts/FONTTOOLS-LICENSE.txt =====
 
 MIT License
 
@@ -77,7 +77,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== src/PdfLibrary.Core/ShapingUnicode.LICENSE.txt =====
+===== src/OpenNetPdf/ShapingUnicode.LICENSE.txt =====
 
 Unicode 17.0.0 shaping property data
 
@@ -134,7 +134,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
 
-===== src/PdfLibrary.Core/ParagraphUnicode.LICENSE.txt =====
+===== src/OpenNetPdf/ParagraphUnicode.LICENSE.txt =====
 
 Unicode 17.0.0 paragraph property data
 
@@ -201,7 +201,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
 
-===== src/PdfLibrary.Core/ParagraphLineBreaking.LICENSE.txt =====
+===== src/OpenNetPdf/ParagraphLineBreaking.LICENSE.txt =====
 
 Unicode 17.0.0 line-break data and UAX #14 revision 55 algorithm
 

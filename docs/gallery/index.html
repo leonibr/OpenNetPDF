@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF sample gallery · OpenNetPDF</title>
+  <link rel="icon" href="opennetpdf.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="./index.html"><img src="opennetpdf.svg" alt="" width="40" height="40">OpenNetPDF</a>
+    <nav aria-label="Resources">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#credits">Credits</a>
+      <a href="https://github.com/leonibr/OpenNetPDF">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <small>.NET 10 &nbsp; / &nbsp; {{version}}</small>
+      <h1 id="title">The sample gallery<span>.</span></h1>
+      <p>Explore five PDFs made in C#. Open a finished document or download its source to try another version with your own data.</p>
+    </section>
+    <section class="grid" aria-label="Downloadable samples">{{cards}}</section>
+    <section class="code" id="quickstart" aria-label="First chart example">
+      <div>
+        <small>Quickstart &nbsp; / &nbsp; Core</small>
+        <h2>Draw your first chart</h2>
+        <p>With <code>OpenNetPdf</code> installed in a .NET 10 console project, paste this into <code>Program.cs</code> and run <code>dotnet run</code>.</p>
+        <p>The projects use version {{version}}. Until publication, restore from the <a href="https://github.com/leonibr/OpenNetPDF#from-an-extracted-preview-bundle">preview bundle instructions</a>. The illustrated reports include an asset preparation script. Business examples include a licensed font.</p>
+      </div>
+      <pre tabindex="0" aria-label="C# source"><code>{{code}}</code></pre>
+    </section>
+    {{benchmark}}
+  </main>
+  <footer id="credits">
+    <h2>Credits</h2>
+    <p>The Harbor Ceramics still life was generated with AI for this sample. Report photography under the <a href="https://www.pexels.com/license/">Pexels license</a> by
+      <a href="https://www.pexels.com/photo/30037320/">Ali Akdemir</a>,
+      <a href="https://www.pexels.com/photo/16659262/">Anonim Zero</a>,
+      <a href="https://www.pexels.com/photo/2886937/">Mark Stebnicki</a> and
+      <a href="https://www.pexels.com/photo/2234006/">Philipp Deus</a>.</p>
+    <p>Font licenses &nbsp; <a href="lato-OFL.txt">Lato</a> ·
+      <a href="spectral-OFL.txt">Spectral</a> · <a href="ibmplexmono-OFL.txt">IBM Plex Mono</a></p>
+  </footer>
+</body>
+</html>

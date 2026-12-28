@@ -1,0 +1,19 @@
+@page "/attachments/create"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Attachments.CreateModel
+@{ ViewData["Title"] = "Create and remove attachments"; }
+<h1>Create and remove attachments</h1>
+<p>@AttachmentAuthoringSample.Status</p>
+<p><a href="?handler=Run&amp;asynchronous=true">Async report</a> · <a href="?handler=Run&amp;asynchronous=false">Sync report</a> · <a href="?handler=Run&amp;output=pdf">Created PDF</a></p>
+<p>The fixed caller input starts after a skipped prefix in a nonseekable stream. Add owns its selected bytes before success; the source closes and the original caller buffer is cleared before builder copy or save. Two distinct entries intentionally share the display filename relatório.txt, while an empty file remains valid.</p>
+<p>Replacement is explicit: remove notes-copy, then add that key again. There is no overwrite inferred from matching names or bytes. Reports include inventory before removal, after removal, after replacement and after save/reopen, plus independently captured builder/reader payload bytes. Repeated saves report lengths without asserting equality. All source owners close before the report is consumed.</p>
+<p>Tree keys are inert identities with their own grammar: the empty file uses logical/path, which creates no directory. Authored keys exclude controls. Authored filenames are bounded basenames; valid inert source filenames can have a broader grammar. These controls refuse duplicate keys, a NUL-containing key, traversal-like authored filenames and reserved basenames:</p>
+<ul>
+@foreach (var control in AttachmentAuthoringSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control async</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">@control sync</a></li>
+}
+</ul>
+<p>Controls report snapshots and input ownership after only the intended argument refusal. Unrelated errors, cancellation and unexpected success propagate. Input and PDF response sizes, attachment storage/count/text, work and deadlines are finite. Downloads use attachments-created.pdf; attachment metadata never becomes a path or header. Removing current reachability does not promise secure erasure.</p>
+<p>No tests, builds, byte comparisons, output/browser/render checks or measurements have been run.</p>
+<p><a href="/attachments">Attachment workflows</a></p>

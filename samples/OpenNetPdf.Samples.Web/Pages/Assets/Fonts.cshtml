@@ -1,0 +1,31 @@
+@page "/assets/fonts"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Assets.FontsModel
+@{ ViewData["Title"] = "Font assets and embedded programs"; }
+<h1>Font assets and embedded programs</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in AssetFontSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Inventory/report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync inventory</a>
+        @if (recipe != "nonembedded")
+        {
+            <span> · <a href="?handler=Download&amp;recipe=@recipe">Transport-decoded program</a> ·
+                <a href="?handler=Download&amp;recipe=@recipe&amp;decoded=false">Encoded payload</a></span>
+        }
+    </li>
+}
+</ul>
+<p>Inventory selects Font kinds explicitly. Full/subset glyf, CFF and selected glyf/CFF collection-face sources reuse licensed fixtures and existing registration contracts. Dynamic sources are authored before extraction; extraction itself uses the live reader directly. The nonembedded original contains a normal Tj and multi-fragment TJ. One occurrence describes each text-show operation rather than each glyph or font selection; the transform is graphics CTM provenance, not a text bounding box.</p>
+<p>Metadata retains font, descendant, descriptor, Encoding, ToUnicode, widths and glyph-map facts. Main-font output is the actual embedded program, while metadata describes the owning font resource. Dependency streams retain separate indices and transport metadata. Add <code>assetIndex=N</code> to download a reported bounded dependency. A nonembedded font has no payload: the library does not locate or synthesize one.</p>
+<p>Encoded output is the original parsed PDF payload; decoded output removes transport filters. Generic binary naming avoids promising the original source file. An extracted selected face does not recreate its TTC/OTC container, omitted glyphs or pre-subset font; subset names remain unchanged. Metadata and program extraction do not establish program safety, rendering fidelity or redistribution rights.</p>
+<ul>
+@foreach (var control in AssetFontSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Copies finish before reader closure; metadata remains readable afterwards. Source ownership, writable distinct destination, finite asset/occurrence/metadata/byte/work/storage caps and deadlines apply. Default LeaveOpen=true keeps caller output open. A failed copy may leave a prefix, which this sample discards. Setup is outside narrow catches; unrelated errors/cancellation propagate.</p>
+<p>Font fixtures retain complete <a href="/fonts/abeezee-OFL.txt">ABeeZee OFL</a> and <a href="/fonts/sourcesans-LICENSE.txt">Source Sans license</a> notices. Collection fixtures use the existing RFN-safe AMGlyph/AMTest names. No tests, builds, requests, output/browser/render checks or measurements ran.</p>
+<p><a href="/assets/images">Image assets</a> · <a href="/">All features</a></p>

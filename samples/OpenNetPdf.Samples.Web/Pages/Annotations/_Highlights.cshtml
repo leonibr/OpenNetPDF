@@ -1,0 +1,13 @@
+@using OpenNetPdf.Samples.Web
+<section id="highlights">
+<h2>Highlight polygons</h2>
+<p>Implemented — verification deferred. Author quads use counterclockwise P1–P4 order with baseline P1–P2. The canonical normal appearance fills actual polygons with Multiply blending and the requested opacity. Default color is yellow; an explicitly empty color paints nothing. Comments, author metadata and popup UI are independent of that artwork.</p>
+<ul>
+@foreach(var recipe in AnnotationHighlightsSample.Recipes){<li>@recipe: <a href="?handler=HighlightReport&amp;recipe=@recipe">report</a> · <a href="?handler=HighlightDownload&amp;recipe=@recipe">PDF</a> · <a href="?handler=HighlightReport&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>}
+</ul>
+<p>Fixed native inputs preserve raw producer quad ordering, missing appearance fallback, inactive states and unmatched AS without guessing new artwork. Source-close recipes retain independent repeated page occurrences. ScaleContent transforms Rect and QuadPoints together while mapping the retained AP once. Replace chooses a complete canonical same-subtype design; remove also removes an owned popup. Indices are current-sequence or snapshot-local, not durable handles.</p>
+<ul>
+@foreach(var control in AnnotationHighlightsSample.Controls){<li>@control: <a href="?handler=HighlightControl&amp;control=@control">refusal</a> · <a href="?handler=HighlightControl&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>}
+</ul>
+<p>Flags and optional-content membership remain stored facts, not rendering or accessibility findings. Locked/reply/group/tagged profiles retain their edit holds. Removing a highlight is not redaction or secure erasure; old bytes and snapshots can retain comments and geometry. Automated checks cover selected public workflows; independent visual fidelity remains unverified.</p>
+</section>

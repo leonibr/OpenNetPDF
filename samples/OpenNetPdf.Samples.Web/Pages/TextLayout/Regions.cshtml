@@ -1,0 +1,24 @@
+@page "/text-layout/regions"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.TextLayout.RegionsModel
+@{ ViewData["Title"] = "Source-linked region selection"; }
+<h1>Source-linked region selection</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in TextRegionSample.Recipes)
+{
+    <li>@recipe:
+        <a href="?handler=Report&amp;recipe=@recipe&amp;region=page">Broad region</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;region=partial">Partial metric bounds</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;region=edge">Edge contact</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;region=empty">Distant region</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;display=true">Display coordinates</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync source</a></li>
+}
+</ul>
+<p>Each report shows Intersects and Contained selections, exact source spans/text, original glyph indices/quads, partial fragments and unlocated/degenerate exclusions. Selection retains whole indivisible fragments. An edge-only contact does not count as positive intersection; another occurrence may still overlap the same box.</p>
+<p>Boxes already use the layout coordinate space, including nonzero Crop origins and all four page rotations. Local oblique/vertical text uses metric axis-aligned bounds. This is not ink, polygon clipping or visibility detection. Unlocated ActualText receives no invented box, and zero-length mappings retain their source anchors.</p>
+<p>Source reader/input close before pure analysis and selection. Fixed embedded inputs, explicit text/glyph/fragment/work/storage limits and deadlines apply. No uploads, arbitrary paths or network resources. The unchanged font retains its <a href="/fonts/abeezee-OFL.txt">ABeeZee SIL OFL notice</a>.</p>
+<p><a href="?handler=Control">One-unit region work cap</a>. Setup is outside the narrow SelectRegion/PDF-080 catch; unexpected success, unrelated errors and cancellation propagate.</p>
+<p>No tests, builds, requests, output/browser/render checks or accuracy/performance measurements ran.</p>
+<p><a href="/text-layout/provenance">Source fragments</a> · <a href="/">All features</a></p>

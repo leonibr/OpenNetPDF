@@ -1,0 +1,21 @@
+@page "/forms/flatten"
+@model OpenNetPdf.Samples.Web.Pages.Forms.FlattenModel
+@{ ViewData["Title"] = "Flatten selected fields"; }
+<h1>Flatten selected fields</h1>
+<p>Convert complete logical fields into ordinary page content, either removing their field data or retaining it explicitly without widgets. The selected profile has automated regression coverage; the repository execution ledger records actual acceptance results and limitations. This does not sign, redact, sanitize or securely erase a document. Painted text and unrelated copies can remain extractable.</p>
+<p>Regenerate uses explicit licensed fonts and current field values. Existing-normal preserves admitted normal artwork and may preserve a native value/display mismatch. Screen and Print deliberately suppress different widgets. Native examples retain AP matrices, groups and optional-content membership. No rendered preview or visual equivalence is claimed.</p>
+<ul>
+@foreach (var recipe in FormFlattenSample.Recipes)
+{
+    <li>@recipe: <a asp-page-handler="Report" asp-route-recipe="@recipe">report</a> · <a asp-page-handler="Download" asp-route-recipe="@recipe">PDF</a> · <a asp-page-handler="Report" asp-route-recipe="@recipe" asp-route-asynchronous="false">sync report</a></li>
+}
+</ul>
+<p>Each report includes selected/retained/removed names, painted/suppressed widget counts and data snapshots before/after flattening and after reopening both saves. All sources and builders close before output inspection. Regression tests assert selected public state and ownership facts; no independent visual oracle is supplied.</p>
+<p>The lifecycle recipes fully flatten a widget on page 0, clear or replace the form, then remove unrelated blank page 1. Authored/imported and Full/basic/Japanese Subset/CID variants exercise paint ownership independently of live form font pins. The remove-painted recipe instead deletes page 0 so its paint-only resources can retire. Reports include snapshots at each boundary and two reopened saves, with selected lifecycle assertions in the regression suite. Rendering and measured resource behavior remain unverified.</p>
+<p>Remaining profile boundaries: a native empty ancestor with independent surviving metadata refuses instead of losing that metadata. Ordinary inventory follows the painted AP; occurrence edits of owned flattened stamps currently refuse explicitly. Page transforms, reorder and removal still treat the marks as ordinary content.</p>
+<ul>
+@foreach (var control in FormFlattenSample.Controls)
+{
+    <li>@control: <a asp-page-handler="Control" asp-route-control="@control">refusal</a> · <a asp-page-handler="Control" asp-route-control="@control" asp-route-asynchronous="false">sync refusal</a></li>
+}
+</ul>

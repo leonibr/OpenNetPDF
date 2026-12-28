@@ -1,0 +1,35 @@
+@page "/render/shadings"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Render.ShadingsModel
+@{ ViewData["Title"] = "Native shading rendering"; }
+<h1>Native shading rendering</h1>
+<p>Implemented — verification deferred. Forty-one fixed native PDF recipes exercise function-based, axial/radial and mesh shading and colored shading patterns, including calibrated and ICC color. No source construction, request, render, browser, build, test or performance check has run.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach (var recipe in ShadingRenderSample.Recipes) {
+    <option value="@recipe">@recipe</option>
+}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Native shading pixels"></canvas>
+<ul>
+@foreach (var recipe in ShadingRenderSample.Recipes) {
+    <li>@recipe — @ShadingRenderSample.StatusFor(recipe): <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>The two-input function source has an explicit domain matrix. Axial sources include sampled, exponential, stitching and calculator functions, ordered component-function arrays, nondefault domains, extension and an additional BBox clip. Direct <code>sh</code> ignores Background; the separate pattern-background source retains it. Source formulas are teaching inputs, not pixel expectations.</p>
+<p>Radial sources include growing and shrinking circles, two candidate roots, extension and two zero radii. The zero-radius source supplies no foreground. Existing coincident axial endpoints and zero-width domain admission holds are preserved rather than disguised as successful examples.</p>
+<p>Fifteen mesh sources and two controls are implemented with verification deferred. They cover free-form triangles and reused flags, lattice rows, curved Coons/tensor patches with shared edges, nonlinear native function input, legal folded patches, pattern alpha/background, BBox, transforms and clips. Source construction uses actual public native mesh authoring and one save; malformed acquisition has its own fixed native flag3 source. Adaptive geometry has a conservative 1/8-device-pixel bound; native channels and actual functions use the selected interpolated UV. This is not an exact bicubic inverse or color-error bound. Folded patches select greatest v, then u, and later source patches overpaint earlier ones. Source/output checks remain deferred.</p>
+<p>Pattern recipes cover fill, stroke, a stencil, clip, Form/group nesting, matrix binding and separate inner/outer transparency. A pattern binds its matrix to its defining stream's initial coordinate system. Its implicit nonisolated knockout group starts blend, alpha and mask at defaults; pattern ExtGState supplies inner shading parameters. The current outer object state applies separately. The mask recipe includes a real grayscale Form, not a state-only placeholder.</p>
+<p>The fixed 200×160-point pages use 18 DPI, yielding 50×40 pixels. A full 4×4 sampled paint can make 32,000 function calls before stitching children or component arrays. Aggregate work, calls, resource replays, planes, storage and output remain capped. These are configured bounds, not performance measurements.</p>
+<p>Each run uses an explicit bounded memory scratch provider for a nonseekable input with reads of at most 37 bytes. Async input refuses synchronous reads and disposal. The ICC source separately reads the existing fixed bundled profile during source construction. The document and input close before owned pixel-row access; response writes complete before pixel disposal. Shared admission returns HTTP429 on overlap, without a queue. No uploads, host resources, fonts or custom source are accepted.</p>
+<h2>Explicit refusal consumers</h2>
+<p>Runtime controls open a valid fixed source outside their narrow rendering catch. Only the exact operation, PDF080 resource limit or original cancellation token is reported as the requested refusal. The separate malformed native mesh control expects Open/OpenAsync PDF015; it does not run a rejected builder call and label that reader validation. Controls have not run.</p>
+@foreach (var control in ShadingRenderSample.Controls) {
+    <p>@control: <a href="?handler=Control&amp;control=@control">async refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a>.</p>
+}
+<p>Tiling, optional-content painting and visible annotation appearances remain separate rendering work. This page does not establish complete PDF or SVG rendering, release readiness, secure erasure or visual conformance.</p>
+<p><a href="/render/functions">Calculator functions</a> · <a href="/render/transparency">Groups and masks</a> · <a href="/render/icc">ICC and tint color</a> · <a href="/">Feature catalog</a></p>
+<script src="~/js/raster-paths.js" defer></script>

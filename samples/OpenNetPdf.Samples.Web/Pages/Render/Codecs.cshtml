@@ -1,0 +1,35 @@
+@page "/render/codecs"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Render.CodecsModel
+@{ ViewData["Title"] = "Native image codec rendering"; }
+<h1>Native image codec rendering</h1>
+<p>Implemented — verification deferred. Fifty-nine fixed sources exercise selected fax, JBIG2, progressive JPEG, JP2, TIFF-normalized and inline BI/ID/EI page rendering, with fourteen bounded refusal controls. No source construction, request, decode, render, browser, build, test, benchmark or comparison has run.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach(var recipe in CodecRenderSample.Recipes) {
+    <option value="@recipe">@recipe</option>
+}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Native image codec pixels"></canvas>
+<ul>
+@foreach(var recipe in CodecRenderSample.Recipes) {
+    <li>@recipe — @CodecRenderSample.StatusFor(recipe): <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Fax sources cover Group3 one-dimensional, mixed Group3 and Group4 coding, with explicit BlackIs1 polarity variants. The existing writer emits Decode[1 0] with BlackIs1=true, so flagged sources exercise their combined semantics; ordinary sources retain the implicit Decode[0 1]. JBIG2 sources cover MMR, generic arithmetic templates0–3, refinement templates0–1, arithmetic and Huffman text, retained context, halftone grids and skip. Text sources retain their existing paired globals.</p>
+<p>Nineteen additional delivered sources cover progressive JPEG Gray/RGB; reversible JP2 Gray/RGB/Gray16, irreversible RGB and unassociated alpha; TIFF strips/tiles, palette, rotated planar RGB16, alpha, LZW predictor and fax/multipage selections. TIFF normalizes through the existing image authoring API before native PDF saving; it is not a TIFFDecode PDF filter. JPX rendering uses decoded precision/color facts and intrinsic unassociated alpha. Nonstencil JPX Decode is ignored by the PDF contract. Nested JPX soft masks with their own intrinsic alpha explicitly refuse; associated alpha remains outside the selected codec profile.</p>
+<p>The original thirty-six sources use existing fixed embedded resources and public image registration APIs, then draw the same registered native image twice on one fontless 200×160-point page and save once. They do not call DecodeImage, import pages or replace compressed payloads with decoded substitutes. Inline sources instead author two native BI/ID/EI invocations directly. These are teaching consumers, not independent decoding oracles.</p>
+<p>Async source construction selects public asynchronous registration and saving; embedded resource streams are memory streams and their existing helper uses synchronous disposal. The separate rendering input refuses synchronous reads and disposal in async mode, is nonseekable and returns at most37 bytes per read. Matching bounded memory scratch is explicitly supplied. The document and source close before owned pixel-row access.</p>
+<p>Rendering uses36 DPI, yielding100×80 pixels for these fixed pages. Width/height, pixels, output, aggregate work, decoded bytes, resources, codec records/depth/rows and scratch/storage have finite caps. These are configured limits, not measured costs. Raw response writes complete before pixel disposal; shared admission returns HTTP429 on overlap without a queue.</p>
+<h2>Explicit refusal consumers</h2>
+<p>The original four controls construct and open a valid fax source outside their narrow rendering catch. Only the selected PDF080 decoded-byte, resource or work limit, or the original pre-cancelled token, is reported as the expected refusal. Ten inline controls construct fixed native sources before a narrow Open/OpenAsync catch: malformed precision, truncated raw data, missing/non-delimited EI, invalid ID separator, wrong alias value type, missing filter EOD, forbidden JPX/JBIG2, and an unsupported filter. They expect actual PDF001 malformed admission or PDF040 with I48-inline-filter; unrelated failures propagate. No control has run.</p>
+@foreach(var control in CodecRenderSample.Controls) {
+    <p>@control: <a href="?handler=Control&amp;control=@control">async refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a>.</p>
+}
+<p>Layers and visible annotation appearances remain separate rendering outcomes. Existing selected codec subprofiles still apply. No upload, host path, network resource, external decoder or arbitrary input is accepted. This page establishes no visual conformance, performance or release-readiness claim.</p>
+<p>Twenty-three inline journeys cover Gray/RGB, packed/16-bit samples, Indexed, stencils/Decode, named/long/abbreviated/ignored dictionary keys, raw EI-like payload bytes, ASCIIHex/ASCII85/RunLength/Flate/LZW, selected licensed JPEG and original 1D/mixed/Group4 fax. The inline-crlf source uses ID CRLF as one separator. The inline-leading-lf source uses ID SPACE followed by byte10 as its first gray sample; binary whitespace is not generally skipped. The Core path determines data ends from packed extents or actual filter/codec end states, not an EI substring search. Inline JPX/JBIG2 are forbidden by the selected PDF1.7 grammar.</p>
+<p><a href="/images/codecs">Codec registration</a> · <a href="/render/images">Image rendering</a> · <a href="/render/shadings">Shadings</a> · <a href="/">Feature catalog</a></p>
+<script src="~/js/raster-paths.js" defer></script>

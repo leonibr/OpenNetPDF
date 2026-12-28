@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Package.props" />
+  <PropertyGroup>
+    <RootNamespace>OpenNetPdf.Layout</RootNamespace>
+    <PackageId>OpenNetPdf.Layout</PackageId>
+    <Title>OpenNetPDF Layout</Title>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix>alpha.1</VersionSuffix>
+    <PackageTags>pdf;dotnet;tables;pagination;layout;reports</PackageTags>
+    <PackageReleaseNotes>First .NET 10 preview with paginated paragraphs and tables, repeating headers and page numbers. The OpenNetPdf.Layout package ID and assembly replace NPdf.Layout.</PackageReleaseNotes>
+    <PackageReadmeFile>Package.md</PackageReadmeFile>
+    <Authors>Ashley Marques</Authors>
+    <Description>Optional bounded paragraph and table layout for OpenNetPdf on .NET 10. Preview with documented input and resource limits.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="Package.md" Pack="true" PackagePath="" />
+    <None Update="$(AssemblyName).xml" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="lib/$(TargetFramework)" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../THIRD-PARTY-NOTICES" Pack="true" PackagePath="" Link="THIRD-PARTY-NOTICES" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../OpenNetPdf/OpenNetPdf.csproj" /></ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+@page "/content/assembly"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Content.AssemblyModel
+@{ ViewData["Title"] = "Content edits through document lifecycle"; }
+<h1>Content edits through document lifecycle</h1>
+<p>Implemented — verification deferred.</p>
+<ul>
+@foreach (var recipe in ContentAssemblySample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">Async import/save/revision journey</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync journey</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe">Download PDF</a></li>
+}
+</ul>
+<p>The catalog journey begins with owned repeated Forms, imports [1,0,1] and a separate [0] from a two-page source, and closes that source before editing. It observes lazy layer metadata, reorders pages and edits with a retained selection. Resize/stamp invalidates another selection. An authored nested image alias remains in a live group while an unrelated page is removed. Removal explicitly drops affected navigation references.</p>
+<p>Info/XMP and attachments/portfolio are adopted through their own explicit APIs; page import is not an implicit catalog merge. Named destinations, bookmarks, labels, links, layers and compatible output-intent resources participate in the lifecycle. The synthetic ICC declaration makes no PDF/X conformance or color-fidelity claim. Reports distinguish actual catalog observations from declared source metadata.</p>
+<p>Four basic-stamp recipes replace/remove one underlay or overlay ASCII whole show. Font mapping, compensation, layer/order/transform/reset and stale-generation behavior follow the content contract. Shaped, paragraph and ActualText stamps retain their explicit extended-profile refusal.</p>
+<p>Every journey saves twice, reopens/imports into a fresh owner, then appends a supported Info/rotation revision and observes it again. Full rewrite owns the actual content edits; no revision content-edit API is introduced. These are unexecuted observations, not byte/resource/geometry/appearance assertions. Removal is not redaction, secure erasure or sanitization.</p>
+<ul>
+@foreach (var control in ContentAssemblySample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Controls isolate unmapped-candidate rollback followed by a valid old-selection edit, explicit graph replacement and removed-page selection. Fixed input, eight pages, finite font/image/object/content/edit/metadata/attachment/owner/work/storage/output caps and deadlines apply. Peak overlapping slabs and snapshots are bounded but unmeasured; old resources may remain owned. No tests, builds, requests, output/browser/render checks or measurements ran.</p>
+<p><a href="/fonts/abeezee-OFL.txt">ABeeZee OFL notice</a> · <a href="/content/forms">Nested edits</a> · <a href="/">All features</a></p>

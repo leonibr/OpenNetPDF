@@ -1,0 +1,132 @@
+@page "/Typography"
+@model OpenNetPdf.Samples.Web.Pages.TypographyModel
+@{
+    ViewData["Title"] = "Mixed bidi and named CJK typography";
+}
+<h1>Mixed bidi and named CJK typography · PDF-013</h1>
+<p><strong>Mixed bidi and named horizontal Japanese, Simplified Chinese and Korean:
+implemented; verification deferred.</strong> The shared paragraph API, Unicode 17 data,
+generic Unicode subsetting and logical PDF consumers are integrated. Runtime correctness,
+interoperability, rendering and performance remain unproven.</p>
+<p>Fixed inputs and licensed, fixed-version fonts only. All recipes explicitly select Subset.
+Japanese uses AMJapanese (M PLUS1p 1.062), Simplified Chinese uses AMChinese
+(LXGW WenKai GB Lite 1.530), and Korean uses AMKorean (NanumGothic 3.020).
+Mixed Latin/Arabic reuses the existing AMSerif and Amiri assets.</p>
+<ul>
+@foreach (var preset in TypographySample.Presets)
+{
+    <li><strong>@preset</strong>: <code>@TypographySample.Preview(preset)</code><br />
+        <a href="?handler=Workflow&amp;preset=@preset&amp;asynchronous=true">awaited Subset JSON</a> ·
+        <a href="?handler=Workflow&amp;preset=@preset&amp;asynchronous=false">sync Subset JSON</a> ·
+        <a href="?handler=Workflow&amp;preset=@preset&amp;download=true">awaited Subset PDF</a> ·
+        <a href="?handler=Workflow&amp;preset=@preset&amp;asynchronous=false&amp;download=true">sync Subset PDF</a>
+    </li>
+}
+</ul>
+<h2>Ordered whole-context fallback · I29-05</h2>
+<p>Implemented; verification deferred.
+Candidates are tried in caller order for a complete shaping context. A base and its
+mark cannot be assembled from separate fonts. JSON reports the selected handle,
+candidate index, selection reason and actual metrics.</p>
+<ul>
+@foreach (var preset in TypographySample.FallbackPresets)
+{
+    <li><strong>@preset</strong>: <code>@TypographySample.FallbackPreview(preset)</code><br />
+        <a href="?handler=Fallback&amp;preset=@preset&amp;asynchronous=true">awaited Subset JSON</a> ·
+        <a href="?handler=Fallback&amp;preset=@preset&amp;asynchronous=false">sync Subset JSON</a> ·
+        <a href="?handler=Fallback&amp;preset=@preset&amp;download=true">awaited Subset PDF</a> ·
+        <a href="?handler=Fallback&amp;preset=@preset&amp;asynchronous=false&amp;download=true">sync Subset PDF</a>
+    </li>
+}
+</ul>
+<p>The order preset registers distinct handles from the same fixed program. The
+context preset uses two licensed Amiri derivatives with complementary base/mark
+coverage; neither covers the complete context. All-missing and context presets
+expect only the precise ShapeParagraph unsupported-feature refusal. Positive
+recipes draw twice, dispose their result before saving, read/search, import two
+copies, close the source and reopen the destination.</p>
+<h2>Reusable paragraph stamps · I29-06</h2>
+<p>Implemented; verification deferred.</p>
+<p><a href="?handler=ParagraphStamps&amp;asynchronous=true">awaited Subset JSON</a> ·
+<a href="?handler=ParagraphStamps&amp;asynchronous=false">sync Subset JSON</a> ·
+<a href="?handler=ParagraphStamps&amp;download=true">awaited Subset PDF</a> ·
+<a href="?handler=ParagraphStamps&amp;asynchronous=false&amp;download=true">sync Subset PDF</a></p>
+<p>Import two mixed-text pages, close the source, resize/crop one and rotate the other.
+One destination-owned paragraph uses ordered fallback and is reused after removing a
+temporary stamped page. Overlay, underlay and rotated stamps retain snapshots after
+result disposal. Repeated save/read and a typed rotation/Info revision follow.</p>
+<h2>Unicode line-break opportunities · I29-07</h2>
+<p>Implemented; verification deferred. Opportunities
+are detached UTF-16 offsets with mandatory flags. Fixed callers choose explicit endpoints
+and shape them separately; this is not automatic wrapping or pagination.</p>
+<ul>
+@foreach (var preset in TypographySample.LineBreakPresets)
+{
+    <li><strong>@preset</strong>: <code>@TypographySample.LineBreakPreview(preset)</code><br />
+        <a href="?handler=LineBreaks&amp;preset=@preset&amp;asynchronous=true">awaited Subset JSON</a> ·
+        <a href="?handler=LineBreaks&amp;preset=@preset&amp;asynchronous=false">sync Subset JSON</a> ·
+        <a href="?handler=LineBreaks&amp;preset=@preset&amp;download=true">awaited Subset PDF</a> ·
+        <a href="?handler=LineBreaks&amp;preset=@preset&amp;asynchronous=false&amp;download=true">sync Subset PDF</a>
+    </li>
+}
+</ul>
+<p>Mixed bidi, Japanese and CRLF inputs display escaped source and every opportunity.
+CRLF remains indivisible; mandatory ends are retained. No dictionary tailoring,
+normalization, trimming or inserted hyphens are applied. A Unicode opportunity
+does not permit cutting a shaped cluster or Arabic joining context.</p>
+<p>Mixed recipes preserve Latin/Arabic logical source order, brackets, European/Arabic digits,
+isolates and explicit CRLF line ends. The controls preset includes an RTL override and nested
+isolates. FirstStrong and explicit RTL select paragraph bases. No UTF-16 reversal is used.</p>
+<p>The controls-only preset retains an embedding pair and an empty isolate in logical
+ActualText with zero painted glyphs, zero glyph-derived metrics and no invented font
+resource. It follows the same save/read/search/import/reopen workflow.</p>
+<p>JSON exposes glyph IDs, actual selected font labels, original UTF-16 spans, scalar levels,
+line/run placement, visual run indices and measurements. Control characters are displayed as
+escaped Unicode notation. Visual run order is an inspection list of logical slices, not a
+replacement rendering or a reconstructed visual string.</p>
+<pre><code>// Register fixed owned fonts first; these spans partition the unchanged input.
+const string logical = "Invoice: \u2067سلام ١٢٣\u2069.";
+using (var paragraph = builder.ShapeParagraph(logical,
+[
+    new() { Utf16Start = 0, Utf16Length = 10, Font = latin,
+        Profile = PdfParagraphTextProfile.Latin },
+    new() { Utf16Start = 10, Utf16Length = 8, Font = arabic,
+        Profile = PdfParagraphTextProfile.Arabic },
+    new() { Utf16Start = 18, Utf16Length = 2, Font = latin,
+        Profile = PdfParagraphTextProfile.Latin }
+], new PdfParagraphShapingOptions
+{
+    BaseDirection = PdfParagraphBaseDirection.FirstStrong,
+    LineEnds = [logical.Length]
+}, cancellationToken))
+{
+    var glyphs = paragraph.Glyphs.ToArray();
+    var levels = paragraph.ResolvedLevels.ToArray();
+    var measured = builder.MeasureShapedParagraph(paragraph, 20, 36, cancellationToken);
+    page.DrawShapedParagraph(paragraph, 40, 700, 20, 36, cancellationToken);
+    page.DrawShapedParagraph(paragraph, 40, 500, 20, 36, cancellationToken);
+} // Dispose the caller result before Save; committed draws retain snapshots.</code></pre>
+<p>Paragraph metrics are normalized to 1000 em; drawing and measurement use PDF points.
+Line baseline i is (x, y − i × lineHeight), with Y upwards. Right alignment explicitly subtracts
+measured.Width from the desired right edge. Explicit line ends include every mandatory separator
+and cannot split a grapheme, shaped cluster or Arabic joining context. There is no automatic wrapping.</p>
+<p>Each complete recipe registers the owned fonts, shapes/measures/draws twice, disposes its result,
+saves twice, opens/extracts/searches the original logical text, imports two page copies, closes
+the source reader, saves and reopens the destination, and reports both copied pages.
+Async selection awaits real registration,
+save/open/extraction/import/cleanup operations; CPU shaping remains synchronous.</p>
+<p>Japanese covers the selected mapped horizontal kana/Han/punctuation; Simplified Chinese uses
+the selected font's GB/Hans glyph policy; Korean covers mapped precomposed Hangul, compatibility
+jamo and Hanja. Actual font cmap and named profiles bound coverage. UVS, modern conjoining jamo,
+vertical/ruby typography, traditional/Hong-Kong regional policy, arbitrary scripts and automatic wrapping are outside these four original recipes.
+Ordered fallback, paragraph stamps and line-break opportunities have separate sections above.</p>
+<p>The unsupported Greek and glyph-quota presets return HTTP 422 only for their exact expected
+ShapeParagraph error. Other faults propagate. Requests use RequestAborted, no-store, nosniff,
+an overall 180-second cancellation ceiling, 30-second operation deadlines, at most eight pages
+and 1 MiB output. Chinese explicitly uses 32 MiB font/subset, 250 million operation work and
+one billion lifetime work ceilings. Full is never substituted for Subset. Generic subsetting,
+OS/2 v1..5, Unicode name/cmap and bounded unselected metadata are integrated within the
+selected static-glyf profile.</p>
+<p>Limits describe logical accounting, not measured memory or CPU. Exact logical ActualText and
+truthful ToUnicode must survive reuse/import/reopen; many-to-many extraction geometry remains
+conservative. No tests, build, output validation, rendering or measurements have run.</p>

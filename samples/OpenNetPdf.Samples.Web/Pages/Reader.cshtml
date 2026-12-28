@@ -1,0 +1,44 @@
+@page "/features/PDF-001"
+@model OpenNetPdf.Samples.Web.Pages.ReaderModel
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inspect a blank PDF page</title></head><body>
+<main><h1>Inspect a blank PDF page</h1>
+<p>Limited demo: inspect one blank Letter page (612 by 792 points) in PDF 1.7 with a classic xref table.</p>
+<p><a href="?handler=Inspect">Inspect the fixed example</a></p>
+<p><a href="?handler=Malformed">Try a malformed example</a></p>
+<section id="limits"><h2>Limits</h2>
+<p><a href="?handler=Limit">Try the input limit example</a>. Successful generation and inspection have a fixed 4096-byte limit; this error example uses a one-byte input limit.</p>
+<p>No uploads or document settings are accepted. The additional fixed inheritance example reads three blank pages. General PDF parsing, text extraction, import, rewrite, streams, revisions and encryption remain planned.</p>
+<p>These provisional limits do not establish safe arbitrary uploads or measured memory and CPU costs.</p></section>
+<h2>Public API example</h2>
+<pre><code>using var source = new MemoryStream(4096);
+using (var builder = PdfDocumentBuilder.Create())
+{
+    builder.AddPage(PdfPageSize.Letter);
+    builder.Save(source,
+        new PdfSaveOptions { MaxOutputBytes = 4096, LeaveOpen = true },
+        cancellationToken);
+}
+source.Position = 0;
+PdfPageInfo info;
+using (var reader = PdfDocument.Open(source,
+    new PdfOpenOptions { MaxInputBytes = 4096, LeaveOpen = true },
+    cancellationToken))
+{
+    info = reader.GetPageInfo(0, cancellationToken);
+}
+var box = info.MediaBox; // Detached information remains usable.</code></pre>
+<p>The example owns its source and keeps it open until inspection finishes. Discard partial output when Save fails.</p>
+<section id="inheritance"><h2>Inherited page geometry</h2><p><a href="?handler=Inheritance">Inspect three pages with inherited geometry</a>: Letter, 300 by 400 points, then 200 by 250 points. The nearest ancestor supplies each missing MediaBox or Resources declaration independently; the last page overrides its box. Immutable values are used after the reader is disposed.</p><pre><code>PdfPageInfo[] pages;
+using (var reader = PdfDocument.Open(fixedEmbeddedFixture,
+    new PdfOpenOptions { MaxInputBytes = 16384, LeaveOpen = true }, cancellationToken))
+{
+    pages = new PdfPageInfo[reader.PageCount];
+    for (var index = 0; index &lt; pages.Length; index++)
+        pages[index] = reader.GetPageInfo(index, cancellationToken);
+}
+cancellationToken.ThrowIfCancellationRequested();
+// Detached pages[1] inherits the middle box: (0, 0, 300, 400).
+// Missing resources inherit independently from the root Pages node.</code></pre><p>No request path, upload or fixture selection is accepted.</p></section>
+<p><a href="/features/PDF-022">Document information</a> · <a href="/features/PDF-003">Create a blank PDF</a> · <a href="/">Back to the feature catalog</a></p>
+</main></body></html>

@@ -1,9 +1,13 @@
 name: Build and test
+
 on: [push, pull_request, workflow_dispatch]
+
 permissions:
   contents: read
+
 jobs:
   verify:
+    name: Verify (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -12,15 +16,50 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-      - run: ./release.ps1
+      - name: Build, test, pack and run consumer examples
+        run: ./release.ps1
         shell: pwsh
-      - uses: actions/upload-artifact@v4
+      - name: Upload test results
         if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: results-${{ matrix.os }}
-          path: |
-            artifacts/results/*.trx
-            artifacts/packages/*.nupkg
+          path: artifacts/results/*.trx
+      - name: Store verified Linux packages
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages-from-linux
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
+          retention-days: 7
+
+  candidate:
+    name: Archive verified NuGet candidate
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages-from-linux
+          path: candidate
+      - name: Generate package checksums
+        shell: bash
+        working-directory: candidate
+        run: |
+          packages=(OpenNetPdf.*.nupkg)
+          test "${#packages[@]}" -eq 2
+          sha256sum "${packages[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Upload candidate for this commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-candidate-${{ github.sha }}
+          path: candidate/
+          if-no-files-found: error

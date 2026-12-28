@@ -1,0 +1,31 @@
+@page "/layers/evaluate"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Layers.EvaluateModel
+@{ ViewData["Title"] = "Layer visibility decisions"; }
+<h1>Layer visibility decisions</h1>
+<p>@LayerEvaluationSample.Status</p>
+<ul>
+@foreach (var recipe in LayerEvaluationSample.Recipes)
+{
+    <li><a href="?handler=Run&amp;recipe=@recipe">@recipe report</a></li>
+}
+</ul>
+<p>The policies report supplies all four two-group input combinations to AnyOn, AllOn, AnyOff, AllOff and a visibility expression. Empty memberships and negated intent-excluded groups remain explicit. Reports contain observations without truth-table assertions.</p>
+<p>The environment report supplies zoom endpoints, exact/preferred language values and a literal user identity, then separate print/export events. It lists automatic recommendations and manual overrides independently. No environment is inferred from the browser, OS account or printer.</p>
+<p>The intents report uses initial, previous-state Unchanged, empty-intent and All-intent configurations. A state belongs to the exact immutable graph version. Plain override records target current group IDs; equal spelling cannot prove the record's origin.</p>
+<ul>
+@foreach (var sourceCase in LayerEvaluationSample.SourceCases)
+{
+    <li>@sourceCase: <a href="?handler=Source&amp;sourceCase=@sourceCase">Async native category report</a> · <a href="?handler=Source&amp;sourceCase=@sourceCase&amp;asynchronous=false">Sync</a></li>
+}
+</ul>
+<p>Original owners close before initial, print, alternate-configuration and view evaluation. Only an applicable unknown category may cause the narrow unsupported refusal. Empty targets and wholly intent-excluded targets stay separate fixed cases.</p>
+<ul>
+@foreach (var control in LayerEvaluationSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control refusal</a></li>
+}
+</ul>
+<p>Fixed controls accept only the intended foreign-state, override, initial-environment or work-cap diagnostic. Unexpected success, unrelated failures and cancellation propagate. Graphs and selectors are fixed, with finite work/storage/deadline limits. No content is rendered, extracted, hidden permanently or erased; this is not a layer-panel simulation.</p>
+<p>No tests, builds, requests, output/browser/render checks or measurements have run.</p>
+<p><a href="/layers">Layer inventory</a></p>

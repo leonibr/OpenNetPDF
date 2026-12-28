@@ -21,12 +21,12 @@ foreach ($profile in $profiles) {
     $path = Join-Path $PSScriptRoot $row.file
     $bytes = [IO.File]::ReadAllBytes($path)
     $source = [IO.MemoryStream]::new($bytes,$false)
-    $open = [PdfLibrary.PdfOpenOptions]::new(); $open.MaxInputBytes=262144; $open.LeaveOpen=$true
-    $extraction = [PdfLibrary.PdfTextExtractionOptions]::new()
-    $search = [PdfLibrary.PdfTextSearchOptions]::new()
+    $open = [NPdf.PdfOpenOptions]::new(); $open.MaxInputBytes=262144; $open.LeaveOpen=$true
+    $extraction = [NPdf.PdfTextExtractionOptions]::new()
+    $search = [NPdf.PdfTextSearchOptions]::new()
     $document = $null
     try {
-        $document = [PdfLibrary.PdfDocument]::Open($source,$open)
+        $document = [NPdf.PdfDocument]::Open($source,$open)
         $results = @($document.GetPageText(0,$extraction),$document.GetPageText(0,$extraction))
         foreach ($result in $results) {
             if ($result.Text -cne $row.expectedText -or $result.Glyphs.Count -ne $row.expectedGlyphs.Count) { throw 'Literal text/count differs.' }

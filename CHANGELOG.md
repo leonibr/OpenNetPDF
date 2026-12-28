@@ -2,6 +2,22 @@
 
 ## 0.1.0-alpha.1 (unpublished)
 
+**Breaking change for project consumers.** OpenNetPDF replaces the `NPdf` and `NPdf.Layout`
+package IDs with `OpenNetPdf` and `OpenNetPdf.Layout`. Import the matching namespaces,
+update fully qualified names and reflection strings, and recompile. The library assemblies
+are now `OpenNetPdf.dll` and `OpenNetPdf.Layout.dll`. Update any direct DLL references
+or assembly-name lookups. See the [naming map](docs/naming.md) for project locations.
+
+Core adds `PdfLength` and `PdfLengthUnit` for physical units and CSS pixels, plus A0 through A6, Legal, Tabloid and Ledger presets alongside Letter. Existing point-based APIs and layout defaults are unchanged.
+
+Use `PdfDocument.OpenPreview` or `OpenPreviewAsync` for page count and layout on a seekable stream. [Validate later](docs/guides/r1-guide.md#preview-page-geometry) to obtain a full document. Existing opens keep their strict behavior.
+
 The first preview targets .NET 10. Core supports selected PDF reading, writing, text extraction, image embedding, vector drawing and page assembly workflows. Layout adds paragraph and table pagination.
 
-See the [scope and exclusions](docs/implementation/examples/r1-guide.md). Rendering, signing, sanitization and tagged structure editing are outside the preview contract. Prerelease APIs may change. No throughput or memory baseline is claimed.
+Document information now accepts PDFDocEncoding text and preserves supported creation and modification dates. This includes the creator, producer and creation date in the PDFsharp two-page comparison file.
+
+Core supports on-demand page geometry and content-order text for selected unencrypted PDFs through `OpenLazy` and `OpenLazyAsync`. Page authoring supports stroke widths, caps, joins and dash patterns. See the [first-release support decisions](docs/public-api-audit.md#first-release-support-decisions).
+
+Explore the [five-example gallery](docs/gallery/README.md) and [matched package benchmarks](docs/benchmarks/README.md). Experimental database streaming and the native companion package remain separate from these two NuGet packages.
+
+See the [scope and exclusions](docs/guides/r1-guide.md). Rendering, signing, sanitization and tagged structure editing are outside the preview contract. Prerelease APIs may change. No throughput or memory baseline is claimed.

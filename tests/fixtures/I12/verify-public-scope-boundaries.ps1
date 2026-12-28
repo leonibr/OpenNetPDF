@@ -11,29 +11,29 @@ $bytes = [IO.File]::ReadAllBytes($inputPath)
 $results = @()
 foreach ($kind in @('storage', 'work')) {
     foreach ($limit in $(if ($kind -eq 'storage') { @(157908L,157907L) } else { @(31834L,31833L) })) {
-        $options = [PdfLibrary.PdfOpenOptions]::new()
+        $options = [NPdf.PdfOpenOptions]::new()
         if ($kind -eq 'storage') { $options.MaxAccountedStorageBytes = $limit } else { $options.MaxLifetimeWork = $limit }
         $source = [IO.MemoryStream]::new($bytes, $false); $document = $null; $phase = 'Open'
         try {
-            $document = [PdfLibrary.PdfDocument]::Open($source, $options)
+            $document = [NPdf.PdfDocument]::Open($source, $options)
             if ($kind -eq 'work') {
                 $phase = 'ExpectedLongOutputRefusal'
-                $textOptions = [PdfLibrary.PdfTextExtractionOptions]::new(); $textOptions.MaxTextCodeUnits = 299; $textOptions.MaxGlyphs = 300
+                $textOptions = [NPdf.PdfTextExtractionOptions]::new(); $textOptions.MaxTextCodeUnits = 299; $textOptions.MaxGlyphs = 300
                 try { $null = $document.GetPageText(1, $textOptions); throw 'Expected output refusal.' }
-                catch [PdfLibrary.PdfException] { if ($_.Exception.LimitName -ne 'MaxTextCodeUnits') { throw } }
+                catch [NPdf.PdfException] { if ($_.Exception.LimitName -ne 'MaxTextCodeUnits') { throw } }
             }
             $phase = 'ShortGetPageText'
             if ($document.GetPageText(0).Text -cne 'H A!') { throw 'Literal text differs.' }
             if ($kind -eq 'storage') {
                 $phase = 'ExpectedLongStorageRefusal'
                 try { $null = $document.GetPageText(1); throw 'Expected larger output storage refusal.' }
-                catch [PdfLibrary.PdfException] { if ($_.Exception.LimitName -ne 'MaxAccountedStorageBytes') { throw } }
+                catch [NPdf.PdfException] { if ($_.Exception.LimitName -ne 'MaxAccountedStorageBytes') { throw } }
                 $phase = 'ShortRetryAfterStorageRefusal'
                 if ($document.GetPageText(0).Text -cne 'H A!') { throw 'Storage was not restored.' }
             }
             $results += [ordered]@{ kind = $kind; limit = $limit; admitted = $true; finalPhase = $phase }
         }
-        catch [PdfLibrary.PdfException] {
+        catch [NPdf.PdfException] {
             $wanted = if ($kind -eq 'storage') { 'MaxAccountedStorageBytes' } else { 'MaxLifetimeWork' }
             if ($_.Exception.Code -ne 'ResourceLimitExceeded' -or $_.Exception.FeatureId -ne 'PDF-080' -or $_.Exception.Operation -ne 'GetPageText' -or $_.Exception.LimitName -ne $wanted -or $phase -ne 'ShortGetPageText') { throw }
             $results += [ordered]@{ kind = $kind; limit = $limit; admitted = $false; finalPhase = $phase; code = $_.Exception.Code; featureId = $_.Exception.FeatureId; operation = $_.Exception.Operation; limitName = $_.Exception.LimitName }

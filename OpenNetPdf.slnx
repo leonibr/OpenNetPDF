@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/OpenNetPdf.Samples.Web/OpenNetPdf.Samples.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/OpenNetPdf/OpenNetPdf.csproj" />
+    <Project Path="src/OpenNetPdf.Graphics/OpenNetPdf.Graphics.csproj" />
+    <Project Path="src/OpenNetPdf.Layout/OpenNetPdf.Layout.csproj" />
+    <Project Path="src/OpenNetPdf.Redaction/OpenNetPdf.Redaction.csproj" />
+    <Project Path="src/OpenNetPdf.Rendering/OpenNetPdf.Rendering.csproj" />
+    <Project Path="src/OpenNetPdf.Sanitization/OpenNetPdf.Sanitization.csproj" />
+    <Project Path="src/OpenNetPdf.Signatures/OpenNetPdf.Signatures.csproj" />
+    <Project Path="src/OpenNetPdf.Svg.Export/OpenNetPdf.Svg.Export.csproj" />
+    <Project Path="src/OpenNetPdf.Svg/OpenNetPdf.Svg.csproj" />
+    <Project Path="src/OpenNetPdf.Text/OpenNetPdf.Text.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenNetPdf.Tests.Core/OpenNetPdf.Tests.Core.csproj" />
+    <Project Path="tests/OpenNetPdf.Tests.Web/OpenNetPdf.Tests.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/integration/">
+    <Project Path="tests/integration/OpenNetPdf.Tests.SqliteBrowserDownload/OpenNetPdf.Tests.SqliteBrowserDownload.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/OpenNetPdf.Tools.Measurements/OpenNetPdf.Tools.Measurements.csproj" />
+  </Folder>
+</Solution>

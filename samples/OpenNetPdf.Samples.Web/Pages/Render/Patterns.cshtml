@@ -1,0 +1,31 @@
+@page "/render/patterns"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Render.PatternsModel
+@{ ViewData["Title"] = "Native tiling-pattern rendering"; }
+<h1>Native tiling-pattern rendering</h1>
+<p>Implemented — verification deferred. Twenty-four fixed native sources exercise colored/uncolored tiling, all three spacing policies, signed steps, matrices, clipping, nesting and transparency, with six refusal controls. No source construction, request, render or check has run.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach(var recipe in TilingRenderSample.Recipes) {
+    <option value="@recipe">@recipe</option>
+}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Native tiling-pattern pixels"></canvas>
+<ul>
+@foreach(var recipe in TilingRenderSample.Recipes) {
+    <li>@recipe — @TilingRenderSample.StatusFor(recipe): <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Each source is one original fontless 200×160-point native PDF. Uncolored cells use caller Gray/RGB components for fill, stroke and stencil paint. Other sources exercise skew/reflection, signed steps, overlapping cells, cell BBox/caller clips, later caller matrices, Form-initial coordinates, lexical nested Forms/images/patterns, cell alpha/soft masks/groups and outer blending.</p>
+<p>Type1 retains cell artwork and uses a constant integer-pixel lattice chosen from at most16 floor/ceiling candidates by minimum squared deviation with lexicographic ties. Type2 independently rounds original cell origins; Type3 uses the Type1 lattice and rounds its anchor. Nearest rounding uses ties-to-even. Both original and adjusted visible-cell ranges are checked and funded before replay; tiny steps cannot evade limits by rounding away. These are explicit screen policies, not printer-equivalence claims. These fixed inputs are teaching consumers, not independently validated pixel oracles.</p>
+<p>Actual PDF input is nonseekable with at most37-byte reads and refuses synchronous reads/disposal in async mode. Explicit bounded memory scratch is supplied. Document and source close before owned row access. Raw response writes finish before pixel disposal; shared HTTP429 admission has no queue. Configured18 DPI gives50×40 pixels; finite work/storage/resource limits are not measured costs.</p>
+<h2>Explicit refusal consumers</h2>
+<p>Four runtime controls open a valid source outside the rendering catch, then select the precise PDF080 resource/work/pattern-replay limit or pre-cancelled token. Two source controls acquire a native forbidden-color uncolored cell or active pattern cycle and expect the actual malformed-source refusal. Unrelated failures propagate. No control has run.</p>
+@foreach(var control in TilingRenderSample.Controls) {
+    <p>@control: <a href="?handler=Control&amp;control=@control">async refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a>.</p>
+}
+<p>No arbitrary upload, host resource, implicit network request, external renderer or performance claim. <a href="/patterns">Native pattern authoring</a> · <a href="/render/shadings">Shading rendering</a> · <a href="/">Feature catalog</a></p>
+<script src="~/js/raster-paths.js" defer></script>

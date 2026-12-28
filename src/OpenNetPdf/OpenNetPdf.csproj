@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Package.props" />
+  <PropertyGroup>
+    <RootNamespace>OpenNetPdf</RootNamespace>
+    <PackageId>OpenNetPdf</PackageId>
+    <Title>OpenNetPDF</Title>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix>alpha.1</VersionSuffix>
+    <PackageTags>pdf;dotnet;pdf-generation;pdf-reader;documents;vector-graphics</PackageTags>
+    <PackageReleaseNotes>First .NET 10 preview with bounded PDF creation, inspection, text extraction and page assembly. The OpenNetPdf package ID and assembly replace NPdf.</PackageReleaseNotes>
+    <PackageReadmeFile>Package.md</PackageReadmeFile>
+    <Authors>Ashley Marques</Authors>
+    <Description>Bounded PDF reading, writing and document operations for .NET 10. Preview with documented input and resource limits.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(DatabaseReportExperiment)' == 'true'">
+    <OutputPath>bin/$(Configuration)/database/</OutputPath>
+    <IntermediateOutputPath>obj/$(Configuration)/database/</IntermediateOutputPath>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DatabaseReports" Condition="'$(DatabaseReportExperiment)' == 'true'" />
+    <InternalsVisibleTo Include="DocumentComparison" Condition="'$(DatabaseReportExperiment)' == 'true'" />
+    <Compile Remove="PdfDocumentBuilder.ForwardText.cs;ManagedReportDeflater.cs" Condition="'$(DatabaseReportExperiment)' != 'true'" />
+    <InternalsVisibleTo Include="OpenNetPdf.Tests.Core" />
+    <None Update="Package.md" Pack="true" PackagePath="" />
+    <None Update="$(AssemblyName).xml" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="lib/$(TargetFramework)" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="" Link="LICENSE" />
+    <None Include="../../THIRD-PARTY-NOTICES" Pack="true" PackagePath="" Link="THIRD-PARTY-NOTICES" />
+    <InternalsVisibleTo Include="OpenNetPdf.Svg.Export" />
+    <InternalsVisibleTo Include="OpenNetPdf.Signatures" />
+    <InternalsVisibleTo Include="OpenNetPdf.Redaction" />
+    <InternalsVisibleTo Include="OpenNetPdf.Sanitization" />
+    <None Update="ADOBE-STANDARD-LATIN-LICENSE.txt" Pack="true" PackagePath="" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fonts/FONTTOOLS-LICENSE.txt" Pack="true" PackagePath="" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="ShapingUnicode.LICENSE.txt" Pack="true" PackagePath="" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="ParagraphUnicode.LICENSE.txt" Pack="true" PackagePath="" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="ParagraphLineBreaking.LICENSE.txt" Pack="true" PackagePath="" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

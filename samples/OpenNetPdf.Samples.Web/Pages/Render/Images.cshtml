@@ -1,0 +1,37 @@
+@page "/render/images"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Render.ImagesModel
+@{ ViewData["Title"] = "Managed image rendering"; }
+<h1>Managed image rendering</h1>
+<p>Implemented — verification deferred. Thirty-two fixed sources connect original image rasterization, masks and sampling. No source generation, handler, render, browser, build, test or pixel comparison has run.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach (var recipe in RasterImagesSample.Recipes)
+{
+    <option value="@recipe">@recipe</option>
+}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="Rendered PDF image pixels"></canvas>
+<ul>
+@foreach (var recipe in RasterImagesSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Sources cover packed 2-bit and 16-bit gray, RGB, Decode inversion, Flate, nearest/bilinear sampling, rotated placement, clipping and the existing fixed Gray/RGB JPEGs. Three sources normalize actual fixed PNGs through the public builder, including RGBA, gray alpha and a transparent color key. They share the same renderer after source creation.</p>
+<p>The orange stencil paints zero bits by default; inverted Decode reverses that selection. The explicit mask has a different resolution from its parent. Soft masks include an independent grid, same-grid white Matte and interpolated Matte. The combined Mask/SMask source supplies a fully masking explicit mask that the soft mask overrides.</p>
+<p>Matte preblending is undone at native texels before color filtering. Final mask opacity follows its own sampling flag. Zero alpha irreversibly hides the original color; the selected reconstruction uses the matte color there. This is an explicit convention without a universal pixel oracle.</p>
+<p>The four Matte sampling combinations are separate sources: neither plane interpolates, both interpolate, parent only and mask only. Additional sources reverse soft-mask Decode, use alpha bytes 1/2/4/255 without an epsilon cutoff, and use strictly positive varying alpha to distinguish native restoration from inversion after filtering. Their declared preblends are construction facts, not measured results.</p>
+<p>Separate native soft-mask sources use 1-, 2-, 4- and 16-bit packed samples alongside the 8-bit examples. The small-alpha source still uses 8-bit samples; the values 1/2/4 describe alpha levels, not bit depths. Row padding and 16-bit byte order are explicit in the fixed sources.</p>
+<p>Three unexecuted refusal consumers cover the cumulative decoded-byte cap, the explicit singular-image-transform profile and pre-cancellation. Each acquires a valid fixed source before its narrow rendering catch.</p>
+<ul>
+@foreach (var control in RasterImagesSample.Controls)
+{
+    <li>@control: <a href="?handler=Control&amp;control=@control">refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>The document closes before raw row copying, and returned pixels remain owned and bounded. Reports render separately. The shared admission gate returns HTTP 429 for overlap without queuing. Inputs, DPI and limits are fixed on the server; no upload, external path or host codec is used. All sources are observations awaiting verification, not compatibility results.</p>
+<script src="~/js/raster-paths.js" defer></script>

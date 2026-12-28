@@ -1,0 +1,35 @@
+@page "/layers/create"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Layers.CreateModel
+@{ ViewData["Title"] = "Create optional-content programs"; }
+<h1>Create optional-content programs</h1>
+<p>@LayerAuthoringSample.Status</p>
+<p>The graph also declares an unused membership equal in policy and groups to another membership. The reopened inventory reports both distinct declarations; no drawing command is added to make the unused declaration reachable.</p>
+<ul>
+@foreach (var recipe in LayerAuthoringSample.Recipes)
+{
+    <li>@recipe:
+        <a href="?handler=Report&amp;recipe=@recipe">Async report</a> ·
+        <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe">Download PDF (async)</a> ·
+        <a href="?handler=Download&amp;recipe=@recipe&amp;asynchronous=false">Download PDF (sync)</a>
+    </li>
+}
+</ul>
+<p>The markers recipe authors two groups with the same display name and distinct identities, all four membership policies and a visibility expression. Real optional markers surround text, paths and a fixed PNG. Nested markers combine their visibility. Graphics-state restoration does not close an optional-content marker.</p>
+<p>The programs recipe balances markers independently in a transparency Form and a tiling pattern. The page also wraps the Form and patterned paint in its own contexts. Markers never open in one program and close in another. No object-level membership, page import or assembly operation is used.</p>
+<p>Both recipes save twice to separate fixed buffers, close the builder, reopen the first PDF and report its inventory and default AllContent extraction. The reader and source then close before detached snapshots are evaluated. Reports show observed values without assertions, output equality checks or independent oracles. Pattern-cell text is decorative; logical extraction is not a promise of rendered appearance.</p>
+<ul>
+@foreach (var control in LayerAuthoringSample.Controls)
+{
+    <li>@control:
+        <a href="?handler=Control&amp;control=@control">Async refusal</a> ·
+        <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">Sync refusal</a>
+    </li>
+}
+</ul>
+<p>Fixed controls isolate unmatched End, a pending marker at Save, an unknown membership ID, and removal of a referenced identity. Only the intended authoring exception is handled; unexpected success, unrelated errors and cancellation propagate.</p>
+<p>Two more controls retain a link appearance with inert optional content, then attempt to activate a graph, or import that appearance into an already active builder. The link has no OC entry; its appearance Form does. The source has no OCProperties. Both operations refuse implicit activation. Its fixed URI remains metadata and is never opened.</p>
+<p>Inputs are fixed; there are no uploads, host files or network resources. Each request has a deadline. Owners have explicit page, graph, command, image, font, work and storage limits. Two nonexpanding 1 MiB slabs and one detached response array bound PDF buffers; external rendering is outside Core's limits.</p>
+<p>Hidden content remains in the PDF and default text extraction. Layer hiding is not redaction or secure erasure. No tests, builds, requests, output validation, browser/render checks or performance measurements have run.</p>
+<p><a href="/layers">Layer inventory</a> · <a href="/layers/evaluate">Visibility decisions</a></p>

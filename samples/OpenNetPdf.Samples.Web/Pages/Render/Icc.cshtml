@@ -1,0 +1,33 @@
+@page "/render/icc"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Render.IccModel
+@{ ViewData["Title"] = "ICC and tint rendering"; }
+<h1>ICC and tint rendering</h1>
+<p>Implemented — verification deferred. Thirty-three fixed sources connect original teaching profiles and native PDF swatches/images to the renderer. No source generation, request, rendering, browser, color comparison, build, test or performance check has run.</p>
+<label for="raster-recipe">Source</label>
+<select id="raster-recipe">
+@foreach (var recipe in RasterIccSample.Recipes) {
+    <option value="@recipe">@recipe</option>
+}
+</select>
+<label><input id="raster-async" type="checkbox" checked> Asynchronous source reads</label>
+<button id="raster-draw" type="button">Render pixels</button>
+<p id="raster-status" role="status">No rendering requested.</p>
+<canvas id="raster-canvas" hidden style="border:1px solid #888" aria-label="ICC and tint rendered pixels"></canvas>
+<ul>
+@foreach (var recipe in RasterIccSample.Recipes) {
+    <li>@recipe: <a href="?handler=Report&amp;recipe=@recipe">report</a> · <a href="?handler=Pixels&amp;recipe=@recipe">raw RGBA</a> · <a href="?handler=Source&amp;recipe=@recipe">source PDF</a> · <a href="?handler=Report&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Inputs include v2/v4 Gray/RGB matrix/TRC, forward-only nonmonotonic curves, RGB/CMYK LUT16, Gray/RGB/CMYK multi-stage LUTs, four rendering intents, DefaultRGB/DefaultCMYK, Indexed ICC, Separation exponential/stitching functions and two-input sampled DeviceN. The original profiles are bounded teaching descriptors, not measurements of a real device or printing condition. The source PDF contains no font or Form invocations.</p>
+<p>Additional tint sources expose screen All/None, mixed and all-None DeviceN, additive NChannel, cubic sampled interpolation, mixed cubic/linear axes, and packed two-bit samples with reversed Encode/Decode. None/all-None sources paint over an existing red background to expose discarded paint. These are construction facts, not measured pixel expectations.</p>
+<p>Four Indexed RGB/ICC Matte sources use identical palette preblends, matching two-by-two alpha grids and an expanded RGB-domain Matte vector [1 1 1]. Nearest and smooth parent sampling differ while mask sampling stays nearest. Alpha bytes are 64/128/192/255; recovery must precede parent interpolation and conversion.</p>
+<p>Conversion uses the profile's actual selected forward transform and version-specific PCS interpretation. It supplies no implicit host profile, output-intent default, guessed CMYK formula, print proofing, physical spot ink or overprint simulation. Final output is owned straight-alpha sRGB pixels. Reports expose actual conversion notices; these are not independent color oracles.</p>
+<p>The source document closes before row copies, and the image is disposed after awaited response writes. Fixed limits and the shared admission gate bound operations; overlap receives HTTP 429 with no waiting queue.</p>
+<p>XYZ LUT8 uses the declared library compatibility interpretation: final normalized PCS values are multiplied by 65535/32768. This follows a primary CMM source precedent and is reported explicitly; the ICC specifications do not supply a normative eight-bit XYZ encoding. It does not establish producer intent or measured color fidelity.</p>
+<h2>Function budget control</h2>
+@foreach (var control in RasterIccSample.Controls) {
+    <p>@control: <a href="?handler=Control&amp;control=@control">async refusal</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">sync refusal</a>. A valid cubic sampled source is opened before the renderer is given a one-function evaluation quota.</p>
+}
+<p><a href="/render/color">Calibrated color</a> · <a href="/render/images">Images/masks</a> · <a href="/">Feature catalog</a></p>
+<script src="~/js/raster-paths.js" defer></script>

@@ -1,0 +1,24 @@
+@page "/attachments/portfolio"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Attachments.PortfolioModel
+@{ ViewData["Title"] = "Portable collection data"; }
+<h1>Portable collection data</h1>
+<p>@PortfolioSample.Status</p>
+<p>These are bounded collection structures and inert viewer hints. Reports list actual schema, typed values, prefixes, sort directions, members and initial selection. They do not reproduce a PDF viewer's portfolio UI, launch a member or sort the attachment inventory.</p>
+<ul>
+@foreach (var recipe in PortfolioSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=Run&amp;recipe=@recipe">Async report</a> · <a href="?handler=Run&amp;recipe=@recipe&amp;asynchronous=false">Sync report</a> · <a href="?handler=Run&amp;recipe=@recipe&amp;output=pdf">Fixed PDF</a></li>
+}
+</ul>
+<table><thead><tr><th>Custom fields</th><th>File-derived fields</th></tr></thead><tbody><tr><td>Text, PDF date, exact decimal number</td><td>Filename, description, modification date, creation date, size</td></tr></tbody></table>
+<p>The authored recipe uses all eight kinds, the exact decimal 0.1234567890123456789012345678, prefixed text, prefix-only and empty subitems. Caller arrays change after construction/Set; reports expose snapshots after save and source closure. Removing the initial member selects the container in the same transaction; removing Collection retains remaining attachments. Missing custom values are left absent.</p>
+<p>The original source recipe has a missing initial member and an omitted second sort direction: the intended semantic results are container fallback and ascending for that direction. Scalar-sort uses a single field name and boolean. Independent fixture literals remain separate from observations. Downloads use attachments-portfolio.pdf.</p>
+<ul>
+@foreach (var control in PortfolioSample.Controls)
+{
+    <li><a href="?handler=Control&amp;control=@control">@control async</a> · <a href="?handler=Control&amp;control=@control&amp;asynchronous=false">@control sync</a></li>
+}
+</ul>
+<p>Fixed numeric-value/schema-type controls match only intended malformed PDF-023 diagnostics; the cap control matches only PDF-080 MaxPortfolioFields. Unexpected success and unrelated errors propagate. Inputs/outputs, fields/values, storage, work and deadlines are finite. No requests, tests, builds, comparisons, rendering or measurements have been run.</p>
+<p><a href="/attachments">Attachment workflows</a></p>

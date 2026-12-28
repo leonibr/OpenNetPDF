@@ -1,0 +1,22 @@
+@using OpenNetPdf.Samples.Web
+<section id="attributes">
+<h2>Standard structure attributes</h2>
+<p>Implemented — verification deferred. Seventeen fixed journeys and fifteen narrow controls connect typed native inventory, class and header assembly, revision edits and frozen sync/async saves. No handler, build, test, rendering or output check has run.</p>
+<p>Stored Layout/List/Table objects remain separate from computed values. The inventory retains ClassMap/A/C single-versus-array shapes, optional revision pairs, empty and unused classes, scalar/four-edge values, signed padding, raw byte header IDs and unknown list numbering names. Computed provenance distinguishes direct, class, inherited, literal default and unresolved content-dependent values. A null edge means no edge; an explicit unresolved mask marks an unknown computed value.</p>
+<ul>
+@foreach (var recipe in StructureAttributesSample.Recipes)
+{
+    <li>@recipe: <a href="?handler=AttributeReport&amp;recipe=@recipe">report</a> · <a href="?handler=AttributeDownload&amp;recipe=@recipe">PDF</a> · <a href="?handler=AttributeReport&amp;recipe=@recipe&amp;asynchronous=false">sync report</a></li>
+}
+</ul>
+<p>Direct attachments override classes per property, then inheritable values come from ancestors. No arbitrary first/last winner resolves conflicting same-tier values. Revision freshness reports stored metadata, not whether a declared layout assertion is true. Semantic edits retain old attributes and their attachment revisions while incrementing affected element revisions. An edit refuses if that increment would make previously stale metadata current. Current table Headers resolve by exact byte ID to real TH elements. Stale unresolved metadata stays visible.</p>
+<p>The four thickness journeys show None and Hidden ancestors with Solid descendants, tied direct/class declarations, multiple inheritance levels, mixed known/null and unresolved edges, and cell TBorderStyle fallback. Thickness inheritance follows the selected declaration; None/Hidden computes zero only for the current element. Reports observe the original source, projected builder and both reopened saves without assertions.</p>
+<p>The partial-header recipe excludes the page painting the header while retaining that otherwise excluded component's complete metadata skeleton. Stored Pg is cleared, content associations and inverse domains of excluded pages are not copied, and exact IDs remain collision checked. This is not confidential-page extraction or secure erasure: retained descriptions can reveal information about excluded pages. Repeated class recipes use ID-free selected components; automatic ID/class renaming is not provided.</p>
+<ul>
+@foreach (var control in StructureAttributesSample.Controls)
+{
+    <li>@control: <a href="?handler=AttributeControl&amp;control=@control">refusal</a> · <a href="?handler=AttributeControl&amp;control=@control&amp;asynchronous=false">sync refusal</a></li>
+}
+</ul>
+<p>Sources close before saves; both output snapshots are acquired after builder disposal. Finite six structure limits plus owner/import work, storage, deadline and resource limits apply to acquisition, resolution, header closure, retained defaults and old/new candidate overlap. UserProperties, export-format, PrintField and attribute-stream profiles remain explicit holds. Human semantic authoring stays I66; preserved metadata is not an accessibility or PDF/UA result.</p>
+</section>

@@ -9,16 +9,16 @@ foreach ($profile in $profiles) {
     $registrationOnly = $profile -eq 'register-only'
     $text = if ($registrationOnly) { $null } elseif ($profile.StartsWith('short-')) { 'H A!' } elseif ($profile.StartsWith('latin95-')) { -join (32..126 | ForEach-Object { [char]$_ }) } else { [string]::new([char]'H', 4096) }
     $compression = if ($registrationOnly) { $null } elseif ($profile.EndsWith('-flate')) { 'Flate' } else { 'None' }
-    $build = [PdfLibrary.PdfBuildOptions]::new()
-    $fontOptions = [PdfLibrary.PdfFontOptions]::new()
+    $build = [NPdf.PdfBuildOptions]::new()
+    $fontOptions = [NPdf.PdfFontOptions]::new()
     $source = [IO.MemoryStream]::new($fontBytes, $false)
     $buffer = $output = $save = $builder = $null
     if (!$registrationOnly) {
         $buffer = [byte[]]::new(262144)
         $output = [IO.MemoryStream]::new($buffer, 0, $buffer.Length, $true, $false)
         $output.SetLength(0)
-        $save = [PdfLibrary.PdfSaveOptions]::new()
-        $save.ContentCompression = [Enum]::Parse([PdfLibrary.PdfContentCompression], $compression)
+        $save = [NPdf.PdfSaveOptions]::new()
+        $save.ContentCompression = [Enum]::Parse([NPdf.PdfContentCompression], $compression)
         $save.MaxOutputBytes = 262144
     }
     $sourceStart = $source.Position
@@ -26,10 +26,10 @@ foreach ($profile in $profiles) {
     $outputLengthStart = if ($output) { $output.Length } else { $null }
     $report = $payload = $null
     try {
-        $builder = [PdfLibrary.PdfDocumentBuilder]::Create($build)
+        $builder = [NPdf.PdfDocumentBuilder]::Create($build)
         $font = $builder.EmbedTrueTypeFont($source, $fontOptions, [Threading.CancellationToken]::None)
         if (!$registrationOnly) {
-            $page = $builder.AddPage([PdfLibrary.PdfPageSize]::new(612, 792))
+            $page = $builder.AddPage([NPdf.PdfPageSize]::new(612, 792))
             $page.DrawText($font, $text, 40, 700, 8, [Threading.CancellationToken]::None)
             $report = $builder.Save($output, $save, [Threading.CancellationToken]::None)
             if ($output.Capacity -ne 262144 -or $output.Length -ne $report.BytesWritten -or $report.CleanupFailed) { throw 'Fixed caller output/report mismatch.' }

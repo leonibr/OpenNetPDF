@@ -1,0 +1,44 @@
+@page "/images/codecs/{recipe}"
+@using OpenNetPdf.Samples.Web
+@model OpenNetPdf.Samples.Web.Pages.Codecs.RecipeModel
+@{ ViewData["Title"] = Model.Selected; }
+<h1>@Model.Selected</h1>
+<p><strong>@CodecSample.StatusFor(Model.Selected)</strong></p>
+<p>Fixed original fixtures use actual decoder registration and raw sample output. One asset paints two pages and is saved twice; another builder imports the pages in reversed order. Source reader and stream close before the copied graph is saved and reopened for all-page extraction.</p>
+<table><thead><tr><th>Preset</th><th>Report</th><th>Samples</th><th>Copied PDF</th></tr></thead><tbody>
+@foreach (var preset in CodecSample.Presets(Model.Selected))
+{
+<tr><td>@preset</td><td><a href="?handler=Run&amp;preset=@preset&amp;asynchronous=true">Async JSON</a> · <a href="?handler=Run&amp;preset=@preset&amp;asynchronous=false">Sync JSON</a></td><td><a href="?handler=Run&amp;preset=@preset&amp;output=samples">Raw .bin</a></td><td><a href="?handler=Run&amp;preset=@preset&amp;output=pdf">PDF</a></td></tr>
+}
+</tbody></table>
+@if (Model.Selected.StartsWith("fax-", StringComparison.Ordinal))
+{
+<p>Each fax input describes eight white pixels followed by eight black pixels. Rows use 1-D runs, or mixed/Group4 reference-line operations. Canonical raw Gray1 is one byte per pixel: white1, black0. BlackIs1 changes PDF encoding metadata; the explicit image Decode preserves visual polarity. Standalone recipes have explicit finite dimensions and EndOfBlock=false. TIFF fax recipes use their own framing.</p>
+}
+@if (Model.Selected.StartsWith("tiff-", StringComparison.Ordinal))
+{
+<p>The selected TIFF inputs cover bounded classic directories, strips/tiles, separate/contiguous samples, palette expansion, unassociated alpha, byte order and orientation. LZW presets use TIFF code-width and horizontal predictor rules. TIFF bytes are decoded into ordinary PDF image planes; no TIFFDecode filter is invented. Raw samples retain their actual precision; palettes expand to RGB16.</p>
+}
+<p>Fixed negative controls: <a href="?handler=Control&amp;control=malformed-tiff">bad TIFF offset</a>, <a href="?handler=Control&amp;control=associated-alpha">unselected associated alpha</a>, <a href="?handler=Control&amp;control=decode-output-limit">raw output cap</a>. Only their specific expected errors are reported as refusals; unexpected results surface.</p>
+@if (Model.Selected == "jbig2-mmr")
+{
+<p>The original embedded input has finite page information and one immediate lossless generic MMR region. PDF embedding forbids end-of-page/end-of-file segments, so they are absent. It has no file header, unknown lengths, globals or symbol substitution. Its first row is white and second row black. <a href="?handler=Control&amp;control=jbig2-truncated">Truncated payload control</a>. Arithmetic, symbols and halftones have separate fixed consumers.</p>
+}
+@if (Model.Selected == "jbig2-arithmetic")
+{
+<p>Original arithmetic generic inputs exercise templates0–3 with an8×4 bitmap. Refinement templates0/1 retain an intermediate3×3 cross and refine it into a diagonal cross. The offline encoder follows T.88 Annex E; no MMR substitution is used. Source-design bitmap literals are documented with the fixtures, separately from unexecuted decoder output.</p>
+}
+@if (Model.Selected == "jbig2-text")
+{
+<p>Original separate globals define two3×3 symbols. Arithmetic or standard Huffman text paints those symbols on an11×3 page. A third preset restores retained generic contexts across global dictionaries. Globals are owned resources, not page content; both input streams close after registration, before saving and copying.</p>
+}
+@if (Model.Selected == "jbig2-halftone")
+{
+<p>Four original2×2 patterns are selected by arithmetic Gray-coded bitplanes to paint an8×4 grid. The skip preset extends the grid outside the region and omits fully clipped cells. This is native JBIG2 pattern/halftone decoding, distinct from PDF shading, printer screening or page rendering.</p>
+}
+@if (Model.Selected.StartsWith("jp2-", StringComparison.Ordinal))
+{
+<p>Original16×16 Gray/RGB fixtures use one complete Part1 JP2 container, LRCP order, three resolutions,4×4 code-blocks and8×8 precincts. Lossless inputs select reversible coding, including Gray16; the lossy RGB input selects irreversible coding and color transform. RGBA carries one unassociated alpha channel for all colors. No lossy fidelity tolerance or independent codec oracle has been established.</p>
+}
+<p>Raw downloads are headerless unsigned interleaved samples, with alpha last where present and two-byte big-endian storage above eight bits. They are not PNG files, page rendering, color management or independent correctness evidence. Reports expose metadata and at most96 escaped hexadecimal bytes.</p>
+<p>Fixed selectors, no uploads or user paths, at most four pages and one MiB PDF buffers, finite image/work/storage/row/output caps, request cancellation and deadlines. No runtime fixture generation. Current recipe: @CodecSample.StatusFor(Model.Selected). No compilation, output or rendering checks are claimed.</p>

@@ -1,0 +1,116 @@
+@page "/features/PDF-010"
+@model OpenNetPdf.Samples.Web.Pages.VectorPathsModel
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vector paths</title></head><body>
+<main><h1>Vector paths</h1>
+<p>Limited demo: one fixed 100 × 100 page with black unfiltered paths, plus separate text/graphics-state and fixed JPEG recipes below. JPEG additions are implemented — verification deferred.</p>
+<p>The lower squares compare Nonzero and EvenOdd fill. The upper curve has a stroke. The upper-right square uses a translated clip; the separate triangle demonstrates restored graphics state.</p>
+<figure><img src="/images/vector-paths.png" width="100" height="100" alt="Black nested squares with a white even-odd center, a curved stroke, clipped square and restored triangle"><figcaption>Checked offline preview of this exact fixed preset. The PDF uses points; this image is rendered at one pixel per point.</figcaption></figure>
+<p><a href="?handler=Download">Download the vector PDF</a> · <a href="?handler=Inspect">Inspect page geometry</a> · <a href="?handler=CommandLimit">Try the command limit</a> · <a href="/">All features</a></p>
+<h2>Public API</h2>
+<pre><code>using var builder = PdfDocumentBuilder.Create();
+var page = builder.AddPage(new PdfPageSize(100, 100));
+// Each square follows the same direction, including its inner square.
+void Square(decimal left, decimal bottom, decimal right, decimal top)
+{
+    page.MoveTo(left, bottom, cancellationToken);
+    page.LineTo(right, bottom, cancellationToken);
+    page.LineTo(right, top, cancellationToken);
+    page.LineTo(left, top, cancellationToken);
+    page.ClosePath(cancellationToken);
+}
+Square(5, 5, 40, 40); Square(15, 15, 30, 30);
+page.Fill(PdfFillRule.Nonzero, cancellationToken);
+Square(55, 5, 90, 40); Square(65, 15, 80, 30);
+page.Fill(PdfFillRule.EvenOdd, cancellationToken);
+page.MoveTo(5, 55, cancellationToken);
+page.CurveTo(5, 85, 40, 85, 40, 55, cancellationToken);
+page.Stroke(cancellationToken);
+page.SaveGraphicsState(cancellationToken);
+page.Transform(1, 0, 0, 1, 50, 50, cancellationToken);
+Square(10, 10, 30, 30); page.Clip(PdfFillRule.Nonzero, cancellationToken);
+Square(0, 0, 40, 40); page.Fill(PdfFillRule.Nonzero, cancellationToken);
+page.RestoreGraphicsState(cancellationToken);
+page.MoveTo(85, 85, cancellationToken);
+page.LineTo(95, 85, cancellationToken);
+page.LineTo(95, 95, cancellationToken);
+page.ClosePath(cancellationToken); page.Fill(PdfFillRule.Nonzero, cancellationToken);
+page.EndPath(cancellationToken);
+using var output = new MemoryStream(65536);
+builder.Save(output, new PdfSaveOptions
+    { MaxOutputBytes = 65536, LeaveOpen = true }, cancellationToken);</code></pre>
+<h2>Text and graphics state</h2>
+<p><a href="?handler=TextDownload">Download text/state PDF</a> · <a href="?handler=TextFlateDownload">Download Flate text/state PDF</a> · <a href="/features/PDF-012">Font and printable Latin demo</a></p>
+<p>This fixed three-page Letter document uses an embedded full ABeeZee font. Page one shows all 95 printable Latin characters. Page two demonstrates translated/scaled text within a narrow clip, restored graphics state, a following filled vector and untransformed text. Page three reuses the same font resource. The existing vector Inspect action describes only the 100 × 100 vector preset; it does not read text.</p>
+<p>Offline PDF previews of the exact text/state downloads, rendered with the existing development oracle. None and Flate pixels matched for this fixed recipe; no universal renderer or browser/PDF fidelity claim.</p>
+<figure><img src="/images/text-state-page1.png" width="612" height="792" style="max-width:100%;height:auto" alt="Offline page one: all printable Latin characters"><figcaption>Page 1: printable Latin.</figcaption></figure>
+<figure><img src="/images/text-state-page2.png" width="612" height="792" style="max-width:100%;height:auto" alt="Offline page two: transformed clipped text followed by restored vectors and text"><figcaption>Page 2: transform, clipping and restored state.</figcaption></figure>
+<figure><img src="/images/text-state-page3.png" width="612" height="792" style="max-width:100%;height:auto" alt="Offline page three: a shared font resource"><figcaption>Page 3: shared font.</figcaption></figure>
+<pre><code>var font = builder.EmbedTrueTypeFont(fontSource,
+    new PdfFontOptions { LeaveOpen = true }, cancellationToken);
+page.SaveGraphicsState(cancellationToken);
+page.Transform(2, 0, 0, 2, 10, 20, cancellationToken);
+// Define and close the clip path, then Clip(Nonzero).
+page.DrawText(font, "H A!", 40m, 200m, 12m, cancellationToken);
+page.RestoreGraphicsState(cancellationToken);
+// Following vector and text commands use the restored state.</code></pre>
+<p>Offline examples use fixed inputs. They do not establish performance or general rendering compatibility.</p>
+<section id="jpeg-registration" aria-labelledby="jpeg-registration-heading">
+<h2 id="jpeg-registration-heading">PDF014: fixed grayscale and RGB JPEG workflows</h2>
+<p><strong>Implemented — verification deferred.</strong> The following actions generate a fixed PDF on request using managed AddJpeg, DrawImage and Save. Execution, output correctness and browser/PDF compatibility have not been checked.</p>
+<p>Baseline 8-bit grayscale and three-component JPEG registration, dimensions and drawing only. PNG, ICC profiles, EXIF orientation, uploads and remote images are outside the selected subset. There is no offline JPEG PDF preview.</p>
+<p><a href="?handler=GrayDownload">Download fixed gray JPEG PDF</a> · <a href="?handler=RgbDownload">Download fixed RGB JPEG PDF</a> · <a href="?handler=PixelLimit">Try the 4095-pixel registration limit</a> · <a href="?handler=Describe">Generate and inspect all three fixed recipes</a>.</p>
+<p>Each gray/RGB recipe registers one 64 × 64 source, adds one Letter page and draws at (40,400) with 256 × 256 PDF user units. The limit action maps only ResourceLimitExceeded/PDF-080/AddJpeg/MaxPixels to a fixed 422 response. Cancellation, missing/truncated/extra resource bytes and unexpected failures propagate.</p>
+<p>Describe generates each fixed recipe, reads its public page geometry and text results, then returns detached JSON after disposing all owners. Width/height come from the public image handle; output bytes and page/text facts are obtained on that request. Source interpretation and placement count are declared recipe facts, explicitly separated from those observations. Images provide no Unicode, glyphs or OCR.</p>
+<h3>Async structural reader demo</h3>
+<p>Authored fixed sample actions, not executed or accepted: <a href="?handler=ReadGray">gray Image</a> · <a href="?handler=ReadRgb">RGB Image</a> · <a href="?handler=ReadRepeated">repeated Image</a> · <a href="?handler=ReadForm">Image inside a Form</a> · <a href="?handler=ReadMixed">ASCIIHex-filtered page and Form with neighboring H A! text</a> · <a href="?handler=ReaderPixelLimit">4095-pixel reader limit</a>.</p>
+<p>These routes await OpenAsync, GetPageTextAsync and disposal over fixed embedded PDF assets. Images contribute no text or glyphs; the mixed recipe declares H A! before and after the Image. Structural JPEG admission does not decode pixels or perform OCR. The reader-limit action catches only the expected OpenAsync/PDF-080/MaxImagePixels failure as 422; other errors propagate. Request cancellation, one page, 65,536 input bytes, 64 text units/glyphs and finite work/storage limits apply. No uploads, URLs or on-request PDF generation.</p>
+<p>The deterministic fixture authoring source copies the licensed JPEG payloads unchanged and, for mixed text, existing licensed I12 font objects; it authors PDF framing/xref only. See <code>Fixtures/I14/PROVENANCE.md</code> in the repository. No PDF renderer or library was executed to create these assets.</p>
+<h3>Published input fixtures, not PDF previews</h3>
+<figure><img src="/fixtures/i14/rgb-candidate-64x64-jfif102.jpg" width="64" height="64" alt="Derived RGB test-card input fixture" /><figcaption>RGB input fixture: 64 × 64, three components, 3,584 bytes.</figcaption></figure>
+<figure><img src="/fixtures/i14/gray-candidate-64x64-jfif102.jpg" width="64" height="64" alt="Derived grayscale test-card input fixture" /><figcaption>Gray input fixture: 64 × 64, one component, 1,573 bytes.</figcaption></figure>
+<p>These are CC0 derivative input test cards with baseline 8-bit frames and JFIF 1.02 metadata. Browser source-image display is not equivalent PDF layout or an independent pixel oracle. The source JPEG had a lossy generation and these candidates add another; gray also transforms content. <a href="/fixtures/i14/CC0-1.0.txt">CC0 legal text</a>, <a href="/fixtures/i14/PROVENANCE.md">exact derivation and provenance</a>, <a href="/fixtures/i14/upstream-README.md">upstream README</a> and <a href="/fixtures/i14/upstream-THIRD_PARTY.md">upstream rights/tool notices</a>. No upstream endorsement is implied.</p>
+<h3>Public API and ownership</h3>
+<p>This unverified integration example follows the live fixed recipe in <code>JpegSample.cs</code>. <code>fixedJpegBytes</code> is read from an exact-size embedded server-owned asset, bounded by 65,536 bytes. Do not substitute uploads, remote URLs or generated placeholders.</p>
+<pre><code>var cancellationToken = HttpContext.RequestAborted;
+using var source = new MemoryStream(fixedJpegBytes, writable: false);
+using var builder = PdfDocumentBuilder.Create(new PdfBuildOptions {
+    MaxImages = 1, MaxPages = 2, MaxContentCommandsPerPage = 2,
+    MaxIndirectObjects = 32, MaxAccountedStorageBytes = 16777216,
+    MaxWorkPerOperation = 2000000, MaxLifetimeWork = 20000000,
+    MaxContentBytesPerStream = 65536, MaxLifetimeContentBytes = 131072,
+    Deadline = TimeSpan.FromSeconds(30)
+});
+var image = builder.AddJpeg(source, new PdfJpegOptions {
+    LeaveOpen = true, MaxInputBytes = 65536, MaxDimension = 64,
+    MaxPixels = 4096, MaxMarkers = 1024
+}, cancellationToken);
+var page = builder.AddPage(PdfPageSize.Letter);
+page.DrawImage(image, 40m, 400m, 256m, 256m, cancellationToken);
+var outputSlab = new byte[262144];
+using var output = new MemoryStream(outputSlab, writable: true);
+output.SetLength(0);
+builder.Save(output, new PdfSaveOptions {
+    MaxOutputBytes = 262144, LeaveOpen = true,
+    ContentCompression = PdfContentCompression.None
+}, cancellationToken);
+cancellationToken.ThrowIfCancellationRequested();
+var responseBytes = output.ToArray(); // Detached response; slab and copy coexist.
+// Dispose builder/source/output before returning the detached response.</code></pre>
+<p>Each request permits at most one registered image, two pages and four placements total. The output uses a nonexpanding 262,144-byte slab and matching Save cap; detached copying can overlap that slab by up to another 262,144 bytes, plus the at-most-3,584-byte fixed source and bounded internal library storage. Source wrappers, builder and output stream are disposed before returning PDF bytes. RequestAborted, finite work/storage/deadline limits, no-store and nosniff apply.</p>
+<p>The Core contract distinguishes malformed or unsupported JPEG profiles (PDF-014/AddJpeg) from configured capacity refusal (PDF-080 with its originating operation and limit). No JPEG sanitization, pixel decoding, renderer safety certification or measured memory/CPU benefit is claimed.</p>
+</section>
+<section id="image-to-pdf" aria-labelledby="image-to-pdf-heading">
+<h2 id="image-to-pdf-heading">PDF070: fixed JPEG image-to-PDF and resource reuse</h2>
+<h3>Async registration and complete image writer recipes</h3>
+<p>Source-authored, unexecuted actions using AddJpegAsync and SaveAsync; these preserve the existing separate async recipes. Gray: <a href="?handler=SaveGray">None</a>/<a href="?handler=SaveGrayFlate">Flate</a>; RGB: <a href="?handler=SaveRgb">None</a>/<a href="?handler=SaveRgbFlate">Flate</a>; two pages with repeated RGB: <a href="?handler=SaveReuse">None</a>/<a href="?handler=SaveReuseFlate">Flate</a>; blank/vector/image/text, two fonts, two used images, one unused registration and six-field Info: <a href="?handler=SaveMixed">None</a>/<a href="?handler=SaveMixedFlate">Flate</a>.</p>
+<p><a href="?handler=InspectImageSave">Repeat-save and detached async reader inspection</a>; expected-only typed refusals: <a href="?handler=JpegInputLimit">1572-byte registration cap</a>, <a href="?handler=JpegPixelLimit">4095-pixel registration cap</a>, <a href="?handler=ImageOutputLimit">one-byte SaveAsync output cap</a>. RequestAborted, fixed licensed embedded assets, finite source/output/work/storage, no-store/nosniff and awaited ownership apply. A partial destination on output failure is never returned as a successful response.</p>
+<p>Page Flate compression leaves JPEG DCT payloads unchanged by the authored serialization contract; this is not observed payload/parity/pixel evidence. JPEG registration validates structure only, with no coefficient/pixel decoder, OCR, EXIF/ICC or new codec/backend. Offline/native proofs remain pending. See <code>JpegAsyncSample.cs</code>, <code>Fixtures/I14/async-writer-recipes.json</code> and consumer notes in the repository.</p>
+<h3>Synchronous fixed image-to-PDF and reuse</h3>
+<p><strong>Implemented — verification deferred.</strong> JPEG placement and reuse only; SVG import/export, PNG insertion and raster output are outside this recipe.</p>
+<p><a href="?handler=ReuseDownload">Download fixed two-page reused RGB PDF</a> · <a href="?handler=Describe">Inspect generated geometry and text</a>.</p>
+<p>The recipe registers one RGB source once, then places the same handle twice on each of two Letter pages at (40,400) and (220,400), each 128 × 128 user units. Reusing one handle is one shared resource by contract; distinct registrations are not automatically deduplicated. Payload preservation, actual serialized resource counts and performance remain unverified.</p>
+<p>Describe uses Open/GetPageInfo/GetPageText on newly generated fixed outputs. This is a structural, text-only reader surface over an image-containing PDF. No image bytes, pixels, arbitrary metadata, raster or CSV endpoint is offered.</p>
+<p>No offline PDF render is available for these recipes. Existing vector/text previews above belong only to their existing presets and are not JPEG output evidence.</p>
+</section>
+</main></body></html>

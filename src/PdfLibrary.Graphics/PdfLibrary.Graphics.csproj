@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><RootNamespace>PdfLibrary</RootNamespace></PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="../PdfLibrary.Core/PdfLibrary.Core.csproj" />
-    <InternalsVisibleTo Include="PdfLibrary.Rendering" />
-    <InternalsVisibleTo Include="PdfLibrary.Svg.Export" />
-    <InternalsVisibleTo Include="PdfLibrary.Redaction" />
-  </ItemGroup>
-</Project>
