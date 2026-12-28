@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF sample gallery · OpenNetPDF</title>
+  <link rel="icon" href="opennetpdf.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="../"><img src="opennetpdf.svg" alt="" width="40" height="40">OpenNetPDF</a>
+    <nav aria-label="Resources">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#credits">Credits</a>
+      <a href="https://github.com/leonibr/OpenNetPDF">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <small>.NET 10 &nbsp; / &nbsp; 0.1.0-alpha.1</small>
+      <h1 id="title">The sample gallery<span>.</span></h1>
+      <p>Explore five PDFs made in C#. Open a finished document or download its source to try another version with your own data.</p>
+    </section>
+    <section class="grid" aria-label="Downloadable samples"><article>
+    <a class="pages" href="the-grid-at-dusk.pdf" aria-label="Open The Grid at Dusk"><img src="the-grid-at-dusk-1.png" alt="The Grid at Dusk, page 1"><img src="the-grid-at-dusk-2.png" alt="The Grid at Dusk, page 2"></a>
+    <div><small>Core + experimental graphics &nbsp; / &nbsp; 3 pages &nbsp; / &nbsp; 2,394.4 KiB</small>
+    <h2>The Grid at Dusk</h2><p>Follow an evening power shortfall through three battery scenarios. Embedded photos, vector charts and a translucent watermark demonstrate experimental graphics features.</p>
+    <nav aria-label="The Grid at Dusk downloads"><a class="button" href="the-grid-at-dusk.pdf" download>Download PDF</a>
+    <a href="Reports.zip" download>C# project (.zip)</a></nav></div></article><article>
+    <a class="pages" href="how-a-leaf-learns-summer.pdf" aria-label="Open How a Leaf Learns Summer"><img src="how-a-leaf-learns-summer-1.png" alt="How a Leaf Learns Summer, page 1"><img src="how-a-leaf-learns-summer-2.png" alt="How a Leaf Learns Summer, page 2"></a>
+    <div><small>Core + experimental graphics &nbsp; / &nbsp; 3 pages &nbsp; / &nbsp; 2,477.4 KiB</small>
+    <h2>How a Leaf Learns Summer</h2><p>Compare three shade treatments in a fictional greenhouse. Print at actual size to use the leaf ruler. This report combines clipped images, custom fonts and experimental transparency.</p>
+    <nav aria-label="How a Leaf Learns Summer downloads"><a class="button" href="how-a-leaf-learns-summer.pdf" download>Download PDF</a>
+    <a href="Reports.zip" download>C# project (.zip)</a></nav></div></article><article>
+    <a class="pages" href="invoice.pdf" aria-label="Open Harbor Ceramics invoice"><img src="invoice-1.png" alt="Harbor Ceramics invoice, page 1"></a>
+    <div><small>Core &nbsp; / &nbsp; 1 page &nbsp; / &nbsp; 1,651.6 KiB</small>
+    <h2>Harbor Ceramics invoice</h2><p>Group 108 fictional ceramic deliveries by item and calculate each line total in C#. A ceramics image, measured columns and a highlighted balance share a single page.</p>
+    <nav aria-label="Harbor Ceramics invoice downloads"><a class="button" href="invoice.pdf" download>Download PDF</a>
+    <a href="Business.zip" download>C# project (.zip)</a></nav></div></article><article>
+    <a class="pages" href="statement.pdf" aria-label="Open Harbor Ceramics statement"><img src="statement-1.png" alt="Harbor Ceramics statement, page 1"><img src="statement-2.png" alt="Harbor Ceramics statement, page 2"></a>
+    <div><small>Layout &nbsp; / &nbsp; 3 pages &nbsp; / &nbsp; 1,382.4 KiB</small>
+    <h2>Harbor Ceramics statement</h2><p>Follow 108 deliveries over three pages. Each page shows 36 rows, a subtotal and a running balance that reconciles with the invoice.</p>
+    <nav aria-label="Harbor Ceramics statement downloads"><a class="button" href="statement.pdf" download>Download PDF</a>
+    <a href="Business.zip" download>C# project (.zip)</a></nav></div></article><article>
+    <a class="pages" href="letter.pdf" aria-label="Open Your first chart"><img src="letter-1.png" alt="Your first chart, page 1"></a>
+    <div><small>Core &nbsp; / &nbsp; 1 page &nbsp; / &nbsp; 0.8 KiB</small>
+    <h2>Your first chart</h2><p>Six filled paths form a bar chart on a US Letter page. Try changing the heights and colors in the starter project.</p>
+    <nav aria-label="Your first chart downloads"><a class="button" href="letter.pdf" download>Download PDF</a>
+    <a href="Chart.zip" download>C# project (.zip)</a></nav></div></article></section>
+    <section class="code" id="quickstart" aria-label="First chart example">
+      <div>
+        <small>Quickstart &nbsp; / &nbsp; Core</small>
+        <h2>Draw your first chart</h2>
+        <p>With <code>OpenNetPdf</code> installed in a .NET 10 console project, paste this into <code>Program.cs</code> and run <code>dotnet run</code>.</p>
+        <p>The projects use version 0.1.0-alpha.1. Restore from NuGet.org or use the <a href="https://github.com/leonibr/OpenNetPDF#from-an-extracted-preview-bundle">local preview bundle instructions</a>. The illustrated reports include an asset preparation script. Business examples include a licensed font.</p>
+      </div>
+      <pre tabindex="0" aria-label="C# source"><code>using OpenNetPdf;
+
+using var document = PdfDocumentBuilder.Create();
+var page = document.AddPage(PdfPageSize.Letter);
+page.SetFillRgb(0.05m, 0.46m, 0.43m);
+
+int x = 66;
+foreach (int height in new[] { 120, 240, 170, 320, 270, 410 })
+{
+    page.MoveTo(x, 180);
+    page.LineTo(x + 60, 180);
+    page.LineTo(x + 60, 180 + height);
+    page.LineTo(x, 180 + height);
+    page.ClosePath();
+    page.Fill(PdfFillRule.Nonzero);
+    x += 84;
+}
+
+using var output = new MemoryStream();
+await document.SaveAsync(output, new() { MaxOutputBytes = 16_384 });
+await File.WriteAllBytesAsync(&quot;letter.pdf&quot;, output.ToArray());
+</code></pre>
+    </section>
+    <section class="comparison" aria-label="PDF performance benchmarks">
+  <small>Performance &nbsp; / &nbsp; Benchmark report</small>
+  <h2>PDF benchmarks</h2>
+  <p>Compare elapsed time, managed allocations and output size across .NET libraries. The summary distinguishes package measurements from any included archived experiments.</p>
+  <nav aria-label="Benchmark formats">
+    <a class="button" href="benchmark/index.html">View comparison</a>
+    <a href="benchmark/comparison.pdf" download>PDF</a>
+    <a href="benchmark/results.md" download>Markdown</a>
+  </nav>
+</section>
+
+  </main>
+  <footer id="credits">
+    <h2>Credits</h2>
+    <p>The Harbor Ceramics still life was generated with AI for this sample. Report photography under the <a href="https://www.pexels.com/license/">Pexels license</a> by
+      <a href="https://www.pexels.com/photo/30037320/">Ali Akdemir</a>,
+      <a href="https://www.pexels.com/photo/16659262/">Anonim Zero</a>,
+      <a href="https://www.pexels.com/photo/2886937/">Mark Stebnicki</a> and
+      <a href="https://www.pexels.com/photo/2234006/">Philipp Deus</a>.</p>
+    <p>Font licenses &nbsp; <a href="lato-OFL.txt">Lato</a> ·
+      <a href="spectral-OFL.txt">Spectral</a> · <a href="ibmplexmono-OFL.txt">IBM Plex Mono</a></p>
+  </footer>
+</body>
+</html>
