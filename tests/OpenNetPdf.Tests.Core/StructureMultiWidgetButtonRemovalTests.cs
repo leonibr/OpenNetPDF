@@ -54,14 +54,14 @@ public sealed class StructureMultiWidgetButtonRemovalTests
         Assert.Empty((await asyncReopened.ValidateStructureAsync(TestContext.Current.CancellationToken)).Issues);
     }
 
-    [Fact(Skip = R1PausedStructureQuarantine.Reason)]
+    [Fact]
     public void IncompleteMultiWidgetButtonStateGroupRefusesRemovalAtomically()
     {
         using var builder = CreateBuilder(radio: false, out _, appearanceWidgetCount: 1);
         AssertRemovalRefusesWithoutMutation(builder);
     }
 
-    [Fact(Skip = R1PausedStructureQuarantine.Reason)]
+    [Fact]
     public void MultiWidgetButtonObjectReferencesWithMixedOwnersRefuseRemovalAtomically()
     {
         using var builder = CreateBuilder(radio: false, out _, appearanceWidgetCount: 0, mixedOwners: true);

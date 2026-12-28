@@ -141,7 +141,7 @@ public sealed class ObjectMeasurementTests
         Assert.Equal("object stream", row.GetProperty("documentInfo").GetProperty("Title").GetString());
     }
 
-    [Theory(Skip = R1MeasurementQuarantine.Reason)]
+    [Theory]
     [InlineData("ordinary-small")]
     [InlineData("object-small")]
     [InlineData("flate-small")]

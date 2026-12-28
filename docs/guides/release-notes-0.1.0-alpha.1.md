@@ -99,9 +99,10 @@ No new PDF grammar or filter variant is added.
 
 This prerelease does not accept every API shipped in Core. Later-train rendering,
 signing, sanitization, tagged-structure and other APIs retain their separate
-implementation/verification status. The local suites reported 209 skips. These
-cover 142 measurement or source-evidence tests, 66 paused tagged-structure tests,
-and one Arabic annotation stamp test outside the preview scope.
+implementation/verification status. The release test lists contain 204 skipped cases: 140 measurement or source-evidence
+tests and 64 paused tagged-structure tests. The active tests check the bounded
+refusal of both Arabic annotation stamp recipes. Object-stream and revision
+reader fixture tests run independently of the historical measurement tools.
 
 Paused ListNumbering/text-flow Layout authoring has known serialization and
 same-builder storage-accounting defects. Discard any builder used through those

@@ -8,17 +8,6 @@ namespace OpenNetPdf.Tests.Web;
 
 public sealed class R2AnnotationDemoTests
 {
-    [Theory(Skip = "R2 rows 4-5 owned limitation; owner AM: fixed Amiri stamp inputs exceed ShapeParagraph MaxWork; unchanged joining glyphs also use the excluded rounded-composite ink profile. No Arabic stamp success claimed.")]
-    [InlineData("arabic")]
-    [InlineData("fallback-arabic")]
-    public async Task FixedAmiriStampRecipesNeedAnEligibleBoundedFontInput(string recipe)
-    {
-        using var report = await Request("stamps", "Report", "recipe=" + recipe, true);
-        AssertStamps(report.RootElement.GetProperty("after"), recipe);
-        AssertStamps(report.RootElement.GetProperty("reopened"), recipe);
-        AssertStamps(SecondReopened(report.RootElement), recipe);
-    }
-
     [Theory]
     [InlineData("arabic")]
     [InlineData("fallback-arabic")]

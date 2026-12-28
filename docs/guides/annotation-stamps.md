@@ -38,9 +38,8 @@ These input choices add no font-profile admission or host-font lookup.
 **Owned limitation (AM):** the `arabic` and `fallback-arabic` fixed Amiri journeys
 do not currently produce artwork/PDFs. Original inputs exceed ShapeParagraph's
 existing MaxWork; reducing their fixed layout repertoire would still retain
-joining glyphs with the unsupported rounded-composite ink profile. Both positive
-journeys are quarantined with that owner and limitation; active tests retain the
-actual current refusal. Text, outlines, component flags and resource ceilings are
+joining glyphs with the unsupported rounded-composite ink profile. The active
+regression tests assert the current work-limit refusal for both recipes. Text, outlines, component flags and resource ceilings are
 unchanged. An eligible licensed input or separately selected ink-profile extension
 and passing public-path tests are required before claiming Arabic stamp support.
 

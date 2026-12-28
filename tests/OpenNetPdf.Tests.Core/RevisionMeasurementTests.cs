@@ -142,7 +142,7 @@ public sealed class RevisionMeasurementTests
         Assert.Equal("Latest revision", row.GetProperty("documentInfo").GetProperty("Title").GetString());
     }
 
-    [Theory(Skip = R1MeasurementQuarantine.Reason)]
+    [Theory]
     [InlineData("ordinary-small")]
     [InlineData("revision-small")]
     [InlineData("hybrid-small")]
