@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit C# and generate an OpenNetPDF document in your browser.">
+  <title>C# playground · OpenNetPDF</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="opennetpdf.svg">
+</head>
+<body>
+  <header><img src="opennetpdf.svg" width="34" height="34" alt=""><strong><a href="../index.html" aria-label="OpenNetPDF sample gallery">OpenNetPDF</a></strong><span>C# playground</span><small>WEBASSEMBLY PREVIEW</small></header>
+  <main>
+    <nav aria-label="Playground tools">
+      <select id="example" aria-label="Example">
+        <option value="chart">Studio orders · Core</option>
+        <option value="layout">Studio notes · Layout</option>
+      </select>
+      <button id="reset">Reset</button>
+      <label><input type="checkbox" id="live"> Live preview</label>
+      <button id="run" disabled>Run C#</button>
+      <button id="stop" disabled>Stop</button>
+      <a id="download" download="studio.pdf">Download PDF</a>
+    </nav>
+    <div class="panes">
+      <section class="code">
+        <h2>Example.cs<span>Ctrl + Space &nbsp; Suggestions</span></h2>
+        <div id="source"></div>
+      </section>
+      <section>
+        <h2>PDF preview <span id="size"></span></h2>
+        <div id="preview"><p>Choose Run C# to load .NET and compile in this browser.</p></div>
+      </section>
+    </div>
+    <output role="status" id="status">Ready. Run C# or request suggestions to load Roslyn.</output>
+    <footer>Only run C# you trust. The editor compiles in your browser using .NET WebAssembly. Preview shows the first page. <details><summary>Licenses and notices</summary><a href="OFL.txt">ABeeZee</a> · <a href="pdfjs-license.txt">PDF.js</a> · <a href="monaco-license.txt">Monaco</a> · <a href="monaco-notices.txt">Monaco notices</a> · <a href="dotnet-license.txt">.NET and Roslyn</a> · <a href="dotnet-notices.txt">.NET notices</a> · <a href="roslyn-notices.rtf">Roslyn notices</a> · <a href="opennetpdf-license.txt">OpenNetPDF</a> · <a href="opennetpdf-notices.txt">OpenNetPDF notices</a></details></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:#122b40;font:15px/1.5 system-ui,sans-serif}
+header,nav,.panes>section>h2{display:flex;gap:14px;align-items:center}
+header{background:white;border-bottom:1px solid #dce5ea;padding:16px 4%}
+strong{font-size:21px;letter-spacing:-1px}
+header strong a{color:inherit;text-decoration:none}
+header strong a:hover{text-decoration:underline;text-underline-offset:4px}
+header span,footer{color:#526677}
+small{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:1px;color:#006f62}
+main{width:92%;max-width:1550px;margin:auto}
+nav{flex-wrap:wrap;margin:22px 0;gap:10px}
+nav label{margin-left:auto}
+input{accent-color:#00796d}
+nav button,select,nav a{font:inherit;font-weight:600;font-size:14px;border:1px solid #cddbe3;background:white;border-radius:7px;padding:9px 15px;cursor:pointer;color:inherit;text-decoration:none}
+#run{background:#00796d;color:white;border-color:#00796d;padding-inline:24px}
+button:disabled,nav a:not([href]){opacity:.5;cursor:default}
+.panes{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;border:1px solid #cddbe3}
+.panes>section{min-width:0;background:radial-gradient(#cdd9e1 1px,transparent 1px) 0 0/16px 16px,#e6eef3}
+.panes>section>h2{font-size:14px;margin:0;padding:14px 22px;background:white;justify-content:space-between}
+.panes>section>h2 span{font-weight:400;opacity:.8}
+.code,#source{background:#102338;color:#e2f0ff}
+.panes>section.code>h2{background:#19344c}
+#source,#preview{height:clamp(540px,70vh,960px)}
+#source{width:100%;overflow:hidden;position:relative}
+#preview{display:grid;place-items:center;padding:24px}
+#preview p{max-width:260px;text-align:center;color:#476175}
+#preview canvas{display:block;max-width:100%;max-height:100%;box-shadow:0 6px 25px #10233826}
+#preview:has(canvas){grid-template:100% / 100%}
+output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 monospace;color:#00695e;background:white;border:1px solid #dae3eb;padding:14px 18px;margin:14px 0;border-radius:9px}
+output[data-state=error]{color:#a73115}
+footer{font-size:12px;margin-bottom:18px}
+footer a{color:inherit}
+footer details{margin-top:8px}
+footer summary{font-weight:650;cursor:pointer}
+@media(max-width:800px){
+.panes{grid-template-columns:1fr}
+nav label{margin-left:0}
+#source{height:385px}
+#preview{height:min(118vw,650px);padding:15px}
+small{display:none}
+header{gap:8px;font-size:13px}
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>OpenNetPDF</title>
+  <rect width="128" height="128" rx="27" fill="#10243a"/>
+  <path fill="#25baa5" d="M20 31h58v77H20z"/>
+  <path fill="#10243a" d="M31 24h59v74H31z"/>
+  <path fill="#fff" d="M40 17h41l25 25v47H40z"/>
+  <path fill="#ff724d" d="M81 17v25h25z"/>
+  <path fill="#10243a" d="M52 49h42v7H52zm0 15h30v7H52z"/>
+</svg>
