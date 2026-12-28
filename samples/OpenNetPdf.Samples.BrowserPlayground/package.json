@@ -1,0 +1,19 @@
+{
+  "name": "opennetpdf-browser-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node stage.ts",
+    "check": "tsc --noEmit && tsc --ignoreConfig --target es2023 --module nodenext --strict --noEmit --allowImportingTsExtensions --skipLibCheck --types node stage.ts editor-test.ts preview-test.ts",
+    "editor": "node editor-test.ts",
+    "test": "node preview-test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "monaco-editor": "^0.58.0",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

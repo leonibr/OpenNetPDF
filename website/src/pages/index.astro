@@ -1,5 +1,5 @@
 ---
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Copy, Check, Moon, Sun,
   Layers, Boxes, Scale, CodeXml, BookOpen, FileDown, Menu, X, PenTool, ScanText, FileSearch, Files, Table2, Ruler } from '@lucide/astro';
 import { Code } from 'astro:components';
@@ -7,6 +7,7 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/newsreader/standard-italic.css';
 import '../style.css';
 
+const hasLivePreview = existsSync('../artifacts/site-public/examples/live/index.html');
 const readme = readFileSync('../README.md', 'utf8');
 const repository = 'https://github.com/leonibr/OpenNetPDF';
 const guide = (path: string) => repository + '/blob/main/docs/guides/' + path;
@@ -149,6 +150,7 @@ const features = [
         <div class="actions">
           <a class="primary" href="./examples/letter.pdf">View the chart <ArrowUpRight/></a>
           <a class="outline" href="./examples/Chart.zip" download><FileDown/> C# project</a>
+          {hasLivePreview && <a class="outline" href="./examples/live/"><CodeXml/> Live C# preview</a>}
         </div>
       </div>
     </section>

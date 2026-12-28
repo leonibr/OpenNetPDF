@@ -30,3 +30,10 @@ The browser checks cover five widths, theme persistence, keyboard dismissal, the
 ## Static hosting
 
 The build stages the gallery in `artifacts/site-public` and emits only the site into `artifacts/site`. Keep the rest of `artifacts/` private. For a project path, use `SITE_BASE=/OpenNetPDF/ npm run build` and preview with the same environment setting. Set `SITE_URL=http://localhost:4321/OpenNetPDF/` when testing that path. A custom domain at the root uses the default base. Confirm the GitHub repository link and release version before publishing.
+
+## Live C# gallery sample
+
+To include the optional browser playground, publish and stage the sample
+using its [build instructions](../samples/OpenNetPdf.Samples.BrowserPlayground/README.md).
+Set `SITE_LIVE_PREVIEW=1` when building the website. The normal site build
+can run with the static gallery alone.
