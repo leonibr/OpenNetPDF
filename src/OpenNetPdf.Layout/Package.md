@@ -2,6 +2,8 @@
 
 Paginate paragraphs and tables in .NET 10. Install `OpenNetPdf.Layout` to bring in Core automatically. Use `OpenNetPdf` for the builder and `OpenNetPdf.Layout` for layout.
 
+After publication, install into an existing .NET 10 project with `dotnet add package OpenNetPdf.Layout --version 0.1.0-alpha.1`. For a local preview, point `--source` to the directory containing both preview packages. See the [supported profiles and limits](https://github.com/leonibr/OpenNetPDF/blob/main/docs/guides/r1-guide.md).
+
 Each example is a separate Program.cs for a console app with implicit usings enabled. Put a static TrueType font licensed for embedding in the working directory as `licensed-font.ttf`. The examples use printable ASCII.
 
 ## Paragraphs

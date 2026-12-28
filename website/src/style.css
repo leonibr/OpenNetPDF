@@ -41,7 +41,7 @@ button svg,.actions svg {width:19px;height:19px}
 .badge b {border-left:1px solid var(--line);color:var(--teal);padding-left:10px}
 h1 {font-size:clamp(48px,5.85vw,82px);font-weight:800;letter-spacing:-.055em;word-spacing:.05em;line-height:1.1;margin:29px 0 19px}
 em {display:inline-block;font-family:'Newsreader Variable',Georgia,serif;font-size:1.13em;font-weight:480;letter-spacing:-.042em;word-spacing:.01em;color:var(--teal);line-height:1;transform:translateY(6px)}
-.intro p,#start p:not(.label) {font-size:clamp(17px,1.38vw,20px);color:var(--muted);line-height:1.65;max-width:465px;font-weight:500}
+.intro p,#start p {font-size:clamp(17px,1.38vw,20px);color:var(--muted);line-height:1.65;max-width:465px;font-weight:500}
 .actions {margin-top:32px;gap:13px;flex-wrap:wrap}
 .actions a {padding:0 23px;min-height:52px;gap:11px;border-radius:10px;font-size:15px;font-weight:750}
 .primary {background:var(--ink);color:var(--paper);box-shadow:0 4px 10px #132e4618}
@@ -66,9 +66,24 @@ li svg {width:30px;height:30px;color:var(--teal);stroke-width:1.6}
 li strong {display:block;color:var(--ink);font-size:16px;letter-spacing:-.02em}
 #start {background:var(--tint);border-block:1px solid var(--line);padding:80px 0}
 #start .wrap {max-width:900px}
-.label {font-size:12px;letter-spacing:.15em;color:var(--teal);font-weight:800}
+#workflows {padding:72px 0}
+#workflows p {color:var(--muted)}
+.workflow-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.workflow-grid article {padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--tint)}
+.workflow-meta {display:flex;align-items:center;gap:9px;color:var(--teal);font-size:13px;font-weight:750}
+.workflow-grid h3 {margin:12px 0 7px;font-size:18px}
+.workflow-grid h3 svg {vertical-align:middle}
+.guide-links {display:flex;flex-wrap:wrap;gap:10px 24px}
+.guide-links a,.text-link {color:var(--teal);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:900px) {
+  .workflow-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px) {
+  #workflows {padding:46px 0}
+  .workflow-grid {grid-template-columns:1fr}
+}
 h2 {font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;margin:10px 0 20px;line-height:1.15}
-#start p:not(.label) {max-width:75ch;font-size:17px;overflow-wrap:anywhere}
+#start p {max-width:75ch;font-size:17px;overflow-wrap:anywhere}
 .editor {background:#24292e;color:white;overflow:hidden;border-radius:12px;margin:22px 0 34px}
 .editor>div {justify-content:space-between;padding:7px 22px;border-bottom:1px solid #ffffff25;font-size:14px}
 .editor button {gap:8px;color:#dde9ee}

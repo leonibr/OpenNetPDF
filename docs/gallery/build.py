@@ -52,12 +52,13 @@ def consumer(work, output, name, package, feed, files, arguments=()):
         (directory / "Program.cs").write_text(quickstart(), encoding="utf8")
     instructions = f"""# OpenNetPDF {name} sample
 
-Use a .NET 10 SDK. Until {version} is published, restore from the absolute
-path to the local feed created with release.ps1 in the OpenNetPDF checkout.
-Run these commands from this extracted project directory.
+Use a .NET 10 SDK. After {version} is published, run these commands from
+the extracted project directory. To try a local preview, replace the restore
+command with `dotnet restore --source "/absolute/path/to/packages"`, pointing
+to the folder containing the two preview .nupkg files.
 
 ```sh
-dotnet restore --source /absolute/path/to/artifacts/packages
+dotnet restore
 """
     if name == "Reports":
         instructions += """python3 prepare-assets.py assets

@@ -13,7 +13,11 @@ function setMenu(open: boolean) {
   menu.ariaExpanded = String(open);
   nav.classList.toggle('open', open);
 }
-menu.onclick = () => setMenu(menu.ariaExpanded !== 'true');
+menu.onclick = () => {
+  const open = menu.ariaExpanded !== 'true';
+  setMenu(open);
+  if (open) nav.querySelector('a')?.focus();
+};
 nav.onclick = () => setMenu(false);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.ariaExpanded === 'true') {

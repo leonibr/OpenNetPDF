@@ -18,11 +18,19 @@ try {
     assert.ok(await page.evaluate(() => [...document.images].every(img => img.naturalWidth > 0)));
     await page.screenshot({path: '../artifacts/landing-' + width + '.png'});
     if (width <= 820) {
-      await page.locator('#menu').click();
+      await page.locator('#menu').focus();
+      await page.keyboard.press('Enter');
       assert.ok(await page.locator('nav').isVisible());
+      assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Quickstart');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Workflows');
       await page.keyboard.press('Escape');
       assert.ok(await page.locator('nav').isHidden());
     }
+    const workflows = page.getByRole('region', {name: 'Supported workflows'});
+    assert.equal(await workflows.locator('article').count(), 6);
+    await workflows.getByRole('link', {name: 'Create and save a PDF'}).click();
+    assert.equal(new URL(page.url()).hash, '#start');
     for (const name of ['the-grid-at-dusk', 'how-a-leaf-learns-summer', 'invoice']) {
       await page.getByRole('button', {name: 'Next example'}).click();
       assert.equal(await page.locator('#current').getAttribute('href'), new URL('examples/' + name + '.pdf', url).href);
@@ -41,6 +49,10 @@ try {
         if (href.endsWith('.pdf')) assert.equal((await response.body()).subarray(0,5).toString(), '%PDF-');
       }
       await page.getByText('Get started').click();
+      const install = await page.locator('.install-option code').allTextContents();
+      assert.equal(install.length, 2);
+      assert.match(install[0], /dotnet add package OpenNetPdf --version 0\.1\.0-alpha\.1$/);
+      assert.match(install[1], /dotnet add package OpenNetPdf --version 0\.1\.0-alpha\.1 --source \.\.$/);
       for (const editor of await page.locator('.editor').all()) {
         await editor.locator('.copy').click();
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await editor.locator('code').textContent());

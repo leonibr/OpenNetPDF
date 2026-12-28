@@ -1,14 +1,41 @@
 ---
 import { readFileSync } from 'node:fs';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Copy, Check, Moon, Sun,
-  Layers, Boxes, Scale, CodeXml, BookOpen, FileDown, Menu, X } from '@lucide/astro';
+  Layers, Boxes, Scale, CodeXml, BookOpen, FileDown, Menu, X, PenTool, ScanText, FileSearch, Files, Table2, Ruler } from '@lucide/astro';
 import { Code } from 'astro:components';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/newsreader/standard-italic.css';
 import '../style.css';
 
 const readme = readFileSync('../README.md', 'utf8');
-const example = (language: string) => readme.split('```' + language)[1].split('```')[0].trim();
+const repository = 'https://github.com/leonibr/OpenNetPDF';
+const guide = (path: string) => repository + '/blob/main/docs/guides/' + path;
+
+function example(heading: string, language: string) {
+  const section = readme.split(heading + '\n')[1]?.split('\n##')[0];
+  const code = section?.split('```' + language + '\n')[1]?.split('```')[0].trim();
+  if (!code) throw new Error('Missing README example under ' + heading);
+  return code;
+}
+
+const installOptions = [
+  {
+    heading: 'From NuGet.org after publication',
+    description: 'Use these commands once version 0.1.0-alpha.1 is available on NuGet.org.',
+  },
+  {
+    heading: 'From an extracted preview bundle',
+    description: 'Open a terminal in the extracted folder that contains both .nupkg files. Keep the folder outside any source checkout.',
+  },
+];
+const workflows = [
+  { icon: PenTool, title: 'Create and save a PDF', package: 'Core', description: 'Draw paths, text and images, then save with an explicit output limit.', href: '#start' },
+  { icon: FileSearch, title: 'Open and inspect pages', package: 'Core', description: 'Open with strict validation or read provisional geometry and validate when needed.', href: guide('r1-guide.md#on-demand-page-access') },
+  { icon: ScanText, title: 'Extract and search text', package: 'Core', description: 'Read text and glyph positions in PDF content order and find exact text matches.', href: guide('async-text-extraction.md') },
+  { icon: Files, title: 'Assemble and edit pages', package: 'Core', description: 'Import selected pages to merge or split documents. Reorder, crop and stamp pages.', href: guide('page-import.md') },
+  { icon: Table2, title: 'Paginate a report', package: 'Layout', description: 'Lay out paragraphs and tables with repeating headers, report bands and page numbers.', href: guide('table-reports.md') },
+  { icon: Ruler, title: 'Set paper size and margins', package: 'Core', description: 'Use Letter or A4 directly and convert inches, millimeters or CSS pixels with PdfLength.', href: guide('r1-guide.md#units-and-paper-sizes') },
+];
 const samples = [
   { name: 'Harbor Ceramics invoice', file: 'invoice' },
   { name: 'The Grid at Dusk', file: 'the-grid-at-dusk' },
@@ -40,12 +67,13 @@ const features = [
       <a class="brand" href="./"><img src="./examples/opennetpdf.svg" width="36" height="36" alt=""/>OpenNetPDF</a>
       <nav id="nav" aria-label="Main">
         <a href="#start">Quickstart</a>
+        <a href="#workflows">Workflows</a>
         <a href="./examples/index.html">Examples</a>
         <a href="./examples/benchmark/index.html">Benchmarks</a>
       </nav>
       <div class="tools">
         <button id="theme" aria-label="Dark theme"><Moon class="moon"/><Sun class="sun"/></button>
-        <a class="repo" href="https://github.com/leonibr/OpenNetPDF">GitHub <ArrowUpRight size={16}/></a>
+        <a class="repo" href={repository}>GitHub <ArrowUpRight size={16}/></a>
         <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><Menu/><X/></button>
       </div>
     </div>
@@ -80,19 +108,44 @@ const features = [
     <ul class="wrap facts">
       {features.map(([Icon, title, detail]) => <li><Icon/><div><strong>{title}</strong>{detail}</div></li>)}
     </ul>
-    <section id="start">
+    <section id="workflows" tabindex="-1" aria-labelledby="workflow-title">
       <div class="wrap">
-        <p class="label">QUICKSTART</p>
-        <h2>From C# to your first PDF</h2>
-        <p>This preview is available from source. In the repository root, use the .NET 10 SDK and PowerShell 7 to build the local packages and create a console app.</p>
-        {(['powershell', 'csharp'] as const).map((lang, i) =>
-          <>
-            {i === 1 && <p>Replace <code>artifacts/first-chart/Program.cs</code> with this example. Run <code>dotnet run --no-restore</code> from that project directory.</p>}
+        <h2 id="workflow-title">Supported workflows</h2>
+        <p>Start with Core for PDF operations. Choose Layout for paginated reports. Layout installs Core automatically.</p>
+        <div class="workflow-grid">
+          {workflows.map(({ icon: Icon, title, package: packageName, description, href }) =>
+            <article>
+              <div class="workflow-meta"><Icon aria-hidden="true" size={22}/><span>OpenNetPdf{packageName === 'Layout' ? '.Layout' : ''}</span></div>
+              <h3><a href={href}>{title} <ArrowUpRight aria-hidden="true" size={16}/></a></h3>
+              <p>{description}</p>
+            </article>)}
+        </div>
+        <p class="guide-links">
+          <a href={guide('r1-guide.md')}>Supported profiles and resource limits</a>
+          <a href={repository + '/blob/main/docs/public-api-audit.md'}>Supported and experimental APIs</a>
+        </p>
+      </div>
+    </section>
+    <section id="start" tabindex="-1" aria-labelledby="quickstart-title">
+      <div class="wrap">
+        <h2 id="quickstart-title">From C# to your first PDF</h2>
+        <p>Use the .NET 10 SDK. Choose the package source for your installation. Published packages and release bundles are announced on <a class="text-link" href={repository + '/releases'}>GitHub Releases</a>.</p>
+        {installOptions.map(({ heading, description }) =>
+          <div class="install-option">
+            <h3>{heading}</h3>
+            <p>{description}</p>
             <div class="editor">
-              <div><span>{i ? 'Program.cs' : 'PowerShell'}</span><button class="copy"><Copy/><Check/><span>Copy</span></button></div>
-              <Code code={example(lang)} lang={lang} theme="github-dark"/>
+              <div><span>Terminal</span><button class="copy"><Copy/><Check/><span>Copy</span></button></div>
+              <Code code={example('### ' + heading, 'sh')} lang="sh" theme="github-dark"/>
             </div>
-          </>)}
+          </div>)}
+        <p>For reports, replace <code>OpenNetPdf</code> with <code>OpenNetPdf.Layout</code> in the package command. To build a local feed, follow the <a class="text-link" href={repository + '/blob/main/CONTRIBUTING.md'}>contributor instructions</a>.</p>
+        <h3>Draw the chart</h3>
+        <p>Replace <code>FirstChart/Program.cs</code> with the code below. Run <code>dotnet run --no-restore</code> in <code>FirstChart</code> and open <code>letter.pdf</code>.</p>
+        <div class="editor">
+          <div><span>Program.cs</span><button class="copy"><Copy/><Check/><span>Copy</span></button></div>
+          <Code code={example('## Draw your first chart', 'csharp')} lang="csharp" theme="github-dark"/>
+        </div>
         <div class="actions">
           <a class="primary" href="./examples/letter.pdf">View the chart <ArrowUpRight/></a>
           <a class="outline" href="./examples/Chart.zip" download><FileDown/> C# project</a>

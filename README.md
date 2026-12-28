@@ -18,18 +18,37 @@ Create, inspect and assemble PDFs in C# on **.NET 10**. Draw vector graphics, em
 
 Layout includes Core transitively. The [API review](docs/public-api-audit.md) distinguishes supported operations from experimental APIs in both assemblies.
 
-## Draw your first chart
+## Install
 
-From a clean checkout, use the [pinned SDK](global.json) and PowerShell 7 to build and verify a local NuGet feed. These commands create a console project under the ignored `artifacts` directory.
+Use the **.NET 10 SDK**. Choose a package source, then create your first PDF with the example below.
 
-```powershell
-pwsh ./release.ps1
-dotnet new console -o artifacts/first-chart -f net10.0 --no-restore
-Set-Content artifacts/first-chart/Directory.Packages.props '<Project />'
-dotnet add artifacts/first-chart package OpenNetPdf --version 0.1.0-alpha.1 --source "$PWD/artifacts/packages"
+### From NuGet.org after publication
+
+`0.1.0-alpha.1` is currently unpublished. Once it is available on NuGet.org, run:
+
+```sh
+dotnet new console -n FirstChart -f net10.0 --no-restore
+cd FirstChart
+dotnet add package OpenNetPdf --version 0.1.0-alpha.1
 ```
 
-Replace `artifacts/first-chart/Program.cs` with this example and run `dotnet run --no-restore` from `artifacts/first-chart`. Open `letter.pdf` in your PDF viewer. Each bar is a closed path on a US Letter page. Coordinates are in points measured from the bottom left. Use `PdfLength.FromInches(0.5m)` for a 36-point offset. See [units and paper sizes](docs/guides/r1-guide.md#units-and-paper-sizes).
+For a report project, use `OpenNetPdf.Layout` in the package command. It installs Core transitively.
+
+### From an extracted preview bundle
+
+If you received a preview bundle, extract it to a fresh folder outside any source checkout. Open a terminal in the folder that contains both `.nupkg` files, then run:
+
+```sh
+dotnet new console -n FirstChart -f net10.0 --no-restore
+cd FirstChart
+dotnet add package OpenNetPdf --version 0.1.0-alpha.1 --source ..
+```
+
+If you previously installed another local build of the same version, set `NUGET_PACKAGES` to an empty directory before restoring. To build a feed from source, follow the [contributor instructions](CONTRIBUTING.md) and use the generated `artifacts/packages` directory as your source.
+
+## Draw your first chart
+
+Replace `FirstChart/Program.cs` with the example below, run `dotnet run --no-restore` in `FirstChart`, and open `letter.pdf`. Each bar is a closed path on a US Letter page. Coordinates are in points measured from the bottom left. Use `PdfLength.FromInches(0.5m)` for a 36-point offset. See [units and paper sizes](docs/guides/r1-guide.md#units-and-paper-sizes).
 
 ```csharp
 using OpenNetPdf;

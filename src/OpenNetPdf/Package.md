@@ -2,6 +2,8 @@
 
 Create, read and assemble PDFs in .NET 10. Install `OpenNetPdf` and import `OpenNetPdf`. Core has no NuGet dependencies. Add `OpenNetPdf.Layout` for paginated paragraphs and tables.
 
+After publication, install into an existing .NET 10 project with `dotnet add package OpenNetPdf --version 0.1.0-alpha.1`. For a local preview, point `--source` to the directory containing both preview packages. See the [supported profiles and limits](https://github.com/leonibr/OpenNetPDF/blob/main/docs/guides/r1-guide.md).
+
 ## Create and inspect one US Letter page
 
 Paste this into Program.cs in a .NET 10 console app with implicit usings enabled. The page size is in points. Page indexes start at zero.
