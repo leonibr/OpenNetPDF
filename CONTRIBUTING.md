@@ -17,6 +17,26 @@ Exercise public behavior with small licensed or synthetic fixtures. Cover failur
 
 The test report lists skipped measurement and tagged structure cases separately. Those behaviors remain outside the preview. Historical measurement collection is unavailable in this source distribution.
 
+## Publish with NuGet Trusted Publishing
+
+The **Publish NuGet packages** workflow verifies a successful **Build and
+test** run and uses the archived packages built by that run. Dispatch it from
+`main` with the CI run ID and leave **Publish** unchecked for a dry run.
+
+Once per NuGet.org owner account, create a Trusted Publishing policy for
+`leonibr/OpenNetPDF`, workflow file `publish-nuget.yml`, and environment
+`nuget`. Choose the owner for the two packages and grant new-package and
+new-version publishing for the OpenNetPdf package prefix. In GitHub, set
+`NUGET_USER` in the `nuget` environment to the NuGet.org profile name.
+See [NuGet Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing).
+
+For publication, create the version tag on the verified CI commit after it is
+part of `main`. Dispatch the same workflow with **Publish** checked.
+The job obtains a short-lived credential, publishes Core and waits for it
+to resolve before publishing Layout. If an upload succeeds but publication
+stops, check both package IDs and versions on NuGet.org before retrying.
+A rerun does not overwrite an existing version.
+
 ## Review public API changes
 
 After a Release build, run `dotnet run --project tools/OpenNetPdf.Tools.ApiReview -c Release` at the
