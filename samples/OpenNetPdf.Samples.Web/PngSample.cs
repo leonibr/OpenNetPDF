@@ -39,7 +39,7 @@ internal static class PngSample
         for (var index = 0; index < pages; index++)
         {
             token.ThrowIfCancellationRequested();
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawImage(image, 40, 400, 256, 128, token);
             if (preset == "reuse") page.DrawImage(image, 320, 400, 256, 128, token);
             if (jpeg is not null) page.DrawImage(jpeg, 40, 200, 128, 128, token);

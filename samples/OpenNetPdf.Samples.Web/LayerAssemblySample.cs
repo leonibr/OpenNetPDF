@@ -48,7 +48,7 @@ internal static class LayerAssemblySample
 
     private static void Page(PdfDocumentBuilder builder, PdfFont font, CancellationToken token)
     {
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawText(font, "Unconditional assembly source", 28, 748, 14, token);
         page.BeginOptionalContent("a", token);
         page.DrawText(font, "Group a retained text", 28, 700, 12, token);

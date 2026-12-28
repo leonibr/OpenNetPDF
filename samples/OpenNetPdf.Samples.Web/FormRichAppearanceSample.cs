@@ -53,7 +53,7 @@ internal static class FormRichAppearanceSample
         using(var sourceBuilder=Builder())
         {
             var font=await FormFillSample.Font(sourceBuilder,asynchronous,token).ConfigureAwait(false);
-            sourceBuilder.AddPage(new(612,792));sourceBuilder.AddPage(new(612,792));sourceBuilder.SetForm(Definition("native-rich-redesign",font),token);
+            sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.SetForm(Definition("native-rich-redesign",font),token);
             await ContentInventorySample.Save(sourceBuilder,bytes,asynchronous,token).ConfigureAwait(false);
         }
         bytes.Position=0;var source=asynchronous?await PdfDocument.OpenAsync(bytes,FormAppearanceSampleOptions.Open(),token).ConfigureAwait(false):PdfDocument.Open(bytes,FormAppearanceSampleOptions.Open(),token);
@@ -84,7 +84,7 @@ internal static class FormRichAppearanceSample
         {
             var style=await Styles(builder,recipe,asynchronous,token).ConfigureAwait(false);var font=style.Styles.Count==0?null:style.Styles[0].TextStyle!.Font;
             if(recipe=="native-rich-redesign")await ImportOriginal(builder,asynchronous,token).ConfigureAwait(false);
-            else{builder.AddPage(new(612,792));builder.AddPage(new(612,792));builder.SetForm(Definition(recipe,font),token);}
+            else{builder.AddPage(PdfPageSize.Letter);builder.AddPage(PdfPageSize.Letter);builder.SetForm(Definition(recipe,font),token);}
             before=builder.GetForm(token);
             if(recipe=="push-captions"||recipe.StartsWith("unsigned",StringComparison.Ordinal))builder.RegenerateFormAppearances(style,token);
             else builder.FillForm([new PdfFormTextUpdate("target",Projection(recipe),Rich(recipe))],style,token);
@@ -102,7 +102,7 @@ internal static class FormRichAppearanceSample
         if(Array.IndexOf(Controls,control)<0)throw new ArgumentOutOfRangeException(nameof(control));
         using var builder=Builder();var style=await Styles(builder,control,asynchronous,token).ConfigureAwait(false);var font=style.Styles[0].TextStyle!.Font;
         if(control=="native-rich-preserve")await ImportOriginal(builder,asynchronous,token).ConfigureAwait(false);
-        else{builder.AddPage(new(612,792));builder.AddPage(new(612,792));builder.SetForm(Definition(control,font),token);}
+        else{builder.AddPage(PdfPageSize.Letter);builder.AddPage(PdfPageSize.Letter);builder.SetForm(Definition(control,font),token);}
         var before=builder.GetForm(token);object? diagnostic=null;
         try{builder.FillForm([new PdfFormTextUpdate("target",control=="inconsistent-projection"?"Wrong projection":Projection(control),Rich(control))],style,token);}
         catch(ArgumentException error)when(control=="inconsistent-projection"&&error.GetType()==typeof(ArgumentException)&&error.ParamName=="updates")

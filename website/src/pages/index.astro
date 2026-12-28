@@ -1,0 +1,115 @@
+---
+import { readFileSync } from 'node:fs';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Copy, Check, Moon, Sun,
+  Layers, Boxes, Scale, CodeXml, BookOpen, FileDown, Menu, X } from '@lucide/astro';
+import { Code } from 'astro:components';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader/standard-italic.css';
+import '../style.css';
+
+const readme = readFileSync('../README.md', 'utf8');
+const example = (language: string) => readme.split('```' + language)[1].split('```')[0].trim();
+const samples = [
+  { name: 'Harbor Ceramics invoice', file: 'invoice' },
+  { name: 'The Grid at Dusk', file: 'the-grid-at-dusk' },
+  { name: 'How a Leaf Learns Summer', file: 'how-a-leaf-learns-summer' },
+];
+const features = [
+  [CodeXml, 'C# library', 'Built for .NET 10'],
+  [Boxes, 'Standalone Core', 'No NuGet dependencies'],
+  [Layers, 'Page layout', 'Paragraphs and tables'],
+  [Scale, 'Open source', 'MIT licensed'],
+] as const;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Create, inspect and assemble PDF documents in C# with OpenNetPDF for .NET 10. Explore downloadable examples, reports and benchmarks."/>
+  <title>OpenNetPDF — PDF documents in C#</title>
+  <link rel="icon" href="./examples/opennetpdf.svg"/>
+  <script is:inline>
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="./examples/opennetpdf.svg" width="36" height="36" alt=""/>OpenNetPDF</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#start">Quickstart</a>
+        <a href="./examples/index.html">Examples</a>
+        <a href="./examples/benchmark/index.html">Benchmarks</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" aria-label="Dark theme"><Moon class="moon"/><Sun class="sun"/></button>
+        <a class="repo" href="https://github.com/leonibr/NPDF">GitHub <ArrowUpRight size={16}/></a>
+        <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><Menu/><X/></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap columns">
+        <div class="intro">
+          <a class="badge" href="#start"><span></span> v0.1.0-alpha.1 <b>Preview</b><ChevronRight size={14}/></a>
+          <h1>Beautiful PDFs.<br/><em>Pure .NET.</em></h1>
+          <p>Create, inspect, and assemble PDF documents in C# with a dependency-free core and tools for paginated reports.</p>
+          <div class="actions">
+            <a class="primary" href="#start">Get started <ArrowRight/></a>
+            <a class="outline" href="./examples/index.html"><BookOpen/> Explore examples</a>
+          </div>
+        </div>
+        <div class="showcase" role="region" aria-label="Featured PDF examples" aria-roledescription="carousel">
+          <div class="stack">
+            {samples.map(({ name, file }, i) =>
+              <a data-name={name} data-place={i} href={'./examples/' + file + '.pdf'} aria-label={'View ' + name + ' PDF'}>
+                <img src={'./examples/' + file + '-1.png'} width="673" height="871" alt={name}/>
+              </a>)}
+          </div>
+          <div class="controls">
+            <button aria-label="Previous example" data-step="-1"><ChevronLeft/></button>
+            <div aria-live="polite"><a id="current" href="./examples/invoice.pdf">{samples[0].name}</a><ArrowUpRight size={14}/></div>
+            <button aria-label="Next example" data-step="1"><ChevronRight/></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <ul class="wrap facts">
+      {features.map(([Icon, title, detail]) => <li><Icon/><div><strong>{title}</strong>{detail}</div></li>)}
+    </ul>
+    <section id="start">
+      <div class="wrap">
+        <p class="label">QUICKSTART</p>
+        <h2>From C# to your first PDF</h2>
+        <p>This preview is available from source. In the repository root, use the .NET 10 SDK and PowerShell 7 to build the local packages and create a console app.</p>
+        {(['powershell', 'csharp'] as const).map((lang, i) =>
+          <>
+            {i === 1 && <p>Replace <code>artifacts/first-chart/Program.cs</code> with this example. Run <code>dotnet run --no-restore</code> from that project directory.</p>}
+            <div class="editor">
+              <div><span>{i ? 'Program.cs' : 'PowerShell'}</span><button class="copy"><Copy/><Check/><span>Copy</span></button></div>
+              <Code code={example(lang)} lang={lang} theme="github-dark"/>
+            </div>
+          </>)}
+        <div class="actions">
+          <a class="primary" href="./examples/letter.pdf">View the chart <ArrowUpRight/></a>
+          <a class="outline" href="./examples/Chart.zip" download><FileDown/> C# project</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <strong>OpenNetPDF</strong>
+    <a href="./license.txt">MIT license</a>
+    <a href="./examples/index.html#credits">Sample credits</a>
+    <details><summary>Website credits</summary>
+      <a href="./manrope.txt">Manrope</a> · <a href="./newsreader.txt">Newsreader</a> · <a href="./lucide.txt">Lucide</a>
+    </details>
+  </footer>
+  <script>
+    import '../landing';
+  </script>
+</body>
+</html>

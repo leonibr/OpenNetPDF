@@ -87,7 +87,7 @@ internal static class StructureFoundationSample
     private static async Task<AuthoredElements> Author(PdfDocumentBuilder builder, bool figure, bool reparent, bool asynchronous, CancellationToken token)
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var first = builder.AddPage(new(612, 792)); var second = builder.AddPage(new(612, 792));
+        var first = builder.AddPage(PdfPageSize.Letter); var second = builder.AddPage(PdfPageSize.Letter);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB", Title = "Fixed logical structure", ElementId = new byte[] { 65, 77, 49 } }, null, token);
         var lower = builder.AddStructureElement(new("P") { Title = "First logical paragraph" }, document, token);
         var reparentTarget = reparent ? builder.AddStructureElement(new("Div"), document, token) : null;
@@ -111,7 +111,7 @@ internal static class StructureFoundationSample
         CancellationToken token, string labelText = "1.")
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
         var list = builder.AddStructureElement(new("L"), document, token);
         var item = builder.AddStructureElement(new("LI"), list, token);
@@ -129,7 +129,7 @@ internal static class StructureFoundationSample
         CancellationToken token, bool editableHeaders = false)
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
         var table = builder.AddStructureElement(new("Table") {
             TableSummary = "Example table structure with Name and City headings and two data cells."
@@ -163,7 +163,7 @@ internal static class StructureFoundationSample
     private static async Task AuthorStandardRoles(PdfDocumentBuilder builder, bool asynchronous, CancellationToken token)
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
         var quotation = builder.AddStructureElement(new("BlockQuote"), document, token);
         var quote = builder.AddStructureElement(new("Quote"), quotation, token);
@@ -175,7 +175,7 @@ internal static class StructureFoundationSample
     private static async Task AuthorArtifact(PdfDocumentBuilder builder, bool asynchronous, CancellationToken token)
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
         var paragraph = builder.AddStructureElement(new("P"), document, token);
         page.BeginStructure(paragraph, token); page.DrawText(font, "This sentence belongs to the logical structure.", 36, 700, 12, token); page.EndStructure(token);
@@ -192,7 +192,7 @@ internal static class StructureFoundationSample
         bool asynchronous, CancellationToken token)
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         builder.SetForm(new([new PdfTextFieldDefinition("sample.tagged-field", new(font, 12))
         {
             Value = "Before fill", Widgets = [new(0, new(36, 650, 300, 685))]
@@ -207,7 +207,7 @@ internal static class StructureFoundationSample
 
     private static void AuthorAnnotationReplacement(PdfDocumentBuilder builder, CancellationToken token)
     {
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(30, 650, 54, 674))
         { Name = "sample.associated-note", Contents = "Associated annotation" }, token);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(70, 650, 94, 674))
@@ -220,7 +220,7 @@ internal static class StructureFoundationSample
 
     private static void AuthorAnnotationRemoval(PdfDocumentBuilder builder, CancellationToken token)
     {
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(30, 650, 54, 674))
         { Name = "sample.associated-note", Contents = "Associated annotation" }, token);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(70, 650, 94, 674))
@@ -235,7 +235,7 @@ internal static class StructureFoundationSample
 
     private static void AuthorLinkRemoval(PdfDocumentBuilder builder, CancellationToken token)
     {
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfLinkAnnotationDefinition(new(new(60, 540, 180, 580),
             new PdfPageDestinationTarget(new(0, PdfDestinationKind.Fit))))
         { Name = "sample.associated-link", Contents = "Associated link" }, token);
@@ -250,7 +250,7 @@ internal static class StructureFoundationSample
 
     private static void AuthorLinkReplacement(PdfDocumentBuilder builder, CancellationToken token)
     {
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfLinkAnnotationDefinition(new(new(60, 540, 180, 580),
             new PdfPageDestinationTarget(new(0, PdfDestinationKind.Fit))))
         { Name = "sample.associated-link", Contents = "Associated link" }, token);
@@ -265,7 +265,7 @@ internal static class StructureFoundationSample
 
     private static void AuthorPageLinkUpdate(PdfDocumentBuilder builder, CancellationToken token)
     {
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(30, 650, 54, 674))
         { Name = "sample.associated-note", Contents = "Associated annotation" }, token);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
@@ -276,7 +276,7 @@ internal static class StructureFoundationSample
 
     private static PdfStructureElement AuthorAnnotationAdd(PdfDocumentBuilder builder, CancellationToken token)
     {
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(30, 650, 54, 674))
         { Name = "sample.associated-note", Contents = "Existing associated note" }, token);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
@@ -288,7 +288,7 @@ internal static class StructureFoundationSample
 
     private static PdfStructureElement AuthorLinkAdd(PdfDocumentBuilder builder, CancellationToken token)
     {
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(30, 650, 54, 674))
         { Name = "sample.associated-note", Contents = "Existing associated note" }, token);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
@@ -302,7 +302,7 @@ internal static class StructureFoundationSample
         bool asynchronous, CancellationToken token)
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(30, 650, 54, 674))
         { Name = "sample.associated-note", Contents = "Existing associated note" }, token);
         var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
@@ -316,7 +316,7 @@ internal static class StructureFoundationSample
         bool asynchronous, CancellationToken token, bool associateWidget)
     {
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         builder.SetForm(new([new PdfTextFieldDefinition(associateWidget ? "sample.associated-field" : "sample.unassociated-field", new(font, 12))
         {
             Value = "Removed form", Widgets = [new(0, new(36, 650, 300, 685)), new(0, new(320, 650, 584, 685))]
@@ -861,7 +861,7 @@ internal static class StructureFoundationSample
         if (control == "list-numbering-role")
         {
             using var listBuilder = Builder();
-            listBuilder.AddPage(new(612, 792));
+            listBuilder.AddPage(PdfPageSize.Letter);
             var document = listBuilder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
             var paragraph = listBuilder.AddStructureElement(new("P"), document, token);
             var listBefore = Project(listBuilder.GetStructure(token));
@@ -877,7 +877,7 @@ internal static class StructureFoundationSample
         if (control == "text-flow-layout-role")
         {
             using var layoutBuilder = Builder();
-            layoutBuilder.AddPage(new(612, 792));
+            layoutBuilder.AddPage(PdfPageSize.Letter);
             var document = layoutBuilder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
             var paragraph = layoutBuilder.AddStructureElement(new("P"), document, token);
             var layoutBefore = Project(layoutBuilder.GetStructure(token));

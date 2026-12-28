@@ -11,8 +11,9 @@
 <p><a href="?handler=Download">Download a blank Letter PDF</a></p>
 <p><a href="?handler=Limit">Try the output limit example</a> to see a safe error when the PDF cannot fit its output budget.</p>
 <h2>Public API example</h2>
+<p>Use <code>PdfPageSize.Letter</code> for US Letter or <code>PdfLength.ToPageSize(8.5m, 11m, PdfLengthUnit.Inches)</code> for the same dimensions in inches.</p>
 <pre><code>using var builder = PdfDocumentBuilder.Create();
-builder.AddPage(new PdfPageSize(612, 792));
+builder.AddPage(PdfPageSize.Letter);
 using var output = new MemoryStream(4096);
 var report = builder.Save(output,
     new PdfSaveOptions { MaxOutputBytes = 4096, LeaveOpen = true },
@@ -26,7 +27,7 @@ var bytes = output.ToArray();</code></pre>
 using var destination = new MemoryStream(4096);
 using (var builderA = PdfDocumentBuilder.Create())
 {
-    builderA.AddPage(new PdfPageSize(612, 792));
+    builderA.AddPage(PdfPageSize.Letter);
     builderA.Save(source,
         new PdfSaveOptions { MaxOutputBytes = 4096, LeaveOpen = true },
         cancellationToken);

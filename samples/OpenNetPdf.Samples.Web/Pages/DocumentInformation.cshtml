@@ -16,7 +16,7 @@ using (var builder = PdfDocumentBuilder.Create())
         Subject = "Fixed blank-page workflow", Keywords = "blank,multipage",
         Creator = "Measurement fixture", Producer = "Explicit sample value"
     }, cancellationToken);
-    foreach (var size in new[] { new PdfPageSize(612, 792),
+    foreach (var size in new[] { PdfPageSize.Letter,
         new PdfPageSize(300, 400), new PdfPageSize(200, 250) })
     {
         cancellationToken.ThrowIfCancellationRequested();

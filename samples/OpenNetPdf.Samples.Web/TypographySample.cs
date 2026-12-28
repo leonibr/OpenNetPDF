@@ -161,7 +161,7 @@ internal static partial class TypographySample
                 const decimal size = 20, lineHeight = 36;
                 var measured = builder.MeasureShapedParagraph(paragraph, size, lineHeight, token);
                 var x = recipe.Direction == PdfParagraphBaseDirection.RightToLeft ? 570 - measured.Width : 40;
-                var page = builder.AddPage(new PdfPageSize(612, 792));
+                var page = builder.AddPage(PdfPageSize.Letter);
                 operation = "DrawShapedParagraph";
                 page.DrawShapedParagraph(paragraph, x, 700, size, lineHeight, token);
                 page.DrawShapedParagraph(paragraph, x, 500, size, lineHeight, token);

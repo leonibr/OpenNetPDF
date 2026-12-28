@@ -49,7 +49,7 @@ internal static partial class AppearanceRenderSample
     {
         using var builder=FormAuthoringSample.Builder();
         using var output=ContentInventorySample.Slab();using var repeated=ContentInventorySample.Slab();
-        builder.AddPage(new(612,792));builder.AddPage(new(612,792));
+        builder.AddPage(PdfPageSize.Letter);builder.AddPage(PdfPageSize.Letter);
         var font=await FormAuthoringSample.Font(builder,asynchronous,token).ConfigureAwait(false);
         builder.SetForm(new([new PdfPushButtonFieldDefinition("action")
         {

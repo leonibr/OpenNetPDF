@@ -101,7 +101,7 @@ internal static partial class StructureAssemblySample
         using (var builder = Builder()) {
             int pageCount;
             if (recipe == "stable-handle") {
-                var first = builder.AddPage(new(612, 792)); var remaining = builder.AddPage(new(612, 792));
+                var first = builder.AddPage(PdfPageSize.Letter); var remaining = builder.AddPage(PdfPageSize.Letter);
                 var root = builder.AddStructureElement(new("Document") { Language = "en-GB", Title = "Stable live handles" }, null, token);
                 var child = builder.AddStructureElement(new("P") { Title = "Retained after its final content page is removed" }, root, token);
                 first.BeginStructure(child, token); first.MoveTo(30, 30, token); first.LineTo(80, 30, token); first.Stroke(token); first.EndStructure(token);
@@ -136,7 +136,7 @@ internal static partial class StructureAssemblySample
                 if (recipe == "remove-all") {
                     while (pageCount != 0) { builder.RemovePage(0, PdfStructurePageRemovalMode.ProjectRemainingPages, cancellationToken: token); pageCount--; }
                     handleObservation = new { zeroPageState = Snapshot(builder, 0, token), blankPageAddedForExistingSaveContract = true };
-                    builder.AddPage(new(612, 792)); pageCount = 1;
+                    builder.AddPage(PdfPageSize.Letter); pageCount = 1;
                 }
                 if (recipe == "reversed") { builder.ReorderPages([1, 0], token); builder.SetPageRotation(0, 90, token); builder.SetPageCropBox(0, new(10, 20, 590, 770), token); }
                 retainedSnapshotAfterMutation = Project(old);

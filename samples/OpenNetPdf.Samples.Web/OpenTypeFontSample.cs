@@ -89,7 +89,7 @@ internal static partial class OpenTypeFontSample
             // Registration must own the selected program before its source closes.
             operation = "DrawText";
             var text = preset == "repertoire" ? "Beyond Latin: \u03a9" : "Hamburgefonts 0123 !?";
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawText(font, text, 40, 720, 24, token);
             page.DrawText(font, "Same font resource reused", 40, 680, 14, token);
             builder.AddTextStamp(0, font, "Selected face stamp", new PdfTextStampOptions

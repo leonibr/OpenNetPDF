@@ -110,7 +110,7 @@ internal static partial class FormDataImportSample
         using var bytes = ContentInventorySample.Slab();
         using (var original = Builder())
         {
-            original.AddPage(new(612, 792)); original.AddPage(new(612, 792));
+            original.AddPage(PdfPageSize.Letter); original.AddPage(PdfPageSize.Letter);
             var sourceFont = await FormFillSample.Font(original, asynchronous, token).ConfigureAwait(false);
             original.SetForm(Definition("all-types", sourceFont), token);
             await ContentInventorySample.Save(original, bytes, asynchronous, token).ConfigureAwait(false);
@@ -141,7 +141,7 @@ internal static partial class FormDataImportSample
             if (recipe == "native-target") await ImportNativeTarget(builder, asynchronous, token).ConfigureAwait(false);
             else
             {
-                builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+                builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
                 builder.SetForm(Definition(recipe, font), token);
             }
             before = FormInventorySample.Project(builder.GetForm(token));
@@ -173,7 +173,7 @@ internal static partial class FormDataImportSample
         if (Array.IndexOf(ControlsFor(format), control) < 0) throw new ArgumentOutOfRangeException(nameof(control));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
-        using var builder = Builder(); builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        using var builder = Builder(); builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         var font = await FormFillSample.Font(builder, asynchronous, token).ConfigureAwait(false);
         builder.SetForm(Definition(control, font), token);
         var before = FormInventorySample.Project(builder.GetForm(token));

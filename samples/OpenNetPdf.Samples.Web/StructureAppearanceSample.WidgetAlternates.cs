@@ -7,7 +7,7 @@ internal static partial class StructureAppearanceSample
     private static async Task<Result> RunGeneratedWidgetAlternateAppearance(bool asynchronous, CancellationToken token)
     {
         using var builder = Builder();
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         const string fieldName = "fixed.pushbutton";
         builder.SetForm(new([new PdfPushButtonFieldDefinition(fieldName)
         {
@@ -87,7 +87,7 @@ internal static partial class StructureAppearanceSample
 
     private static object RunUnassociatedAlternateRemovalRefusal(CancellationToken token)
     {
-        using var builder=Builder();builder.AddPage(new(612,792));
+        using var builder=Builder();builder.AddPage(PdfPageSize.Letter);
         builder.SetForm(new([new PdfPushButtonFieldDefinition("fixed.refusal-pushbutton")
         {Widgets=[new(0,new(40,650,320,690)){Caption="",RolloverCaption="",DownCaption=""}]}]),token);
         builder.RegenerateFormAppearances(cancellationToken:token);

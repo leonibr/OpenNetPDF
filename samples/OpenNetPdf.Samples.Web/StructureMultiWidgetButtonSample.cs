@@ -17,7 +17,7 @@ internal static class StructureMultiWidgetButtonSample
         string mixedFieldRefusal = "not observed";
         using (var builder = FormAuthoringSample.Builder())
         {
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
             var checkbox = new PdfCheckBoxFieldDefinition("sample.checkbox-group",
                 [new(new(0, new(32, 650, 56, 674)), "Enabled"),
                  new(new(0, new(32, 610, 56, 634)), "Enabled")])

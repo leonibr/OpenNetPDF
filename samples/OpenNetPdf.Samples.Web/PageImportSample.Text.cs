@@ -59,10 +59,10 @@ internal static partial class PageImportSample
             MaxTables = 32, MaxGlyphs = 512, MaxSubsetBytes = 65_536,
             MaxSubsetDepth = 64, MaxSubsetEdges = 4096
         }, token);
-        var first = builder.AddPage(new PdfPageSize(612, 792));
+        var first = builder.AddPage(PdfPageSize.Letter);
         first.DrawText(font, "H mixed vector and text", 40, 700, 18, token);
         DrawImportVector(first, token);
-        DrawImportVector(builder.AddPage(new PdfPageSize(420, 595)), token);
+        DrawImportVector(builder.AddPage(PdfPageSize.A5), token);
         var third = builder.AddPage(new PdfPageSize(300, 300));
         third.DrawText(font, "H shared page font", 20, 250, 14, token);
         DrawImportVector(third, token);

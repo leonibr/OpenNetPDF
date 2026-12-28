@@ -12,7 +12,7 @@ internal static partial class StructureAppearanceSample
         string associatedRemovalRefusal = "not observed";
         using (var builder = Builder())
         {
-            var page = builder.AddPage(new(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             var document = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
             var formContent = builder.AddStructureElement(new("P") { Title = "Tagged ordinary Form content" }, document, token);
             var recording = builder.BeginTransparencyGroup(new() { Bounds = new(0, 0, 80, 50) }, token);

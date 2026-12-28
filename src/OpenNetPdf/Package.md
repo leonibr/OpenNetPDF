@@ -14,9 +14,10 @@ using var buffer = new MemoryStream(new byte[4096], writable: true);
 buffer.SetLength(0);
 using (var builder = PdfDocumentBuilder.Create())
 {
-    var page = builder.AddPage(new(612, 792));
-    page.MoveTo(72, 720, token);
-    page.LineTo(540, 720, token);
+    var page = builder.AddPage(PdfPageSize.Letter);
+    decimal margin = PdfLength.FromInches(1m);
+    page.MoveTo(margin, PdfLength.FromInches(10m), token);
+    page.LineTo(PdfLength.FromInches(7.5m), PdfLength.FromInches(10m), token);
     page.Stroke(token);
     builder.Save(buffer, new() { MaxOutputBytes = 4096 }, token);
 }

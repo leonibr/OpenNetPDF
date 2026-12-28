@@ -62,12 +62,12 @@ internal static class AnnotationStampsSample
     }
     private static async Task<object> Populate(PdfDocumentBuilder builder,string recipe,bool asynchronous,CancellationToken token)
     {
-        builder.AddPage(new(612,792));builder.AddPage(new(612,792));
+        builder.AddPage(PdfPageSize.Letter);builder.AddPage(PdfPageSize.Letter);
         if(recipe is "image" or "image-empty-color" or "image-page-removal")
         {
             var image=await Image(builder,asynchronous,token).ConfigureAwait(false);
             builder.AddAnnotation(0,Definition(new PdfAnnotationStampImage(image),recipe),token);
-            if(recipe=="image-page-removal")builder.AddPage(new(612,792)).DrawImage(image,30,30,120,80,token);
+            if(recipe=="image-page-removal")builder.AddPage(PdfPageSize.Letter).DrawImage(image,30,30,120,80,token);
             return new{content="image",image.PixelWidth,image.PixelHeight,sourceStreamClosed=true};
         }
         var registered=recipe=="form-clear-survival"?await LatinFont(builder,asynchronous,token).ConfigureAwait(false):null;
@@ -204,7 +204,7 @@ internal static class AnnotationStampsSample
         using(var builder=Builder(control))
         using(var foreign=Builder())
         {
-            builder.AddPage(new(612,792));object? diagnostic=null;PdfAnnotationStampContent content;PdfShapedParagraph? paragraph=null;
+            builder.AddPage(PdfPageSize.Letter);object? diagnostic=null;PdfAnnotationStampContent content;PdfShapedParagraph? paragraph=null;
             try
             {
                 if(control is "foreign-image" or "image-matrix" or "image-association-after-stamp")

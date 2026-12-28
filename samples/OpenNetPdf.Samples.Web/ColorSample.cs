@@ -107,7 +107,7 @@ internal static partial class ColorSample
                 ? AddInkImage(builder, space, token, recipe == "overprint" ? PdfRenderingIntent.Saturation : null) : null;
         for (var index = 0; index < 2; index++)
         {
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             if (composition?.Group is not null) page.SetBlendingColorSpace(space, token);
             if (recipe == "defaults") page.SetDefaultColorSpaces(index == 0 ? defaults.First : defaults.Second, token);
             page.DrawText(font, $"Native color: {recipe} / {preset}", 32, 744, 15, token);

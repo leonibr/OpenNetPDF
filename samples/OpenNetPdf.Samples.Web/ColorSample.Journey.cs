@@ -99,7 +99,7 @@ internal static partial class ColorSample
         using var target = JourneyBuilder();
         var stampFont = await JourneyFont(target, asynchronous, token).ConfigureAwait(false);
         var own = await Space(target, "calibrated", "rgb", asynchronous, token).ConfigureAwait(false);
-        var front = target.AddPage(new PdfPageSize(612, 792));
+        var front = target.AddPage(PdfPageSize.Letter);
         front.SetDefaultColorSpaces(new() { Rgb = own.Space }, token);
         front.SetFillColor(own.Space, own.Components, token);
         front.DrawText(stampFont, "Independent destination resources", 32, 740, 14, token);

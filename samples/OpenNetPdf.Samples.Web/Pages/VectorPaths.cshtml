@@ -85,7 +85,7 @@ var image = builder.AddJpeg(source, new PdfJpegOptions {
     LeaveOpen = true, MaxInputBytes = 65536, MaxDimension = 64,
     MaxPixels = 4096, MaxMarkers = 1024
 }, cancellationToken);
-var page = builder.AddPage(new PdfPageSize(612, 792));
+var page = builder.AddPage(PdfPageSize.Letter);
 page.DrawImage(image, 40m, 400m, 256m, 256m, cancellationToken);
 var outputSlab = new byte[262144];
 using var output = new MemoryStream(outputSlab, writable: true);

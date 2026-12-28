@@ -23,7 +23,7 @@ internal static partial class TypographySample
                 RemainingParagraphOptions(recipe.Ends), token))
             {
                 for (var index = 0; index < 2; index++)
-                    original.AddPage(new PdfPageSize(612, 792)).DrawShapedParagraph(paragraph, 40, 700, 16, 30, token);
+                    original.AddPage(PdfPageSize.Letter).DrawShapedParagraph(paragraph, 40, 700, 16, 30, token);
             }
             using var output = Slab(); await Save(original, output, asynchronous, token).ConfigureAwait(false);
             sourceBytes = output.ToArray();
@@ -63,7 +63,7 @@ internal static partial class TypographySample
             RemainingParagraphOptions(recipe.Ends), token))
         {
             snapshot = ParagraphSnapshot(destination, paragraph, fonts, 12, 28, token);
-            destination.AddPage(new PdfPageSize(612, 792));
+            destination.AddPage(PdfPageSize.Letter);
             destination.AddShapedParagraphStamp(2, paragraph, 28, new PdfTextStampOptions
             { X = 40, Y = 700, FontSize = 12 }, token);
             destination.RemovePage(2, token);

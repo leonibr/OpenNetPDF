@@ -66,7 +66,7 @@ internal static class FormTextLayoutSample
         };
         using (var builder = Builder())
         {
-            builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
             var seedFont = await FormFillSample.Font(builder, asynchronous, token).ConfigureAwait(false);
             var flags = recipe switch
             {
@@ -123,7 +123,7 @@ internal static class FormTextLayoutSample
         if (Array.IndexOf(Controls, control) < 0) throw new ArgumentOutOfRangeException(nameof(control));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(TimeSpan.FromSeconds(240)); token = deadline.Token;
-        using var builder = Builder(); builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        using var builder = Builder(); builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         var seedFont = await FormFillSample.Font(builder, asynchronous, token).ConfigureAwait(false);
         var flags = control == "multiline-auto-size" ? PdfFormFieldFlags.Multiline
             : control == "joining-comb" ? PdfFormFieldFlags.Comb : PdfFormFieldFlags.None;

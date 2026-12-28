@@ -123,7 +123,7 @@ internal static partial class TransparencySample
     private static PdfPageBuilder Page(PdfDocumentBuilder builder, PdfFont font, string title,
         PdfBlendingColorSpace space, CancellationToken token)
     {
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.SetBlendingColorSpace(space, token);
         page.DrawText(font, title, 28, 752, 15, token); return page;
     }

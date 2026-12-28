@@ -39,7 +39,7 @@ internal static class TextSample
         {
             var font = builder.EmbedTrueTypeFont(source, new PdfFontOptions { LeaveOpen = true }, token);
             if (stateRecipe) DrawStateRecipe(builder, font, token);
-            else builder.AddPage(new PdfPageSize(612, 792)).DrawText(font, PrintableLatin, 40m, 700m, 8m, token);
+            else builder.AddPage(PdfPageSize.Letter).DrawText(font, PrintableLatin, 40m, 700m, 8m, token);
             builder.Save(output, new PdfSaveOptions { ContentCompression = compression, MaxOutputBytes = OutputLimit, LeaveOpen = true }, token);
         }
         token.ThrowIfCancellationRequested();
@@ -48,10 +48,10 @@ internal static class TextSample
 
     private static void DrawStateRecipe(PdfDocumentBuilder builder, PdfFont font, CancellationToken token)
     {
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         for (var row = 0; row < 5; row++)
             page.DrawText(font, PrintableLatin.Substring(row * 19, 19), 40m, 720m - 80m * row, 20m, token);
-        page = builder.AddPage(new PdfPageSize(612, 792));
+        page = builder.AddPage(PdfPageSize.Letter);
         page.DrawText(font, "H A! (\\)<>", 40m, 700m, 40m, token);
         page.SaveGraphicsState(token);
         page.Transform(2, 0, 0, 2, 10, 20, token);
@@ -64,7 +64,7 @@ internal static class TextSample
         page.LineTo(70, 70, token); page.LineTo(20, 70, token);
         page.ClosePath(token); page.Fill(PdfFillRule.Nonzero, token);
         page.DrawText(font, "After vector", 40m, 100m, 20m, token);
-        builder.AddPage(new PdfPageSize(612, 792)).DrawText(font, "Shared page font", 40m, 700m, 20m, token);
+        builder.AddPage(PdfPageSize.Letter).DrawText(font, "Shared page font", 40m, 700m, 20m, token);
     }
 
     internal static void RepertoireRefusal(CancellationToken token)
@@ -72,7 +72,7 @@ internal static class TextSample
         using var source = new MemoryStream(FontBytes(token), writable: false);
         using var builder = PdfDocumentBuilder.Create();
         var font = builder.EmbedTrueTypeFont(source, new PdfFontOptions { LeaveOpen = true }, token);
-        builder.AddPage(new PdfPageSize(612, 792)).DrawText(font, "\u0300", 40m, 700m, 8m, token);
+        builder.AddPage(PdfPageSize.Letter).DrawText(font, "\u0300", 40m, 700m, 8m, token);
     }
 
     internal static void ByteLimit(CancellationToken token)

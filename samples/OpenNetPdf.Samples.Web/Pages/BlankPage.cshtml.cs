@@ -22,7 +22,7 @@ public sealed class BlankPageModel : PageModel
         using var destination = new MemoryStream(4096);
         using (var builderA = PdfDocumentBuilder.Create())
         {
-            builderA.AddPage(new PdfPageSize(612, 792));
+            builderA.AddPage(PdfPageSize.Letter);
             builderA.Save(source, new PdfSaveOptions { MaxOutputBytes = 4096, LeaveOpen = true },
                 HttpContext.RequestAborted);
         }
@@ -50,7 +50,7 @@ public sealed class BlankPageModel : PageModel
     public IActionResult OnGetLimit()
     {
         using var builder = PdfDocumentBuilder.Create();
-        builder.AddPage(new PdfPageSize(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         using var output = new MemoryStream(4096);
         try
         {
@@ -72,7 +72,7 @@ public sealed class BlankPageModel : PageModel
     public IActionResult OnGetDownload()
     {
         using var builder = PdfDocumentBuilder.Create();
-        builder.AddPage(new PdfPageSize(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         using var output = new MemoryStream(4096);
         builder.Save(output, new PdfSaveOptions { MaxOutputBytes = 4096, LeaveOpen = true },
             HttpContext.RequestAborted);

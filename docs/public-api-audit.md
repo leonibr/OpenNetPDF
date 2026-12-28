@@ -7,14 +7,18 @@ option properties before relying on them. A supported type can contain experimen
 
 | Classification | Core types | Core members | Layout types | Layout members |
 | --- | ---: | ---: | ---: | ---: |
-| S · Supported | 44 | 352 | 21 | 231 |
+| S · Supported | 46 | 383 | 21 | 231 |
 | E · Experimental | 392 | 3,293 | 33 | 380 |
 | I · Implementation-only | 0 | 2 | 0 | 0 |
-| Total | 436 | 3,647 | 54 | 611 |
+| Total | 438 | 3,678 | 54 | 611 |
 
 - **Supported** covers the [preview workflows and limits](guides/r1-guide.md). The preview can still change before a stable release.
 - **Experimental** APIs are callable and subject to change. Keep them out of the default examples. This includes recovery, advanced flow layout and tagged structure editing.
 - **Implementation-only** covers `PdfException.ResourceLimit` and `PdfException.UnsupportedFeature`. Other assemblies use these factories to report Core errors. Consumer code should catch `PdfException` and read its properties. Both factories remain public pending review.
+
+## Measurements
+
+Core supports `PdfLength`, `PdfLengthUnit`, fixed conversion factors and additional `PdfPageSize` presets. Existing point values, page constructors and Layout defaults remain valid. The earlier HTML prototype kept the helper in its Layout namespace. Use `OpenNetPdf` for the [Core conversions](guides/r1-guide.md#units-and-paper-sizes).
 
 ## Deferred validation
 

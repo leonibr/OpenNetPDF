@@ -5,8 +5,8 @@ internal static class StructureMultiWidgetTextScaleSample
     internal static async Task<object> Run(bool asynchronous, CancellationToken token)
     {
         using var builder = FormAuthoringSample.Builder();
-        builder.AddPage(new(612, 792));
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
+        builder.AddPage(PdfPageSize.Letter);
         var font = await FormAuthoringSample.Font(builder, asynchronous, token).ConfigureAwait(false);
         const string fieldName = "sample.scale-text-group";
         var style = new PdfFormTextStyle(font, 12);
@@ -130,8 +130,8 @@ internal static class StructureMultiWidgetTextScaleSample
     private static async Task<object> IncompleteAssociationRefusal(bool asynchronous, CancellationToken token)
     {
         using var builder = FormAuthoringSample.Builder();
-        builder.AddPage(new(612, 792));
-        builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
+        builder.AddPage(PdfPageSize.Letter);
         var font = await FormAuthoringSample.Font(builder, asynchronous, token).ConfigureAwait(false);
         const string fieldName = "sample.incomplete-cross-page-text";
         var style = new PdfFormTextStyle(font, 12);

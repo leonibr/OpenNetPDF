@@ -87,7 +87,7 @@ internal static class FormFlattenSample
             await input.CopyToAsync(bytes, token).ConfigureAwait(false);
         }
         else using (var sourceBuilder = Builder()) {
-            sourceBuilder.AddPage(new(612, 792)); sourceBuilder.AddPage(new(612, 792));
+            sourceBuilder.AddPage(PdfPageSize.Letter); sourceBuilder.AddPage(PdfPageSize.Letter);
             var sourceFont = await FormFillSample.CffFont(sourceBuilder, asynchronous, token).ConfigureAwait(false);
             sourceBuilder.SetForm(Definition(recipe, sourceFont), token);
             if (recipe == "existing-normal") sourceBuilder.RegenerateFormAppearances(Styles(sourceBuilder.GetForm(token), sourceFont), token);
@@ -157,7 +157,7 @@ internal static class FormFlattenSample
             {
                 using (var sourceBuilder = Builder())
                 {
-                    sourceBuilder.AddPage(new(612, 792)); sourceBuilder.AddPage(new(612, 792));
+                    sourceBuilder.AddPage(PdfPageSize.Letter); sourceBuilder.AddPage(PdfPageSize.Letter);
                     var seed = await FormFillSample.CffFont(sourceBuilder, asynchronous, token).ConfigureAwait(false);
                     sourceBuilder.SetForm(LifecycleDefinition(seed, subset), token);
                     await ContentInventorySample.Save(sourceBuilder, input, asynchronous, token).ConfigureAwait(false);
@@ -176,7 +176,7 @@ internal static class FormFlattenSample
             }
             else
             {
-                builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+                builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
                 var seed = await FormFillSample.CffFont(builder, asynchronous, token).ConfigureAwait(false);
                 builder.SetForm(LifecycleDefinition(seed, subset), token);
             }
@@ -222,7 +222,7 @@ internal static class FormFlattenSample
     {
         if (Array.IndexOf(Controls, control) < 0) throw new ArgumentOutOfRangeException(nameof(control));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token); deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
-        using var builder = Builder(); builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        using var builder = Builder(); builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         var font = await FormFillSample.CffFont(builder, asynchronous, token).ConfigureAwait(false);
         builder.SetForm(Definition(control, font), token); var before = builder.GetForm(token);
         var options = control switch {

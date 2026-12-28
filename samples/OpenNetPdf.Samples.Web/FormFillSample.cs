@@ -86,7 +86,7 @@ internal static class FormFillSample
             {
                 using (var sourceBuilder = Builder())
                 {
-                    sourceBuilder.AddPage(new(612, 792)); sourceBuilder.AddPage(new(612, 792));
+                    sourceBuilder.AddPage(PdfPageSize.Letter); sourceBuilder.AddPage(PdfPageSize.Letter);
                     var sourceFont = await Font(sourceBuilder, asynchronous, token).ConfigureAwait(false);
                     sourceBuilder.SetForm(Definition("text", sourceFont), token);
                     if (recipe == "native-tx") sourceBuilder.RegenerateFormAppearances(Style(sourceFont, false), token);
@@ -106,7 +106,7 @@ internal static class FormFillSample
             }
             else
             {
-                builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+                builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
                 builder.SetForm(Definition(recipe, font), token);
             }
             before = builder.GetForm(token);
@@ -141,7 +141,7 @@ internal static class FormFillSample
         deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
         using var builder = Builder();
         bool nativeControl = control is "native-ambiguous" or "native-outside-text";
-        if (!nativeControl) { builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792)); }
+        if (!nativeControl) { builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter); }
         var font = await Font(builder, asynchronous, token).ConfigureAwait(false);
         if (nativeControl) await ImportFixture(builder, control["native-".Length..], asynchronous, token).ConfigureAwait(false);
         else builder.SetForm(control == "password-value"

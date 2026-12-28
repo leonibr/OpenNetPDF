@@ -2,6 +2,21 @@
 
 This guide defines the supported preview profiles and their limits. Performance verification deferred. Compatibility is limited to the profiles below.
 
+## Units and paper sizes
+
+Core exposes `PdfLength` in the `OpenNetPdf` namespace. Its methods return decimal points directly. Pass those values to drawing methods or Layout margins.
+
+```csharp
+decimal margin = PdfLength.FromInches(0.5m); // 36 points
+decimal offset = PdfLength.FromMillimeters(10m);
+decimal width = PdfLength.ToPoints(96m, PdfLengthUnit.CssPixels); // 72 points
+PdfPageSize size = PdfLength.ToPageSize(210m, 297m, PdfLengthUnit.Millimeters); // A4
+```
+
+Use `FromCentimeters`, `FromMeters`, `FromPicas` and `FromCssPixels` for other absolute lengths. One inch equals 72 points or 96 CSS pixels, independent of screen density. Lengths round to six decimal places. Negative offsets are valid. Unknown units throw `ArgumentOutOfRangeException`. Decimal arithmetic can overflow on extreme inputs.
+
+Choose `PdfPageSize.A0` through `A6`, `Letter`, `Legal`, `Tabloid` or `Ledger`. Ledger is landscape. Custom page sizes round directly to whole points. Both conversions round midpoint ties to even. The builder checks that the resulting dimensions are valid when you add the page.
+
 ## Start with a bounded document
 
 Install OpenNetPDF from the [local feed](../../README.md). OpenNetPdf.Layout is optional. Public namespaces are `OpenNetPdf` and `OpenNetPdf.Layout`.
@@ -18,7 +33,7 @@ static (byte[] Pdf, PdfPageInfo Page) CreateAndInspect(CancellationToken cancell
     output.SetLength(0);
     using (var builder = PdfDocumentBuilder.Create())
     {
-        builder.AddPage(new PdfPageSize(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         builder.Save(output, new PdfSaveOptions
         {
             LeaveOpen = true,

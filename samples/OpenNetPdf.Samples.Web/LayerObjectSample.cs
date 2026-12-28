@@ -103,7 +103,7 @@ internal static class LayerObjectSample
             group.DrawImage(image, 5, 5, 30, 30, token);
             group.EndOptionalContent(token);
             var form = group.Complete(token);
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawText(font, "Object membership and enclosing markers", 28, 752, 15, token);
             page.DrawText(font, "Original PNG, bound variant, original PNG reused", 28, 720, 10, token);
             page.DrawImage(image, 40, 650, 60, 60, token);
@@ -189,7 +189,7 @@ internal static class LayerObjectSample
         using (var foreign = Builder())
         {
             builder.SetOptionalContent(LayerAuthoringSample.Graph(), token);
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             PdfImage? image = null, foreignImage = null;
             if (control is "unknown-image-membership" or "remove-image-binding")
                 image = await LayerAuthoringSample.Image(builder, asynchronous, token).ConfigureAwait(false);

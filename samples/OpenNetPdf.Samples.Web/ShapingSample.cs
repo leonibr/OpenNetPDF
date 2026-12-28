@@ -126,7 +126,7 @@ internal static partial class ShapingSample
                 var glyphs = run.Glyphs.ToArray();
                 var measurement = builder.MeasureShapedText(run, 28, token);
                 var x = arabic ? 560 - measurement.Advance : 40;
-                var page = builder.AddPage(new PdfPageSize(612, 792));
+                var page = builder.AddPage(PdfPageSize.Letter);
                 operation = "DrawShapedText";
                 page.DrawShapedText(run, x, 700, 28, token);
                 page.DrawShapedText(run, x, 630, 28, token);

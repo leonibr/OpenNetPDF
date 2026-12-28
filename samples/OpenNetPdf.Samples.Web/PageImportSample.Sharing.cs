@@ -33,8 +33,8 @@ internal static partial class PageImportSample
             {
                 await using var asset = ImageAsset("sample-jpeg-rgb.jpg");
                 var image = await builder.AddJpegAsync(asset, ImportJpegOptions(), token).ConfigureAwait(false);
-                builder.AddPage(new PdfPageSize(612, 792));
-                builder.AddPage(new PdfPageSize(420, 595)).DrawImage(image, 10, 10, 64, 32, token);
+                builder.AddPage(PdfPageSize.Letter);
+                builder.AddPage(PdfPageSize.A5).DrawImage(image, 10, 10, 64, 32, token);
                 builder.Save(source, ImageSaveOptions(false, ImageSourceLimit), token);
             }
             source.Position = 0;

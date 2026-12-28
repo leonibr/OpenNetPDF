@@ -60,7 +60,7 @@ internal static class AnnotationShapesSample
             {
                 bool native=recipe.StartsWith("native-",StringComparison.Ordinal);
                 if(native)input.Write(Native(shape,recipe));else using(var sourceBuilder=Builder())
-                {sourceBuilder.AddPage(new(612,792));sourceBuilder.AddPage(new(612,792));sourceBuilder.AddAnnotation(0,Definition(shape,"popup"),token);await ContentInventorySample.Save(sourceBuilder,input,asynchronous,token).ConfigureAwait(false);}
+                {sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.AddAnnotation(0,Definition(shape,"popup"),token);await ContentInventorySample.Save(sourceBuilder,input,asynchronous,token).ConfigureAwait(false);}
                 input.Position=0;var source=asynchronous?await PdfDocument.OpenAsync(input,OpenOptions(),token).ConfigureAwait(false):PdfDocument.Open(input,OpenOptions(),token);
                 try
                 {
@@ -71,7 +71,7 @@ internal static class AnnotationShapesSample
                 }
                 finally{await ContentInventorySample.Close(source,asynchronous).ConfigureAwait(false);}
             }
-            else{builder.AddPage(new(612,792));builder.AddPage(new(612,792));builder.AddAnnotation(0,Definition(shape,recipe),token);}
+            else{builder.AddPage(PdfPageSize.Letter);builder.AddPage(PdfPageSize.Letter);builder.AddAnnotation(0,Definition(shape,recipe),token);}
             before=Snapshot(builder,pages,token);
             if(recipe=="replace-remove")
             {
@@ -160,7 +160,7 @@ internal static class AnnotationShapesSample
         }
         using(var builder=Builder(control=="point-cap"))
         {
-            builder.AddPage(new(612,792));
+            builder.AddPage(PdfPageSize.Letter);
             if(control=="locked-remove")builder.AddAnnotation(0,Definition(shape,flags:PdfAnnotationFlags.Print|PdfAnnotationFlags.Locked),token);
             else if(control=="popup-direct")builder.AddAnnotation(0,Definition(shape,"popup"),token);
             var before=Project(builder.GetAnnotations(0,token));object? diagnostic=null;

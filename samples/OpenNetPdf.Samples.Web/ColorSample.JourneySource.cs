@@ -45,7 +45,7 @@ internal static partial class ColorSample
         ];
         for (var pageIndex = 0; pageIndex < 2; pageIndex++)
         {
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.SetDefaultColorSpaces(new() { Rgb = pageIndex == 0 ? cal.Space : canonical }, token);
             page.SetBlendingColorSpace(cmyk.Space, token);
             page.DrawText(font, $"Color journey: lexical default {pageIndex}", 28, 752, 14, token);

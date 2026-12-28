@@ -39,7 +39,7 @@ var image = builder.AddPng(source, new PdfPngOptions {
     MaxPixels = 4096, MaxChunks = 64, MaxDecodedBytes = 16384,
     MaxInflatedBytes = 32768
 }, cancellationToken);
-var page = builder.AddPage(new PdfPageSize(612, 792));
+var page = builder.AddPage(PdfPageSize.Letter);
 page.DrawImage(image, 40, 400, 256, 128, cancellationToken);
 using var output = new MemoryStream(new byte[262144], writable: true);
 output.SetLength(0);

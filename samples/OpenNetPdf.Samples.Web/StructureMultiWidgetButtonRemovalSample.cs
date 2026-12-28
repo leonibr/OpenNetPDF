@@ -46,8 +46,8 @@ internal static class StructureMultiWidgetButtonRemovalSample
         var builder = FormAuthoringSample.Builder();
         try
         {
-            builder.AddPage(new(612, 792));
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
+            builder.AddPage(PdfPageSize.Letter);
             PdfFormFieldDefinition field = radio
                 ? new PdfRadioFieldDefinition("sample.remove.radio", [
                     new(new(0, new(40, 650, 80, 690)), "First"),

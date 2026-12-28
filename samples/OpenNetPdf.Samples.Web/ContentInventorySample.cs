@@ -93,7 +93,7 @@ internal static class ContentInventorySample
         }
         builder.SetOptionalContent(new([new("hidden", "Initially hidden branch", ["View"])], [],
             new("default", OffGroupIds: ["hidden"]), []), token);
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawText(font, "Authored text, image and complete path occurrences", 28, 740, 14, token);
         page.DrawImage(image, 30, 640, 48, 48, token);
         page.SetFillRgb(.15m, .5m, .8m, token); Box(page, 100, 640, 150, 48, token);

@@ -15,7 +15,7 @@ internal static class ContentPathSample
     {
         if (authored)
         {
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.SetFillRgb(.2m, .5m, .8m, token);
             page.MoveTo(30, 30, token); page.LineTo(160, 30, token);
             page.CurveTo(180, 50, 100, 180, 30, 80, token); page.ClosePath(token);

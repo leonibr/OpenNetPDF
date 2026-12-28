@@ -45,7 +45,7 @@ internal static partial class StructureStreamsSample
         using var builder=Builder();object? refusal=null;
         if(control=="unbalanced")
         {
-            var page=builder.AddPage(new(612,792));var root=builder.AddStructureElement(new("Document"){Language="en-GB"},null,token);
+            var page=builder.AddPage(PdfPageSize.Letter);var root=builder.AddStructureElement(new("Document"){Language="en-GB"},null,token);
             var element=builder.AddStructureElement(new("P"),root,token);var recording=builder.BeginTransparencyGroup(new(),token);
             recording.BeginStructure(element,0,token);
             try{recording.Complete(token);}
@@ -55,7 +55,7 @@ internal static partial class StructureStreamsSample
         else
         {
             var authored=Author(builder,false,false,token,control!="unplaced");
-            var second=builder.AddPage(new(612,792));
+            var second=builder.AddPage(PdfPageSize.Letter);
             if(control=="overlap")authored.Page.BeginStructure(authored.Element,token);
             try
             {

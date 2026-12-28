@@ -47,7 +47,7 @@ internal static class FormRichAuthoringSample
         PdfForm? authored;
         using (var builder = FormAuthoringSample.Builder())
         {
-            builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
             var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
             builder.SetForm(Definition(recipe, font), token); authored = builder.GetForm(token);
             await ContentInventorySample.Save(builder, output, asynchronous, token).ConfigureAwait(false);
@@ -79,7 +79,7 @@ internal static class FormRichAuthoringSample
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
         using var builder = FormAuthoringSample.Builder();
-        builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
         builder.SetForm(Definition("rich-text", font), token);
         var before = builder.GetForm(token);

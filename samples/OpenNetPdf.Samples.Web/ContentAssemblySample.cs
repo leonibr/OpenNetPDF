@@ -54,7 +54,7 @@ internal static class ContentAssemblySample
     private static async Task AuthorSource(PdfDocumentBuilder builder, bool asynchronous, CancellationToken token)
     {
         await ContentNestedSample.Author(builder, asynchronous, token).ConfigureAwait(false);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.MoveTo(20, 20, token); page.LineTo(100, 20, token); page.LineTo(60, 80, token);
         page.ClosePath(token); page.Fill(PdfFillRule.Nonzero, token);
         builder.SetDocumentInfo(new() { Title = "Source content lifecycle", Author = "AM" }, token);

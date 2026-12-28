@@ -24,7 +24,7 @@ internal static partial class OpenTypeFontSample
                 : asynchronous ? await builder.EmbedOpenTypeFontAsync(input, FontOptions(PdfFontEmbeddingMode.Full), token).ConfigureAwait(false)
                     : builder.EmbedOpenTypeFont(input, FontOptions(PdfFontEmbeddingMode.Full), token);
         }
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawText(font, "First font show", 40, 700, 20, token);
         page.DrawText(font, "Same font resource reused", 40, 650, 16, token);
         using var output = Slab();

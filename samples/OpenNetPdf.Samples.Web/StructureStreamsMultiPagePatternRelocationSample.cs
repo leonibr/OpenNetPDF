@@ -21,7 +21,7 @@ internal static class StructureStreamsMultiPagePatternRelocationSample
         int[] formParentTreeKeys;
         using (var builder = ContentInventorySample.Builder())
         {
-            var pages = new[] { builder.AddPage(new(612, 792)), builder.AddPage(new(612, 792)) };
+            var pages = new[] { builder.AddPage(PdfPageSize.Letter), builder.AddPage(PdfPageSize.Letter) };
             var patternBuilder = builder.BeginTilingPattern(new() { Bounds = new(0, 0, 12, 12), XStep = 12, YStep = 12 }, token);
             patternBuilder.SetFillRgb(.1m, .35m, .8m, token);
             patternBuilder.MoveTo(0, 0, token); patternBuilder.LineTo(12, 12, token); patternBuilder.Stroke(token);
@@ -114,7 +114,7 @@ internal static class StructureStreamsMultiPagePatternRelocationSample
     private static object LateFrameRefusal(CancellationToken token)
     {
         using var builder = ContentInventorySample.Builder();
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         var pattern = builder.BeginTilingPattern(new(), token).Complete(token);
         page.SetFillPattern(pattern, cancellationToken: token);
         var root = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);

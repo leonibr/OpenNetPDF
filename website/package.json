@@ -1,0 +1,26 @@
+{
+  "name": "opennetpdf-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --experimental-strip-types tests/landing.ts",
+    "predev": "node stage.ts",
+    "prebuild": "node stage.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.1",
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

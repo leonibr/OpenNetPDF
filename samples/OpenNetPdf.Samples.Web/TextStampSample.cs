@@ -71,7 +71,7 @@ internal static class TextStampSample
     }
     private static PdfPageBuilder Original(PdfDocumentBuilder builder, Resources resources, CancellationToken token)
     {
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawText(resources.Font, "Original font, opaque PNG and filled vector", 40, 740, 14, token);
         page.DrawImage(resources.Image, 40, 400, 250, 100, token);
         Rectangle(page, 40, 240, 250, 100, token);
@@ -209,7 +209,7 @@ internal static class TextStampSample
     {
         await using var builder = Builder(stampLimit: 1);
         var font = await Font(builder, PdfFontEmbeddingMode.Subset, token).ConfigureAwait(false);
-        _ = builder.AddPage(new PdfPageSize(612, 792));
+        _ = builder.AddPage(PdfPageSize.Letter);
         var layer = underlay ? PdfStampLayer.Underlay : PdfStampLayer.Overlay;
         Stamp(builder, font, "First stamp", layer, 40, 650, token);
         Stamp(builder, font, "Refused second stamp", layer, 40, 600, token);

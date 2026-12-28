@@ -43,7 +43,7 @@ internal static class AnnotationNotesSample
 
     private static void Populate(PdfDocumentBuilder builder, string recipe, CancellationToken token)
     {
-        builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         if (recipe == "icons") {
             var icons = Enum.GetValues<PdfNoteIcon>();
             for (int i = 0; i < icons.Length; i++) builder.AddAnnotation(i / 4, new PdfTextAnnotationDefinition(new(30 + 70 * (i % 4), 650, 54 + 70 * (i % 4), 674)) {
@@ -111,7 +111,7 @@ internal static class AnnotationNotesSample
                 finally { await ContentInventorySample.Close(source, asynchronous).ConfigureAwait(false); }
             }
             else if (recipe == "mixed-order") {
-                builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+                builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
                 builder.SetPageLinks(0, [new(new(100, 650, 250, 680), new PdfUriTarget("https://example.org/fixed"), "Inert fixed URI")], token);
                 builder.AddAnnotation(0, Note("before-widget", popup: true), token);
                 var font = await FormAuthoringSample.Font(builder, asynchronous, token, PdfFontEmbeddingMode.Full).ConfigureAwait(false);
@@ -198,7 +198,7 @@ internal static class AnnotationNotesSample
             }
             finally { await ContentInventorySample.Close(source, asynchronous).ConfigureAwait(false); }
         }
-        else builder.AddPage(new(612, 792));
+        else builder.AddPage(PdfPageSize.Letter);
         if (control is "locked-remove" or "locked-replace") builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(30, 650, 54, 674)) {
             Name = "locked", Contents = "Fixed locked note", Flags = PdfAnnotationFlags.Print | PdfAnnotationFlags.Locked
         }, token);

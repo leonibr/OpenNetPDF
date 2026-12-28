@@ -8,7 +8,7 @@ internal static partial class StructureAssemblySample
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token); deadline.CancelAfter(TimeSpan.FromSeconds(240)); token = deadline.Token;
         using var builder = Builder(control); object? diagnostic = null;
         if (control == "retired-group") {
-            var first = builder.AddPage(new(612, 792)); var remaining = builder.AddPage(new(612, 792));
+            var first = builder.AddPage(PdfPageSize.Letter); var remaining = builder.AddPage(PdfPageSize.Letter);
             var root = builder.AddStructureElement(new("Document") { Language = "en-GB" }, null, token);
             var element = builder.AddStructureElement(new("P"), root, token);
             var recording = builder.BeginTransparencyGroup(new() { Bounds = new(0, 0, 100, 100) }, token);

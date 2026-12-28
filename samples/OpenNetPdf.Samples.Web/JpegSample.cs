@@ -76,7 +76,7 @@ internal static class JpegSample
             for (var index = 0; index < pageCount; index++)
             {
                 token.ThrowIfCancellationRequested();
-                var page = builder.AddPage(new PdfPageSize(612, 792));
+                var page = builder.AddPage(PdfPageSize.Letter);
                 token.ThrowIfCancellationRequested();
                 if (preset == Preset.Reuse)
                 {

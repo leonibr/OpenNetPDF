@@ -28,7 +28,7 @@ internal static class ContentImageSample
                     new("b", "Incompatible replacement membership", ["View"])], [], new("default"), []), token);
                 image = builder.WithImageOptionalContent(image, "a", token);
             }
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawImage(image, 30, 640, 80, 40, token);
             page.DrawImage(image, 180, 640, 40, 80, token);
             return;
@@ -52,7 +52,7 @@ internal static class ContentImageSample
                 members, new("default"), []), token);
             var image = await Image(original, false, asynchronous, token).ConfigureAwait(false);
             image = original.WithImageOptionalContent(image, membership ? "member" : "group", token);
-            var page = original.AddPage(new(612, 792));
+            var page = original.AddPage(PdfPageSize.Letter);
             page.DrawImage(image, 30, 640, 80, 40, token);
             page.DrawImage(image, 180, 640, 40, 80, token);
             await ContentInventorySample.Save(original, generated, asynchronous, token).ConfigureAwait(false);

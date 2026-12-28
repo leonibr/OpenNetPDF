@@ -29,13 +29,13 @@ Set-Content artifacts/first-chart/Directory.Packages.props '<Project />'
 dotnet add artifacts/first-chart package OpenNetPdf --version 0.1.0-alpha.1 --source "$PWD/artifacts/packages"
 ```
 
-Replace `artifacts/first-chart/Program.cs` with this example and run `dotnet run --no-restore` from `artifacts/first-chart`. Open `letter.pdf` in your PDF viewer. Each bar is a closed path on a US Letter page. Coordinates are in points measured from the bottom left.
+Replace `artifacts/first-chart/Program.cs` with this example and run `dotnet run --no-restore` from `artifacts/first-chart`. Open `letter.pdf` in your PDF viewer. Each bar is a closed path on a US Letter page. Coordinates are in points measured from the bottom left. Use `PdfLength.FromInches(0.5m)` for a 36-point offset. See [units and paper sizes](docs/guides/r1-guide.md#units-and-paper-sizes).
 
 ```csharp
 using OpenNetPdf;
 
 using var document = PdfDocumentBuilder.Create();
-var page = document.AddPage(new PdfPageSize(612, 792));
+var page = document.AddPage(PdfPageSize.Letter);
 page.SetFillRgb(0.05m, 0.46m, 0.43m);
 
 int x = 66;

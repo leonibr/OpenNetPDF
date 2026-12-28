@@ -106,7 +106,7 @@ internal static partial class AnnotationRetirementSample
                 finally { await ContentInventorySample.Close(source, asynchronous).ConfigureAwait(false); }
             }
             else {
-                builder.AddPage(new(612, 792)); var survivorPage = builder.AddPage(new(612, 792));
+                builder.AddPage(PdfPageSize.Letter); var survivorPage = builder.AddPage(PdfPageSize.Letter);
                 if (textStamp) font = japanese
                     ? await TypographySample.RegisterFormFont(builder, "japanese", asynchronous, token).ConfigureAwait(false)
                     : await AnnotationStampsSample.LatinFont(builder, asynchronous, token).ConfigureAwait(false);

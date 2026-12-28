@@ -144,7 +144,7 @@ internal static partial class StructureAppearanceSample
                 builder.SetPageRotation(1, 90, token);
                 builder.SetPageCropBox(1, new(10, 20, 590, 760), token);
                 builder.ResizePage(1, new(306, 396), PdfPageResizeMode.BoxOnly, token);
-                builder.AddPage(new(612, 792)); builder.RemovePage(2, token);
+                builder.AddPage(PdfPageSize.Letter); builder.RemovePage(2, token);
             }
             after = Snapshot(builder, selection.Length, token);
             await ContentInventorySample.Save(builder, first, asynchronous, token).ConfigureAwait(false);
@@ -171,7 +171,7 @@ internal static partial class StructureAppearanceSample
         string duplicateAssociationRefusal = "not observed";
         using (var builder = Builder())
         {
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
             var font = await FormAuthoringSample.Font(builder, asynchronous, token).ConfigureAwait(false);
             const string fieldName = "structure.generated-appearance";
             builder.SetForm(new([new PdfTextFieldDefinition(fieldName, new(font, 12))
@@ -269,7 +269,7 @@ internal static partial class StructureAppearanceSample
         string linkCountChangeRefusal = "not observed";
         using (var builder = Builder())
         {
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
             int annotationIndex = builder.AddAnnotation(0, new PdfLinkAnnotationDefinition(
                 new PdfLinkAnnotation(new(60, 540, 360, 590), new PdfUriTarget("https://example.org/fixed"),
                     "Caller-authored navigation link"))
@@ -397,7 +397,7 @@ internal static partial class StructureAppearanceSample
         int remainingAnnotations;
         using (var builder = Builder())
         {
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
             int annotationIndex = builder.AddAnnotation(0, new PdfHighlightAnnotationDefinition(
                 new(60, 540, 360, 590), [new(new(60, 550), new(350, 550), new(350, 580), new(60, 580))])
             {

@@ -1395,6 +1395,30 @@ E public OpenNetPdf.PdfAnnotationPoint OpenNetPdf.PdfLineAnnotationInfo.Start { 
 E public OpenNetPdf.PdfLineEndingStyle? OpenNetPdf.PdfLineAnnotationInfo.StartEnding { get; }
 E public string? OpenNetPdf.PdfLineAnnotationInfo.StartEndingName { get; }
 E public string? OpenNetPdf.PdfLineAnnotationInfo.Subject { get; }
+S OpenNetPdf.PdfLengthUnit.Centimeters = 2
+S OpenNetPdf.PdfLengthUnit.CssPixels = 4
+S OpenNetPdf.PdfLengthUnit.Inches = 1
+S OpenNetPdf.PdfLengthUnit.Meters = 6
+S OpenNetPdf.PdfLengthUnit.Millimeters = 3
+S OpenNetPdf.PdfLengthUnit.Picas = 5
+S OpenNetPdf.PdfLengthUnit.Points = 0
+S public const readonly decimal OpenNetPdf.PdfLength.CentimetersPerInch = 2.54
+S public const readonly decimal OpenNetPdf.PdfLength.CentimetersPerMeter = 100
+S public const readonly decimal OpenNetPdf.PdfLength.CssPixelsPerInch = 96
+S public const readonly decimal OpenNetPdf.PdfLength.MillimetersPerInch = 25.4
+S public const readonly decimal OpenNetPdf.PdfLength.PointsPerCssPixel = 0.75
+S public const readonly decimal OpenNetPdf.PdfLength.PointsPerInch = 72
+S public const readonly decimal OpenNetPdf.PdfLength.PointsPerPica = 12
+S public enum OpenNetPdf.PdfLengthUnit : int
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfLength.ToPageSize(decimal width, decimal height, OpenNetPdf.PdfLengthUnit unit)
+S public static class OpenNetPdf.PdfLength
+S public static decimal OpenNetPdf.PdfLength.FromCentimeters(decimal length)
+S public static decimal OpenNetPdf.PdfLength.FromCssPixels(decimal length)
+S public static decimal OpenNetPdf.PdfLength.FromInches(decimal length)
+S public static decimal OpenNetPdf.PdfLength.FromMeters(decimal length)
+S public static decimal OpenNetPdf.PdfLength.FromMillimeters(decimal length)
+S public static decimal OpenNetPdf.PdfLength.FromPicas(decimal length)
+S public static decimal OpenNetPdf.PdfLength.ToPoints(decimal length, OpenNetPdf.PdfLengthUnit unit)
 E public enum OpenNetPdf.PdfLineCap : int
 E OpenNetPdf.PdfLineCap.Butt = 0
 E OpenNetPdf.PdfLineCap.Round = 1
@@ -2272,7 +2296,16 @@ S public double OpenNetPdf.PdfPageSize.Height { get; init; }
 S public override string OpenNetPdf.PdfPageSize.ToString()
 S public double OpenNetPdf.PdfPageSize.Width { get; init; }
 S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.A4 { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.A0 { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.A1 { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.A2 { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.A3 { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.A5 { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.A6 { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.Ledger { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.Legal { get; }
 S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.Letter { get; }
+S public static OpenNetPdf.PdfPageSize OpenNetPdf.PdfPageSize.Tabloid { get; }
 S public static bool OpenNetPdf.PdfPageSize.operator ==(OpenNetPdf.PdfPageSize? left, OpenNetPdf.PdfPageSize? right)
 S public static bool OpenNetPdf.PdfPageSize.operator !=(OpenNetPdf.PdfPageSize? left, OpenNetPdf.PdfPageSize? right)
 S public sealed class OpenNetPdf.PdfPageText

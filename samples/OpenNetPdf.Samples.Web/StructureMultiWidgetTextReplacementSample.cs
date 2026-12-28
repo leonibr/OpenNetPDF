@@ -55,8 +55,8 @@ internal static class StructureMultiWidgetTextReplacementSample
         var builder = FormAuthoringSample.Builder();
         try
         {
-            builder.AddPage(new(612, 792));
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
+            builder.AddPage(PdfPageSize.Letter);
             var font = await FormAuthoringSample.Font(builder, asynchronous, token).ConfigureAwait(false);
             var style = new PdfFormTextStyle(font, 12);
             const string fieldName = "sample.replace-cross-page-text";

@@ -102,7 +102,7 @@ internal static class LayerAuthoringSample
 
     private static void Markers(PdfDocumentBuilder builder, PdfFont font, PdfImage image, CancellationToken token)
     {
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawText(font, "Native optional-content markers", 28, 752, 16, token);
         page.DrawText(font, "Layer hiding keeps content in the PDF. Verification deferred.", 28, 724, 10, token);
         string[] memberships = ["any-on", "all-on", "any-off", "all-off", "expression"];
@@ -152,7 +152,7 @@ internal static class LayerAuthoringSample
         cell.EndOptionalContent(token);
         var pattern = cell.Complete(token);
 
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawText(font, "Independent Form and tiling programs", 28, 752, 16, token);
         page.DrawText(font, "Each recorded program balances its own optional markers.", 28, 724, 10, token);
         page.DrawTransparencyGroup(form, 1, 0, 0, 1, 40, 575, token);
@@ -275,7 +275,7 @@ internal static class LayerAuthoringSample
         {
             builder.SetOptionalContent(Graph(), token);
             var empty = new PdfOptionalContent([], [], new PdfOptionalContentConfiguration("default"), []);
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             using var output = Slab();
             if (control == "unfinished-save") page.BeginOptionalContent("a", token);
             if (control == "referenced-deletion")
@@ -313,7 +313,7 @@ internal static class LayerAuthoringSample
         {
             using var builder = Builder();
             if (control == "inert-appearance-activation") await Import().ConfigureAwait(false);
-            else { builder.SetOptionalContent(Graph(), token); builder.AddPage(new PdfPageSize(612, 792)); }
+            else { builder.SetOptionalContent(Graph(), token); builder.AddPage(PdfPageSize.Letter); }
             bool refused = false;
             try
             {

@@ -68,7 +68,7 @@ internal static class FormAuthoringSample
         PdfForm? authored, replaced = null, removed = null;
         using (var builder = Builder())
         {
-            builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
             var font = await Font(builder, asynchronous, token).ConfigureAwait(false);
             builder.SetForm(Definition(recipe, font), token);
             authored = builder.GetForm(token);
@@ -104,7 +104,7 @@ internal static class FormAuthoringSample
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
         using var builder = Builder(control); using var other = Builder();
-        builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         var font = await Font(builder, asynchronous, token).ConfigureAwait(false);
         var candidateFont = control == "foreign-font" ? await Font(other, asynchronous, token).ConfigureAwait(false)
             : control == "subset-font" ? await Font(builder, asynchronous, token, PdfFontEmbeddingMode.Subset).ConfigureAwait(false) : font;

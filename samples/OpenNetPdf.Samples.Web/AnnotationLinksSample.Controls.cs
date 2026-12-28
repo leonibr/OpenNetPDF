@@ -7,7 +7,7 @@ internal static partial class AnnotationLinksSample
     internal static object Control(string control, CancellationToken token)
     {
         if (Array.IndexOf(Controls, control) < 0) throw new ArgumentOutOfRangeException(nameof(control));
-        using var builder = Builder(); builder.AddPage(new(612, 792));
+        using var builder = Builder(); builder.AddPage(PdfPageSize.Letter);
         if (control == "wrong-subtype")
             builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(40, 400, 80, 440)), token);
         if (control is "locked-remove" or "locked-bulk")

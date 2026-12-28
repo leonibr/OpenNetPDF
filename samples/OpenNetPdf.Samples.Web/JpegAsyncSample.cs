@@ -26,15 +26,15 @@ internal static class JpegAsyncSample
                 builder.SetDocumentInfo(new PdfDocumentInfo { Title = "Fixed async image/text", Author = "Ashley Marques",
                     Subject = "Structural JPEG sample", Keywords = "fixed image text", Creator = "Shared Web sample",
                     Producer = "PDF library sample" }, token);
-                _ = builder.AddPage(new PdfPageSize(612, 792)); // Blank.
-                var vector = builder.AddPage(new PdfPageSize(612, 792));
+                _ = builder.AddPage(PdfPageSize.Letter); // Blank.
+                var vector = builder.AddPage(PdfPageSize.Letter);
                 vector.MoveTo(40, 40, token); vector.LineTo(80, 80, token); vector.Stroke(token);
-                var mixed = builder.AddPage(new PdfPageSize(612, 792));
+                var mixed = builder.AddPage(PdfPageSize.Letter);
                 mixed.DrawText(first, "H A!", 40, 700, 10, token);
                 mixed.DrawImage(gray, 40, 400, 128, 128, token);
                 mixed.DrawImage(rgb, 220, 400, 128, 128, token);
                 mixed.DrawText(second, "RGB", 40, 680, 10, token);
-                var repeated = builder.AddPage(new PdfPageSize(612, 792));
+                var repeated = builder.AddPage(PdfPageSize.Letter);
                 repeated.DrawImage(rgb, 40, 400, 128, 128, token);
                 repeated.DrawImage(rgb, 220, 400, 128, 128, token);
                 repeated.DrawText(first, "H A!", 40, 700, 10, token);
@@ -47,7 +47,7 @@ internal static class JpegAsyncSample
                 for (var index = 0; index < count; index++)
                 {
                     token.ThrowIfCancellationRequested();
-                    var page = builder.AddPage(new PdfPageSize(612, 792));
+                    var page = builder.AddPage(PdfPageSize.Letter);
                     page.DrawImage(image, 40, 400, 128, 128, token);
                     if (preset == Preset.Reuse) page.DrawImage(image, 220, 400, 128, 128, token);
                 }

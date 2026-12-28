@@ -7,7 +7,7 @@ internal static partial class StructureStreamsSample
         using var output=ContentInventorySample.Slab();using var repeated=ContentInventorySample.Slab();
         using(var builder=Builder())
         {
-            var page=builder.AddPage(new(612,792));
+            var page=builder.AddPage(PdfPageSize.Letter);
             var patternBuilder=builder.BeginTilingPattern(new(){Bounds=new(0,0,12,12),XStep=12,YStep=12},token);
             patternBuilder.SetFillRgb(.1m,.35m,.8m,token);patternBuilder.MoveTo(0,0,token);patternBuilder.LineTo(12,12,token);patternBuilder.Stroke(token);
             var pattern=patternBuilder.Complete(token);
@@ -26,7 +26,7 @@ internal static partial class StructureStreamsSample
             object? refusal=null;
             using(var refused=Builder())
             {
-                var current=refused.AddPage(new(612,792));
+                var current=refused.AddPage(PdfPageSize.Letter);
                 var candidate=refused.BeginTilingPattern(new(),token).Complete(token);
                 current.SetFillPattern(candidate,cancellationToken:token);
                 var refuseRoot=refused.AddStructureElement(new("Document"){Language="en-GB"},null,token);

@@ -33,7 +33,7 @@ public sealed class ReaderModel : PageModel
         {
             using (var builder = PdfDocumentBuilder.Create())
             {
-                builder.AddPage(new PdfPageSize(612, 792));
+                builder.AddPage(PdfPageSize.Letter);
                 builder.Save(source, new PdfSaveOptions { MaxOutputBytes = 4096, LeaveOpen = true },
                     HttpContext.RequestAborted);
             }
@@ -95,7 +95,7 @@ public sealed class ReaderModel : PageModel
         {
             using (var builder = PdfDocumentBuilder.Create())
             {
-                builder.AddPage(new PdfPageSize(612, 792));
+                builder.AddPage(PdfPageSize.Letter);
                 builder.Save(source, new PdfSaveOptions { MaxOutputBytes = 4096, LeaveOpen = true },
                     HttpContext.RequestAborted);
             }

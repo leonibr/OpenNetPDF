@@ -41,7 +41,7 @@ internal static class AssetImageSample
                 : builder.AddPng(input, options, token);
         }
         else image = await CodecSample.Register(builder, selected.Codec!, selected.Preset!, asynchronous, token).ConfigureAwait(false);
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawImage(image, 30, 600, 64, 64, token); page.DrawImage(image, 130, 600, 32, 64, token);
         using var output = ContentInventorySample.Slab();
         await ContentInventorySample.Save(builder, output, asynchronous, token).ConfigureAwait(false);

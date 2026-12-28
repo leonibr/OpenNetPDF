@@ -43,7 +43,7 @@ internal static partial class StructureObjectsSample
 
     private static async Task Author(PdfDocumentBuilder builder, string recipe, bool asynchronous, CancellationToken token)
     {
-        var first = builder.AddPage(new(612, 792)); var second = builder.AddPage(new(612, 792));
+        var first = builder.AddPage(PdfPageSize.Letter); var second = builder.AddPage(PdfPageSize.Letter);
         if (recipe.StartsWith("annotation-", StringComparison.Ordinal)) {
             if (recipe == "annotation-link") builder.SetPageLinks(0, [new(new(40, 650, 240, 680), new PdfUriTarget("https://example.org/inert"))], token);
             else if (recipe == "annotation-widget") {

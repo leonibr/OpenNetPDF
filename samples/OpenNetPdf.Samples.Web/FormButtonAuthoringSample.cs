@@ -40,7 +40,7 @@ internal static class FormButtonAuthoringSample
         PdfForm? authored;
         using (var builder = FormAuthoringSample.Builder())
         {
-            builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
             builder.SetForm(Definition(recipe), token); authored = builder.GetForm(token);
             await ContentInventorySample.Save(builder, output, asynchronous, token).ConfigureAwait(false);
             await ContentInventorySample.Save(builder, repeated, asynchronous, token).ConfigureAwait(false);
@@ -61,7 +61,7 @@ internal static class FormButtonAuthoringSample
     {
         if (Array.IndexOf(Controls, control) < 0) throw new ArgumentOutOfRangeException(nameof(control));
         using var builder = FormAuthoringSample.Builder();
-        builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         builder.SetForm(Definition("checkbox"), token); var before = builder.GetForm(token);
         PdfFormFieldDefinition invalid = control switch
         {

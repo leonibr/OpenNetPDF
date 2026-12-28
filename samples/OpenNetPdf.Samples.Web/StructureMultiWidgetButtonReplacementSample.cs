@@ -54,8 +54,8 @@ internal static class StructureMultiWidgetButtonReplacementSample
         var builder = PdfDocumentBuilder.Create();
         try
         {
-            builder.AddPage(new(612, 792));
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
+            builder.AddPage(PdfPageSize.Letter);
             builder.SetForm(new([Original(radio)]), token);
             builder.RegenerateFormAppearances(cancellationToken: token);
             builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(320, 650, 344, 674))

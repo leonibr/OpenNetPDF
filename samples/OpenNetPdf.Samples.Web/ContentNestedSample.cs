@@ -42,7 +42,7 @@ internal static class ContentNestedSample
         parent.DrawTransparencyGroup(leaf, 1, 0, 0, 1, 0, 0, token);
         parent.DrawTransparencyGroup(leaf, 1, 0, 0, 1, 200, 0, token);
         var shared = parent.Complete(token);
-        var page = builder.AddPage(new(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.DrawTransparencyGroup(shared, 1, 0, 0, 1, 30, 600, token);
         page.DrawTransparencyGroup(shared, 1, 0, 0, 1, 30, 400, token);
     }

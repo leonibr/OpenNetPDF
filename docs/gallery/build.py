@@ -93,15 +93,30 @@ def card(output, stem, title, description, sample, package):
     path = output / (stem + ".pdf")
     with pymupdf.open(path) as pdf:
         count = len(pdf)
-        if (sample == "Reports" and count != 3) or (stem == "statement" and count < 2):
+        if (sample == "Reports" or stem == "statement") and count != 3:
             raise ValueError(f"Unexpected page count for {stem}")
         if stem in ("letter", "invoice") and count != 1:
             raise ValueError(f"Expected one page for {stem}")
         if sample == "Business":
             if not all("Amount (USD)" in page.get_text() for page in pdf):
                 raise ValueError("Missing table header")
-            if "Total due" not in pdf[-1].get_text():
+            if not all(value in pdf[-1].get_text() for value in ("Total due", "2,572.00")):
                 raise ValueError("Missing total")
+        if stem == "statement":
+            for index, page in enumerate(pdf):
+                text = page.get_text()
+                first = 6101 + index * 36
+                references = re.findall(r"HC-(\d{4})", text)
+                if references != [str(i) for i in range(first, first + 36)]:
+                    raise ValueError(f"Incorrect statement delivery order on page {index + 1}")
+                balances = ("0.00", "868.00", "1,740.00", "2,572.00")
+                expected = (balances[index], ("868.00", "872.00", "832.00")[index], balances[index + 1])
+                if tuple(re.findall(r"USD\s+([0-9,.]+)", text)) != expected or f"Page {index + 1} of 3" not in text:
+                    raise ValueError(f"Incorrect statement balances or numbering on page {index + 1}")
+        if stem == "invoice":
+            if len(pdf[0].get_images()) != 1 or not all(label in pdf[0].get_text() for label in
+                    ("Harbor Ceramics", "15 July 2026", "Stoneware mug", "Serving bowl", "Porcelain cup", "Dipping dish")):
+                raise ValueError("Missing invoice image, customer details or line items")
         if stem == "letter" and len(pdf[0].get_drawings()) != 6:
             raise ValueError("Missing chart bars")
         images = []
@@ -124,15 +139,16 @@ def build(feed, benchmark):
         output.mkdir()
         consumer(work, output, "Chart", "OpenNetPdf", feed, [])
         consumer(work, output, "Business", "OpenNetPdf.Layout", feed, [
-            source / "business/Program.cs", root / "tests/fixtures/I11/ABeeZee-Regular.ttf",
-            root / "tests/fixtures/I11/OFL.txt"])
+            *sorted((source / "business").glob("*.cs")), source / "business/stoneware.jpg",
+            *(assets / "fonts" / name for name in ("Spectral-Regular.ttf", "spectral-OFL.txt",
+                "Lato-Regular.ttf", "Lato-Bold.ttf", "lato-OFL.txt"))])
         consumer(work, output, "Reports", "OpenNetPdf", feed, [
             *reports.glob("*.cs"), reports / "prepare-assets.py"], [assets, "."])
         examples = [
             ("the-grid-at-dusk", "The Grid at Dusk", "Follow an evening power shortfall through three battery scenarios. Embedded photos, vector charts and a translucent watermark demonstrate experimental graphics features.", "Reports", "Core + experimental graphics"),
             ("how-a-leaf-learns-summer", "How a Leaf Learns Summer", "Compare three shade treatments in a fictional greenhouse. Print at actual size to use the leaf ruler. This report combines clipped images, custom fonts and experimental transparency.", "Reports", "Core + experimental graphics"),
-            ("invoice", "A month in one invoice", "Group 50 fictional ceramic deliveries by item and calculate each line total in C#. The report adds a single closing balance and a payment date.", "Business", "Layout"),
-            ("statement", "A detailed account statement", "Trace the same deliveries by date. Layout repeats the table headings, keeps each transaction together and numbers the pages.", "Business", "Layout"),
+            ("invoice", "Harbor Ceramics invoice", "Group 108 fictional ceramic deliveries by item and calculate each line total in C#. A ceramics image, measured columns and a highlighted balance share a single page.", "Business", "Core"),
+            ("statement", "Harbor Ceramics statement", "Follow 108 deliveries over three pages. Each page shows 36 rows, a subtotal and a running balance that reconciles with the invoice.", "Business", "Layout"),
             ("letter", "Your first chart", "Six filled paths form a bar chart on a US Letter page. Try changing the heights and colors in the starter project.", "Chart", "Core")]
         cards = "".join(card(output, *example) for example in examples)
         snippet = quickstart()
@@ -155,7 +171,6 @@ def build(feed, benchmark):
         (output / "index.html").write_text(html.replace("{{version}}", version), encoding="utf8")
         shutil.copy(source / "site.css", output)
         shutil.copy(root / "docs/brand/opennetpdf.svg", output)
-        shutil.copy(root / "tests/fixtures/I11/OFL.txt", output / "abeezee-OFL.txt")
         for family in ("lato", "ibmplexmono", "spectral"):
             shutil.copy(assets / "fonts" / f"{family}-OFL.txt", output)
         destination = artifacts / "gallery"

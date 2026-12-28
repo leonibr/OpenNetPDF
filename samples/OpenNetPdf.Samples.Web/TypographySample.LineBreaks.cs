@@ -51,7 +51,7 @@ internal static partial class TypographySample
             RemainingParagraphOptions(recipe.Ends), token))
         {
             snapshot = ParagraphSnapshot(builder, paragraph, fonts, 18, 34, token);
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawShapedParagraph(paragraph, 40, 700, 18, 34, token);
             page.DrawShapedParagraph(paragraph, 40, 450, 18, 34, token);
         }

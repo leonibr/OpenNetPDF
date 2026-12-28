@@ -41,7 +41,7 @@ internal static class AnnotationStrikeOutSample
 
     private static void Author(PdfDocumentBuilder builder, string recipe, CancellationToken token)
     {
-        builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, Definition(recipe), token);
     }
 
@@ -146,7 +146,7 @@ internal static class AnnotationStrikeOutSample
         if (Array.IndexOf(Controls, control) < 0) throw new ArgumentOutOfRangeException(nameof(control));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token); deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
         if (control == "native-invalid-quads") return await NativeControl(asynchronous, token).ConfigureAwait(false);
-        using var builder = Builder(control == "point-cap"); builder.AddPage(new(612, 792));
+        using var builder = Builder(control == "point-cap"); builder.AddPage(PdfPageSize.Letter);
         if (control == "locked-remove") builder.AddAnnotation(0, new PdfStrikeOutAnnotationDefinition(new(30, 630, 230, 730), [Quad()]) {
             Flags = PdfAnnotationFlags.Print | PdfAnnotationFlags.Locked
         }, token);

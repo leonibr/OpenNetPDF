@@ -28,7 +28,7 @@ output.SetLength(0);
 using var builder = PdfDocumentBuilder.Create();
 var font = builder.EmbedTrueTypeFont(source,
     new PdfFontOptions { LeaveOpen = true }, cancellationToken);
-var page = builder.AddPage(new PdfPageSize(612, 792));
+var page = builder.AddPage(PdfPageSize.Letter);
 page.DrawText(font, "H A!", 40m, 700m, 8m, cancellationToken);
 builder.Save(output, new PdfSaveOptions
     { MaxOutputBytes = 262144, LeaveOpen = true }, cancellationToken);
@@ -52,7 +52,7 @@ builder.Save(output, new PdfSaveOptions
     MaxTables = 32, MaxGlyphs = 512,
     MaxSubsetDepth = 64, MaxSubsetEdges = 4096
 }, cancellationToken);
-builder.AddPage(new PdfPageSize(612, 792))
+builder.AddPage(PdfPageSize.Letter)
     .DrawText(font, "H i:j;", 40, 700, 24, cancellationToken);
 // Save or SaveAsync uses this font's immutable registration options.</code></pre>
 <p>Only the embedded OFL ABeeZee source is used. No uploads or native rendering. Modified embedded names use LibrarySubset, preserve license notices, and avoid the original reserved primary name. The source cap is 64 KiB and output uses a fixed 1 MiB slab; a detached response copy can overlap that slab. No general Unicode, shaping, CFF, variable/color fonts or font fallback is added.</p>

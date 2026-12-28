@@ -6,8 +6,8 @@ Explore five working examples built against the same two NuGet packages as a con
 | --- | --- | --- |
 | [The Grid at Dusk](../../samples/OpenNetPdf.Samples.ReportSamples/Program.cs) | Core | Battery scenarios with photographs, vector charts and a rotated watermark |
 | [How a Leaf Learns Summer](../../samples/OpenNetPdf.Samples.ReportSamples/Program.cs) | Core | Clipped images, embedded fonts and a specimen ruler |
-| [Invoice](business/Program.cs) | Layout | Line items grouped by product with an application-calculated balance |
-| [Statement](business/Program.cs) | Layout | The same transactions by date, with repeating headings and final page numbers |
+| [Invoice](business/Invoice.cs) | Core | A ceramics image, right-aligned prices, four product groups and a calculated balance |
+| [Statement](business/Statement.cs) | Layout | 108 deliveries, page subtotals and running balances across three pages |
 | [First chart](../../README.md#draw-your-first-chart) | Core | A US Letter page with six vector bars |
 
 The two illustrated reports use experimental graphics features, including transparency. Check the [public API review](../public-api-audit.md) before selecting APIs for a supported workflow. Data in all examples is fictional.
@@ -23,7 +23,7 @@ python3 docs/gallery/build.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory artifacts/gallery
 ```
 
-Open [localhost:8080](http://127.0.0.1:8080). The asset preparation step downloads the credited photographs and fonts listed in the [report sample README](../../samples/OpenNetPdf.Samples.ReportSamples/README.md). The business examples include unmodified [ABeeZee](../../tests/fixtures/I11/README.md) and its license.
+Open [localhost:8080](http://127.0.0.1:8080). The asset preparation step downloads the credited photographs and fonts listed in the [report sample README](../../samples/OpenNetPdf.Samples.ReportSamples/README.md).
 
 The build restores the three example projects from the local feed into an isolated cache, creates their PDFs and verifies the expected pages, bar count, repeat headings and totals. It replaces only the generated gallery directory after a successful build. Each ZIP contains a .NET 10 project and run instructions. For an alternate local feed, pass `--feed path/to/packages`.
 
@@ -40,3 +40,7 @@ npm ci --prefix tests/integration/DatabaseReports
 tests/integration/DatabaseReports/node_modules/.bin/playwright install chromium
 node docs/gallery/check.mjs
 ```
+
+## Harbor Ceramics
+
+The business ZIP contains both C# samples, the AI-generated stoneware still life and the Lato and Spectral fonts with their licenses. The invoice is a fixed one-page design for up to four product and price groups. The statement uses Layout for pagination and Core for its colored bands and right-aligned amounts. Each page fits 36 rows at 14.25 points per row. The gallery verifies both balances against the same USD 2,572.00 fixture.

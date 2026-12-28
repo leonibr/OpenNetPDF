@@ -7,14 +7,14 @@ internal static partial class ColorSample
         using var authored = JourneyBuilder();
         var sourceFont = await JourneyFont(authored, asynchronous, token).ConfigureAwait(false);
         var sourceColor = await OutputIntentSpace(authored, "pdfx", asynchronous, token).ConfigureAwait(false);
-        var page = authored.AddPage(new PdfPageSize(612, 792));
+        var page = authored.AddPage(PdfPageSize.Letter);
         page.SetFillColor(sourceColor.Space, sourceColor.Components, token);
         page.DrawText(sourceFont, "Source declares synthetic PDF/X intent", 28, 740, 14, token);
         using var generated = Slab(); await Save(authored, generated, asynchronous, token).ConfigureAwait(false);
         using var compatible = JourneyBuilder(); using var conflicting = JourneyBuilder();
         await OutputIntentSpace(conflicting, "pdfe1", asynchronous, token).ConfigureAwait(false);
         var destinationFont = await JourneyFont(conflicting, asynchronous, token).ConfigureAwait(false);
-        conflicting.AddPage(new PdfPageSize(612, 792))
+        conflicting.AddPage(PdfPageSize.Letter)
             .DrawText(destinationFont, "Existing synthetic PDF/E intent", 28, 740, 14, token);
         using var before = Slab(); await Save(conflicting, before, asynchronous, token).ConfigureAwait(false);
         var beforeImport = await JourneyDescribe(before, asynchronous, token).ConfigureAwait(false);

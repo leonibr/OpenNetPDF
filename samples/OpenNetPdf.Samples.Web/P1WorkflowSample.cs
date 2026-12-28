@@ -128,7 +128,7 @@ internal static class P1WorkflowSample
                     LeaveOpen = true, MaxInputBytes = 65_536, MaxDimension = 64, MaxPixels = 4096,
                     MaxChunks = 64, MaxDecodedBytes = 16_384, MaxInflatedBytes = 32_768
                 }, token).ConfigureAwait(false);
-                var page = source.AddPage(new PdfPageSize(612, 792));
+                var page = source.AddPage(PdfPageSize.Letter);
                 page.DrawText(font, "Independent resource-bearing report attachment", 40, 700, 12, token);
                 page.DrawImage(image, 40, 350, 256, 128, token);
                 await Save(source, output, asynchronous, token).ConfigureAwait(false);

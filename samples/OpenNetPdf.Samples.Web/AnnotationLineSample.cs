@@ -46,7 +46,7 @@ internal static class AnnotationLineSample
             {
                 bool native=recipe.StartsWith("native-",StringComparison.Ordinal);
                 if(native)input.Write(Native(recipe));else using(var sourceBuilder=Builder())
-                {sourceBuilder.AddPage(new(612,792));sourceBuilder.AddPage(new(612,792));sourceBuilder.AddAnnotation(0,Definition("popup"),token);await ContentInventorySample.Save(sourceBuilder,input,asynchronous,token).ConfigureAwait(false);}
+                {sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.AddAnnotation(0,Definition("popup"),token);await ContentInventorySample.Save(sourceBuilder,input,asynchronous,token).ConfigureAwait(false);}
                 input.Position=0;var source=asynchronous?await PdfDocument.OpenAsync(input,OpenOptions(),token).ConfigureAwait(false):PdfDocument.Open(input,OpenOptions(),token);
                 try
                 {
@@ -59,7 +59,7 @@ internal static class AnnotationLineSample
             }
             else
             {
-                builder.AddPage(new(612,792));builder.AddPage(new(612,792));
+                builder.AddPage(PdfPageSize.Letter);builder.AddPage(PdfPageSize.Letter);
                 if(recipe=="endings")
                 {
                     var endings=Enum.GetValues<PdfLineEndingStyle>();for(int i=0;i<endings.Length;i++)
@@ -124,7 +124,7 @@ internal static class AnnotationLineSample
             finally{if(source is not null)await ContentInventorySample.Close(source,asynchronous).ConfigureAwait(false);}
             if(diagnostic is null)throw new InvalidOperationException("The native line refusal unexpectedly succeeded.");return new{control,asynchronous,refused=true,diagnostic};
         }
-        using var builder=Builder(control=="point-cap");builder.AddPage(new(612,792));
+        using var builder=Builder(control=="point-cap");builder.AddPage(PdfPageSize.Letter);
         if(control=="locked-remove")builder.AddAnnotation(0,new PdfLineAnnotationDefinition(Rect,new(100,610),new(470,610)){Flags=PdfAnnotationFlags.Print|PdfAnnotationFlags.Locked},token);
         if(control=="popup-direct")builder.AddAnnotation(0,Definition("popup"),token);
         var before=Project(builder.GetAnnotations(0,token));object? refusal=null;

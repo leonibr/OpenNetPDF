@@ -13,7 +13,7 @@ public sealed class PdfParagraphStyle
 
 public sealed class PdfParagraphLayoutOptions
 {
-    public PdfPageSize PageSize { get; init; } = new(612, 792);
+    public PdfPageSize PageSize { get; init; } = PdfPageSize.Letter;
     public decimal MarginLeft { get; init; } = 36m;
     public decimal MarginRight { get; init; } = 36m;
     public decimal MarginTop { get; init; } = 36m;

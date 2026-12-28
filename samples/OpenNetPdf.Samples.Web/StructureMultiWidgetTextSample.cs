@@ -17,8 +17,8 @@ internal static class StructureMultiWidgetTextSample
         string mixedFieldRefusal = "not observed";
         using (var builder = FormAuthoringSample.Builder())
         {
-            builder.AddPage(new(612, 792));
-            builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter);
+            builder.AddPage(PdfPageSize.Letter);
             var font = await FormAuthoringSample.Font(builder, asynchronous, token).ConfigureAwait(false);
             const string textFieldName = "sample.tagged-text-group";
             const string otherFieldName = "sample.unrelated-button";

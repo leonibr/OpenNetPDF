@@ -97,7 +97,7 @@ internal static partial class PageImportSample
                 for (var i = 0; i < 3; i++)
                 {
                     token.ThrowIfCancellationRequested();
-                    var page = builder.AddPage(new PdfPageSize(612, 792));
+                    var page = builder.AddPage(PdfPageSize.Letter);
                     page.DrawText(resources.Font, i == 0 ? "Image page A" : i == 1 ? "Image page B" : "Image page C", 40, 700, 12, token);
                     var image = i == 1 && resources.Secondary is not null ? resources.Secondary : resources.Primary;
                     page.DrawImage(image, 40, 350, image.PixelWidth == 64 ? 128 : 256, 128, token);
@@ -133,7 +133,7 @@ internal static partial class PageImportSample
                 await using (var source = await ImageSource("png-rgba", mode, compressed, token).ConfigureAwait(false))
                     CopyImageSelection(destination, source, [1], token);
                 var own = await ImportImageResourcesFor(destination, "png-rgba", mode, token).ConfigureAwait(false);
-                var page = destination.AddPage(new PdfPageSize(612, 792));
+                var page = destination.AddPage(PdfPageSize.Letter);
                 page.DrawText(own.Font, "Authored page after independent image imports", 40, 700, 12, token);
                 page.DrawImage(own.Primary, 40, 350, 256, 128, token);
             }

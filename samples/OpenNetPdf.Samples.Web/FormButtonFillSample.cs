@@ -28,7 +28,7 @@ internal static class FormButtonFillSample
         using var bytes=ContentInventorySample.Slab();
         using(var sourceBuilder=FormAuthoringSample.Builder())
         {
-            sourceBuilder.AddPage(new(612,792));sourceBuilder.AddPage(new(612,792));sourceBuilder.SetForm(Definition(recipe),token);
+            sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.AddPage(PdfPageSize.Letter);sourceBuilder.SetForm(Definition(recipe),token);
             if(recipe=="native-reuse")sourceBuilder.FillForm([new PdfFormRadioUpdate("selection",0)],null,token);
             await ContentInventorySample.Save(sourceBuilder,bytes,asynchronous,token).ConfigureAwait(false);
         }

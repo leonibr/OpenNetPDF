@@ -43,8 +43,35 @@ public sealed record PdfPageSize(double Width, double Height)
     /// <summary>US Letter portrait, 612 by 792 PDF points.</summary>
     public static PdfPageSize Letter { get; } = new(612, 792);
 
+    /// <summary>US Legal portrait, 612 by 1008 PDF points.</summary>
+    public static PdfPageSize Legal { get; } = new(612, 1008);
+
+    /// <summary>US Tabloid portrait, 792 by 1224 PDF points.</summary>
+    public static PdfPageSize Tabloid { get; } = new(792, 1224);
+
+    /// <summary>US Ledger landscape, 1224 by 792 PDF points.</summary>
+    public static PdfPageSize Ledger { get; } = new(1224, 792);
+
+    /// <summary>ISO A0 portrait, 2384 by 3370 PDF points.</summary>
+    public static PdfPageSize A0 { get; } = new(2384, 3370);
+
+    /// <summary>ISO A1 portrait, 1684 by 2384 PDF points.</summary>
+    public static PdfPageSize A1 { get; } = new(1684, 2384);
+
+    /// <summary>ISO A2 portrait, 1191 by 1684 PDF points.</summary>
+    public static PdfPageSize A2 { get; } = new(1191, 1684);
+
+    /// <summary>ISO A3 portrait, 842 by 1191 PDF points.</summary>
+    public static PdfPageSize A3 { get; } = new(842, 1191);
+
     /// <summary>ISO A4 portrait, rounded to 595 by 842 whole PDF points.</summary>
     public static PdfPageSize A4 { get; } = new(595, 842);
+
+    /// <summary>ISO A5 portrait, 420 by 595 PDF points.</summary>
+    public static PdfPageSize A5 { get; } = new(420, 595);
+
+    /// <summary>ISO A6 portrait, 298 by 420 PDF points.</summary>
+    public static PdfPageSize A6 { get; } = new(298, 420);
 }
 
 public sealed record PdfSaveReport(long BytesWritten, int PageCount, bool CleanupFailed)

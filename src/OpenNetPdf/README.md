@@ -1,5 +1,7 @@
 # OpenNetPdf
 
+See [units and paper sizes](../../docs/guides/r1-guide.md#units-and-paper-sizes) for `PdfLength` and `PdfPageSize`. Run the conversion tests from the repository root with `dotnet test -c Release tests/OpenNetPdf.Tests.Core --filter FullyQualifiedName~PdfLengthTests`.
+
 The selected R1 Flate/PNG paths use a bounded managed codec on .NET 10, with no
 library-imposed OS, architecture, RID or exact-runtime-patch gate. The initial
 package is `OpenNetPdf` `0.1.0-alpha.1`; current acceptance, actual checks and known
@@ -275,7 +277,7 @@ using var builder = PdfDocumentBuilder.Create(new PdfBuildOptions
     MaxPages = 10,
     MaxDocumentInfoBytes = 4096
 });
-builder.AddPage(new PdfPageSize(612, 792));
+builder.AddPage(PdfPageSize.Letter);
 builder.AddPage(new PdfPageSize(300, 400));
 builder.SetDocumentInfo(new PdfDocumentInfo
 {
@@ -424,7 +426,7 @@ output.SetLength(0);
 using var builder = PdfDocumentBuilder.Create();
 var font = builder.EmbedTrueTypeFont(source,
     new PdfFontOptions { LeaveOpen = true }, cancellationToken);
-var page = builder.AddPage(new PdfPageSize(612, 792));
+var page = builder.AddPage(PdfPageSize.Letter);
 page.DrawText(font, "H A!", 40m, 700m, 8m, cancellationToken);
 builder.Save(output, new PdfSaveOptions
 {

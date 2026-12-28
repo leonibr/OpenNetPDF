@@ -10,7 +10,7 @@ internal static partial class StructureObjectsSample
             return await NativeControl(control, asynchronous, token).ConfigureAwait(false);
         if (control is "component-cut" or "id-collision") return await ImportControl(control, asynchronous, token).ConfigureAwait(false);
         using var builder = Builder(control == "object-quota"); using var foreign = Builder();
-        var first = builder.AddPage(new(612, 792)); var second = builder.AddPage(new(612, 792));
+        var first = builder.AddPage(PdfPageSize.Letter); var second = builder.AddPage(PdfPageSize.Letter);
         var image = await Image(builder, asynchronous, token).ConfigureAwait(false);
         first.DrawImage(image, 50, 500, 100, 100, token);
         bool multi = control is "missing-render-page" or "object-quota";

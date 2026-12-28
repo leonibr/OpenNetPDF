@@ -44,7 +44,7 @@ internal static class AnnotationInkSample
 
     private static void Author(PdfDocumentBuilder builder, string recipe, CancellationToken token)
     {
-        builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         builder.AddAnnotation(0, Definition(recipe), token);
         builder.AddAnnotation(0, new PdfTextAnnotationDefinition(new(250, 700, 274, 724)) { Contents = "Separate note owner" }, token);
     }
@@ -154,7 +154,7 @@ internal static class AnnotationInkSample
         if (Array.IndexOf(Controls, control) < 0) throw new ArgumentOutOfRangeException(nameof(control));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token); deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
         if (control == "native-odd-coordinates") return await NativeControl(asynchronous, token).ConfigureAwait(false);
-        using var builder = Builder(control == "point-cap"); builder.AddPage(new(612, 792));
+        using var builder = Builder(control == "point-cap"); builder.AddPage(PdfPageSize.Letter);
         if (control == "locked-remove") builder.AddAnnotation(0, new PdfInkAnnotationDefinition(new(30, 635, 225, 740), Strokes()) {
             Flags = PdfAnnotationFlags.Print | PdfAnnotationFlags.Locked
         }, token);

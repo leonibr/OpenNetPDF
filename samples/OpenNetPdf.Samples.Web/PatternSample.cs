@@ -135,7 +135,7 @@ internal static partial class PatternSample
         buffers = "Fixed 1 MiB nonexpanding output slabs; detached response array at most 1 MiB. Core does not bound an external consumer's rasterization." };
     private static PdfPageBuilder Page(PdfDocumentBuilder builder, PdfFont font, string title, CancellationToken token)
     {
-        var page = builder.AddPage(new PdfPageSize(612, 792));
+        var page = builder.AddPage(PdfPageSize.Letter);
         page.SetBlendingColorSpace(PdfBlendingColorSpace.DeviceRgb, token);
         page.DrawText(font, title, 28, 752, 15, token);
         page.DrawText(font, "Native PDF recipe; verification and rendering deferred", 28, 32, 10, token);

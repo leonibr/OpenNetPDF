@@ -16113,7 +16113,7 @@ internal static class SanitizationSample
                     MaxInputBytes = 65_536, MaxTables = 32, MaxGlyphs = 4096,
                     MaxSubsetBytes = 65_536, MaxSubsetDepth = 64, MaxSubsetEdges = 4096
                 }, token);
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawText(face, "Retained visible page content", 40, 700, 16, token);
             page.MoveTo(40, 650, token); page.LineTo(180, 650, token); page.Stroke(token);
             var slab = new byte[65_536];

@@ -13,7 +13,7 @@ internal static class SampleDocuments
             Title = "I04 multipage Ω 😀", Author = "Example author", Subject = "Fixed blank-page workflow",
             Keywords = "blank,multipage", Creator = "Measurement fixture", Producer = "Explicit sample value"
         }, token);
-        foreach (var size in new[] { new PdfPageSize(612, 792), new PdfPageSize(300, 400), new PdfPageSize(200, 250) })
+        foreach (var size in new[] { PdfPageSize.Letter, new PdfPageSize(300, 400), new PdfPageSize(200, 250) })
         { token.ThrowIfCancellationRequested(); builder.AddPage(size); }
         builder.Save(output, new PdfSaveOptions { MaxOutputBytes = Limit, LeaveOpen = true }, token);
     }

@@ -53,8 +53,8 @@ internal static class PageEditsSample
             LeaveOpen = true, MaxInputBytes = 65_536, MaxDimension = 64, MaxPixels = 4096,
             MaxChunks = 64, MaxDecodedBytes = 16_384, MaxInflatedBytes = 32_768
         }, token).ConfigureAwait(false);
-        var a = builder.AddPage(new PdfPageSize(612, 792));
-        var b = builder.AddPage(new PdfPageSize(420, 595));
+        var a = builder.AddPage(PdfPageSize.Letter);
+        var b = builder.AddPage(PdfPageSize.A5);
         var c = builder.AddPage(new PdfPageSize(300, 300));
         a.DrawText(font, "Page A - this text remains after cropping.", 40, 700, 12, token);
         b.DrawText(font, "Page B", 40, 500, 12, token);
@@ -92,7 +92,7 @@ internal static class PageEditsSample
             case "image-scale": builder.ResizePage(1, new PdfPageSize(210, 297.5), PdfPageResizeMode.ScaleContent, token); break;
             case "repeat-scale":
                 builder.ResizePage(0, new PdfPageSize(306, 396), PdfPageResizeMode.ScaleContent, token);
-                builder.ResizePage(0, new PdfPageSize(612, 792), PdfPageResizeMode.ScaleContent, token); break;
+                builder.ResizePage(0, PdfPageSize.Letter, PdfPageResizeMode.ScaleContent, token); break;
             case "imported-geometry":
                 using (var source = PageImportSample.OpenGeometrySource())
                 using (var document = PdfDocument.Open(source, OpenOptions(), token))

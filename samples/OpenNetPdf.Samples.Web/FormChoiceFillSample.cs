@@ -51,7 +51,7 @@ internal static class FormChoiceFillSample
         PdfForm? before, after;
         using (var builder = Builder())
         {
-            builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
             var seed = await FormFillSample.Font(builder, asynchronous, token).ConfigureAwait(false);
             builder.SetForm(Definition(recipe, seed), token); before = builder.GetForm(token);
             var font = recipe == "japanese" ? await FormTextLayoutSample.RegisterFont(builder, "japanese", asynchronous, token).ConfigureAwait(false) : seed;
@@ -115,7 +115,7 @@ internal static class FormChoiceFillSample
         using var builder = Builder();
         var font = await FormFillSample.Font(builder, asynchronous, token).ConfigureAwait(false);
         if (control == "native-ambiguous") await ImportAmbiguous(builder, asynchronous, token).ConfigureAwait(false);
-        else { builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792)); builder.SetForm(Definition(control, font), token); }
+        else { builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter); builder.SetForm(Definition(control, font), token); }
         var before = builder.GetForm(token);
         bool regenerate = control is "native-ambiguous" or "newline-label" or "label-overflow";
         string name = control.StartsWith("combo-", StringComparison.Ordinal) ? "choices.combo" : "choices.list";

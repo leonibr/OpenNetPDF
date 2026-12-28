@@ -117,7 +117,7 @@ internal static partial class TypographySample
             using var paragraph = builder.ShapeParagraph(recipe.Text, [span], RemainingParagraphOptions(), token);
             if (recipe.Refusal) throw new InvalidOperationException("The fixed whole-context refusal unexpectedly shaped.");
             snapshot = ParagraphSnapshot(builder, paragraph, fonts, 20, 36, token);
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawShapedParagraph(paragraph, 40, 700, 20, 36, token);
             page.DrawShapedParagraph(paragraph, 40, 500, 20, 36, token);
         }

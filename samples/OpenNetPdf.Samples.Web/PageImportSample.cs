@@ -63,9 +63,9 @@ internal static partial class PageImportSample
     {
         token.ThrowIfCancellationRequested();
         using var builder = PdfDocumentBuilder.Create(BuildOptions());
-        builder.AddPage(new PdfPageSize(612, 792));
+        builder.AddPage(PdfPageSize.Letter);
         token.ThrowIfCancellationRequested();
-        builder.AddPage(new PdfPageSize(420, 595));
+        builder.AddPage(PdfPageSize.A5);
         token.ThrowIfCancellationRequested();
         builder.AddPage(new PdfPageSize(300, 300));
         builder.Save(source, SaveOptions(SourceLimit), token);

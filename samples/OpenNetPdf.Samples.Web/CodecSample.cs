@@ -43,7 +43,7 @@ internal static partial class CodecSample
         for (var index = 0; index < 2; index++)
         {
             token.ThrowIfCancellationRequested();
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.DrawImage(image, 40, 400, 256, 256, token);
         }
         using var first = Slab(); using var second = Slab();

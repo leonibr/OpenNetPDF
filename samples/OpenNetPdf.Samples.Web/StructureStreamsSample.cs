@@ -38,7 +38,7 @@ internal static partial class StructureStreamsSample
     }
     private static (PdfPageBuilder Page,PdfTransparencyGroup Group,PdfStructureElement Element) Author(PdfDocumentBuilder builder,bool nested,bool wrapper,CancellationToken token,bool place=true)
     {
-        var page=builder.AddPage(new(612,792));
+        var page=builder.AddPage(PdfPageSize.Letter);
         var root=builder.AddStructureElement(new("Document"){Language="en-GB",Title="Caller supplied stream structure"},null,token);
         var element=builder.AddStructureElement(new("Figure"){AlternateDescription="A fixed blue triangular marker"},root,token);
         var recording=builder.BeginTransparencyGroup(new(){Bounds=new(0,0,100,100)},token);
@@ -83,7 +83,7 @@ internal static partial class StructureStreamsSample
             before=StructureFoundationSample.Project(builder.GetStructure(token));
             if(recipe=="page-lifecycle")
             {
-                builder.AddPage(new(612,792));builder.ReorderPages([1,0],token);builder.RemovePage(0,token);
+                builder.AddPage(PdfPageSize.Letter);builder.ReorderPages([1,0],token);builder.RemovePage(0,token);
                 builder.SetPageRotation(0,90,token);builder.SetPageCropBox(0,new(10,20,590,770),token);
                 builder.ResizePage(0,new(620,800),PdfPageResizeMode.BoxOnly,token);
                 builder.ResizePage(0,new(640,820),PdfPageResizeMode.ScaleContent,token);

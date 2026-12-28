@@ -93,7 +93,7 @@ internal static partial class AnnotationLinksSample
                 else
                 {
                     using var sourceBuilder = Builder();
-                    sourceBuilder.AddPage(new(612, 792)); sourceBuilder.AddPage(new(612, 792));
+                    sourceBuilder.AddPage(PdfPageSize.Letter); sourceBuilder.AddPage(PdfPageSize.Letter);
                     sourceBuilder.AddAnnotation(0, Definition("dashed"), token);
                     await ContentInventorySample.Save(sourceBuilder, input, asynchronous, token).ConfigureAwait(false);
                 }
@@ -120,7 +120,7 @@ internal static partial class AnnotationLinksSample
             }
             else
             {
-                builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+                builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
                 if (recipe == "named") builder.SetNamedDestinations([new("fixed-local-destination", new(0, PdfDestinationKind.Fit))], token);
                 if (recipe == "mixed-basic")
                 {

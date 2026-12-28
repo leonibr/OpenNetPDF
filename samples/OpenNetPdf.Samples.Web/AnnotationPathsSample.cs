@@ -57,7 +57,7 @@ internal static class AnnotationPathsSample
             {
                 bool native=recipe.StartsWith("native-",StringComparison.Ordinal);
                 if(native)input.Write(Native(kind,recipe));else using(var authored=Builder())
-                {authored.AddPage(new(612,792));authored.AddPage(new(612,792));authored.AddAnnotation(0,Definition(kind,"popup"),token);await ContentInventorySample.Save(authored,input,asynchronous,token).ConfigureAwait(false);}
+                {authored.AddPage(PdfPageSize.Letter);authored.AddPage(PdfPageSize.Letter);authored.AddAnnotation(0,Definition(kind,"popup"),token);await ContentInventorySample.Save(authored,input,asynchronous,token).ConfigureAwait(false);}
                 input.Position=0;var source=asynchronous?await PdfDocument.OpenAsync(input,OpenOptions(),token).ConfigureAwait(false):PdfDocument.Open(input,OpenOptions(),token);
                 try
                 {
@@ -70,7 +70,7 @@ internal static class AnnotationPathsSample
             }
             else
             {
-                builder.AddPage(new(612,792));builder.AddPage(new(612,792));
+                builder.AddPage(PdfPageSize.Letter);builder.AddPage(PdfPageSize.Letter);
                 if(recipe=="endings")
                 {
                     var endings=Enum.GetValues<PdfLineEndingStyle>();for(int i=0;i<endings.Length;i++)
@@ -144,7 +144,7 @@ internal static class AnnotationPathsSample
             finally{if(source is not null)await ContentInventorySample.Close(source,asynchronous).ConfigureAwait(false);}
             if(diagnostic is null)throw new InvalidOperationException("The native path refusal unexpectedly succeeded.");return new{kind,control,asynchronous,refused=true,diagnostic,before,after=resize?Project(builder.GetAnnotations(0,token)):null};
         }
-        using var authored=Builder(control=="point-cap");authored.AddPage(new(612,792));
+        using var authored=Builder(control=="point-cap");authored.AddPage(PdfPageSize.Letter);
         if(control is "locked-remove" or "popup-direct" or "wrong-subtype")authored.AddAnnotation(0,Definition(kind,control=="locked-remove"?"locked":"popup"),token);
         var initial=Project(authored.GetAnnotations(0,token));object? refusal=null;
         try

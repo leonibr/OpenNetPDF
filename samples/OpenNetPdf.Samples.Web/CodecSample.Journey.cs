@@ -135,7 +135,7 @@ internal static partial class CodecSample
         var pattern = cell.Complete(token);
         for (var index = 0; index < 2; index++)
         {
-            var page = builder.AddPage(new PdfPageSize(612, 792));
+            var page = builder.AddPage(PdfPageSize.Letter);
             page.SetBlendingColorSpace(PdfBlendingColorSpace.DeviceRgb, token);
             page.DrawText(font, "Codec journey: shared native image graph", 28, 752, 15, token);
             page.DrawTransparencyGroup(montage, 1, 0, 0, 1, 30, 440, token);
@@ -154,7 +154,7 @@ internal static partial class CodecSample
         using var target = JourneyBuilder();
         var targetFont = await JourneyFont(target, asynchronous, token).ConfigureAwait(false);
         var targetImage = await Register(target, "jpeg-progressive", "rgb", asynchronous, token).ConfigureAwait(false);
-        var front = target.AddPage(new PdfPageSize(612, 792));
+        var front = target.AddPage(PdfPageSize.Letter);
         front.DrawImage(targetImage, 30, 500, 100, 100, token); // Existing resources force a real owner/name merge.
         var source = await JourneyOpen(generated, asynchronous, token).ConfigureAwait(false);
         object[] original;

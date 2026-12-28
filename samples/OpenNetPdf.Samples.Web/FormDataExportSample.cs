@@ -66,7 +66,7 @@ internal static class FormDataExportSample
         else
         {
             using var builder = FormAuthoringSample.Builder();
-            builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+            builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
             if (recipe != "absent")
             {
                 var font = await FormAuthoringSample.Font(builder, asynchronous, token).ConfigureAwait(false);
@@ -88,7 +88,7 @@ internal static class FormDataExportSample
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(TimeSpan.FromSeconds(180)); token = deadline.Token;
         using var builder = FormAuthoringSample.Builder();
-        builder.AddPage(new(612, 792)); builder.AddPage(new(612, 792));
+        builder.AddPage(PdfPageSize.Letter); builder.AddPage(PdfPageSize.Letter);
         var font = await FormAuthoringSample.Font(builder, asynchronous, token).ConfigureAwait(false);
         builder.SetForm(Definition(control, font), token);
         using var output = ContentInventorySample.Slab(); output.WriteByte(42);

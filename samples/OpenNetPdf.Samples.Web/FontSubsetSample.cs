@@ -20,7 +20,7 @@ internal static class FontSubsetSample
                 var font = asynchronous
                     ? await builder.EmbedTrueTypeFontAsync(source, options, token)
                     : builder.EmbedTrueTypeFont(source, options, token);
-                builder.AddPage(new PdfPageSize(612, 792)).DrawText(font,
+                builder.AddPage(PdfPageSize.Letter).DrawText(font,
                     ascii95 ? TextSample.PrintableLatin : "H i:j;", 40m, 700m, ascii95 ? 8m : 24m, token);
                 var save = new PdfSaveOptions { LeaveOpen = true, MaxOutputBytes = OutputLimit };
                 if (asynchronous) await builder.SaveAsync(output, save, token);
