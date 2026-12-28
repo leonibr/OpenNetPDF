@@ -6,6 +6,13 @@ See the [repository naming map](docs/naming.md) for project paths and package na
 
 Use the .NET SDK pinned in global.json and PowerShell 7. Run `pwsh ./release.ps1` from a clean checkout. It restores locked dependencies, builds OpenNetPdf.slnx, runs both test suites, packs Core and Layout and runs console examples using only the generated feed. It does not publish. Use an empty artifacts directory for each run.
 
+GitHub Actions runs the same verification on Windows and Linux. When both jobs
+pass, download `nuget-candidate-<commit>` from the workflow run. It contains the
+Linux-built Core and Layout packages already exercised by the consumer checks,
+plus `SHA256SUMS`. Run `sha256sum -c SHA256SUMS` in the extracted directory.
+The workflow uses read-only repository access. Publication is a separate step
+using the reviewed packages from the successful run.
+
 Exercise public behavior with small licensed or synthetic fixtures. Cover failure and resource limits, preserve sync and async behavior, and update the shared Web sample and relevant guide. Keep Core dependency-free. Call out public API changes explicitly.
 
 The test report lists skipped measurement and tagged structure cases separately. Those behaviors remain outside the preview. Historical measurement collection is unavailable in this source distribution.

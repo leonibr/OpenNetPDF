@@ -5,11 +5,14 @@ function Invoke-DotNetStep {
     & dotnet @args
     if ($LASTEXITCODE -ne 0) { throw "dotnet $args failed ($LASTEXITCODE)" }
 }
+$commit = & git rev-parse HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Could not determine the Git commit for package verification.' }
+$repository = 'https://github.com/leonibr/OpenNetPDF'
 $feed = Join-Path $PSScriptRoot 'artifacts/packages'
 $consumer = Join-Path $PSScriptRoot 'artifacts/consumer'
 if ((Test-Path $feed) -or (Test-Path $consumer)) { throw 'Use a fresh checkout or move the previous artifacts directory.' }
 Invoke-DotNetStep restore OpenNetPdf.slnx --locked-mode
-Invoke-DotNetStep build OpenNetPdf.slnx -c Release --no-restore -warnaserror
+Invoke-DotNetStep build OpenNetPdf.slnx -c Release --no-restore -warnaserror -p:ContinuousIntegrationBuild=true
 Invoke-DotNetStep run --project tools/OpenNetPdf.Tools.ApiReview -c Release
 foreach ($suite in 'Core','Web') {
     Invoke-DotNetStep test "tests/OpenNetPdf.Tests.$suite" -c Release --no-build --logger "trx;LogFileName=$suite.trx" --results-directory artifacts/results
@@ -49,7 +52,8 @@ foreach ($package in 'OpenNetPdf','OpenNetPdf.Layout') {
         [xml]$manifest = Get-Content "$installed/$($package.ToLowerInvariant()).nuspec" -Raw
         $meta = $manifest.package.metadata
         if ($meta.id -cne $package -or $meta.version -ne '0.1.0-alpha.1' -or
-            !$meta.projectUrl -or !$meta.repository.url -or !$meta.repository.commit -or
+            $meta.projectUrl -cne $repository -or $meta.repository.url -cne "$repository.git" -or
+            $meta.repository.commit -cne $commit -or
             !$meta.tags -or !$meta.releaseNotes -or $meta.readme -cne 'Package.md' -or
             $meta.icon -cne 'opennetpdf.png' -or !(Test-Path "$installed/$($meta.icon)")) {
             throw "Missing release metadata or branding in $package"
