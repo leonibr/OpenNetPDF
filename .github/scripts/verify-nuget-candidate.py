@@ -59,5 +59,18 @@ def verify(directory: Path, commit: str) -> str:
     return versions["OpenNetPdf"]
 
 
+def verify_published_payload(candidate: Path, published: Path) -> None:
+    """Compare the original CI payload with the NuGet repository-signed package."""
+    with zipfile.ZipFile(candidate) as expected, zipfile.ZipFile(published) as actual:
+        if set(actual.namelist()) != set(expected.namelist()) | {".signature.p7s"}:
+            raise ValueError("Published package has unexpected archive entries.")
+        for name in expected.namelist():
+            if name != "[Content_Types].xml" and expected.read(name) != actual.read(name):
+                raise ValueError(f"Published package differs from the verified candidate: {name}.")
+
+
 if __name__ == "__main__":
-    print(verify(Path(sys.argv[1]), sys.argv[2]))
+    if len(sys.argv) == 4 and sys.argv[1] == "--published-payload":
+        verify_published_payload(Path(sys.argv[2]), Path(sys.argv[3]))
+    else:
+        print(verify(Path(sys.argv[1]), sys.argv[2]))

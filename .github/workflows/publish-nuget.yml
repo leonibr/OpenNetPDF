@@ -11,6 +11,10 @@ on:
         description: Publish to NuGet.org. Leave unchecked to verify the candidate only.
         default: false
         type: boolean
+      resume_after_core:
+        description: Verify the already-published Core package and publish only Layout.
+        default: false
+        type: boolean
 
 permissions: {}
 
@@ -66,6 +70,7 @@ jobs:
         shell: bash
         env:
           COMMIT: ${{ steps.ci.outputs.commit }}
+          RESUME_AFTER_CORE: ${{ inputs.resume_after_core }}
           PUBLISH: ${{ inputs.publish }}
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -78,6 +83,14 @@ jobs:
               exit 1
             fi
             git merge-base --is-ancestor "$COMMIT" "$GITHUB_SHA"
+          fi
+          if [[ "$RESUME_AFTER_CORE" == true ]]; then
+            published=$(mktemp --suffix=.nupkg)
+            url="https://api.nuget.org/v3-flatcontainer/opennetpdf/$version/opennetpdf.$version.nupkg"
+            curl --fail --silent --show-error --max-time 30 "$url" --output "$published"
+            python3 .github/scripts/verify-nuget-candidate.py --published-payload \
+              "candidate/OpenNetPdf.$version.nupkg" "$published"
+            echo "Public Core package matches the verified CI artifact." >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Verified OpenNetPdf and OpenNetPdf.Layout $version from $COMMIT." >> "$GITHUB_STEP_SUMMARY"
@@ -98,7 +111,7 @@ jobs:
     permissions:
       id-token: write
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -126,16 +139,21 @@ jobs:
         shell: bash
         env:
           VERSION: ${{ needs.verify.outputs.version }}
+          RESUME_AFTER_CORE: ${{ inputs.resume_after_core }}
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
         run: |
           set -euo pipefail
-          for package in OpenNetPdf OpenNetPdf.Layout; do
+          packages=(OpenNetPdf OpenNetPdf.Layout)
+          if [[ "$RESUME_AFTER_CORE" == true ]]; then
+            packages=(OpenNetPdf.Layout)
+          fi
+          for package in "${packages[@]}"; do
             dotnet nuget push "candidate/$package.$VERSION.nupkg" \
               --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
             id=${package,,}
             url="https://api.nuget.org/v3-flatcontainer/$id/$VERSION/$id.$VERSION.nupkg"
             if ! curl --fail --silent --show-error --output /dev/null --max-time 20 \
-                --retry 45 --retry-delay 10 --retry-all-errors --retry-max-time 480 "$url"; then
+                --retry 100 --retry-delay 15 --retry-all-errors --retry-max-time 1500 "$url"; then
               echo "::error::$package was uploaded but is not yet available for restore. Check NuGet.org before retrying."
               exit 1
             fi

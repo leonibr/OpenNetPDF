@@ -35,7 +35,9 @@ part of `main`. Dispatch the same workflow with **Publish** checked.
 The job obtains a short-lived credential, publishes Core and waits for it
 to resolve before publishing Layout. If an upload succeeds but publication
 stops, check both package IDs and versions on NuGet.org before retrying.
-A rerun does not overwrite an existing version.
+If Core is available and Layout has yet to be uploaded, use **Resume after Core**
+with the same CI run ID. It compares the public Core payload with the CI package
+before uploading Layout alone.
 
 ## Review public API changes
 
