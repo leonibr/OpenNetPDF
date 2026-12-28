@@ -15,7 +15,13 @@ Invoke-DotNetStep restore OpenNetPdf.slnx --locked-mode
 Invoke-DotNetStep build OpenNetPdf.slnx -c Release --no-restore -warnaserror '-p:ContinuousIntegrationBuild=true'
 Invoke-DotNetStep run --project tools/OpenNetPdf.Tools.ApiReview -c Release
 foreach ($suite in 'Core','Web') {
-    Invoke-DotNetStep test "tests/OpenNetPdf.Tests.$suite" -c Release --no-build --logger "trx;LogFileName=$suite.trx" --results-directory artifacts/results
+    $testArguments = @('test', "tests/OpenNetPdf.Tests.$suite", '-c', 'Release', '--no-build',
+        '--logger', "trx;LogFileName=$suite.trx", '--results-directory', 'artifacts/results')
+    if ($suite -eq 'Web') {
+        # Test hosts use fixed configuration. Avoid opening a file watcher per host.
+        $testArguments += @('--environment', 'DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false')
+    }
+    Invoke-DotNetStep @testArguments
 }
 foreach ($project in 'OpenNetPdf','OpenNetPdf.Layout') {
     Invoke-DotNetStep pack "src/$project" -c Release --no-build -o $feed

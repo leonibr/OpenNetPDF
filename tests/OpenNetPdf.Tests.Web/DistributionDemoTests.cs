@@ -75,7 +75,7 @@ public sealed class DistributionDemoTests
             Assert.Contains("MaxReferenceTraversalDepth", text);
             Assert.Contains("268,435,456", text);
             Assert.Contains("managed RFC 1950/1951", text);
-            Assert.Contains("verification deferred", text);
+            Assert.Contains("public-api-audit.md#first-release-support-decisions", text);
         }
     }
 
