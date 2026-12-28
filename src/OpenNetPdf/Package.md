@@ -44,12 +44,20 @@ await using var document = await preview.ValidateAsync();
 if (document.PageCount != preview.PageCount) throw new InvalidDataException();
 ```
 
-Keep the caller-owned readable, seekable stream at position zero initially and its bytes unchanged until the document is disposed. Preview requires `LeaveOpen = true` (the default). Validation rewinds the source and runs the full reader once with fresh counters under the original limits. Supply any password again. The synchronous pair is `OpenPreview` and `Validate`.
+Keep the caller-owned readable, seekable stream at position zero initially and its bytes unchanged until the document is disposed. Preview requires `LeaveOpen = true` (the default). Validation rewinds the source and runs the full reader once with fresh counters under the original limits. Use the default null password for supported unencrypted inputs. The synchronous pair is `OpenPreview` and `Validate`.
+
+For sparse page access, use `OpenLazy` or `OpenLazyAsync` on the same kind of
+stream. The reader resolves geometry and content-order text for selected pages.
+Match the I/O mode used at open, keep the source open and unchanged, and dispose
+the reader when finished. Page count and geometry remain provisional until
+`Validate` or `ValidateAsync` consumes the session and opens the full document.
+On-demand text extraction excludes encrypted PDFs, tagged structure and AcroForms.
 
 ## Choose the operation and limits
 
 - Read with `PdfDocument.Open` or `OpenAsync`. Keep the source stable until disposal. For a nonseekable input supply the matching scratch factory and a scratch limit. Streams stay open by default.
 - Use `GetPageText` and then `FindText` for literal search. Adjacent text runs can join across lines. Extraction follows PDF content order and does not perform OCR.
+- Set page stroke width, cap, join and dash pattern with `SetLineWidth`, `SetLineCap`, `SetLineJoin` and `SetLineDash`. The width and dash lengths are in user-space units.
 - Call `builder.ImportPages(source, [2, 0, 2])` to append three selected occurrences from a document with at least three pages. A failed import appends none. Already consumed work remains charged.
 - For reading, set `MaxInputBytes`, `MaxPages` and `Deadline` on `PdfOpenOptions`. Use `PdfBuildOptions` for builder limits and `PdfSaveOptions.MaxOutputBytes` to bound the final document. Use a separate unpublished destination and discard partial output after failure.
 - Catch `PdfException` and inspect `Code`, `Operation`, `FeatureId` and `LimitName`. For example, a save that exceeds its output budget reports `ResourceLimitExceeded` and `MaxOutputBytes`. Cancellation raises `OperationCanceledException`. Stream I/O failures can propagate directly.

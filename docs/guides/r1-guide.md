@@ -1,6 +1,6 @@
 # OpenNetPDF R1 consumer guide
 
-This guide defines the supported preview profiles and their limits. Performance verification deferred. Compatibility is limited to the profiles below.
+This guide defines the supported preview profiles and their limits. The [first-release support decisions](../public-api-audit.md#first-release-support-decisions) link to the member inventories and list what remains experimental.
 
 ## Units and paper sizes
 
@@ -72,7 +72,7 @@ inspection, malformed input and the input quota. These fixed recipes accept no
 arbitrary uploaded PDF. Demonstrating a refusal is not evidence that arbitrary
 uploads are safe.
 
-## Experimental on-demand page geometry
+## On-demand page access
 
 For a viewer that needs only a few pages, open a stable, readable, seekable stream at position zero with the default `LeaveOpen = true`. The caller owns the stream. Keep it open and unchanged for the entire workflow.
 
@@ -88,24 +88,13 @@ Pair `OpenLazy` with `GetPageInfo` for synchronous reads. Use zero-based indices
 
 Each lookup has its own work counter and deadline. Resolved objects remain charged to the session's storage and lifetime budgets. Repeated access to the last page reuses its geometry. Dispose the reader promptly. Operations are sequential. A wrong access mode or overlap raises `InvalidOperationException`. An invalid index or pre-cancelled request leaves the session usable. A failure during lookup, including cancellation, retires the reader.
 
-`Validate` or `ValidateAsync` consumes the session, frees its index and starts a fresh strict open under the same limits. Supply the password again for encrypted files. Counts, inherited geometry and page identity are provisional until validation. A malformed or empty subtree may give an incorrect preview or a deferred error. Use the full document for authoritative results. If every page is needed, the detached preview avoids retaining parser state.
+`Validate` or `ValidateAsync` consumes the session, frees its index and starts a fresh strict open under the same limits. Use the default null password for supported unencrypted files. Counts, inherited geometry and page identity are provisional until validation. A malformed or empty subtree may give an incorrect preview or a deferred error. Use the full document for authoritative results. If every page is needed, the detached preview avoids retaining parser state.
 
-### Extract or render one page
+### Extract text from one page
 
-`PdfLazyDocument.GetPageText` and `GetPageTextAsync` return detached text and glyphs. Rendering requires the separate OpenNetPdf.Rendering project. Call `PdfRasterizer.RenderLazy` or `RenderLazyAsync` and dispose the result to release the pixels. The preview package feed currently ships Core and Layout only.
+Use `PdfLazyDocument.GetPageText` or `GetPageTextAsync` for detached text and glyphs with the supported content-order extraction options. Match the I/O mode used at open, await each operation and keep the stream exclusively available to the session. Geometry and extraction share lifetime limits. Each extraction runs the content interpreter again.
 
-```csharp
-await using var source = File.OpenRead(path);
-using var reader = await PdfDocument.OpenLazyAsync(source, cancellationToken: token);
-var text = await reader.GetPageTextAsync(0, cancellationToken: token);
-using var image = await PdfRasterizer.RenderLazyAsync(reader, 0,
-    new PdfRenderOptions { Dpi = 96 }, token);
-Console.WriteLine($"{text.Text.Length} characters, {image.Width} by {image.Height} pixels");
-```
-
-The session resolves page geometry first and runs the selected page through the existing content interpreter with fresh decoder state. Both phases share lifetime limits. Text and rendering have their own operation limits. A second extraction or render processes content again. Match the I/O mode used at open, await each operation and keep the stream exclusively available to the session.
-
-This experimental path declines encrypted documents, structure trees and AcroForm catalogs. Rendering also declines pages with annotations because visible appearances depend on navigation processing. For these cases use strict open or consume the session with `ValidateAsync` before using the regular APIs. The normal font, color and resource limitations still apply. Errors on other pages can remain undetected until validation. Do not use a successful single-page operation to certify a file.
+The on-demand text path declines encrypted documents, structure trees and AcroForm catalogs. The normal font, color and resource limitations still apply. Errors on other pages can remain undetected until validation. Use strict open when you need the complete document validated. Rendering requires the separate OpenNetPdf.Rendering project.
 
 ## Preview page geometry
 
@@ -128,7 +117,7 @@ if (needContent)
 
 - Supply a caller-owned readable, seekable stream at position zero. Nonseekable inputs and `LeaveOpen = false` raise `ArgumentException`. Keep its bytes unchanged, keep the stream open and avoid concurrent access through document disposal. The preview itself needs no disposal.
 - Page indexes start at zero. Geometry and page count remain accessible without I/O after closing the source. Preview gives no content, compatibility or security assurance.
-- `Validate` and `ValidateAsync` rewind the stream and run the normal strict reader. Each pass has its own deadline and counters with the same configured limits. For encrypted files supply the password again during validation. The preview retains no password.
+- `Validate` and `ValidateAsync` rewind the stream and run the normal strict reader. Each pass has its own deadline and counters with the same configured limits. Pass the default null password for the supported unencrypted workflow. Password-protected reading is experimental.
 - A token cancelled before validation leaves the attempt available. Once validation starts, success, cancellation or failure consumes the attempt. Any concurrent or later attempt raises `InvalidOperationException`. Handle deferred `PdfException` and I/O failures just as for a direct open.
 
 ## Capability and limitation matrix
@@ -139,7 +128,7 @@ if (needContent)
 | 2 | `PdfDocumentBuilder.Create`, blank/multipage classic-xref Save/SaveAsync to a separate stream | `/features/PDF-003`; [Core contracts](../../src/OpenNetPdf/README.md) | Full output, not an in-place source rewrite; output publication belongs to the caller. |
 | 3 | Raw/Flate, bounded ordered ASCIIHex/ASCII85/Flate chains and selected TIFF/PNG predictors | `/features/PDF-002`, `/features/PDF-006/stream-features`; [filters](additional-filters.md) | Unsupported chains/predictor parameters refuse; R1 uses managed RFC 1950/1951 without a library-imposed host/patch gate. |
 | 4 | Xref streams, object streams and latest-revision inspection | `/features/PDF-006/stream-features`, `/features/PDF-004/revisions`; [Core reader](../../src/OpenNetPdf/README.md) | Selected strict classic/stream/hybrid revision structures; incremental saving is a later-train surface. |
-| 5 | Fixed-position paths, fills/strokes, transforms, clipping and saved graphics state | `/features/PDF-010`; [Core writer](../../src/OpenNetPdf/README.md) | Explicit page coordinates; no inferred layout or arbitrary rendered-output guarantee. |
+| 5 | Fixed-position paths, fills, strokes with width/cap/join/dash controls, transforms, clipping and saved graphics state | `/features/PDF-010`; [Core writer](../../src/OpenNetPdf/README.md) | Explicit page coordinates; no inferred layout or arbitrary rendered-output guarantee. |
 | 6 | Static TrueType embedding with ToUnicode, explicit per-font Full/Subset | `/features/PDF-012`; [font subsetting](font-subsetting.md) | Full by default; scoped printable-ASCII authoring, bounded composite closure and embedding rights. No silent Full fallback on a refused Subset. |
 | 7 | `GetPageText`/`GetPageTextAsync`, detached glyph metrics and literal search | `/features/PDF-030`; [async extraction](async-text-extraction.md) and matrix below | Declared text/encoding matrix only; no OCR, inferred reading order, Unicode normalization or visible-ink guarantee. |
 | 8 | Baseline Gray/RGB JPEG and selected PNG insertion with alpha masks | `/features/PDF-010#jpeg-registration`, `/features/PDF-014/png`; [JPEG](jpeg-images.md), [PNG](png-images.md) | PNG: selected 8-bit noninterlaced Gray/RGB/indexed/Gray-alpha/RGBA and tRNS. Adam7, ICC/APNG and other depths refuse. JPEG admission is not entropy sanitization. |

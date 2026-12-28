@@ -735,8 +735,8 @@ E public static OpenNetPdf.PdfVersionInfo OpenNetPdf.PdfDocument.InspectVersion(
 E public static System.Threading.Tasks.Task<OpenNetPdf.PdfVersionInfo> OpenNetPdf.PdfDocument.InspectVersionAsync(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public static OpenNetPdf.PdfDocument OpenNetPdf.PdfDocument.Open(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public static System.Threading.Tasks.Task<OpenNetPdf.PdfDocument> OpenNetPdf.PdfDocument.OpenAsync(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public static OpenNetPdf.PdfLazyDocument OpenNetPdf.PdfDocument.OpenLazy(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public static System.Threading.Tasks.Task<OpenNetPdf.PdfLazyDocument> OpenNetPdf.PdfDocument.OpenLazyAsync(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public static OpenNetPdf.PdfLazyDocument OpenNetPdf.PdfDocument.OpenLazy(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public static System.Threading.Tasks.Task<OpenNetPdf.PdfLazyDocument> OpenNetPdf.PdfDocument.OpenLazyAsync(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public static OpenNetPdf.PdfDocumentPreview OpenNetPdf.PdfDocument.OpenPreview(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public static System.Threading.Tasks.Task<OpenNetPdf.PdfDocumentPreview> OpenNetPdf.PdfDocument.OpenPreviewAsync(System.IO.Stream source, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public static OpenNetPdf.PdfDocument OpenNetPdf.PdfDocument.OpenRecovered(System.IO.Stream source, OpenNetPdf.PdfRecoveryOptions recoveryOptions, OpenNetPdf.PdfOpenOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
@@ -1352,15 +1352,15 @@ E public OpenNetPdf.PdfLabOptions.PdfLabOptions()
 E public System.ReadOnlyMemory<decimal> OpenNetPdf.PdfLabOptions.BlackPoint { get; init; }
 E public System.ReadOnlyMemory<decimal> OpenNetPdf.PdfLabOptions.Range { get; init; }
 E public System.ReadOnlyMemory<decimal> OpenNetPdf.PdfLabOptions.WhitePoint { get; init; }
-E public sealed class OpenNetPdf.PdfLazyDocument : System.IDisposable
-E public OpenNetPdf.PdfDocument OpenNetPdf.PdfLazyDocument.Validate(System.ReadOnlyMemory<char>? password = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public OpenNetPdf.PdfPageInfo OpenNetPdf.PdfLazyDocument.GetPageInfo(int pageIndex, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public System.Threading.Tasks.Task<OpenNetPdf.PdfDocument> OpenNetPdf.PdfLazyDocument.ValidateAsync(System.ReadOnlyMemory<char>? password = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public System.Threading.Tasks.ValueTask<OpenNetPdf.PdfPageInfo> OpenNetPdf.PdfLazyDocument.GetPageInfoAsync(int pageIndex, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public OpenNetPdf.PdfPageText OpenNetPdf.PdfLazyDocument.GetPageText(int pageIndex, OpenNetPdf.PdfTextExtractionOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public System.Threading.Tasks.Task<OpenNetPdf.PdfPageText> OpenNetPdf.PdfLazyDocument.GetPageTextAsync(int pageIndex, OpenNetPdf.PdfTextExtractionOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public int OpenNetPdf.PdfLazyDocument.PageCount { get; }
-E public void OpenNetPdf.PdfLazyDocument.Dispose()
+S public sealed class OpenNetPdf.PdfLazyDocument : System.IDisposable
+S public OpenNetPdf.PdfDocument OpenNetPdf.PdfLazyDocument.Validate(System.ReadOnlyMemory<char>? password = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public OpenNetPdf.PdfPageInfo OpenNetPdf.PdfLazyDocument.GetPageInfo(int pageIndex, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public System.Threading.Tasks.Task<OpenNetPdf.PdfDocument> OpenNetPdf.PdfLazyDocument.ValidateAsync(System.ReadOnlyMemory<char>? password = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public System.Threading.Tasks.ValueTask<OpenNetPdf.PdfPageInfo> OpenNetPdf.PdfLazyDocument.GetPageInfoAsync(int pageIndex, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public OpenNetPdf.PdfPageText OpenNetPdf.PdfLazyDocument.GetPageText(int pageIndex, OpenNetPdf.PdfTextExtractionOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public System.Threading.Tasks.Task<OpenNetPdf.PdfPageText> OpenNetPdf.PdfLazyDocument.GetPageTextAsync(int pageIndex, OpenNetPdf.PdfTextExtractionOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public int OpenNetPdf.PdfLazyDocument.PageCount { get; }
+S public void OpenNetPdf.PdfLazyDocument.Dispose()
 E public sealed class OpenNetPdf.PdfLineAnnotationDefinition : OpenNetPdf.PdfMarkupAnnotationDefinition
 E public OpenNetPdf.PdfLineAnnotationDefinition.PdfLineAnnotationDefinition(OpenNetPdf.PdfPageBox Rectangle, OpenNetPdf.PdfAnnotationPoint Start, OpenNetPdf.PdfAnnotationPoint End)
 E public OpenNetPdf.PdfAnnotationBorder OpenNetPdf.PdfLineAnnotationDefinition.Border { get; init; }
@@ -1419,10 +1419,10 @@ S public static decimal OpenNetPdf.PdfLength.FromMeters(decimal length)
 S public static decimal OpenNetPdf.PdfLength.FromMillimeters(decimal length)
 S public static decimal OpenNetPdf.PdfLength.FromPicas(decimal length)
 S public static decimal OpenNetPdf.PdfLength.ToPoints(decimal length, OpenNetPdf.PdfLengthUnit unit)
-E public enum OpenNetPdf.PdfLineCap : int
-E OpenNetPdf.PdfLineCap.Butt = 0
-E OpenNetPdf.PdfLineCap.Round = 1
-E OpenNetPdf.PdfLineCap.Square = 2
+S public enum OpenNetPdf.PdfLineCap : int
+S OpenNetPdf.PdfLineCap.Butt = 0
+S OpenNetPdf.PdfLineCap.Round = 1
+S OpenNetPdf.PdfLineCap.Square = 2
 E public enum OpenNetPdf.PdfLineEndingStyle : int
 E OpenNetPdf.PdfLineEndingStyle.Butt = 6
 E OpenNetPdf.PdfLineEndingStyle.Circle = 2
@@ -1434,10 +1434,10 @@ E OpenNetPdf.PdfLineEndingStyle.ReverseClosedArrow = 8
 E OpenNetPdf.PdfLineEndingStyle.ReverseOpenArrow = 7
 E OpenNetPdf.PdfLineEndingStyle.Slash = 9
 E OpenNetPdf.PdfLineEndingStyle.Square = 1
-E public enum OpenNetPdf.PdfLineJoin : int
-E OpenNetPdf.PdfLineJoin.Bevel = 2
-E OpenNetPdf.PdfLineJoin.Miter = 0
-E OpenNetPdf.PdfLineJoin.Round = 1
+S public enum OpenNetPdf.PdfLineJoin : int
+S OpenNetPdf.PdfLineJoin.Bevel = 2
+S OpenNetPdf.PdfLineJoin.Miter = 0
+S OpenNetPdf.PdfLineJoin.Round = 1
 E public sealed class OpenNetPdf.PdfLinearizationLimits
 E public OpenNetPdf.PdfLinearizationLimits.PdfLinearizationLimits()
 E public long OpenNetPdf.PdfLinearizationLimits.MaxLinearizationAccountedStorageBytes { get; init; }
@@ -2178,10 +2178,10 @@ S public void OpenNetPdf.PdfPageBuilder.SetFillGray(decimal gray, System.Threadi
 E public void OpenNetPdf.PdfPageBuilder.SetFillPattern(OpenNetPdf.PdfPattern pattern, OpenNetPdf.PdfColorSpace underlyingSpace, System.ReadOnlyMemory<decimal> components, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void OpenNetPdf.PdfPageBuilder.SetFillPattern(OpenNetPdf.PdfPattern pattern, System.ReadOnlyMemory<decimal> components = default(System.ReadOnlyMemory<decimal>), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 S public void OpenNetPdf.PdfPageBuilder.SetFillRgb(decimal red, decimal green, decimal blue, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public void OpenNetPdf.PdfPageBuilder.SetLineCap(OpenNetPdf.PdfLineCap cap, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public void OpenNetPdf.PdfPageBuilder.SetLineDash(System.ReadOnlySpan<decimal> pattern, decimal phase = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public void OpenNetPdf.PdfPageBuilder.SetLineJoin(OpenNetPdf.PdfLineJoin join, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-E public void OpenNetPdf.PdfPageBuilder.SetLineWidth(decimal width, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public void OpenNetPdf.PdfPageBuilder.SetLineCap(OpenNetPdf.PdfLineCap cap, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public void OpenNetPdf.PdfPageBuilder.SetLineDash(System.ReadOnlySpan<decimal> pattern, decimal phase = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public void OpenNetPdf.PdfPageBuilder.SetLineJoin(OpenNetPdf.PdfLineJoin join, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+S public void OpenNetPdf.PdfPageBuilder.SetLineWidth(decimal width, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void OpenNetPdf.PdfPageBuilder.SetOverprint(OpenNetPdf.PdfOverprintOptions options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void OpenNetPdf.PdfPageBuilder.SetRenderingIntent(OpenNetPdf.PdfRenderingIntent intent, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
 E public void OpenNetPdf.PdfPageBuilder.SetStrokeCmyk(decimal cyan, decimal magenta, decimal yellow, decimal black, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))

@@ -27,8 +27,16 @@ text extraction/literal search, JPEG/PNG images and alpha, page import/merge/spl
 structural page edits, text stamps, Document Info, paragraph/table/invoice layout,
 and the delivered async/scratch workflows. The guide's matrix defines exact
 supported inputs, resource limits, ownership and diagnosed refusals. Strict Open
-admits selected PDF 1.4 through 1.7 inputs. If Document Info is present, its
-supported text fields use UTF-16BE with a byte-order mark.
+covers selected unencrypted PDF 1.4 through 1.7 profiles. Supported Document Info
+text fields accept PDFDocEncoding or UTF-16BE with a byte-order mark. Core also
+supports absolute length conversions and named page sizes, plus provisional page
+count and geometry through OpenPreview and OpenPreviewAsync. Use Validate or
+ValidateAsync for a strict open after preview. OpenLazy and OpenLazyAsync support
+on-demand geometry and content-order text for selected unencrypted PDFs. Page
+vector strokes support line widths, caps, joins and dashes.
+
+See the [first-release support decisions](../public-api-audit.md#first-release-support-decisions)
+for the shipped packages, supported member inventories and experimental workflows.
 
 ## Independent checks on Linux x64
 

@@ -5,5 +5,5 @@ Run `dotnet run --project samples/OpenNetPdf.Samples.Web` from the repository ro
 The sample uses project references and fixed fixtures. Some demonstrations cover experimental APIs. See the [preview scope](../../docs/guides/r1-guide.md) for supported profiles and limitations.
 
 The gallery uses validated documents. For an experimental on-demand alternative,
-see the [single-page text and raster example](../../docs/guides/r1-guide.md#extract-or-render-one-page)
+see the [single-page rendering guide](../../src/OpenNetPdf.Rendering/README.md#experimental-single-page-rendering)
 and the [runnable comparison](../../tests/integration/LazyContent/README.md).

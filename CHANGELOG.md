@@ -16,6 +16,8 @@ The first preview targets .NET 10. Core supports selected PDF reading, writing, 
 
 Document information now accepts PDFDocEncoding text and preserves supported creation and modification dates. This includes the creator, producer and creation date in the PDFsharp two-page comparison file.
 
+Core supports on-demand page geometry and content-order text for selected unencrypted PDFs through `OpenLazy` and `OpenLazyAsync`. Page authoring supports stroke widths, caps, joins and dash patterns. See the [first-release support decisions](docs/public-api-audit.md#first-release-support-decisions).
+
 Explore the [five-example gallery](docs/gallery/README.md) and [matched package benchmarks](docs/benchmarks/README.md). Experimental database streaming and the native companion package remain separate from these two NuGet packages.
 
 See the [scope and exclusions](docs/guides/r1-guide.md). Rendering, signing, sanitization and tagged structure editing are outside the preview contract. Prerelease APIs may change. No throughput or memory baseline is claimed.

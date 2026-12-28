@@ -115,8 +115,8 @@ remains deferred.
 
 ## Experimental single-page rendering
 
-Use [RenderLazy and RenderLazyAsync](../../docs/guides/r1-guide.md#extract-or-render-one-page)
-with a matching synchronous or asynchronous lazy reader. They preserve the original
+Use `RenderLazy` or `RenderLazyAsync` with a matching synchronous or asynchronous
+[on-demand page reader](../../docs/guides/r1-guide.md#on-demand-page-access). They preserve the original
 zero-based page index and require a stable caller-owned stream. The selected page
 must have no annotations. Encrypted, tagged-structure and AcroForm documents
 require full open. Dispose the returned pixels. See the

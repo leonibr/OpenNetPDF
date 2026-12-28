@@ -1076,11 +1076,11 @@ Web sample demonstrates this package at /features/PDF-054.
 
 ## Page preview and deferred validation
 
-For sparse page access, the experimental [on-demand page reader](../../docs/guides/r1-guide.md#experimental-on-demand-page-geometry)
+For sparse page access, the [on-demand page reader](../../docs/guides/r1-guide.md#on-demand-page-access)
 retains the index until disposal or validation. Pair `OpenLazyAsync` with
 `GetPageInfoAsync`, or `OpenLazy` with `GetPageInfo`. Page counts and geometry
 are provisional until a strict open succeeds. The same reader can
-[extract page text](../../docs/guides/r1-guide.md#extract-or-render-one-page)
+[extract page text](../../docs/guides/r1-guide.md#extract-text-from-one-page)
 with `GetPageText` or `GetPageTextAsync`. See the
 [page content benchmark](../../tests/integration/LazyContent/README.md) for measurements and test commands.
 

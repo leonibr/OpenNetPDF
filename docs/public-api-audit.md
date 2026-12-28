@@ -1,14 +1,14 @@
 # OpenNetPDF public API review
 
-This is the proposed support boundary for the unpublished 0.1.0-alpha.1 packages.
+This is the support boundary for the unpublished 0.1.0-alpha.1 packages.
 The [Core inventory](../api-baselines/OpenNetPdf.txt) and [Layout inventory](../api-baselines/OpenNetPdf.Layout.txt)
 classify each public type and declared public member. Review individual overloads and
 option properties before relying on them. A supported type can contain experimental members.
 
 | Classification | Core types | Core members | Layout types | Layout members |
 | --- | ---: | ---: | ---: | ---: |
-| S · Supported | 46 | 383 | 21 | 231 |
-| E · Experimental | 392 | 3,293 | 33 | 380 |
+| S · Supported | 49 | 403 | 21 | 231 |
+| E · Experimental | 389 | 3,273 | 33 | 380 |
 | I · Implementation-only | 0 | 2 | 0 | 0 |
 | Total | 438 | 3,678 | 54 | 611 |
 
@@ -22,7 +22,7 @@ Core supports `PdfLength`, `PdfLengthUnit`, fixed conversion factors and additio
 
 ## Deferred validation
 
-The additive `PdfDocument.OpenPreview` and `OpenPreviewAsync` APIs expose only page geometry and count. The [preview contract](guides/r1-guide.md#preview-page-geometry) requires a stable caller-owned source. The experimental `OpenLazy` and `OpenLazyAsync` keep the index alive and resolve page geometry and text on demand. Both lazy text methods are experimental. Existing full opens retain their validation and ownership semantics.
+The additive `PdfDocument.OpenPreview` and `OpenPreviewAsync` APIs expose only page geometry and count. The [preview contract](guides/r1-guide.md#preview-page-geometry) requires a stable caller-owned source. [On-demand page access](guides/r1-guide.md#on-demand-page-access) through `OpenLazy` and `OpenLazyAsync` supports geometry and content-order text for selected inputs. The index stays alive until disposal or validation. Existing full opens retain their validation and ownership semantics.
 
 ## Document information compatibility
 
@@ -44,32 +44,46 @@ direct DLL references and assembly-name lookups. Type names, members, parameter
 names and exception data keys are preserved. See the [repository naming map](naming.md) for the
 new project paths.
 
-## Recommended boundary for the first release
+## First-release support decisions
 
 | Workflow | Supported entry points | Boundary |
 | --- | --- | --- |
-| Open and inspect | `PdfDocument.Open`, `GetPageInfo`, `GetDocumentInfo`, `InspectStreamFeatures` | Use the supported properties in `PdfOpenOptions`. Recovery is experimental. |
+| Open and inspect | `PdfDocument.Open` and `OpenAsync`, page count and geometry, Document Info and stream feature inspection | Selected unencrypted PDFs and only the supported options in the inventory. Stream feature inspection inventories declarations. |
+| Preview geometry | `OpenPreview` and `OpenPreviewAsync`, followed by `Validate` or `ValidateAsync` when full opening is required | Geometry and page count are provisional. Keep the seekable source available for validation. Use `OpenLazy` or `OpenLazyAsync` for provisional geometry and content-order text on selected pages. |
+| Measurements | `PdfLength`, `PdfLengthUnit` and named `PdfPageSize` presets | Absolute lengths in PDF points. Custom builder page sizes round to whole points. |
 | Extract and search | `GetPageText`, `PdfPageText.FindText` | Search uses content order. `AllContent` is supported and `VisibleOnly` is experimental. |
-| Create and draw | `PdfDocumentBuilder.Create`, `AddPage`, `PdfPageBuilder.DrawText`, `DrawImage`, path and paint methods | Use supported TrueType, JPEG and PNG profiles. Check individual options in the inventory. |
-| Assemble | `ImportPages`, `ReorderPages`, `RemovePage`, `ResizePage`, `AddTextStamp` | The simple removal overload is supported. Overloads that also manage navigation or structure are experimental. |
-| Save | `Save`, `SaveAsync`, `PdfSaveReport` | Set `MaxOutputBytes` to bound output. Discard partial output on failure. |
+| Create and draw | `PdfDocumentBuilder.Create`, `AddPage`, `PdfPageBuilder.DrawText`, `DrawImage`, path and paint methods | Use supported static TrueType fonts, baseline Gray/RGB JPEG and selected PNG profiles, including PNG alpha masks. General opacity and blend modes are experimental. |
+| Assemble | `ImportPages`, `ReorderPages`, `RemovePage`, `SetPageRotation`, `SetPageCropBox`, `ResizePage`, `AddTextStamp` | Page edits cover content and geometry. Crop retains hidden content. Text stamps support opaque overlays and underlays. Overloads that also manage navigation or structure are experimental. |
+| Save | `Save`, `SaveAsync`, `PdfSaveReport` | Write a complete document to a separate destination. Use supported stream and scratch options, set `MaxOutputBytes` and discard partial output on failure. |
 | Paginate | `PdfParagraphLayout` and `PdfTableReportLayout` planning and emission | Use `OpenNetPdf.Layout.PdfTableCell` for authoring. The extraction type `OpenNetPdf.PdfTableCell` is experimental. |
 
-Keep the current classifications for `0.1.0-alpha.1`. The supported surface
-covers opening, creating and assembling a document and, with Layout, planning and
-emitting a report. Include sync and async entry points where listed in the inventory.
+The two inventories are authoritative down to individual overloads, properties and enum values. The preview supports 704 entries across both packages, including 70 types and 634 members. The workflows above apply to the sync and async variants classified as supported. For example, the password parameter on `Validate` is present in the signature. The supported workflow uses it with the default null value on unencrypted input.
+
+### Promotions after evidence review
+
+| Workflow | Promoted | Evidence and scope |
+| --- | --- | --- |
+| On-demand page access | `OpenLazy`, `OpenLazyAsync`, `PdfLazyDocument` and all eight declared members | [DocumentPreviewTests](../tests/OpenNetPdf.Tests.Core/DocumentPreviewTests.cs) covers sync and async geometry and text, reference output, skipped malformed pages, work limits, cancellation, caller ownership and strict validation. Support is limited to the documented unencrypted inputs and supported content-order extraction options. |
+| Page stroke styles | `SetLineWidth`, `SetLineCap`, `SetLineJoin`, `SetLineDash`, plus `PdfLineCap`, `PdfLineJoin` and their six values | [LineStyleAuthoringTests](../tests/OpenNetPdf.Tests.Core/LineStyleAuthoringTests.cs) verifies sync and async serialization, scoped graphics state, dash pattern ownership, and that rejected values leave output unchanged. This covers page authoring. |
+
+### Experimental APIs that remain in the packages
 
 | Keep experimental | Reason |
 | --- | --- |
 | Recovery, incremental writes, optimization and linearization | Admission, rewrite and preservation behavior need their own compatibility evidence. |
-| Encryption, signing, redaction and sanitization | These workflows need independent verification of their security and output guarantees. |
+| Password-protected PDF opening, encryption, signing, redaction and sanitization | These workflows need independent verification of their security and output guarantees. |
 | Forms, annotations, attachments, navigation and tagged structure | Document relationships and preservation need explicit support boundaries. The preview's basic page edits cover page content and geometry. |
 | Visible-only extraction, pattern search, reading-order analysis and table extraction | The supported extraction contract is content-order text and glyph metrics with ordinal literal search. |
-| Rendering, broader color and graphics profiles, advanced font handling and `PdfFlow*` | The initial graphics and layout contracts cover the documented resource profiles and paragraph and table pagination. |
+| Broader color and graphics profiles, advanced font handling and `PdfFlow*` | The initial graphics and layout contracts cover the documented resource profiles and paragraph and table pagination. |
 
-The Folio experiment adds line caps, joins, dashes and widths, Unicode glyph
-advance measurement, trim and bleed boxes, and an option to defer direct-shading
-geometry validation. These APIs are experimental. Existing callers need no migration.
+| Candidate for a later promotion | Remaining verification |
+| --- | --- |
+| General transparency, shading and blend modes | The illustrated reports and pixel checks exercise selected options. They do not cover the full set of graphics-state combinations, including custom masks, isolation and knockout. |
+| Unicode glyph advances and advanced font APIs | Check agreement between measurement, emitted glyph placement and text extraction across supported scripts and font profiles. |
+| Trim and bleed boxes | Verify the box contract through creation, page import and resizing, then check the result with an independent reader. |
+| Deferred direct-shading validation | Define the broader shading contract and verify failures across the supported output paths before exposing the timing option as supported. |
+
+The inventories classify each remaining experimental entry. The decision applies to the tested paths above. Layout classifications remain as reviewed for the first release.
 
 Keep the caller-supplied scratch interfaces supported because they enable the
 documented nonseekable stream workflows. Keep stream feature inspection supported
@@ -84,15 +98,15 @@ experimental. For removal, support `RemovePage(int, CancellationToken)`. The
 overloads that manage navigation or structure stay experimental. Keep the two
 exception factories classified as implementation-only.
 
-The largest review decisions concern the shared Core types. Of 156 declared members
-on `PdfDocumentBuilder`, 23 are supported. The corresponding counts are 11 of 51 on
-`PdfDocument` and 17 of 44 on `PdfPageBuilder`. Only 29 of 134 `PdfOpenOptions`
-properties and 17 of 115 `PdfBuildOptions` properties are in scope. Start with
-[the settings for your task](../README.md#configure-a-workflow).
+Use the chart, Harbor Ceramics invoice and three-page statement to demonstrate supported workflows. The Grid at Dusk and How a Leaf Learns Summer may appear in the gallery with a visible experimental graphics label. Keep known-defective tagged list numbering and text-flow operations out of the quickstart, package examples and supported workflows.
 
-Keep the parameter name `token` on `PdfTableReportLayout.Emit` for now. Changing it
-to `cancellationToken` would break named arguments. No proposed visibility reductions,
-type removals or parameter renames have been applied.
+### Projects outside the preview packages
+
+Publish only Core and Layout. Keep the separate rendering, SVG import and export, text, graphics, redaction, sanitization and signatures projects outside the first package release. Report Studio, HTML conversion, the browser playground, the specialized database writer and the native companion are separate initiatives. The SQLite download test covers streaming in the sample application.
+
+### Compatibility for this preview
+
+Retain current public signatures, including the experimental entries and the two implementation-only factories. Keep existing parameter names, including `token` on `PdfTableReportLayout.Emit`. Use the inventories and documentation to mark support. Blanket compiler diagnostics would change the build experience for early consumers and are outside this decision.
 
 ## Verification and documentation
 

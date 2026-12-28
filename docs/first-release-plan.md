@@ -11,7 +11,7 @@ Proposed version **0.1.0-alpha.1** for .NET 10. The release should let a develop
 | GitHub release | Versioned notes, sample PDFs, benchmark report, accessible results tables and checksums |
 | Public sample page | Static gallery with previews, downloads and source links pinned to the release |
 
-Keep Report Studio, HTML experiments, the specialized database writer and the native companion package outside the first NuGet release. Identify experimental public members using the [API review](public-api-audit.md). Describe support for each showcased feature individually.
+Keep Report Studio, HTML experiments, the specialized database writer and the native companion package outside the first NuGet release. Use the [first-release support decisions and member inventories](public-api-audit.md#first-release-support-decisions) to identify supported and experimental APIs. Describe support for each showcased feature individually.
 
 ## 1. Establish the release identity
 
