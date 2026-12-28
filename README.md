@@ -4,7 +4,7 @@
 
 Create, inspect and assemble PDFs in C# on **.NET 10**. Draw vector graphics, embed fonts and images, and arrange paragraphs and tables across pages. Core has no NuGet dependencies.
 
-[![Build and test](https://github.com/leonibr/NPDF/actions/workflows/ci.yml/badge.svg)](https://github.com/leonibr/NPDF/actions/workflows/ci.yml)
+[![Build and test](https://github.com/leonibr/OpenNetPDF/actions/workflows/ci.yml/badge.svg)](https://github.com/leonibr/OpenNetPDF/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-13685c)](LICENSE)
 
 **0.1.0-alpha.1 · Unpublished preview** &nbsp; [Sample gallery](docs/gallery/README.md) · [Supported operations and limits](docs/guides/r1-guide.md) · [Benchmarks](docs/benchmarks/README.md)

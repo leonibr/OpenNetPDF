@@ -19,17 +19,16 @@ Project files use the same name as their containing folder. The solution is
 
 ## GitHub and website
 
-Use `OpenNetPDF` as the GitHub repository name. Confirm the owner and access to
-the source repository before changing its GitHub settings. The current
-`leonibr/NPDF` URL is the previous identity.
+The release uses [leonibr/OpenNetPDF](https://github.com/leonibr/OpenNetPDF)
+as its GitHub repository identity. The previous repository name was
+`leonibr/NPDF`.
 
 For a GitHub Pages project site, use the `/OpenNetPDF/` base path. For a custom
 domain serving the site at its root, use `/`. See the [website build instructions](../website/README.md#static-hosting).
 
-After the repository URL is confirmed, update the shared Git remote, the README
-CI badge, the project and source URLs in `src/Package.props`, and the GitHub links
-in the landing page and gallery. Inspect both packed NuGet manifests and verify
-the generated site links before publication.
+The Git remote, README CI badge, NuGet project and source URLs, landing page,
+and gallery use the same repository identity. Inspect both packed NuGet
+manifests and verify the public links after the GitHub repository is available.
 
 ## Consumer names
 
