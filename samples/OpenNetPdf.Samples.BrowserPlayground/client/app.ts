@@ -93,7 +93,7 @@ function execute() {
   const submitted = editor.getValue();
   const start = performance.now();
   if (runs >= 10) retire();
-  const cold = !worker;
+  const cold = !worker?.isReady;
   worker = compiler();
   runs++;
   run.disabled = true;

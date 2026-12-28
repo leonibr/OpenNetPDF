@@ -71,7 +71,7 @@ export function enableSuggestions(getCompiler: () => CompilerSession) {
           const {data} = event as MessageEvent;
           if (data.request === request) done(data.symbols);
         };
-        const timeout = window.setTimeout(() => done([]), 15000);
+        const timeout = window.setTimeout(() => done([]), compiler.isReady ? 15000 : 45000);
         const cancellation = token.onCancellationRequested(() => done([]));
         compiler.addEventListener('message', receive);
         compiler.postMessage({request, source: code, offset});

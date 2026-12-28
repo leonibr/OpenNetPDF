@@ -19,6 +19,7 @@ async function start() {
 }
 
 const ready = start();
+void ready.then(() => self.postMessage({runtimeReady: true}), () => {});
 // .NET 10 checks for an existing onmessage property during worker startup.
 self.addEventListener('message', async event => {
   const {data} = event as MessageEvent<string | {request: number, source: string, offset: number}>;

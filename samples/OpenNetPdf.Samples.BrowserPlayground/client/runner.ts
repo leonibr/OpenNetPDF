@@ -21,7 +21,7 @@ window.addEventListener('message', event => {
     } else if (data?.pdf instanceof Uint8Array) {
       if (data.pdf.byteLength <= 2_097_152) port.postMessage(data, [data.pdf.buffer]);
       else port.postMessage({error: 'The PDF exceeds the 2 MiB preview limit.'});
-    } else if (data?.ready === true || typeof data?.error === 'string' ||
+    } else if (data?.runtimeReady === true || data?.ready === true || typeof data?.error === 'string' ||
         (typeof data?.request === 'number' && Array.isArray(data.symbols))) {
       port.postMessage(data);
     }

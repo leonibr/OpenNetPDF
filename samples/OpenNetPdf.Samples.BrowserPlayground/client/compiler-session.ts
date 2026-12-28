@@ -2,11 +2,17 @@
 export class CompilerSession extends EventTarget {
   private readonly frame = document.createElement('iframe');
   private readonly channel = new MessageChannel();
+  private runtimeReady = false;
+  get isReady() { return this.runtimeReady; }
   onmessage?: (event: MessageEvent) => void;
 
   constructor() {
     super();
     this.channel.port1.onmessage = ({data}: MessageEvent) => {
+      if (data?.runtimeReady === true) {
+        this.runtimeReady = true;
+        return;
+      }
       const event = new MessageEvent('message', {data});
       this.dispatchEvent(event);
       this.onmessage?.(event);

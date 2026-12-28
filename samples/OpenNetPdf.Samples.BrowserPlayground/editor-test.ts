@@ -20,7 +20,7 @@ for (const engine of [chromium, firefox]) {
     await page.keyboard.type('.');
     const list = page.locator('.suggest-widget.visible');
     await page.keyboard.type('AddPa');
-    await list.waitFor({timeout: 12000});
+    await list.waitFor({timeout: 50000});
     await list.getByText('AddPage', {exact: true}).first().waitFor();
     await page.keyboard.press('Enter');
     assert.ok((await page.locator('.view-line').last().innerText()).includes('pdf.AddPage'));
