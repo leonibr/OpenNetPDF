@@ -29,4 +29,4 @@ The browser checks cover five widths, theme persistence, keyboard dismissal, the
 
 ## Static hosting
 
-The build stages the gallery in `artifacts/site-public` and emits only the site into `artifacts/site`. Keep the rest of `artifacts/` private. For a project path, use `SITE_BASE=/NPDF/ npm run build` and preview with the same environment setting. Set `SITE_URL=http://localhost:4321/NPDF/` when testing that path. A custom domain at the root uses the default base. Confirm the GitHub repository link and release version before publishing.
+The build stages the gallery in `artifacts/site-public` and emits only the site into `artifacts/site`. Keep the rest of `artifacts/` private. For a project path, use `SITE_BASE=/OpenNetPDF/ npm run build` and preview with the same environment setting. Set `SITE_URL=http://localhost:4321/OpenNetPDF/` when testing that path. A custom domain at the root uses the default base. Confirm the GitHub repository link and release version before publishing.

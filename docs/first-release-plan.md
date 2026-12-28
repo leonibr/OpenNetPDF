@@ -15,7 +15,7 @@ Keep Report Studio, HTML experiments, the specialized database writer and the na
 
 ## 1. Establish the release identity
 
-- [ ] Confirm the intended GitHub owner, repository visibility, default branch and final URL. The current remote uses `leonibr/NPDF`. Decide whether to rename it to `OpenNetPDF` before embedding links or creating badges.
+- [ ] Use `OpenNetPDF` as the repository name. Confirm the owner, visibility, default branch, and access to the previous repository at `leonibr/NPDF`. Update release links and metadata using the [naming map](naming.md#github-and-website).
 - [ ] Verify availability and publishing rights for both NuGet IDs, the author and owner accounts, and the proposed version. Check the release commit and tag against GitHub and the feeds.
 - [ ] Review tracked files and history for credentials, private data, generated output, large binaries and redistributable assets. Reconcile pending work separately. Include license notices and attribution for all published fonts, photographs and fixtures.
 - [ ] Check private vulnerability reporting, branch protections and release permissions. Add bug and feature templates that request synthetic reproductions and discourage uploading confidential PDFs.

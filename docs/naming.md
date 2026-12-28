@@ -17,6 +17,20 @@ Project files use the same name as their containing folder. The solution is
 | API inventories | `api/PdfLibrary.Core.txt` and `api/PdfLibrary.Layout.txt` | `api-baselines/OpenNetPdf.txt` and `api-baselines/OpenNetPdf.Layout.txt` |
 | User guides | `docs/implementation/examples` | `docs/guides` |
 
+## GitHub and website
+
+Use `OpenNetPDF` as the GitHub repository name. Confirm the owner and access to
+the source repository before changing its GitHub settings. The current
+`leonibr/NPDF` URL is the previous identity.
+
+For a GitHub Pages project site, use the `/OpenNetPDF/` base path. For a custom
+domain serving the site at its root, use `/`. See the [website build instructions](../website/README.md#static-hosting).
+
+After the repository URL is confirmed, update the shared Git remote, the README
+CI badge, the project and source URLs in `src/Package.props`, and the GitHub links
+in the landing page and gallery. Inspect both packed NuGet manifests and verify
+the generated site links before publication.
+
 ## Consumer names
 
 | Component | NuGet package ID | C# namespace | Assembly |
@@ -33,7 +47,7 @@ and consumes Core through NuGet.
 
 Consumers upgrading from the old namespaces must update their package references,
 imports, qualified names and reflection strings, then recompile. The API
-inventories retain the same support classifications. Their filenames follow the
+inventories record the preview support classifications. Their filenames follow the
 NuGet IDs, while IntelliSense filenames follow the assemblies.
 
 The fixture IDs, fixture bytes and historical evidence manifests retain the paths
