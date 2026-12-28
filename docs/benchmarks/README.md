@@ -21,7 +21,24 @@ Open `artifacts/preview-benchmark/index.html` or `comparison.pdf`. The accessibl
 
 ## Deferred validation
 
-The fourth page reports `OpenPreview` and `OpenPreview` followed immediately by `Validate`. Compare these separately from the full-reader rankings. A preview checks the page tree and geometry while deferring content checks. Immediate validation adds a second pass. The raw `preview-*.json` and `promote-*.json` measurements are in the same output directory as the full reader results.
+The deferred-validation section reports `OpenPreview` and `OpenPreview` followed immediately by `Validate`. Compare these separately from the full-reader rankings. A preview checks the page tree and geometry while deferring content checks. Immediate validation adds a second pass. The raw `preview-*.json` and `promote-*.json` measurements are in the same output directory as the full reader results.
+
+## Include archived streaming experiments
+
+To add the historical SQLite results, pass the combined experiment's
+`results.md` when rendering the verified package results.
+
+```sh
+node tests/integration/DatabaseReports/package-report.mjs --experiments artifacts/combined/results.md
+```
+
+The summary labels package and archived measurements separately. The additional
+pages include matched two-page and 1,000-page SQLite report generation and the
+500 MB existing-file delivery test. The specialized streaming writer and Native
+AOT host were experimental implementations. The benchmark records the SHA-256
+of the archived source so readers can trace the results. See the
+[combined experiment instructions](../../tests/integration/DocumentComparison/README.md)
+for how the archived measurements were collected.
 
 ## Read the numbers
 
