@@ -1,6 +1,8 @@
 # OpenNetPDF package identity, dependencies and redistribution
 
-Use the [local feed instructions](../../README.md) for the unpublished preview.
+Install the preview from NuGet.org or use the local feed from the
+[GitHub prerelease bundle](https://github.com/leonibr/OpenNetPDF/releases/tag/v0.1.0-alpha.1).
+See the [installation instructions](../../README.md#install).
 
 Try the shared Web journey at `/release/distribution`: obtain the exact embedded
 first-party licence and aggregate third-party notices, then follow the existing

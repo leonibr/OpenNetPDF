@@ -36,7 +36,7 @@ For a report project, use `OpenNetPdf.Layout` in the package command. It install
 
 ### From an extracted preview bundle
 
-If you received a preview bundle, extract it to a fresh folder outside any source checkout. Open a terminal in the folder that contains both `.nupkg` files, then run:
+Download the offline bundle from the [GitHub prerelease](https://github.com/leonibr/OpenNetPDF/releases/tag/v0.1.0-alpha.1). Extract it to a fresh folder outside any source checkout. Open a terminal in the folder that contains both `.nupkg` files, then run:
 
 ```sh
 dotnet new console -n FirstChart -f net10.0 --no-restore

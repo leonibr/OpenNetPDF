@@ -1,6 +1,6 @@
 # OpenNetPDF public API review
 
-This is the support boundary for the unpublished 0.1.0-alpha.1 packages.
+This is the support boundary for the published 0.1.0-alpha.1 preview packages.
 The [Core inventory](../api-baselines/OpenNetPdf.txt) and [Layout inventory](../api-baselines/OpenNetPdf.Layout.txt)
 classify each public type and declared public member. Review individual overloads and
 option properties before relying on them. A supported type can contain experimental members.

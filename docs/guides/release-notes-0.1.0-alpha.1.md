@@ -1,6 +1,9 @@
 # OpenNetPDF 0.1.0-alpha.1
 
-This unpublished .NET 10 preview includes Core and optional Layout. See [installation](../../README.md) and the [consumer guide](r1-guide.md).
+This .NET 10 preview includes Core and optional Layout. See
+[installation](../../README.md#install) and the [consumer guide](r1-guide.md).
+The [GitHub prerelease](https://github.com/leonibr/OpenNetPDF/releases/tag/v0.1.0-alpha.1)
+includes the offline bundle, sample gallery and benchmark downloads.
 
 ## Packages and usage
 

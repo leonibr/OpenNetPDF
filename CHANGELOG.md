@@ -1,6 +1,11 @@
 # Release notes
 
-## 0.1.0-alpha.1 (unpublished)
+## 0.1.0-alpha.1 (preview)
+
+Install [Core](https://www.nuget.org/packages/OpenNetPdf/0.1.0-alpha.1) or
+[Layout](https://www.nuget.org/packages/OpenNetPdf.Layout/0.1.0-alpha.1).
+See the [GitHub prerelease](https://github.com/leonibr/OpenNetPDF/releases/tag/v0.1.0-alpha.1)
+for downloads and checksums.
 
 **Breaking change for project consumers.** OpenNetPDF replaces the `NPdf` and `NPdf.Layout`
 package IDs with `OpenNetPdf` and `OpenNetPdf.Layout`. Import the matching namespaces,
