@@ -13,7 +13,7 @@ import time
 from urllib.parse import urlsplit
 
 
-def download(port, url, path):
+def download(port, url, path, *, direct=False):
     connection = HTTPConnection("127.0.0.1", port, timeout=90)
     try:
         start = time.perf_counter()
@@ -32,7 +32,10 @@ def download(port, url, path):
                     digest.update(chunk)
                     size += len(chunk)
             elapsed_ms = (time.perf_counter() - start) * 1000
-            assert size == int(response.getheader("Content-Length"))
+            if direct:
+                assert response.chunked and response.getheader("Content-Length") is None
+            else:
+                assert size == int(response.getheader("Content-Length"))
         return {"bytes": size, "sha256": digest.hexdigest(), "firstBodyMs": first_ms,
                 "downloadMs": elapsed_ms}
     finally:
@@ -64,14 +67,18 @@ def disconnect(port, staging):
     assert not list(staging.iterdir()), "The disconnected response left a staged PDF."
 
 
-def main():
+def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app", type=Path)
     parser.add_argument("database", type=Path)
     parser.add_argument("font", type=Path)
     parser.add_argument("verifier", type=Path, help="Path to the DatabaseReports DLL.")
     parser.add_argument("output", type=Path, help="New folder for PDFs and check results.")
-    args = parser.parse_args()
+    return parser.parse_args()
+
+
+def main():
+    args = arguments()
     args.output.mkdir(parents=True)
     staging = args.output / "staging"
     server = subprocess.Popen(

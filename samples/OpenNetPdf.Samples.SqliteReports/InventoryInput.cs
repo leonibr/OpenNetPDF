@@ -6,7 +6,7 @@ internal static class InventoryInput
     // The browser benchmark fixture consists of consecutive ASCII <p>...</p>
     // lines. Each field is independently framed. SQLite BLOB reads are native
     // synchronous calls, so the sample bounds each read and checks cancellation.
-    internal static void Read(bool single, string connectionString, Action<string> addLine,
+    internal static void Read(bool single, bool bufferInput, string connectionString, Action<string> addLine,
         CancellationToken cancellationToken)
     {
         const int maxInputBytes = 3_240_000;
@@ -19,6 +19,7 @@ internal static class InventoryInput
         using var rows = command.ExecuteReader();
         var buffer = new byte[8192];
         var paragraph = new byte[256];
+        List<byte[]>? buffered = bufferInput ? new() : null;
         long bytes = 0;
         int fields = 0;
         while (rows.Read())
@@ -31,11 +32,32 @@ internal static class InventoryInput
             if (field.Length <= 0 || field.Length > maxInputBytes - bytes)
                 throw new InvalidDataException("The inventory fixture exceeds its input budget.");
             bytes += field.Length;
-            ParseField(field, buffer, paragraph, addLine, cancellationToken);
+            if (buffered is null)
+            {
+                ParseField(field, buffer, paragraph, addLine, cancellationToken);
+                continue;
+            }
+
+            // Control only. Retain all fields in order before starting layout.
+            var data = new byte[field.Length];
+            for (int offset = 0; offset < data.Length; offset += buffer.Length)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                field.ReadExactly(data, offset, Math.Min(buffer.Length, data.Length - offset));
+            }
+            buffered.Add(data);
         }
 
         if (fields != (single ? 1 : 500) || bytes != maxInputBytes)
             throw new InvalidDataException("Unexpected inventory fixture size.");
+
+        if (buffered is null)
+            return;
+        foreach (var data in buffered)
+        {
+            using var input = new MemoryStream(data, writable: false);
+            ParseField(input, buffer, paragraph, addLine, cancellationToken);
+        }
     }
 
     private static void ParseField(Stream input, byte[] buffer, byte[] paragraph,
