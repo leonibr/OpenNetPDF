@@ -43,6 +43,27 @@ for both package pairs. Use the two `results.json` files to compare outcomes
 by case and mode. The candidate run uses the specified local feed for package
 resolution.
 
+## Binary upgrade
+
+The published run archives the compiled consumer, its dependency manifest,
+and its runtime configuration under `consumer-bin/` and records their
+SHA-256 hashes. Use a fresh published run if the earlier report predates
+this archive. Compare with a candidate in a new output directory:
+
+```sh
+python3 "$p/run.py" --version "$candidate_version" \
+  --feed artifacts/milestone-1/candidate-feed \
+  --baseline artifacts/milestone-1/published --binary-upgrade \
+  --output artifacts/milestone-1/candidate-binary-upgrade
+```
+
+The regular run recompiles the same source against the candidate. The binary
+check runs the archived application, with its original dependency manifest
+and runtime configuration, beside the two DLLs from the candidate restore.
+It verifies the loaded candidate versions and independently checks the saved
+PDFs. Build, runtime, and case failures fail the command. Binary results and
+assembly hashes are in `binary-upgrade/results.json` and the summary report.
+
 ## Fixtures
 
 - [classic.pdf](classic.pdf) was serialized by pypdf 7.4.2 as PDF 1.4 with a
@@ -95,4 +116,5 @@ count also fail the check.
 The candidate check runs all four code blocks directly from the
 [workflow guide](../../../docs/guides/common-workflows.md), checks their console
 output, and verifies the merge and table in strict pypdf. The candidate
-archive job uploads the package comparison and the source test inventory.
+archive job runs the binary upgrade and uploads both package comparisons and
+the source test inventory.

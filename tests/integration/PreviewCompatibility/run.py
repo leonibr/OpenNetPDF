@@ -79,6 +79,64 @@ def verify_guides(work, inputs, output, version):
     return verified
 
 
+CONSUMER_FILES = (
+    "PreviewCompatibility.dll",
+    "PreviewCompatibility.deps.json",
+    "PreviewCompatibility.runtimeconfig.json",
+)
+LIBRARY_FILES = ("OpenNetPdf.dll", "OpenNetPdf.Layout.dll")
+EXPECTED_CASES = {(f"C{i:02d}", mode) for i in range(1, 11)
+                  if i != 9 for mode in ("sync", "async")} | {("C09", "sync")}
+
+
+def check_consumer(output, version):
+    report = json.loads((output / "consumer.json").read_text(encoding="utf-8"))
+    for key in ("CoreAssembly", "LayoutAssembly"):
+        if (report[key] or "").split("+", 1)[0] != version:
+            raise ValueError(f"Incorrect loaded {key} version: {report[key]}")
+    actual_cases = [(case["Id"], case["Mode"]) for case in report["Cases"]]
+    if len(actual_cases) != len(EXPECTED_CASES) or set(actual_cases) != EXPECTED_CASES:
+        raise ValueError(f"Missing or duplicate consumer cases: {actual_cases}")
+    for case in report["Cases"]:
+        if case["Passed"] and case["Id"] in {"C06", "C08"}:
+            try:
+                if case["Id"] == "C06":
+                    check_pdf(output / f"merge-{case['Mode']}.pdf", MERGED_PAGES)
+                else:
+                    check_pdf(output / f"table-{case['Mode']}.pdf", TABLE_PAGES)
+            except (ValueError, OSError, pypdf.errors.PyPdfError) as error:
+                case.update(Passed=False, Error=str(error))
+    return report
+
+
+def run_binary_upgrade(work, inputs, candidate, args, baseline_hashes):
+    bundle = work / "binary-upgrade"
+    bundle.mkdir()
+    for name in CONSUMER_FILES:
+        artifact = args.baseline / "consumer-bin" / name
+        if sha256(artifact) != baseline_hashes.get(name):
+            raise ValueError(f"Published consumer checksum mismatch: {name}")
+        shutil.copy2(artifact, bundle)
+    for name in LIBRARY_FILES:
+        shutil.copy2(candidate / name, bundle)
+
+    output = args.output / "binary-upgrade"
+    output.mkdir()
+    subprocess.run(
+        ["dotnet", str(bundle / "PreviewCompatibility.dll"),
+         str(inputs), str(output), str(args.baseline)],
+        cwd=bundle, check=True,
+    )
+    report = check_consumer(output, args.version)
+    report.update(
+        BaselineConsumer=baseline_hashes,
+        ReplacementAssemblies={name: sha256(bundle / name) for name in LIBRARY_FILES},
+        Outputs={path.name: sha256(path) for path in sorted(output.glob("*.pdf"))},
+    )
+    (output / "results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
 def run(args):
     baseline = args.baseline or args.output
     fixture_hashes = {path.name: digest for path, digest in FIXTURES.items()}
@@ -99,6 +157,8 @@ def run(args):
         if sha256(fixture) != expected:
             raise ValueError(f"Fixture checksum mismatch: {fixture}")
 
+    binary_upgrade = None
+    consumer_hashes = None
     with tempfile.TemporaryDirectory(prefix="opennetpdf-preview-") as directory:
         work = Path(directory)
         inputs = work / "inputs"
@@ -137,26 +197,27 @@ def run(args):
             cwd=work, check=True,
         )
 
+        # The guide check rebuilds this project with different source examples.
+        built = work / "bin" / "Release" / "net10.0"
+        if not args.baseline:
+            baseline_bundle = args.output / "consumer-bin"
+            baseline_bundle.mkdir()
+            for name in CONSUMER_FILES:
+                shutil.copy2(built / name, baseline_bundle)
+            consumer_hashes = {name: sha256(baseline_bundle / name) for name in CONSUMER_FILES}
+        if args.binary_upgrade:
+            baseline_hashes = evidence.get("BaselineConsumer")
+            if not baseline_hashes or set(baseline_hashes) != set(CONSUMER_FILES):
+                raise ValueError("Regenerate the published baseline to archive its compiled consumer.")
+            binary_upgrade = run_binary_upgrade(work, inputs, built, args, baseline_hashes)
+
         guides = verify_guides(work, inputs, args.output, version)
 
-    report = json.loads((args.output / "consumer.json").read_text(encoding="utf-8"))
-    for key in ("CoreAssembly", "LayoutAssembly"):
-        if (report[key] or "").split("+", 1)[0] != args.version:
-            raise ValueError(f"Incorrect loaded {key} version: {report[key]}")
-    actual_cases = [(case["Id"], case["Mode"]) for case in report["Cases"]]
-    expected_cases = {(f"C{i:02d}", mode) for i in range(1, 11) if i != 9 for mode in ("sync", "async")}
-    expected_cases.add(("C09", "sync"))
-    if len(actual_cases) != len(expected_cases) or set(actual_cases) != expected_cases:
-        raise ValueError(f"Missing or duplicate consumer cases: {actual_cases}")
-    for case in report["Cases"]:
-        if case["Passed"] and case["Id"] in {"C06", "C08"}:
-            try:
-                if case["Id"] == "C06":
-                    check_pdf(args.output / f"merge-{case['Mode']}.pdf", MERGED_PAGES)
-                else:
-                    check_pdf(args.output / f"table-{case['Mode']}.pdf", TABLE_PAGES)
-            except (ValueError, OSError, pypdf.errors.PyPdfError) as error:
-                case.update(Passed=False, Error=str(error))
+    report = check_consumer(args.output, args.version)
+    if consumer_hashes:
+        report["BaselineConsumer"] = consumer_hashes
+    if binary_upgrade:
+        report["BinaryUpgrade"] = binary_upgrade
     report.update(
         Packages=archives, Guides=guides, Fixtures=fixture_hashes,
         Feed=feed, Sdk=sdk, OS=platform.platform(), IndependentReader=f"pypdf {pypdf.__version__}",
@@ -164,7 +225,7 @@ def run(args):
     )
     if args.baseline:
         original = {(item["Id"], item["Mode"]): item for item in evidence["Cases"]}
-        if len(original) != len(evidence["Cases"]) or set(original) != expected_cases:
+        if len(original) != len(evidence["Cases"]) or set(original) != EXPECTED_CASES:
             raise ValueError("The published baseline has a different case inventory.")
         report["ChangedCases"] = [
             {"Published": original[case["Id"], case["Mode"]], "Candidate": case}
@@ -174,6 +235,13 @@ def run(args):
     for case in report["Cases"]:
         status = "PASS" if case["Passed"] else f"FAIL: {case['Error']}"
         print(f"{case['Id']} {case['Mode']}: {status}")
+    if binary_upgrade:
+        failures = [case for case in binary_upgrade["Cases"] if not case["Passed"]]
+        print(f"Binary upgrade: {len(binary_upgrade['Cases']) - len(failures)} passed")
+        for case in failures:
+            print(f"{case['Id']} {case['Mode']}: FAIL: {case['Error']}")
+        if failures:
+            return 1
     return 0 if all(case["Passed"] for case in report["Cases"]) else 1
 
 
@@ -185,7 +253,11 @@ def main():
                         help="Published preview report directory with the PDFs to reopen in C10.")
     parser.add_argument("--output", type=lambda value: Path(value).resolve(), required=True,
                         help="New directory for reports and generated PDFs.")
+    parser.add_argument("--binary-upgrade", action="store_true",
+                        help="Run the archived published consumer with the candidate assemblies.")
     args = parser.parse_args()
+    if args.binary_upgrade and not args.baseline:
+        parser.error("--binary-upgrade requires --baseline.")
     if pypdf.__version__ != "7.4.2":
         parser.error("The independent reader must be pypdf 7.4.2.")
     if not args.baseline and (args.feed or args.version != "0.1.0-alpha.1"):

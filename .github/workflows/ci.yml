@@ -81,7 +81,8 @@ jobs:
           version=$(python .github/scripts/verify-nuget-candidate.py candidate "$GITHUB_SHA")
           python "$p/run.py" --version 0.1.0-alpha.1 --output artifacts/preview-compatibility/published
           python "$p/run.py" --version "$version" --feed candidate \
-            --baseline artifacts/preview-compatibility/published --output artifacts/preview-compatibility/candidate
+            --baseline artifacts/preview-compatibility/published --binary-upgrade \
+            --output artifacts/preview-compatibility/candidate
       - name: Upload compatibility evidence
         if: always()
         uses: actions/upload-artifact@v4
