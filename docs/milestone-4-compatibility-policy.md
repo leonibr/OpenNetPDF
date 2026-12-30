@@ -36,7 +36,7 @@ the [release procedure](../CONTRIBUTING.md) govern that decision.
 | Surface | Release decision |
 | --- | --- |
 | Supported inventory entries used in the matrix | Apply the compatibility policy within the specified workflow and resource profiles. Require a linked check for the relevant guarantee. |
-| Public experimental APIs | Retain their current availability and classification. Keep them out of stable examples. Promotion needs a documented contract, scoped verification and review. This includes recovery, forward writing, tagged authoring and the existing security-sensitive experimental surfaces. |
+| Public experimental APIs | Retain their current availability and classification. Keep them out of stable examples. Promotion needs a documented contract, scoped verification and review. This includes recovery, forward writing, tagged authoring and the existing security-sensitive experimental surfaces. Supported preview and lazy validation use the default null password. |
 | `PdfException.ResourceLimit` and `PdfException.UnsupportedFeature` | Keep both public with their existing signatures for assembly compatibility. They remain implementation-only factories. Consumer examples use `PdfException` diagnostics and catch the error at the workflow boundary. |
 
 Across supported operations, preserve caller ownership and documented
@@ -76,4 +76,8 @@ Release version selection and NuGet publication follow separate sign-off.
 The milestone candidate uses the existing alpha.3 version. Before qualifying
 an unsuffixed release, update the version selection in [release.ps1](../release.ps1)
 to handle an empty suffix and rerun the release and package checks for the
-chosen version. The preview candidate run does not qualify that version.
+chosen version. The replay from alpha.1 to alpha.3 exercises the shared
+assembly version `0.1.0.0`. Verify assembly binding again if the chosen
+release changes that identity. Refresh the package examples and versioned
+installation instructions, including the lazy source lifetime stated in the
+support matrix.

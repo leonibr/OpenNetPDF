@@ -75,3 +75,21 @@ for its stated scope, every intentional compatibility exception has an
 approved disposition, and independent review has resolved the release
 blockers. If the evidence is insufficient, narrow the proposed guarantee
 or keep the release decision open with the specific missing check.
+
+## Closeout
+
+Milestone 4 is complete. The [support matrix](milestone-4-support-matrix.md)
+and [compatibility policy](milestone-4-compatibility-policy.md) define the
+proposed first stable contract. The verification candidate is
+`35015690c3c393a9bd84cdd1f8c86786a2536137` at the existing alpha.3 version.
+The [hosted results](milestone-4-support-matrix.md#reviewed-candidate-evidence)
+cover Windows and Linux release verification and both package upgrade paths.
+
+Astra reviewed the contract first. The revision corrected the caller-owned
+source lifetime through disposal of the validated document and added a
+package case checking the destination after an import quota refusal. Fable
+then reviewed the revision and conditioned approval on the exact hosted run.
+That run passed. The contract records the tested quota boundary and the
+shared assembly version used in binary replay. No release version was
+selected. Qualifying the chosen stable version and publishing the packages
+require separate sign-off.
