@@ -81,13 +81,13 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
             offset >= bufferStart && offset < bufferStart + bufferCount &&
             (budget.Source.GetType() == typeof(MemoryStream) || budget.Source.GetType() == typeof(FileStream));
 
-    internal int CopyMeteredBufferedBytes(long offset, Span<byte> destination)
+    internal int CopyMeteredBufferedBytes(long offset, Span<byte> destination, int workPerByte = 2)
     {
         if (!CanUseBufferedRange(offset)) return 0;
         int start = (int)(offset - bufferStart);
         int count = Math.Min(destination.Length, bufferCount - start);
         if (count < 8) return 0;
-        if (!budget.TryWorkWithinLimits(2L * count, offset)) return 0;
+        if (!budget.TryWorkWithinLimits((long)workPerByte * count, offset)) return 0;
         buffer!.AsSpan(slot + start, count).CopyTo(destination);
         return count;
     }

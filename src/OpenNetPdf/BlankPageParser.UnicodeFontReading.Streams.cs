@@ -53,6 +53,8 @@ internal sealed partial class BlankPageParser
                     else sync!.MarkRawRangeRead();
                 }
             }
+            bool batchRawText = asynchronous && !clearOwned && budget.OperationName == "GetPageTextAsync" &&
+                asyncLease is { Chain: null, Flate: null, Hex: null, Base85: null, SecurityWindow: null };
             while (true)
             {
                 var next = asynchronous ? await ByteAsync().ConfigureAwait(false) : sync!.ReadByte();
@@ -74,6 +76,16 @@ internal sealed partial class BlankPageParser
                 bytes[length++] = (byte)next;
                 if (!asynchronous && budget.OperationName == "Open" && !clearOwned && length < bytes.Length)
                     length += sync!.CopyBufferedFontBytes(bytes.AsSpan(length, Math.Min(1024, bytes.Length - length)));
+                if (batchRawText)
+                {
+                    var lease = asyncLease!;
+                    int available = (int)Math.Min(lease.Length - lease.Consumed, Math.Min(1024, bytes.Length - length));
+                    // Each raw byte incurs the lease read, lexer visit, and destination write.
+                    int copied = asyncLexer!.CopyMeteredBufferedBytes(lease.Start + lease.Consumed,
+                        bytes.AsSpan(length, available), workPerByte: 3);
+                    lease.Consumed += copied;
+                    length += copied;
+                }
             }
             if (asynchronous) { await asyncLease!.SealAsync().ConfigureAwait(false); asyncLease = null; }
             else { sync!.Close(null, seal: true); sync = null; }

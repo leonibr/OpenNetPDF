@@ -388,6 +388,59 @@ public sealed class DocumentPreviewTests
     }
 
     [Fact]
+    public async Task BufferedFontExtractionMatchesScalarWorkBoundary()
+    {
+        var token = TestContext.Current.CancellationToken;
+        using var builder = PdfDocumentBuilder.Create();
+        await using var fontSource = File.OpenRead(Fixture("ABeeZee-Regular.ttf"));
+        var font = await builder.EmbedTrueTypeFontAsync(fontSource,
+            new PdfFontOptions { EmbeddingMode = PdfFontEmbeddingMode.Full }, token);
+        builder.AddPage(PdfPageSize.Letter).DrawText(font, "Buffered font", 20, 50, 12, token);
+        using var output = new MemoryStream();
+        await builder.SaveAsync(output, new PdfSaveOptions { LeaveOpen = true }, token);
+        byte[] data = output.ToArray();
+
+        async Task<(PdfPageText? Text, PdfException? Refusal)> ReadAsync(bool buffered, long work)
+        {
+            using MemoryStream source = buffered ? new MemoryStream(data) : new AsyncSource(data);
+            using var reader = await PdfDocument.OpenLazyAsync(source,
+                new PdfOpenOptions { MaxWorkPerOperation = work }, token);
+            try
+            {
+                return (await reader.GetPageTextAsync(0, cancellationToken: token), null);
+            }
+            catch (PdfException error) when (error.LimitName == "MaxWorkPerOperation")
+            {
+                return (null, error);
+            }
+        }
+
+        long low = 20_000;
+        long high = 2_000_000;
+        Assert.NotNull((await ReadAsync(buffered: false, low)).Refusal);
+        Assert.NotNull((await ReadAsync(buffered: false, high)).Text);
+        while (high - low > 1)
+        {
+            long mid = (low + high) / 2;
+            if ((await ReadAsync(buffered: false, mid)).Text is null)
+                low = mid;
+            else
+                high = mid;
+        }
+
+        var expected = Assert.IsType<PdfException>((await ReadAsync(buffered: false, low)).Refusal);
+        var actual = Assert.IsType<PdfException>((await ReadAsync(buffered: true, low)).Refusal);
+        Assert.Equal(expected.Code, actual.Code);
+        Assert.Equal(expected.LimitName, actual.LimitName);
+        Assert.Equal(expected.SourceOffset, actual.SourceOffset);
+
+        var scalar = Assert.IsType<PdfPageText>((await ReadAsync(buffered: false, high)).Text);
+        var batched = Assert.IsType<PdfPageText>((await ReadAsync(buffered: true, high)).Text);
+        Assert.Equal(scalar.Text, batched.Text);
+        Assert.Equal(scalar.Glyphs.ToArray(), batched.Glyphs.ToArray());
+    }
+
+    [Fact]
     public async Task LazyContentHonorsOperationLimitsAndCancellation()
     {
         var token = TestContext.Current.CancellationToken;
