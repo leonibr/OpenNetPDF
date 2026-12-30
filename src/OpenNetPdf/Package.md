@@ -50,8 +50,9 @@ Keep the caller-owned readable, seekable stream at position zero initially and i
 
 For sparse page access, use `OpenLazy` or `OpenLazyAsync` on the same kind of
 stream. The reader resolves geometry and content-order text for selected pages.
-Match the I/O mode used at open, keep the source open and unchanged, and dispose
-the reader when finished. Page count and geometry remain provisional until
+Match the I/O mode used at open. Keep the source open and unchanged until
+you dispose the lazy reader or, if validation succeeds, until you dispose the
+returned document. Page count and geometry remain provisional until
 `Validate` or `ValidateAsync` consumes the session and opens the full document.
 On-demand text extraction excludes encrypted PDFs, tagged structure and AcroForms.
 

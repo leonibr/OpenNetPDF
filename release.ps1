@@ -10,7 +10,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not determine the Git commit for package
 [xml]$coreProject = Get-Content 'src/OpenNetPdf/OpenNetPdf.csproj' -Raw
 $versionPrefix = $coreProject.SelectSingleNode('/Project/PropertyGroup/VersionPrefix').InnerText
 $versionSuffix = $coreProject.SelectSingleNode('/Project/PropertyGroup/VersionSuffix').InnerText
-$version = "$versionPrefix-$versionSuffix"
+$version = $versionPrefix
+if ($versionSuffix) { $version = "$versionPrefix-$versionSuffix" }
 
 $repository = 'https://github.com/leonibr/OpenNetPDF'
 $feed = Join-Path $PSScriptRoot 'artifacts/packages'
@@ -75,7 +76,7 @@ foreach ($package in 'OpenNetPdf','OpenNetPdf.Layout') {
         }
         if ($package -eq 'OpenNetPdf.Layout' -and ($dependencies.Count -ne 1 -or
             $dependencies[0].id -cne 'OpenNetPdf' -or $dependencies[0].version -ne $meta.version)) {
-            throw 'Layout must reference the matching Core preview'
+            throw 'Layout must reference the matching Core package'
         }
         $binary = "$installed/lib/net10.0/$package.dll"
         if ([System.Reflection.AssemblyName]::GetAssemblyName($binary).Name -cne $package) {
