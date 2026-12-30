@@ -8,7 +8,9 @@ function Invoke-DotNetStep {
 $commit = & git rev-parse HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Could not determine the Git commit for package verification.' }
 [xml]$coreProject = Get-Content 'src/OpenNetPdf/OpenNetPdf.csproj' -Raw
-$version = "$($coreProject.Project.PropertyGroup.VersionPrefix)-$($coreProject.Project.PropertyGroup.VersionSuffix)"
+$versionPrefix = $coreProject.SelectSingleNode('/Project/PropertyGroup/VersionPrefix').InnerText
+$versionSuffix = $coreProject.SelectSingleNode('/Project/PropertyGroup/VersionSuffix').InnerText
+$version = "$versionPrefix-$versionSuffix"
 
 $repository = 'https://github.com/leonibr/OpenNetPDF'
 $feed = Join-Path $PSScriptRoot 'artifacts/packages'
