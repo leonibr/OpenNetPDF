@@ -92,6 +92,21 @@ internal sealed class PdfAsyncLexer : IAsyncValueTokens
         return count;
     }
 
+    internal int SkipBufferedJpegData(long origin, long offset, int remaining)
+    {
+        if (remaining < 8 || !CanUseBufferedRange(offset)) return 0;
+        int start = (int)(offset - bufferStart);
+        int size = Math.Min(remaining, bufferCount - start);
+        int marker = buffer!.AsSpan(slot + start, size).IndexOf((byte)0xff);
+        int count = marker < 0 ? size : marker;
+        if (count < 8) return 0;
+        // Preserve the byte reader's temporary storage and both work charges.
+        // Fall back near a work limit to preserve the scalar failing offset.
+        budget.Storage(512, origin);
+        try { return budget.TryWorkWithinLimits(2L * count, offset) ? count : 0; }
+        finally { budget.ReleaseStorage(512); }
+    }
+
     private int CopyBufferedTokenTail(Span<char> destination, long origin)
     {
         if (destination.Length < 2 || !CanUseBufferedRange(position)) return 0;

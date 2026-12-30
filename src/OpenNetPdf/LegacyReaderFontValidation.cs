@@ -16,6 +16,7 @@ public sealed partial class PdfDocumentBuilder
         budget.Storage(temporary);
         FontValidation? validation = null;
         long externalStorage = 0;
+        bool extraction = budget.OperationName == "GetPageTextAsync";
         using var owner = new PdfDocumentBuilder(new PdfBuildOptions
         {
             MaxAccountedStorageBytes = budget.Limits.MaxAccountedStorageBytes,
@@ -25,7 +26,7 @@ public sealed partial class PdfDocumentBuilder
         try
         {
             validation = new(owner, bytes, bytes.Length, new PdfFontOptions(), budget.Token,
-                Stopwatch.GetTimestamp(), 0, budget.OperationName, () => budget.Check())
+                Stopwatch.GetTimestamp(), 0, budget.OperationName, CheckFontValidation)
             {
                 ExternalWork = amount => budget.Work(amount),
                 ExternalStorage = amount =>
@@ -37,13 +38,23 @@ public sealed partial class PdfDocumentBuilder
             validation.Directory();
             if (validation.IsCff) throw new PdfException("UnsupportedFeature", budget.OperationName, featureId: "PDF-013");
             validation.ValidateImportedIdentity(pdfName);
-            consume(validation.LegacyReaderAdmission(pdfName, cidMap));
+            var admission = validation.LegacyReaderAdmission(pdfName, cidMap);
+            if (extraction) budget.Check();
+            consume(admission);
         }
         finally
         {
             budget.ReleaseStorage(externalStorage);
             if (validation is not null) owner.liveStorage -= validation.Storage;
             budget.ReleaseStorage(temporary);
+        }
+
+        void CheckFontValidation()
+        {
+            // Validation reads the owned font array. Retain the reader's
+            // cancellation and deadline checks during this CPU-only phase.
+            if (extraction) budget.CheckBuffered();
+            else budget.Check();
         }
     }
 

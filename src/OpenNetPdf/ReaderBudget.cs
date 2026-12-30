@@ -118,6 +118,7 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
         started = Stopwatch.GetTimestamp();
         operation = operationName;
         operationWork = 0;
+        fileChecksRemaining = 0;
         operationDecryptedBytes = 0;
         operationDeadline = deadline is { } requested && requested < Limits.Deadline ? requested : Limits.Deadline;
         Check();
@@ -131,7 +132,10 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
     {
         // Ordinary files have no user callbacks. Poll length at bounded intervals
         // during CPU work, and unconditionally around refills and at publication.
-        if (Source.GetType() == typeof(FileStream) && operation is "Open" or "OpenAsync")
+        bool extraction = operation == "GetPageTextAsync" && Security is null
+            && SecurityDictionaryStart is null && ActiveRecoveryScan is null && AssetEncoded is null
+            && !SanitizationSource && !SanitizationActions && !SanitizationMetadata;
+        if (Source.GetType() == typeof(FileStream) && (operation is "Open" or "OpenAsync" || extraction))
         {
             if (fileChecksRemaining > 0)
             {
@@ -139,7 +143,7 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
                 CheckCompletion(offset);
                 return;
             }
-            fileChecksRemaining = 1023;
+            fileChecksRemaining = extraction ? 255 : 1023;
         }
         Check(offset);
     }

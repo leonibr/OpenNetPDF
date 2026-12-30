@@ -55,6 +55,35 @@ public sealed class DocumentPreviewTests
         Assert.True(source.CanRead);
     }
 
+    [Fact]
+    public async Task FileBackedTextExtractionStillRejectsBrokenJpegFraming()
+    {
+        var token = TestContext.Current.CancellationToken;
+        byte[] data = await File.ReadAllBytesAsync(Fixture("mupdf-default-images.pdf"), token);
+        int end = data.AsSpan().IndexOf((ReadOnlySpan<byte>)[0xff, 0xd9]);
+        Assert.True(end >= 0);
+        data[end] = 0;
+        string path = Path.GetTempFileName();
+        try
+        {
+            await File.WriteAllBytesAsync(path, data, token);
+            await using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read,
+                4096, FileOptions.Asynchronous);
+            using var scalar = new AsyncSource(data);
+            using var fileReader = await PdfDocument.OpenLazyAsync(file, cancellationToken: token);
+            using var scalarReader = await PdfDocument.OpenLazyAsync(scalar, cancellationToken: token);
+            var expected = await Assert.ThrowsAsync<PdfException>(
+                () => scalarReader.GetPageTextAsync(0, cancellationToken: token));
+            var actual = await Assert.ThrowsAsync<PdfException>(
+                () => fileReader.GetPageTextAsync(0, cancellationToken: token));
+            Assert.Equal("MalformedInput", actual.Code);
+            Assert.Equal(expected.FeatureId, actual.FeatureId);
+            Assert.Equal(expected.SourceOffset, actual.SourceOffset);
+            Assert.True(file.CanRead);
+        }
+        finally { File.Delete(path); }
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

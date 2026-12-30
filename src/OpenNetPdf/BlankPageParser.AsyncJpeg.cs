@@ -177,8 +177,15 @@ internal sealed partial class BlankPageParser
             try
             {
             var expectedRestart = 0;
+            bool buffered = budget.OperationName == "GetPageTextAsync" && budget.Security is null;
             while (true)
             {
+                if (buffered && input!.SkipBufferedJpegData(start, start + at,
+                        Math.Min(256, length - at)) is > 0 and var skipped)
+                {
+                    at += skipped;
+                    continue;
+                }
                 var origin = at;
                 if ((await ByteAsync().ConfigureAwait(false)) != 0xFF) continue;
                 var marker = (await ByteAsync().ConfigureAwait(false)); var fill = false;
