@@ -57,3 +57,14 @@ buffered and experimental forward paths, with one large field and with 500
 ordered rows. PdfPig checked page count, headers, footers, and ordered text.
 Use these runs to establish the work needed for the public-package sample.
 Form the release comparison from repeated matched runs of that sample.
+
+## Package-only sample
+
+The [SQLite reports sample](../samples/OpenNetPdf.Samples.SqliteReports/README.md)
+opens the synthetic fixture incrementally and uses the archived Core package
+to generate both 1,000-page reports into temporary storage. Both public
+routes returned byte-identical PDFs and matched the buffered fixture's
+verified output. The HTTP check confirmed the response headers, document
+contents, and deletion of the staged file after a client disconnect.
+The comparison with a buffered control under repeated matched conditions
+and the forward-writer decision remain open.
