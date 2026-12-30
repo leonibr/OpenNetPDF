@@ -5,12 +5,11 @@
     <PackageId>OpenNetPdf</PackageId>
     <Title>OpenNetPDF</Title>
     <VersionPrefix>0.1.0</VersionPrefix>
-    <VersionSuffix>alpha.3</VersionSuffix>
     <PackageTags>pdf;dotnet;pdf-generation;pdf-reader;documents;vector-graphics</PackageTags>
-    <PackageReleaseNotes>Batched reads of raw embedded fonts during asynchronous text extraction.</PackageReleaseNotes>
+    <PackageReleaseNotes>First stable release for supported Core workflows.</PackageReleaseNotes>
     <PackageReadmeFile>Package.md</PackageReadmeFile>
     <Authors>Ashley Marques</Authors>
-    <Description>Bounded PDF reading, writing and document operations for .NET 10. Preview with documented input and resource limits.</Description>
+    <Description>Bounded PDF reading, writing and document operations for .NET 10. Includes documented input and resource limits.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <NuGetAudit>true</NuGetAudit>

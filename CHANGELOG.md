@@ -1,6 +1,6 @@
 # Release notes
 
-## Unreleased · first stable release
+## 0.1.0 (stable release candidate)
 
 OpenNetPDF Core and Layout target .NET 10. The
 [stable support matrix](docs/milestone-4-support-matrix.md) defines the

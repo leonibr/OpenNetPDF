@@ -2,7 +2,7 @@
 
 Create, read and assemble PDFs in .NET 10. Install `OpenNetPdf` and import `OpenNetPdf`. Core has no NuGet dependencies. Add `OpenNetPdf.Layout` for paginated paragraphs and tables.
 
-For this preview, install into an existing .NET 10 project with `dotnet add package OpenNetPdf --version 0.1.0-alpha.3`. For a local preview, point `--source` to the directory containing both preview packages. See the [supported profiles and limits](https://github.com/leonibr/OpenNetPDF/blob/main/docs/guides/r1-guide.md).
+Install into an existing .NET 10 project with `dotnet add package OpenNetPdf --version 0.1.0`. For a local feed, point `--source` to the directory containing both packages. See the [stable support matrix](https://github.com/leonibr/OpenNetPDF/blob/main/docs/milestone-4-support-matrix.md) and [compatibility policy](https://github.com/leonibr/OpenNetPDF/blob/main/docs/milestone-4-compatibility-policy.md).
 
 ## Create and inspect one US Letter page
 
@@ -65,4 +65,4 @@ On-demand text extraction excludes encrypted PDFs, tagged structure and AcroForm
 - For reading, set `MaxInputBytes`, `MaxPages` and `Deadline` on `PdfOpenOptions`. Use `PdfBuildOptions` for builder limits and `PdfSaveOptions.MaxOutputBytes` to bound the final document. Use a separate unpublished destination and discard partial output after failure.
 - Catch `PdfException` and inspect `Code`, `Operation`, `FeatureId` and `LimitName`. For example, a save that exceeds its output budget reports `ResourceLimitExceeded` and `MaxOutputBytes`. Cancellation raises `OperationCanceledException`. Stream I/O failures can propagate directly.
 
-This preview covers selected PDF profiles, fixed-position graphics, printable ASCII with supported static TrueType fonts, baseline Gray/RGB JPEG and selected PNG images. Unsupported inputs can fail explicitly. Advanced operations including recovery, signing and tagged structure editing are outside the supported preview.
+The stable contract covers the PDF profiles and operations in the support matrix. Selected JPEG and PNG authoring profiles retain their preview scope. Recovery, signing, and tagged structure editing remain experimental.
