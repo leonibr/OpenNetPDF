@@ -43,8 +43,21 @@ jobs:
     name: Archive verified NuGet candidate
     needs: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: source-results
       - uses: actions/download-artifact@v4
         with:
           name: packages-from-linux
@@ -57,6 +70,24 @@ jobs:
           test "${#packages[@]}" -eq 2
           sha256sum "${packages[@]}" > SHA256SUMS
           sha256sum -c SHA256SUMS
+      - name: Check source test dispositions and package compatibility
+        shell: bash
+        run: |
+          p=tests/integration/PreviewCompatibility
+          mkdir -p artifacts/preview-compatibility
+          python "$p/skip-inventory.py" source-results --commit "$GITHUB_SHA" --ci-run "$GITHUB_RUN_ID" \
+            --reviewed "$p/reviewed-skips.json" > artifacts/preview-compatibility/skip-inventory.json
+          python -m pip install --only-binary=:all: --require-hashes -r "$p/requirements.txt"
+          version=$(python .github/scripts/verify-nuget-candidate.py candidate "$GITHUB_SHA")
+          python "$p/run.py" --version 0.1.0-alpha.1 --output artifacts/preview-compatibility/published
+          python "$p/run.py" --version "$version" --feed candidate \
+            --baseline artifacts/preview-compatibility/published --output artifacts/preview-compatibility/candidate
+      - name: Upload compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-compatibility-${{ github.sha }}
+          path: artifacts/preview-compatibility/
       - name: Upload candidate for this commit
         uses: actions/upload-artifact@v4
         with:

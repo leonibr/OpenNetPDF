@@ -5,9 +5,9 @@
     <PackageId>OpenNetPdf</PackageId>
     <Title>OpenNetPDF</Title>
     <VersionPrefix>0.1.0</VersionPrefix>
-    <VersionSuffix>alpha.1</VersionSuffix>
+    <VersionSuffix>alpha.2</VersionSuffix>
     <PackageTags>pdf;dotnet;pdf-generation;pdf-reader;documents;vector-graphics</PackageTags>
-    <PackageReleaseNotes>First .NET 10 preview with bounded PDF creation, inspection, text extraction and page assembly. The OpenNetPdf package ID and assembly replace NPdf.</PackageReleaseNotes>
+    <PackageReleaseNotes>Preview compatibility checks and runnable examples for validation, text extraction, and page assembly.</PackageReleaseNotes>
     <PackageReadmeFile>Package.md</PackageReadmeFile>
     <Authors>Ashley Marques</Authors>
     <Description>Bounded PDF reading, writing and document operations for .NET 10. Preview with documented input and resource limits.</Description>

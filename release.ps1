@@ -7,6 +7,9 @@ function Invoke-DotNetStep {
 }
 $commit = & git rev-parse HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Could not determine the Git commit for package verification.' }
+[xml]$coreProject = Get-Content 'src/OpenNetPdf/OpenNetPdf.csproj' -Raw
+$version = "$($coreProject.Project.PropertyGroup.VersionPrefix)-$($coreProject.Project.PropertyGroup.VersionSuffix)"
+
 $repository = 'https://github.com/leonibr/OpenNetPDF'
 $feed = Join-Path $PSScriptRoot 'artifacts/packages'
 $consumer = Join-Path $PSScriptRoot 'artifacts/consumer'
@@ -49,15 +52,15 @@ foreach ($package in 'OpenNetPdf','OpenNetPdf.Layout') {
         $references = $xml.CreateElement('ItemGroup')
         $reference = $xml.CreateElement('PackageReference')
         $reference.SetAttribute('Include', $package)
-        $reference.SetAttribute('Version', '0.1.0-alpha.1')
+        $reference.SetAttribute('Version', $version)
         [void]$references.AppendChild($reference)
         [void]$xml.DocumentElement.AppendChild($references)
         $xml.Save($path)
         Invoke-DotNetStep restore --source $feed --packages "$consumer/cache"
-        $installed = "$consumer/cache/$($package.ToLowerInvariant())/0.1.0-alpha.1"
+        $installed = "$consumer/cache/$($package.ToLowerInvariant())/$version"
         [xml]$manifest = Get-Content "$installed/$($package.ToLowerInvariant()).nuspec" -Raw
         $meta = $manifest.package.metadata
-        if ($meta.id -cne $package -or $meta.version -ne '0.1.0-alpha.1' -or
+        if ($meta.id -cne $package -or $meta.version -ne $version -or
             $meta.projectUrl -cne $repository -or $meta.repository.url -cne "$repository.git" -or
             $meta.repository.commit -cne $commit -or
             !$meta.tags -or !$meta.releaseNotes -or $meta.readme -cne 'Package.md' -or

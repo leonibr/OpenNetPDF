@@ -480,14 +480,14 @@
       "opennetpdf.layout": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )"
+          "OpenNetPdf": "[0.1.0-alpha.2, )"
         }
       },
       "opennetpdf.samples.web": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )",
-          "OpenNetPdf.Layout": "[0.1.0-alpha.1, )",
+          "OpenNetPdf": "[0.1.0-alpha.2, )",
+          "OpenNetPdf.Layout": "[0.1.0-alpha.2, )",
           "PdfLibrary.Redaction": "[1.0.0, )",
           "PdfLibrary.Rendering": "[1.0.0, )",
           "PdfLibrary.Sanitization": "[1.0.0, )",
@@ -499,13 +499,13 @@
       "PdfLibrary.Graphics": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )"
+          "OpenNetPdf": "[0.1.0-alpha.2, )"
         }
       },
       "PdfLibrary.Redaction": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )",
+          "OpenNetPdf": "[0.1.0-alpha.2, )",
           "PdfLibrary.Graphics": "[1.0.0, )",
           "PdfLibrary.Text": "[1.0.0, )"
         }
@@ -513,7 +513,7 @@
       "PdfLibrary.Rendering": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )",
+          "OpenNetPdf": "[0.1.0-alpha.2, )",
           "PdfLibrary.Graphics": "[1.0.0, )",
           "PdfLibrary.Text": "[1.0.0, )"
         }
@@ -521,26 +521,26 @@
       "PdfLibrary.Sanitization": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )"
+          "OpenNetPdf": "[0.1.0-alpha.2, )"
         }
       },
       "PdfLibrary.Signatures": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )"
+          "OpenNetPdf": "[0.1.0-alpha.2, )"
         }
       },
       "PdfLibrary.Svg": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )",
+          "OpenNetPdf": "[0.1.0-alpha.2, )",
           "PdfLibrary.Text": "[1.0.0, )"
         }
       },
       "PdfLibrary.Svg.Export": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )",
+          "OpenNetPdf": "[0.1.0-alpha.2, )",
           "PdfLibrary.Graphics": "[1.0.0, )",
           "PdfLibrary.Rendering": "[1.0.0, )",
           "PdfLibrary.Text": "[1.0.0, )"
@@ -549,7 +549,7 @@
       "PdfLibrary.Text": {
         "type": "Project",
         "dependencies": {
-          "OpenNetPdf": "[0.1.0-alpha.1, )"
+          "OpenNetPdf": "[0.1.0-alpha.2, )"
         }
       }
     }

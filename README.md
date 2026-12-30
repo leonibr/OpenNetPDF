@@ -96,6 +96,7 @@ For literal search, `document.GetPageText(0).FindText("First")` searches content
 
 ## Choose a workflow
 
+- [Preview, extract, merge, and paginate](docs/guides/common-workflows.md) with runnable console examples.
 - [Import pages](docs/guides/page-import.md) or [combine, stamp and reopen an invoice](docs/guides/product-workflow.md).
 - [Lay out paragraphs](docs/guides/paragraph-layout.md) and [build table reports](docs/guides/table-reports.md).
 - [Handle untrusted inputs](docs/guides/r1-guide.md#hostile-input-defaults) with explicit limits. Discard partial output after failures.

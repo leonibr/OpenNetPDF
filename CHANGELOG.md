@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.1.0-alpha.2 (candidate)
+
+Added [runnable workflow examples](docs/guides/common-workflows.md) and
+[repeatable package compatibility checks](tests/integration/PreviewCompatibility/README.md).
+See the [candidate release notes](docs/guides/release-notes-0.1.0-alpha.2.md)
+for scope and deferred test coverage.
+
 ## 0.1.0-alpha.1 (preview)
 
 Install [Core](https://www.nuget.org/packages/OpenNetPdf/0.1.0-alpha.1) or

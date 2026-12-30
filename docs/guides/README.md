@@ -4,6 +4,7 @@ Start with the [preview guide](r1-guide.md) for supported operations and resourc
 
 ## Common tasks
 
+- [Preview and validate, extract text, merge pages, or paginate a table](common-workflows.md) with runnable console examples.
 - [Create your first chart](../../README.md#draw-your-first-chart) and [download complete examples](../gallery/README.md).
 - [Read and assemble pages](page-import.md) or [stamp and reopen an invoice](product-workflow.md).
 - [Paginate paragraphs](paragraph-layout.md) or [build a table with repeated headings](table-reports.md).
