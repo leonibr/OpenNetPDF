@@ -127,14 +127,16 @@ internal sealed partial class ReaderBudget(PdfOpenOptions limits, Stream source,
 
     private int fileChecksRemaining;
 
+    internal bool CanBufferTextExtraction => operation == "GetPageTextAsync" && Security is null
+        && SecurityDictionaryStart is null && ActiveRecoveryScan is null && AssetEncoded is null
+        && !SanitizationSource && !SanitizationActions && !SanitizationMetadata;
+
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     internal void CheckBuffered(long? offset = null)
     {
         // Ordinary files have no user callbacks. Poll length at bounded intervals
         // during CPU work, and unconditionally around refills and at publication.
-        bool extraction = operation == "GetPageTextAsync" && Security is null
-            && SecurityDictionaryStart is null && ActiveRecoveryScan is null && AssetEncoded is null
-            && !SanitizationSource && !SanitizationActions && !SanitizationMetadata;
+        bool extraction = CanBufferTextExtraction;
         if (Source.GetType() == typeof(FileStream) && (operation is "Open" or "OpenAsync" || extraction))
         {
             if (fileChecksRemaining > 0)

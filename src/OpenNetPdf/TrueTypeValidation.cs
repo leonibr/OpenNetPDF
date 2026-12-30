@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+
 namespace OpenNetPdf;
 
 public sealed partial class PdfDocumentBuilder
@@ -35,12 +37,19 @@ public sealed partial class PdfDocumentBuilder
         PdfFontOptions limits, CancellationToken token, long started, long work, string operation,
         Action? importBoundary = null)
     {
+        internal ReaderBudget? Extraction;
+        private const int ChecksumWords = 64;
         internal Action<long>? ExternalWork;
         internal Action<long>? ExternalStorage;
         private void ChargeValidation(long amount)
         {
             if (ExternalWork is null) owner.ChargeFontWork(amount, ref Work, token, started, operation);
-            else { importBoundary?.Invoke(); ExternalWork(amount); Work = checked(Work + amount); }
+            else
+            {
+                if (Extraction is not null) Extraction.Work(amount);
+                else { importBoundary?.Invoke(); ExternalWork(amount); }
+                Work = checked(Work + amount);
+            }
         }
         internal bool OpenType;
         internal bool IsCff;
@@ -88,12 +97,15 @@ public sealed partial class PdfDocumentBuilder
                 var bytes = (int)UInt32(entry + 12);
                 if (head) adjustment = begin + 8;
                 uint sum = 0;
-                for (var at = 0; at < bytes; at += 4)
+                for (var at = 0; at < bytes;)
                 {
+                    // Keep the head adjustment word on the scalar path.
+                    if ((!head || at >= 12) && TryAddWords(begin, bytes, ref at, ref sum)) continue;
                     var word = PaddedWord(begin + at, Math.Min(4, bytes - at));
                     if (combine && bytes - at >= 4) contribution = unchecked(contribution + word);
                     if (head && at == 8) word = 0;
                     sum = unchecked(sum + word);
+                    at += 4;
                 }
                 if (sum != UInt32(entry + 4)) throw Malformed(entry + 4);
             }
@@ -113,8 +125,12 @@ public sealed partial class PdfDocumentBuilder
                         resume = begin + aligned;
                     }
                 }
-                for (int at = next; at < gapEnd; at += 4)
+                for (int at = next; at < gapEnd;)
+                {
+                    if (TryAddWords(0, gapEnd, ref at, ref whole)) continue;
                     whole = unchecked(whole + PaddedWord(at, Math.Min(4, gapEnd - at)));
+                    at += 4;
+                }
                 next = resume;
             }
             if (whole != 0xb1b0afba) throw Malformed(adjustment);
@@ -757,6 +773,19 @@ public sealed partial class PdfDocumentBuilder
             throw Malformed(12);
         }
 
+        // Both checksum passes visit validated ranges of the owned array.
+        // Charge every byte, reverting to individual words near a work limit.
+        private bool TryAddWords(int begin, int size, ref int at, ref uint sum)
+        {
+            if (Extraction is null || size - at < 4) return false;
+            int bytes = Math.Min(ChecksumWords, (size - at) / 4) * 4;
+            if (!Extraction.TryWorkWithinLimits(bytes, null)) return false;
+            Work = checked(Work + bytes);
+            for (int end = at + bytes; at < end; at += 4)
+                sum = unchecked(sum + BinaryPrimitives.ReadUInt32BigEndian(data.AsSpan(begin + at, 4)));
+            return true;
+        }
+
         private uint PaddedWord(int at, int bytes)
         {
             Visit(at, bytes);
@@ -779,8 +808,13 @@ public sealed partial class PdfDocumentBuilder
 
         private void Visit(int at, int bytes)
         {
-            importBoundary?.Invoke();
-            CheckBoundary(token, started, owner.options.Deadline, operation);
+            // Extraction charges the reader directly. Its token is the same
+            // and its deadline starts earlier with an equal or shorter limit.
+            if (Extraction is null)
+            {
+                importBoundary?.Invoke();
+                CheckBoundary(token, started, owner.options.Deadline, operation);
+            }
             ChargeValidation(bytes);
             if (at < 0 || at > length - bytes) throw Malformed(at);
         }

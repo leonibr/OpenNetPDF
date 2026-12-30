@@ -432,6 +432,12 @@ public sealed class DocumentPreviewTests
         async Task<(PdfPageText? Text, PdfException? Refusal)> ReadAsync(bool buffered, long work)
         {
             using MemoryStream source = buffered ? new MemoryStream(data) : new AsyncSource(data);
+            return await ExtractAsync(source, work);
+        }
+
+        async Task<(PdfPageText? Text, PdfException? Refusal)> ExtractAsync(Stream source, long work)
+        {
+            source.Position = 0;
             using var reader = await PdfDocument.OpenLazyAsync(source,
                 new PdfOpenOptions { MaxWorkPerOperation = work }, token);
             try
@@ -467,6 +473,20 @@ public sealed class DocumentPreviewTests
         var batched = Assert.IsType<PdfPageText>((await ReadAsync(buffered: true, high)).Text);
         Assert.Equal(scalar.Text, batched.Text);
         Assert.Equal(scalar.Glyphs.ToArray(), batched.Glyphs.ToArray());
+
+        // Only an ordinary file takes the batched font validation path.
+        await using var file = new FileStream(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()),
+            FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 4096,
+            FileOptions.Asynchronous | FileOptions.DeleteOnClose);
+        await file.WriteAsync(data, token);
+        await file.FlushAsync(token);
+        var refusal = Assert.IsType<PdfException>((await ExtractAsync(file, low)).Refusal);
+        Assert.Equal(expected.Code, refusal.Code);
+        Assert.Equal(expected.LimitName, refusal.LimitName);
+        Assert.Equal(expected.SourceOffset, refusal.SourceOffset);
+        var extracted = Assert.IsType<PdfPageText>((await ExtractAsync(file, high)).Text);
+        Assert.Equal(scalar.Text, extracted.Text);
+        Assert.Equal(scalar.Glyphs.ToArray(), extracted.Glyphs.ToArray());
     }
 
     [Fact]

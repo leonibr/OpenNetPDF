@@ -25,9 +25,11 @@ public sealed partial class PdfDocumentBuilder
         });
         try
         {
+            bool buffered = budget.CanBufferTextExtraction && budget.Source.GetType() == typeof(FileStream);
             validation = new(owner, bytes, bytes.Length, new PdfFontOptions(), budget.Token,
-                Stopwatch.GetTimestamp(), 0, budget.OperationName, CheckFontValidation)
+                Stopwatch.GetTimestamp(), 0, budget.OperationName, buffered ? null : CheckFontValidation)
             {
+                Extraction = buffered ? budget : null,
                 ExternalWork = amount => budget.Work(amount),
                 ExternalStorage = amount =>
                 {
