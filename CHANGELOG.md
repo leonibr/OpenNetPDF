@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.1.0-alpha.3 (candidate)
+
+Batches buffered raw embedded-font reads during asynchronous text extraction.
+See the [large-document verification plan](docs/milestone-2-plan.md).
+
 ## 0.1.0-alpha.2 (candidate)
 
 Added [runnable workflow examples](docs/guides/common-workflows.md) and
