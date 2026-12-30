@@ -35,6 +35,17 @@ TABLE_PAGES = [
 ]
 
 
+PDF_CASES = {
+    "C06": ("merge", MERGED_PAGES),
+    "C08": ("table", TABLE_PAGES),
+    "C12": ("paragraph", [
+        (240, 120, "First line.\nSecond line.\nThird line."),
+        (240, 120, "Fourth line.\nFifth line."),
+    ]),
+}
+MODES = ("sync", "async")
+
+
 def sha256(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -85,8 +96,8 @@ CONSUMER_FILES = (
     "PreviewCompatibility.runtimeconfig.json",
 )
 LIBRARY_FILES = ("OpenNetPdf.dll", "OpenNetPdf.Layout.dll")
-EXPECTED_CASES = {(f"C{i:02d}", mode) for i in range(1, 11)
-                  if i != 9 for mode in ("sync", "async")} | {("C09", "sync")}
+EXPECTED_CASES = {(f"C{i:02d}", mode) for i in range(1, 13)
+                  if i != 9 for mode in MODES} | {("C09", "sync")}
 
 
 def check_consumer(output, version):
@@ -98,12 +109,10 @@ def check_consumer(output, version):
     if len(actual_cases) != len(EXPECTED_CASES) or set(actual_cases) != EXPECTED_CASES:
         raise ValueError(f"Missing or duplicate consumer cases: {actual_cases}")
     for case in report["Cases"]:
-        if case["Passed"] and case["Id"] in {"C06", "C08"}:
+        if case["Passed"] and case["Id"] in PDF_CASES:
+            stem, expected_pages = PDF_CASES[case["Id"]]
             try:
-                if case["Id"] == "C06":
-                    check_pdf(output / f"merge-{case['Mode']}.pdf", MERGED_PAGES)
-                else:
-                    check_pdf(output / f"table-{case['Mode']}.pdf", TABLE_PAGES)
+                check_pdf(output / f"{stem}-{case['Mode']}.pdf", expected_pages)
             except (ValueError, OSError, pypdf.errors.PyPdfError) as error:
                 case.update(Passed=False, Error=str(error))
     return report
@@ -148,9 +157,14 @@ def run(args):
             raise ValueError("Expected baseline evidence from the published 0.1.0-alpha.1 packages.")
         if evidence["Fixtures"] != fixture_hashes:
             raise ValueError("The published baseline used different fixtures.")
-        for name in ("merge-sync.pdf", "merge-async.pdf", "table-sync.pdf", "table-async.pdf"):
-            if sha256(baseline / name) != evidence["Outputs"].get(name):
-                raise ValueError(f"Baseline PDF checksum mismatch: {name}")
+        for stem, _ in PDF_CASES.values():
+            for mode in MODES:
+                name = f"{stem}-{mode}.pdf"
+                digest = evidence["Outputs"].get(name)
+                if digest is None:
+                    raise ValueError(f"Expected {name} in the published baseline. Regenerate the baseline.")
+                if sha256(baseline / name) != digest:
+                    raise ValueError(f"Baseline PDF checksum mismatch: {name}")
     args.output.mkdir(parents=True, exist_ok=False)
     feed = str(args.feed.resolve()) if args.feed else "https://api.nuget.org/v3/index.json"
     for fixture, expected in FIXTURES.items():

@@ -1,7 +1,8 @@
 # Preview package compatibility
 
 Run the [milestone 1 cases](../../../docs/milestone-1-plan.md#compatibility-matrix)
-using public APIs from packages restored in a temporary consumer project.
+and the [stable contract cases](#stable-contract-cases) using public APIs
+from packages restored in a temporary consumer project.
 Layout brings in the matching Core package. The runner verifies that both
 resolved package versions and both loaded assembly versions match the requested
 version. Reports include package and fixture SHA-256 hashes, output hashes,
@@ -20,8 +21,8 @@ python3 "$p/run.py" --version 0.1.0-alpha.1 --output artifacts/milestone-1/publi
 ```
 
 The report is `results.json`. A failing case exits nonzero. Strict pypdf
-independently checks saved merge and table outputs. The published run also
-reopens its own outputs as the control for C10.
+independently checks saved merge, table, and paragraph outputs. The published
+run reopens its own outputs as the control for C10.
 
 ## Candidate
 
@@ -37,8 +38,9 @@ python3 "$p/run.py" --version "$candidate_version" \
   --output artifacts/milestone-1/candidate
 ```
 
-C10 reopens the original published PDFs after verifying their hashes against
-the published run report. The other cases use the same inputs and assertions
+C10 reopens the original published merge, table, and paragraph PDFs after
+verifying their hashes against the published run report. Regenerate a baseline
+that predates the paragraph case. The other cases use the same inputs and assertions
 for both package pairs. Use the two `results.json` files to compare outcomes
 by case and mode. The candidate run uses the specified local feed for package
 resolution.
@@ -63,6 +65,17 @@ and runtime configuration, beside the two DLLs from the candidate restore.
 It verifies the loaded candidate versions and independently checks the saved
 PDFs. Build, runtime, and case failures fail the command. Binary results and
 assembly hashes are in `binary-upgrade/results.json` and the summary report.
+
+## Stable contract cases
+
+| Case | Public workflow | Pass condition |
+| --- | --- | --- |
+| C11 | Open the MuPDF fixture with `OpenLazy` or `OpenLazyAsync`, then validate | Pre-canceled selected-page extraction propagates its token and preserves caller ownership. A subsequent lookup retrieves exact geometry and text from the last page. Validation returns the expected page count, geometry, and text for every page and leaves the source open. |
+| C12 | Plan and emit a paragraph report, then save through Core | A one-page limit refuses with `ResourceLimitExceeded` and `MaxPages`. With two pages allowed, hard lines paginate three on the first page and two on the second. Strict pypdf checks the page dimensions and exact line order in both saved outputs. |
+
+C11 uses the corresponding synchronous or asynchronous open, lookup, and
+validation calls. Paragraph planning and emission are synchronous in both
+modes. C12 exercises the sync and async font registration and save calls.
 
 ## Fixtures
 

@@ -118,6 +118,70 @@ foreach (bool asynchronous in new[] { false, true })
         await using var destination = File.Create(Path.Combine(output, $"table-{mode}.pdf"));
         await SaveAsync(builder, destination, asynchronous);
     });
+    await RunCase("C11", mode, async () =>
+    {
+        await using var source = File.OpenRead(streamed);
+        var options = new PdfOpenOptions { MaxInputBytes = 131_072, MaxPages = 3 };
+        using var lazy = asynchronous
+            ? await PdfDocument.OpenLazyAsync(source, options)
+            : PdfDocument.OpenLazy(source, options);
+        Require(lazy.PageCount == 3, "Incorrect provisional page count.");
+        var cancelled = new CancellationToken(canceled: true);
+        try
+        {
+            if (asynchronous)
+                await lazy.GetPageTextAsync(2, cancellationToken: cancelled);
+            else
+                lazy.GetPageText(2, cancellationToken: cancelled);
+            throw new InvalidOperationException("Expected selected-page cancellation.");
+        }
+        catch (OperationCanceledException error)
+        {
+            Require(error.CancellationToken == cancelled && source.CanRead,
+                "Cancellation changed the token or source ownership.");
+        }
+
+        var selected = asynchronous ? await lazy.GetPageInfoAsync(2) : lazy.GetPageInfo(2);
+        var text = asynchronous ? await lazy.GetPageTextAsync(2) : lazy.GetPageText(2);
+        Require(selected.MediaBox == new PdfPageBox(0, 0, 210, 280), "Incorrect selected-page geometry.");
+        Require(text.Text == "Third page" && text.FindText("Third page").Count == 1,
+            "Incorrect selected-page text or search result.");
+        await using (var document = asynchronous ? await lazy.ValidateAsync() : lazy.Validate())
+            await CheckPagesAsync(document, asynchronous,
+                [(240, 320, "First page"), (300, 220, "Second page"), (210, 280, "Third page")]);
+        Require(source.CanRead, "Validation closed the caller-owned source.");
+    });
+    await RunCase("C12", mode, async () =>
+    {
+        using var builder = PdfDocumentBuilder.Create();
+        await using var fontSource = File.OpenRead(font);
+        var paragraphFont = asynchronous
+            ? await builder.EmbedTrueTypeFontAsync(fontSource)
+            : builder.EmbedTrueTypeFont(fontSource);
+        var style = new PdfParagraphStyle { Font = paragraphFont };
+        PdfParagraph[] paragraphs =
+        [
+            new("First line.\r\nSecond line.", style),
+            new("Third line.\nFourth line.\nFifth line.", style)
+        ];
+        var pageSize = new PdfPageSize(240, 120);
+        var refusal = await ExpectPdfExceptionAsync(() =>
+        {
+            using var rejected = PdfParagraphLayout.Plan(builder, paragraphs,
+                new() { PageSize = pageSize, MaxPages = 1 });
+            return Task.CompletedTask;
+        });
+        Require(refusal.Code == "ResourceLimitExceeded" && refusal.LimitName == "MaxPages",
+            $"Unexpected paragraph refusal {refusal.Code} / {refusal.LimitName}.");
+
+        using var plan = PdfParagraphLayout.Plan(builder, paragraphs,
+            new() { PageSize = pageSize, MaxPages = 2 });
+        Require(plan.PageCount == 2 && plan.Lines.Select(line => line.PageIndex)
+            .SequenceEqual([0, 0, 0, 1, 1]), "Unexpected paragraph page breaks.");
+        PdfParagraphLayout.Emit(plan);
+        await using var destination = File.Create(Path.Combine(output, $"paragraph-{mode}.pdf"));
+        await SaveAsync(builder, destination, asynchronous);
+    });
     await RunCase("C10", mode, async () =>
     {
         await using var merged = File.OpenRead(Path.Combine(previous, $"merge-{mode}.pdf"));
@@ -129,6 +193,10 @@ foreach (bool asynchronous in new[] { false, true })
         await using var tableDocument = await OpenAsync(table, asynchronous);
         await CheckPagesAsync(tableDocument, asynchronous,
             [(240, 172, "ItemRow 1Row 2Row 3Page 1 of 2"), (240, 172, "ItemRow 4Row 5Row 6Page 2 of 2")]);
+        await using var paragraph = File.OpenRead(Path.Combine(previous, $"paragraph-{mode}.pdf"));
+        await using var paragraphDocument = await OpenAsync(paragraph, asynchronous);
+        await CheckPagesAsync(paragraphDocument, asynchronous,
+            [(240, 120, "First line.Second line.Third line."), (240, 120, "Fourth line.Fifth line.")]);
     });
 }
 
