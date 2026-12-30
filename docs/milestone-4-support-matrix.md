@@ -1,23 +1,26 @@
-# OpenNetPDF stable support matrix · draft
+# OpenNetPDF stable support matrix
 
 This matrix proposes the scope of the first stable contract for Core and
 Layout on .NET 10. The current preview classifications are in the
 [Core](../api-baselines/OpenNetPdf.txt) and [Layout](../api-baselines/OpenNetPdf.Layout.txt)
 inventories. Those inventories identify the applicable overloads and option
 properties. The [consumer guide](guides/r1-guide.md) lists defaults, units,
-and resource limits. Each row below identifies the evidence available today
-and the evidence needed before accepting the stable claim.
+and resource limits. The proposed stable scope is the intersection of supported inventory entries
+and the workflow profiles below. Broader preview profiles remain available
+under the existing preview classifications. See the proposed
+[compatibility policy](milestone-4-compatibility-policy.md) for the approval
+and change process.
 
 ## Workflow and evidence
 
-| Workflow and entry points | Proposed guarantee and supported profile | Evidence and remaining work |
+| Workflow and entry points | Proposed guarantee and supported profile | Evidence and scope limits |
 | --- | --- | --- |
-| Strict inspection via `PdfDocument.Open` and `OpenAsync`, `GetPageInfo`, and `GetDocumentInfo` | Selected unencrypted PDF 1.4–1.7 profiles. Return page count, inherited page geometry, and admitted Info fields under the configured limits. Keep a seekable source stable through disposal. The default is caller ownership. A nonseekable input requires the matching explicit scratch factory. | [C01–C03](milestone-1-plan.md#compatibility-matrix) cover classic and stream xrefs, geometry, Info, and `MaxPages` refusal. [Reader ownership tests](../tests/OpenNetPdf.Tests.Core/ReaderOwnershipTests.cs) cover the source lifecycle. Record [scratch](guides/async-explicit-scratch.md) and hybrid-xref evidence separately before including each profile in the release claim. |
+| Strict inspection via `PdfDocument.Open` and `OpenAsync`, `GetPageInfo`, and `GetDocumentInfo` | Read selected unencrypted classic-xref and xref/object-stream documents on a readable, seekable stream at position zero. Return page count, inherited page geometry, and admitted Info fields within configured limits. The default is caller ownership. Keep bytes stable through disposal. | [C01–C03](milestone-1-plan.md#compatibility-matrix) cover classic and stream xrefs, geometry, Info, and `MaxPages` refusal. [Reader ownership tests](../tests/OpenNetPdf.Tests.Core/ReaderOwnershipTests.cs) cover the source lifecycle. [Explicit scratch](guides/async-explicit-scratch.md) and hybrid xrefs remain preview profiles for this release decision. |
 | Geometry preview via `OpenPreview` and `OpenPreviewAsync`, then `Validate` or `ValidateAsync` | Return provisional count and geometry from a readable, seekable, caller-owned source, starting at zero. Keep the bytes stable for validation. With the default null password, validation runs the strict reader and can refuse deferred content. | C04 and C05 cover successful validation and a deferred JPEG refusal in both modes. [Preview tests](../tests/OpenNetPdf.Tests.Core/DocumentPreviewTests.cs) also exercise ownership and cancellation. |
 | Selected page access via `OpenLazy` and `OpenLazyAsync` | Resolve geometry and content-order text for documented unencrypted inputs with a stable, seekable source. Exclude tagged structure and AcroForms from the selected-page profile. Match I/O mode to the open call and retain the source until validation completes or the lazy reader is disposed. | [C11](../tests/integration/PreviewCompatibility/README.md#stable-contract-cases) covers selected geometry and text, cancellation, caller ownership, and strict validation on the MuPDF fixture. [Preview tests](../tests/OpenNetPdf.Tests.Core/DocumentPreviewTests.cs) cover malformed unvisited pages and additional refusal boundaries. |
-| Extraction and literal search via `GetPageText`, `GetPageTextAsync`, and `PdfPageText.FindText` | Extract in content order with the [declared text operators and font mappings](guides/r1-guide.md#text-extraction-and-search-matrix). Default to `AllContent` and match literals ordinally and case-sensitively. OCR, inferred reading order, and ink visibility are outside this contract. | C01/C02 and the package guide check exercise fixture text and a literal match. [Extraction tests](../tests/OpenNetPdf.Tests.Core/TextExtractionTests.cs) and [lifecycle tests](../tests/OpenNetPdf.Tests.Core/TextExtractionLifecycleTests.cs) exercise more mappings and bounds. Map the supported font, CMap, and Form combinations to specific cases before claiming broader interoperability. |
-| Create and draw via `PdfDocumentBuilder.Create`, `AddPage`, `DrawText`, `DrawImage`, and the supported graphics-state/path members | Use page coordinates in points. Admit the documented static TrueType authoring repertoire, baseline Gray/RGB JPEG, and selected 8-bit noninterlaced PNG. Full font embedding is the default. Publish only complete output that fits the configured budgets. | [Text authoring](../tests/OpenNetPdf.Tests.Core/TrueTypeTextWriterTests.cs), [stroke styles](../tests/OpenNetPdf.Tests.Core/LineStyleAuthoringTests.cs), and [image workflows](../tests/OpenNetPdf.Tests.Web/R1FontImageDemoTests.cs) give source-level evidence. C08 covers authored text in a table. Verify each proposed image profile with independent output evidence before including it in package claims. |
-| Assemble via `ImportPages` and `ImportPagesAsync`, page edits, and `AddTextStamp` | Preserve the order of requested page occurrences, including duplicates, for the admitted import resource closure. A rejected import appends no pages. Page edits cover content and geometry. Crop preserves hidden content and stamps use the documented opaque layering order. | C06 checks a two-producer merge against an independent reader. [Page workflow tests](../tests/OpenNetPdf.Tests.Web/R1PageWorkflowDemoTests.cs) exercise edits and stamps. Review the supported import limits and resource cases in the [import guide](guides/page-import.md) before extending the producer or relationship claims. |
+| Extraction and literal search via `GetPageText`, `GetPageTextAsync`, and `PdfPageText.FindText` | Extract in content order with the admitted static TrueType resources and Unicode mappings exercised by the package fixtures. Default to `AllContent` and match literals ordinally and case-sensitively. | C01/C02 and the package guide check exercise fixture text and a literal match. [Extraction tests](../tests/OpenNetPdf.Tests.Core/TextExtractionTests.cs) and [lifecycle tests](../tests/OpenNetPdf.Tests.Core/TextExtractionLifecycleTests.cs) exercise more mappings and bounds. Broader font, CMap and Form combinations remain in the [preview extraction profiles](guides/r1-guide.md#text-extraction-and-search-matrix). |
+| Create and draw via `PdfDocumentBuilder.Create`, `AddPage`, `DrawText`, and the supported path and stroke members | Use page coordinates in points. Draw printable ASCII with a registered static TrueType font. Full embedding is the default. Paths use supported explicit coordinates, width, cap, join and dash controls. | [Text authoring](../tests/OpenNetPdf.Tests.Core/TrueTypeTextWriterTests.cs), [stroke styles](../tests/OpenNetPdf.Tests.Core/LineStyleAuthoringTests.cs), and [image workflows](../tests/OpenNetPdf.Tests.Web/R1FontImageDemoTests.cs) give source-level evidence. C08/C12 cover authored text in Layout output. JPEG and PNG authoring retain their preview scopes pending independent output checks for the proposed image profiles. |
+| Assemble via `ImportPages` and `ImportPagesAsync` | Append the requested page occurrences in order, including duplicates, for the tested resource closure of page geometry and static TrueType text. A rejected import appends no pages. | C06 checks a two-producer merge against an independent reader. [Page workflow tests](../tests/OpenNetPdf.Tests.Web/R1PageWorkflowDemoTests.cs) exercise edits and stamps. Page edits, stamps and additional import resource profiles retain their existing preview scope. |
 | Save via `Save` and `SaveAsync` | Write a complete PDF to a separate destination on success. The destination stays open by default. Bound output with `MaxOutputBytes` and discard partial output after failure or cancellation. The caller owns publication. | C06/C08 cover completed output, C07 covers a bounded refusal and pre-cancellation, and C10 reopens saved public-preview output. [Save boundary tests](../tests/OpenNetPdf.Tests.Core/SaveBoundaryTests.cs) and the [SQLite HTTP sample evidence](milestone-3-results.md#report-generation-with-the-public-package) cover further failures and cleanup. |
 | Paginate via `PdfParagraphLayout.Plan` / `Emit` and `PdfTableReportLayout.Plan` / `Emit` | Use the documented paragraph and fixed-column table profiles with a registered font. Planning and emission have separate limits. Layout defaults to Letter and 36-point margins. | C08/C09 cover table pagination and row-limit refusal. [C12](../tests/integration/PreviewCompatibility/README.md#stable-contract-cases) independently checks paragraph page breaks and hard lines, plus the planning page limit. [Layout workflow tests](../tests/OpenNetPdf.Tests.Web/R1LayoutWorkflowDemoTests.cs) cover additional paragraph and table recipes. |
 
@@ -30,29 +33,6 @@ A separate two-page image fixture exercises a malformed JPEG marker during
 validation. ABeeZee is the font used in the table. These examples establish
 specific format and resource combinations. See the
 [fixture provenance and reproduction commands](../tests/integration/PreviewCompatibility/README.md#fixtures).
-
-## Proposed upgrade policy
-
-- For supported APIs, preserve existing source calls and compiled consumers
-  across compatible upgrades. Review parameter names, overload binding,
-  defaults, return semantics, and typed failures. Use isolated package
-  restores and a compiled consumer replay to cover both upgrade paths.
-- Keep supported saved PDFs readable within the documented profile. Verify
-  page count, geometry, content, and expected metadata in representative
-  outputs. Compare bytes only where the contract explicitly requires byte
-  identity.
-- Keep source and destination ownership, resource limits, and cancellation
-  part of the contract. Review any proposed change to a supported default
-  with the same care as a signature change.
-- Retain preview classifications for experimental members and the public
-  implementation-only exception factories pending explicit disposition.
-  Tag any proposed promotion, removal, or relocation with evidence of
-  consumer impact and a migration path before release review.
-- Treat platform support, accessibility conformance, trimming, and Native
-  AOT as separately evidenced claims. This draft uses .NET 10 and the
-  existing Windows and Linux release gate as the verification baseline.
-  The [forward writer](milestone-3-results.md#forward-writer-decision) remains
-  experimental.
 
 ## Initial package comparison
 

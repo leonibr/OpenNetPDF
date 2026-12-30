@@ -35,8 +35,9 @@ decision. Versioning and publication require separate sign-off.
 
 ## First implementation slice
 
-The [draft support matrix](milestone-4-support-matrix.md) records the
-first workflow boundaries, evidence and gaps.
+The [support matrix](milestone-4-support-matrix.md) and
+[compatibility policy](milestone-4-compatibility-policy.md) record the
+proposed scope, evidence, and upgrade rules for review.
 
 Run the existing API review and package compatibility checks. Use their
 results to build the first support matrix for strict/deferred open, text
