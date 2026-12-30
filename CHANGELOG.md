@@ -1,5 +1,20 @@
 # Release notes
 
+## Unreleased · first stable release
+
+OpenNetPDF Core and Layout target .NET 10. The
+[stable support matrix](docs/milestone-4-support-matrix.md) defines the
+supported input profiles and workflows for inspection, selected-page access,
+extraction, authoring, assembly, saving, and paragraph and table pagination.
+The [compatibility policy](docs/milestone-4-compatibility-policy.md) covers
+source and binary upgrades, saved PDFs, resource limits, and stream ownership.
+
+For preview consumers, upgrade Core and Layout together. Layout declares a dependency on
+the corresponding Core version. Review the support matrix for the profiles included
+in the stable contract. The package gate recompiles a published-preview
+consumer, replays its original binary against the replacement assemblies,
+and reopens representative PDFs saved by the published packages.
+
 ## 0.1.0-alpha.3 (candidate)
 
 Batches buffered raw embedded-font reads during asynchronous text extraction.
