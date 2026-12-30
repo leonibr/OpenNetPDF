@@ -85,6 +85,7 @@ backward to reduce order effects. Choose CPUs available on your host.
 tool=tests/integration/OpenNetPdf.Tests.SqliteBrowserDownload
 out="$PWD/artifacts/sqlite-browser-download"
 db="$out/payload-pdf.sqlite"
+BENCH_CPUS=7-10
 export DOTNET_PROCESSOR_COUNT=2 DOTNET_gcServer=0
 export SQLITE_DOWNLOAD_CACHE_KIB=64 SQLITE_DOWNLOAD_SLICE_KIB=64
 run() {
@@ -103,7 +104,7 @@ run buffered 0 2
 ```
 
 The reports include browser download time and a separate loopback HTTP
-probe's time to the first response body byte. The probe hashes the entire
-stream incrementally. Managed allocations and process RSS remain separate
+probe's time to the first response body byte and total transfer time.
+The probe hashes the entire stream incrementally without saving it to disk. Managed allocations and process RSS remain separate
 measurements. An RSS increment is reported relative to the idle sample
 before that download, with first transfers identifiable by iteration.

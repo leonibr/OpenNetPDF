@@ -68,3 +68,13 @@ verified output. The HTTP check confirmed the response headers, document
 contents, and deletion of the staged file after a client disconnect.
 The [milestone results](milestone-3-results.md) record the matched
 comparisons, retained sample defaults, and forward-writer decision.
+
+## Closeout
+
+Milestone 3 is complete. Astra reviewed the source and local evidence,
+followed by Fable's review of the results and release criteria. The revised
+[results](milestone-3-results.md) record the numeric acceptance checks,
+separate HTTP and browser timings, the ordered-row latency tradeoff and the
+archived forward-writer comparison. The sample defaults to staging and the
+forward writer remains experimental pending a matched scaling study and a
+consumer requirement.

@@ -16,8 +16,10 @@ response copying. [SQLite BLOB I/O](https://learn.microsoft.com/en-us/dotnet/sta
 The public builder retains the authored pages. The default route completes the
 PDF in a delete-on-close temporary file before starting the HTTP body.
 The 32 MiB output budget applies to the file. The builder has separate
-page, text, work, and storage limits. The file and destination response
-copy have bounded buffers. ASP.NET Core handles the response copy
+page, text, work, and storage limits. The 256 MiB accounted storage limit is
+a sample setting. The measurements exercise one connection at a time, and
+the sample has no application-level concurrency cap. The staged file and
+response copy use bounded buffers. ASP.NET Core copies the response
 asynchronously. [ASP.NET Core best practices](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices?view=aspnetcore-10.0)
 
 ## Run the package-only sample
@@ -25,8 +27,17 @@ asynchronously. [ASP.NET Core best practices](https://learn.microsoft.com/en-us/
 Use the pinned SDK in [global.json](../../global.json). Set `FEED` to the
 directory containing the verified
 [merged alpha.3 CI packages](https://github.com/leonibr/OpenNetPDF/actions/runs/52727526375).
-The package lock identifies the exact Core archive used. Restore into an
-isolated cache. The separate DatabaseReports tool creates the synthetic
+The archive comes from milestone 2 commit `31a0ff3` and is identified
+by the package lock and the SHA-256 below. Retain a copy of the
+`OpenNetPdf.0.1.0-alpha.3.nupkg` archive and its manifest in your local
+package feed for replay after CI artifact expiry. Restore into an isolated
+cache.
+
+```text
+f7ef2ff0fc43323f99ef41b42b4a053fca9ec6ba0e3ab017d65afd6a010b4f97  OpenNetPdf.0.1.0-alpha.3.nupkg
+```
+
+The separate DatabaseReports tool creates the synthetic
 database and independently verifies the output. The sample does not
 reference that project's assemblies.
 
