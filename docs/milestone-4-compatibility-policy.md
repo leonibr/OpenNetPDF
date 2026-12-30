@@ -72,3 +72,8 @@ record. Run the [package gate](../tests/integration/PreviewCompatibility/README.
 against the verified feed and review all changed outcomes. Review source,
 binary and saved-output evidence together before approving the contract.
 Release version selection and NuGet publication follow separate sign-off.
+
+The milestone candidate uses the existing alpha.3 version. Before qualifying
+an unsuffixed release, update the version selection in [release.ps1](../release.ps1)
+to handle an empty suffix and rerun the release and package checks for the
+chosen version. The preview candidate run does not qualify that version.

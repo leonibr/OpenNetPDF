@@ -82,6 +82,10 @@ foreach (bool asynchronous in new[] { false, true })
     {
         using var builder = PdfDocumentBuilder.Create();
         await ImportAsync(builder, classic, [1, 0], asynchronous);
+        var refusal = await ExpectPdfExceptionAsync(() =>
+            ImportAsync(builder, streamed, [1, 0], asynchronous, maxCopiedBytes: 1));
+        Require(refusal.Code == "ResourceLimitExceeded" && refusal.LimitName == "MaxCopiedBytes",
+            $"Unexpected import refusal {refusal.Code} / {refusal.LimitName}.");
         await ImportAsync(builder, streamed, [1, 1, 0], asynchronous);
         await using var destination = File.Create(Path.Combine(output, $"merge-{mode}.pdf"));
         await SaveAsync(builder, destination, asynchronous);
@@ -261,11 +265,12 @@ static async Task CheckPagesAsync(PdfDocument document, bool asynchronous,
     }
 }
 
-static async Task ImportAsync(PdfDocumentBuilder builder, string path, int[] selection, bool asynchronous)
+static async Task ImportAsync(PdfDocumentBuilder builder, string path, int[] selection, bool asynchronous,
+    long maxCopiedBytes = 131_072)
 {
     await using var source = File.OpenRead(path);
     await using var document = await OpenAsync(source, asynchronous);
-    var options = new PdfImportOptions { MaxPagesPerImport = 3, MaxCopiedBytes = 131_072 };
+    var options = new PdfImportOptions { MaxPagesPerImport = 3, MaxCopiedBytes = maxCopiedBytes };
     if (asynchronous)
         await builder.ImportPagesAsync(document, selection, options);
     else

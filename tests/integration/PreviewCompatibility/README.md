@@ -68,6 +68,10 @@ assembly hashes are in `binary-upgrade/results.json` and the summary report.
 
 ## Stable contract cases
 
+C06 also verifies that a copied-byte quota refusal during import preserves
+the existing destination pages and appends none. The independent reader
+checks the exact five-page merge after the successful retry.
+
 | Case | Public workflow | Pass condition |
 | --- | --- | --- |
 | C11 | Open the MuPDF fixture with `OpenLazy` or `OpenLazyAsync`, then validate | Pre-canceled selected-page extraction propagates its token and preserves caller ownership. A subsequent lookup retrieves exact geometry and text from the last page. Validation returns the expected page count, geometry, and text for every page and leaves the source open. |
