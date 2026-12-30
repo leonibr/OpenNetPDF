@@ -14,8 +14,8 @@ import { chromium } from 'playwright';
 const database = process.argv[2];
 const reportFile = process.argv[3];
 const readMode = process.argv[4];
-if (!database || !reportFile || (readMode && !['framework', 'direct'].includes(readMode))) {
-  throw new Error('Usage: npm test -- <seeded database path> <report path> [framework|direct]');
+if (!database || !reportFile || (readMode && !['framework', 'direct', 'buffered'].includes(readMode))) {
+  throw new Error('Usage: npm test -- <seeded database path> <report path> [framework|direct|buffered]');
 }
 
 const size = 500_000_000;
@@ -88,10 +88,14 @@ try {
     const memory = sample.result();
     assert.equal(after.completed, before.completed + 1);
     const managedAllocatedBytes = after.allocatedBytes - before.allocatedBytes;
-    assert.ok(managedAllocatedBytes < bufferingGuard, 'Request allocated enough managed memory to indicate possible buffering');
-    assert.ok(memory.peakRssBytes - memory.startRssBytes < bufferingGuard,
-      'Server RSS grew enough to indicate possible full-file buffering');
-    assert.ok(memory.processHighWaterRssBytes < size, 'Total server RSS reached the fixture size');
+    if (readMode === 'buffered') {
+      assert.ok(managedAllocatedBytes >= size, 'Buffered control did not allocate the complete payload');
+    } else {
+      assert.ok(managedAllocatedBytes < bufferingGuard, 'Request allocated enough managed memory to indicate possible buffering');
+      assert.ok(memory.peakRssBytes - memory.startRssBytes < bufferingGuard,
+        'Server RSS grew enough to indicate possible full-file buffering');
+      assert.ok(memory.processHighWaterRssBytes < size, 'Total server RSS reached the fixture size');
+    }
     assert.equal(download.suggestedFilename(), fileName);
     assert.equal(await download.failure(), null);
     assert.equal((await stat(downloadedPath)).size, size);
@@ -115,6 +119,7 @@ try {
     });
   }
 
+  const bodyLatency = await measureBodyLatency(url, getStats, metadata.sha256);
   const pausedClient = await checkPausedClient(url, getStats, server.pid);
   const headDisposition = await checkHeaders(url);
   assert.equal(await checkHeaders(url, 'GET'), headDisposition);
@@ -133,6 +138,7 @@ try {
     warmup,
     chromium: browser.version(),
     measurements,
+    bodyLatency,
     pausedClient,
     server: process.platform,
     transport: 'loopback HTTP',
@@ -219,6 +225,27 @@ async function waitForIdle(getStats) {
   throw new Error('Download did not release its request resources');
 }
 
+async function measureBodyLatency(baseUrl, getStats, expectedDigest) {
+  const before = await getStats();
+  const start = performance.now();
+  let bytes = 0;
+  let firstBodyMs;
+  const hash = createHash('sha256');
+  const response = await fetch(new URL('/download', baseUrl), { signal: AbortSignal.timeout(60_000) });
+  assert.equal(response.status, 200);
+  for await (const chunk of response.body) {
+    firstBodyMs ??= performance.now() - start;
+    bytes += chunk.length;
+    hash.update(chunk);
+  }
+  const elapsedMs = performance.now() - start;
+  const after = await waitForIdle(getStats);
+  assert.equal(after.completed, before.completed + 1);
+  assert.equal(bytes, size);
+  assert.equal(hash.digest('hex'), expectedDigest);
+  return { firstBodyMs, elapsedMs, managedAllocatedBytes: after.allocatedBytes - before.allocatedBytes };
+}
+
 async function checkPausedClient(baseUrl, getStats, pid) {
   const beforePause = await getStats();
   const sample = startMemorySampler(pid);
@@ -241,8 +268,9 @@ async function checkPausedClient(baseUrl, getStats, pid) {
   const afterCancel = await waitForIdle(getStats);
   const memory = sample.result();
   assert.equal(afterCancel.cancelled, beforePause.cancelled + 1);
-  assert.ok(memory.peakRssBytes - memory.startRssBytes < bufferingGuard,
-    'Paused client caused excessive server RSS growth');
+  if (readMode !== 'buffered')
+    assert.ok(memory.peakRssBytes - memory.startRssBytes < bufferingGuard,
+      'Paused client caused excessive server RSS growth');
   return { ...memory, pausedMs: 1000, cancelledRequests: afterCancel.cancelled - beforePause.cancelled };
 }
 

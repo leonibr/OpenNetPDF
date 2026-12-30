@@ -68,3 +68,42 @@ DOTNET_PROCESSOR_COUNT=2 SQLITE_DOWNLOAD_BATCH_KIB=256 SQLITE_DOWNLOAD_SLICE_KIB
 ```
 
 The measured lower-memory profile uses 64 KiB reads and a 256 KiB flush interval. Compare first-download RSS growth from a fresh server and median managed allocations across complete downloads. Do not count a warmed process as a cold memory improvement. The SQLite pager statistic is an estimate of the connection’s native page-cache memory. It is not a decomposition of process RSS, which also covers runtime, allocator, DLL and transport pages. [SQLite connection status counters](https://sqlite.org/c3ref/c_dbstatus_options.html)
+
+## Compare with a full-buffer control
+
+The opt-in `buffered` mode reads the same SQLite payload into one managed
+array before sending response headers. It is a positive control for the
+memory probe. The browser runner requires the control to allocate at
+least the fixture size. Range and conditional requests use the same
+file-result path as in the streamed modes.
+
+Use a fresh server for each run. Keep GC, SQLite page cache, read size,
+and CPU affinity fixed. The example runs the configurations forward and
+backward to reduce order effects. Choose CPUs available on your host.
+
+```sh
+tool=tests/integration/OpenNetPdf.Tests.SqliteBrowserDownload
+out="$PWD/artifacts/sqlite-browser-download"
+db="$out/payload-pdf.sqlite"
+export DOTNET_PROCESSOR_COUNT=2 DOTNET_gcServer=0
+export SQLITE_DOWNLOAD_CACHE_KIB=64 SQLITE_DOWNLOAD_SLICE_KIB=64
+run() {
+  local mode=$1 batch=$2 repetition=$3
+  SQLITE_DOWNLOAD_BATCH_KIB="$batch" taskset -c "$BENCH_CPUS" \
+    node "$tool/browser-test.mjs" "$db" "$out/$mode-$batch-$repetition.json" "$mode"
+}
+run buffered 0 1
+run framework 0 1
+run direct 0 1
+run direct 512 1
+run direct 512 2
+run direct 0 2
+run framework 0 2
+run buffered 0 2
+```
+
+The reports include browser download time and a separate loopback HTTP
+probe's time to the first response body byte. The probe hashes the entire
+stream incrementally. Managed allocations and process RSS remain separate
+measurements. An RSS increment is reported relative to the idle sample
+before that download, with first transfers identifiable by iteration.

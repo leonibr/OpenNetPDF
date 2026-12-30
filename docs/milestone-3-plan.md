@@ -66,5 +66,5 @@ to generate both 1,000-page reports into temporary storage. Both public
 routes returned byte-identical PDFs and matched the buffered fixture's
 verified output. The HTTP check confirmed the response headers, document
 contents, and deletion of the staged file after a client disconnect.
-The comparison with a buffered control under repeated matched conditions
-and the forward-writer decision remain open.
+The [milestone results](milestone-3-results.md) record the matched
+comparisons, retained sample defaults, and forward-writer decision.

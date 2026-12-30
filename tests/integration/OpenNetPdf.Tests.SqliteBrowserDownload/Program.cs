@@ -6,10 +6,10 @@ using Microsoft.Data.Sqlite;
 using Microsoft.Net.Http.Headers;
 
 if (args is not (["seed", _] or ["seed", _, "4096" or "65536"]
-    or ["serve", _] or ["serve", _, "framework" or "direct"]))
+    or ["serve", _] or ["serve", _, "framework" or "direct" or "buffered"]))
 {
     Console.Error.WriteLine("Usage: SqliteBrowserDownload seed <database path> [4096|65536]");
-    Console.Error.WriteLine("       SqliteBrowserDownload serve <database path> [framework|direct]");
+    Console.Error.WriteLine("       SqliteBrowserDownload serve <database path> [framework|direct|buffered]");
     return 1;
 }
 
@@ -66,7 +66,27 @@ app.MapMethods("/download", ["GET", "HEAD"], async (HttpContext context) =>
             && !headers.ContainsKey(HeaderNames.Range) && !headers.ContainsKey(HeaderNames.IfRange)
             && !headers.ContainsKey(HeaderNames.IfMatch) && !headers.ContainsKey(HeaderNames.IfNoneMatch)
             && !headers.ContainsKey(HeaderNames.IfModifiedSince) && !headers.ContainsKey(HeaderNames.IfUnmodifiedSince);
-        if (fullDownload && batchKib > 0 && readMode == "direct")
+        if (fullDownload && readMode == "buffered")
+        {
+            // This opt-in control intentionally materializes the fixed test
+            // payload before sending headers. Conditional requests stay on SQLite.
+            var token = context.RequestAborted;
+            if (blob.Length != Fixture.Size)
+                throw new InvalidDataException("The fixture length changed.");
+            var bytes = new byte[Fixture.Size];
+            for (int at = 0; at < bytes.Length;)
+            {
+                token.ThrowIfCancellationRequested();
+                int count = Math.Min(64 * 1024, bytes.Length - at);
+                blob.ReadExactly(bytes.AsSpan(at, count));
+                at += count;
+            }
+            token.ThrowIfCancellationRequested();
+            using var body = new MemoryStream(bytes, writable: false);
+            await Results.File(body, Fixture.ContentType, Fixture.FileName,
+                entityTag: entityTag, enableRangeProcessing: true).ExecuteAsync(context);
+        }
+        else if (fullDownload && batchKib > 0 && readMode == "direct")
             await WriteBatchedDownload(context, blob, entityTag, batchKib * 1024, Math.Max(1, readKib) * 1024);
         else
             await Results.File(blob, Fixture.ContentType, Fixture.FileName,
