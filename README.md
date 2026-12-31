@@ -7,7 +7,7 @@ Create, inspect and assemble PDFs in C# on **.NET 10**. Draw vector graphics, em
 [![Build and test](https://github.com/leonibr/OpenNetPDF/actions/workflows/ci.yml/badge.svg)](https://github.com/leonibr/OpenNetPDF/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-13685c)](LICENSE)
 
-**0.1.0-alpha.1 · Preview** &nbsp; [Sample gallery](https://leonibr.github.io/OpenNetPDF/examples/) · [Supported operations and limits](docs/guides/r1-guide.md) · [Benchmarks](docs/benchmarks/README.md)
+**0.1.0 · Stable** &nbsp; [Sample gallery](https://leonibr.github.io/OpenNetPDF/examples/) · [Stable support matrix](docs/milestone-4-support-matrix.md) · [Benchmarks](docs/benchmarks/README.md)
 
 ## Pick a package
 
@@ -24,24 +24,24 @@ Use the **.NET 10 SDK**. Choose a package source, then create your first PDF wit
 
 ### From NuGet.org
 
-`0.1.0-alpha.1` is available for [Core](https://www.nuget.org/packages/OpenNetPdf/0.1.0-alpha.1) and [Layout](https://www.nuget.org/packages/OpenNetPdf.Layout/0.1.0-alpha.1). To create your first PDF, run:
+`0.1.0` is available for [Core](https://www.nuget.org/packages/OpenNetPdf/0.1.0) and [Layout](https://www.nuget.org/packages/OpenNetPdf.Layout/0.1.0). To create your first PDF, run:
 
 ```sh
 dotnet new console -n FirstChart -f net10.0 --no-restore
 cd FirstChart
-dotnet add package OpenNetPdf --version 0.1.0-alpha.1
+dotnet add package OpenNetPdf --version 0.1.0
 ```
 
 For a report project, use `OpenNetPdf.Layout` in the package command. It installs Core transitively.
 
-### From an extracted preview bundle
+### From a local package folder
 
-Download the offline bundle from the [GitHub prerelease](https://github.com/leonibr/OpenNetPDF/releases/tag/v0.1.0-alpha.1). Extract it to a fresh folder outside any source checkout. Open a terminal in the folder that contains both `.nupkg` files, then run:
+Get the `0.1.0` `.nupkg` files from the package pages above or from a verified local build. Put them in a folder outside any source checkout, open a terminal there, and run:
 
 ```sh
 dotnet new console -n FirstChart -f net10.0 --no-restore
 cd FirstChart
-dotnet add package OpenNetPdf --version 0.1.0-alpha.1 --source ..
+dotnet add package OpenNetPdf --version 0.1.0 --source ..
 ```
 
 If you previously installed another local build of the same version, set `NUGET_PACKAGES` to an empty directory before restoring. To build a feed from source, follow the [contributor instructions](CONTRIBUTING.md) and use the generated `artifacts/packages` directory as your source.

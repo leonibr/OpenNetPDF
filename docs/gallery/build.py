@@ -16,7 +16,7 @@ root = source.parents[1]
 artifacts = root / "artifacts"
 reports = root / "samples/OpenNetPdf.Samples.ReportSamples"
 assets = artifacts / "report-samples/assets"
-version = "0.1.0-alpha.1"
+version = "0.1.0"
 
 
 def run(work, *args):
@@ -55,7 +55,7 @@ def consumer(work, output, name, package, feed, files, arguments=()):
 Use a .NET 10 SDK. Run these commands from the extracted project directory
 to restore version {version} from NuGet.org. For a local feed, replace the restore
 command with `dotnet restore --source "/absolute/path/to/packages"`, pointing
-to the folder containing the two preview .nupkg files.
+to the folder containing the two .nupkg files.
 
 ```sh
 dotnet restore
@@ -133,7 +133,7 @@ def card(output, stem, title, description, sample, package):
     <a href="{sample}.zip" download>C# project (.zip)</a></nav></div></article>"""
 
 
-def build(feed, benchmark):
+def build(feed, benchmark, benchmark_feed):
     with tempfile.TemporaryDirectory(dir=artifacts) as temp:
         work = Path(temp)
         output = work / "site"
@@ -157,12 +157,14 @@ def build(feed, benchmark):
         if benchmark:
             directory = artifacts / "preview-benchmark"
             expected = (directory / "package.sha256").read_text().strip()
-            archive = feed / f"OpenNetPdf.{version}.nupkg"
             manifest = (directory / "results.md").read_text(encoding="utf8").splitlines()
-            if f"{expected}  {archive.name}" not in manifest:
-                raise ValueError("Regenerate the benchmark report for the latest package run.")
+            package = re.compile(rf"{re.escape(expected)}  (OpenNetPdf\.[0-9A-Za-z.+-]+\.nupkg)")
+            matches = [match[1] for line in manifest if (match := package.fullmatch(line))]
+            if len(matches) != 1:
+                raise ValueError("The benchmark report must identify exactly one Core package for its recorded hash.")
+            archive = benchmark_feed / matches[0]
             if hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
-                raise ValueError("The benchmark and gallery need the same Core package.")
+                raise ValueError("The Core package does not match the benchmark report.")
             (output / "benchmark").mkdir()
             for filename in ("index.html", "comparison.pdf", "results.md"):
                 shutil.copy(directory / filename, output / "benchmark")
@@ -191,5 +193,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--feed", type=Path, default=artifacts / "packages")
     parser.add_argument("--benchmark", action="store_true")
+    parser.add_argument("--benchmark-feed", type=Path, help="Feed containing the measured package (defaults to --feed).")
     args = parser.parse_args()
-    build(args.feed.resolve(), args.benchmark)
+    build(args.feed.resolve(), args.benchmark, (args.benchmark_feed or args.feed).resolve())

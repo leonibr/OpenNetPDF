@@ -1,6 +1,6 @@
-# Comparing the preview packages
+# Comparing OpenNetPDF packages
 
-The release comparison measures two-page documents with eight readers and seven writers. Each adapter opens the same files, then reports page count. Writer output uses the same rectangle grid on two Letter pages. The benchmark installs the actual Core NuGet archive and checks its bytes against the package feed.
+The package comparison measures two-page documents with eight readers and seven writers. Each adapter opens the same files, then reports page count. Writer output uses the same rectangle grid on two Letter pages. The benchmark installs the actual Core NuGet archive and checks its bytes against the package feed. The published report records results for `0.1.0-alpha.1`.
 
 ## Reproduce the comparison
 
@@ -13,7 +13,7 @@ npm ci --prefix "$p"
 "$p/node_modules/.bin/playwright" install chromium
 # Choose one logical CPU allowed by your environment.
 taskset -pc $$
-BENCH_CPU=0 FEED=artifacts/packages bash tests/integration/DocumentComparison/run-package.sh
+BENCH_CPU=0 VERSION=0.1.0 FEED=artifacts/packages bash tests/integration/DocumentComparison/run-package.sh
 node "$p/package-report.mjs"
 ```
 

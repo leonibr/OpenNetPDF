@@ -29,7 +29,7 @@ The build restores the three example projects from the local feed into an isolat
 
 ## Include the package benchmarks
 
-Run the [matched package comparison](../benchmarks/README.md) and rebuild with `python3 docs/gallery/build.py --benchmark`. The generator checks the benchmark package hash, then copies the HTML report, PDF and Markdown tables. Stage only `artifacts/gallery` for hosting. The rest of `artifacts` contains development outputs and package caches.
+With a [matched package comparison](../benchmarks/README.md) in `artifacts/preview-benchmark`, rebuild with `python3 docs/gallery/build.py --benchmark`. To keep a historical comparison alongside newer samples, pass `--benchmark-feed path/to/measured-packages` if the measured package is in a different feed. The generator verifies the Core package named in the report against the recorded hash, then copies the HTML report, PDF and Markdown tables. Stage only `artifacts/gallery` for hosting. The rest of `artifacts` contains development outputs and package caches.
 
 ## Check the site
 

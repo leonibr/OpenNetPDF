@@ -1,6 +1,9 @@
 # Release notes
 
-## 0.1.0 (stable release candidate)
+## 0.1.0 (stable)
+
+Install [Core](https://www.nuget.org/packages/OpenNetPdf/0.1.0) or
+[Layout](https://www.nuget.org/packages/OpenNetPdf.Layout/0.1.0) from NuGet.org.
 
 OpenNetPDF Core and Layout target .NET 10. The
 [stable support matrix](docs/milestone-4-support-matrix.md) defines the

@@ -4,7 +4,7 @@ Astro builds a static homepage. The quickstart comes from the repository README.
 
 ## Build from a checkout
 
-Use Node 24, npm, Python with PyMuPDF, and the tools listed in the [benchmark guide](../docs/benchmarks/README.md). From the repository root, follow that guide to create the local packages and the two-page comparison. Then run the following.
+Use Node 24, npm, Python with PyMuPDF, and the tools listed in the [benchmark guide](../docs/benchmarks/README.md). Have the gallery package feed and the two-page benchmark report available before running the following. To stage a historical report with newer samples, follow the [gallery instructions](../docs/gallery/README.md#include-the-package-benchmarks) for `--benchmark-feed`.
 
 ```sh
 python3 samples/OpenNetPdf.Samples.ReportSamples/prepare-assets.py artifacts/report-samples/assets

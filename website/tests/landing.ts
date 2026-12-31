@@ -51,8 +51,8 @@ try {
       await page.getByText('Get started').click();
       const install = await page.locator('.install-option code').allTextContents();
       assert.equal(install.length, 2);
-      assert.match(install[0], /dotnet add package OpenNetPdf --version 0\.1\.0-alpha\.1$/);
-      assert.match(install[1], /dotnet add package OpenNetPdf --version 0\.1\.0-alpha\.1 --source \.\.$/);
+      assert.match(install[0], /dotnet add package OpenNetPdf --version 0\.1\.0$/);
+      assert.match(install[1], /dotnet add package OpenNetPdf --version 0\.1\.0 --source \.\.$/);
       for (const editor of await page.locator('.editor').all()) {
         await editor.locator('.copy').click();
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await editor.locator('code').textContent());
